@@ -497,6 +497,73 @@ function mapMainCategory(title) {
 // Source 1: CACG API
 // ---------------------------------------------------------------------------
 
+/** Nombre del predio de CACG (`building_name`): trim, y null si viene vacío. */
+export function normalizeVenue(raw) {
+  if (typeof raw !== "string") return null;
+  const v = raw.replace(/\s+/g, " ").trim();
+  return v || null;
+}
+
+/**
+ * Web de la firma de CACG (`www`, viene sin esquema: "www.afascl.com").
+ * Normaliza a https:// cuando se puede; null si no es una URL web válida.
+ */
+export function normalizeFirmWebsite(raw) {
+  if (typeof raw !== "string") return null;
+  let v = raw.trim();
+  if (!v || /\s/.test(v)) return null;
+  if (/^http:\/\//i.test(v)) v = v.replace(/^http:\/\//i, "https://");
+  else if (/^\/\//.test(v)) v = `https:${v}`;
+  else if (/^[a-z][a-z0-9+.-]*:/i.test(v) && !/^https:\/\//i.test(v)) return null; // mailto:, ftp:, etc.
+  else if (!/^https:\/\//i.test(v)) v = `https://${v}`;
+  let u;
+  try {
+    u = new URL(v);
+  } catch {
+    return null;
+  }
+  const host = u.hostname;
+  // Host con al menos un punto y TLD alfabético (descarta "localhost", "n/a", IPs sueltas).
+  if (!/^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(host)) return null;
+  return u.href;
+}
+
+/** Mapea una fila de `dataset.rows` de la API de CACG a un remate. Función pura. */
+export function mapCacgRow(r) {
+  const rawProvince =
+    PROVINCE_MAP[r.state_id] ||
+    (r.state_name || "").toUpperCase() ||
+    "BUENOS AIRES";
+  const city = r.city_name || r.building_name || "";
+  const cityNorm = city.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const province = CITY_PROVINCE_MAP[cityNorm] || rawProvince;
+  const location = city ? `${city}, ${province}` : province;
+
+  return {
+    title: cleanTitle(r.auction_title) || "Remate",
+    consignatariaName: r.company_name || "Sin consignataria",
+    consignatariaSlug: slugify(r.company_name || "sin-consignataria"),
+    date: r.auction_date,
+    time: r.auction_time && r.auction_time !== "00:00" ? r.auction_time.slice(0, 5) : null,
+    location,
+    province,
+    type: mapAuctionType(r.auction_mode, r.auction_title),
+    mainCategory: mapMainCategory(r.auction_title),
+    estimatedHeads: r.auction_heads ? parseInt(r.auction_heads, 10) || null : null,
+    description: [r.auction_notes, r.auction_breed, r.auction_destination]
+      .filter(Boolean)
+      .join(". ") || r.auction_title,
+    youtubeUrl: null,
+    catalogUrl: null,
+    source: "web",
+    sourceUrl: r.www || "https://cacg.org.ar/remates",
+    liveLink: r.live_link || null,
+    // Aditivos y opcionales: predio (pines de mapa a nivel predio) y web de la firma.
+    venue: normalizeVenue(r.building_name),
+    firmWebsite: normalizeFirmWebsite(r.www),
+  };
+}
+
 async function scrapeCACG() {
   console.log("[1/8] Scraping CACG API...");
   const data = await fetchJSON("https://cacg.org.ar/iapi/auctions");
@@ -504,37 +571,7 @@ async function scrapeCACG() {
 
   return data.dataset.rows
     .filter((r) => r.auction_is_disabled !== "1")
-    .map((r) => {
-      const rawProvince =
-        PROVINCE_MAP[r.state_id] ||
-        (r.state_name || "").toUpperCase() ||
-        "BUENOS AIRES";
-      const city = r.city_name || r.building_name || "";
-      const cityNorm = city.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-      const province = CITY_PROVINCE_MAP[cityNorm] || rawProvince;
-      const location = city ? `${city}, ${province}` : province;
-
-      return {
-        title: cleanTitle(r.auction_title) || "Remate",
-        consignatariaName: r.company_name || "Sin consignataria",
-        consignatariaSlug: slugify(r.company_name || "sin-consignataria"),
-        date: r.auction_date,
-        time: r.auction_time && r.auction_time !== "00:00" ? r.auction_time.slice(0, 5) : null,
-        location,
-        province,
-        type: mapAuctionType(r.auction_mode, r.auction_title),
-        mainCategory: mapMainCategory(r.auction_title),
-        estimatedHeads: r.auction_heads ? parseInt(r.auction_heads, 10) || null : null,
-        description: [r.auction_notes, r.auction_breed, r.auction_destination]
-          .filter(Boolean)
-          .join(". ") || r.auction_title,
-        youtubeUrl: null,
-        catalogUrl: null,
-        source: "web",
-        sourceUrl: r.www || "https://cacg.org.ar/remates",
-        liveLink: r.live_link || null,
-      };
-    });
+    .map(mapCacgRow);
 }
 
 // ---------------------------------------------------------------------------
@@ -1578,6 +1615,8 @@ export function deduplicateAuctions(auctions) {
     if (a.catalogUrl && !existing.catalogUrl) existing.catalogUrl = a.catalogUrl;
     if (a.youtubeUrl && !existing.youtubeUrl) existing.youtubeUrl = a.youtubeUrl;
     if (a.liveLink && !existing.liveLink) existing.liveLink = a.liveLink;
+    if (a.venue && !existing.venue) existing.venue = a.venue;
+    if (a.firmWebsite && !existing.firmWebsite) existing.firmWebsite = a.firmWebsite;
   };
 
   // Pass 1: ancla "con location" por firma+fecha. Permite colapsar las entradas
