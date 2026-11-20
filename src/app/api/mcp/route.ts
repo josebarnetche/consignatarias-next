@@ -790,7 +790,7 @@ const TOOLS: Tool[] = [
       type: 'object',
       properties: {
         provincia: { type: 'string', description: 'Filtra por provincia (ej. "Buenos Aires")' },
-        limite: { type: 'number', description: 'Máximo de remates (default 10)' },
+        limite: { type: 'number', minimum: 1, maximum: 50, description: 'Máximo de remates (default 10, tope 50)' },
       },
       additionalProperties: false,
     },
@@ -927,7 +927,7 @@ const TOOLS: Tool[] = [
       properties: {
         query: { type: 'string', description: 'Nombre, localidad o razón social (opcional si pasás provincia)' },
         provincia: { type: 'string', description: 'Provincia (opcional si pasás query)' },
-        limite: { type: 'number', description: 'Máximo de resultados (default 8)' },
+        limite: { type: 'number', minimum: 1, maximum: 25, description: 'Máximo de resultados (default 8, tope 25)' },
       },
       additionalProperties: false,
     },
@@ -992,7 +992,7 @@ const TOOLS: Tool[] = [
         desde: { type: 'string', description: 'Fecha inicio YYYY-MM-DD (default: últimos 7 días)' },
         hasta: { type: 'string', description: 'Fecha fin YYYY-MM-DD (default: hoy)' },
         categoria: { type: 'string', description: 'Filtra por categoría: NOVILLO, NOVILLITO, VACA, VAQUILLONA, TORO (opcional)' },
-        limite: { type: 'number', description: 'Máximo de firmas en el ranking (default 15)' },
+        limite: { type: 'number', minimum: 1, maximum: 45, description: 'Máximo de firmas en el ranking (default 15, tope 45)' },
       },
       additionalProperties: false,
     },
@@ -1255,7 +1255,7 @@ const TOOLS: Tool[] = [
       properties: {
         query: { type: 'string', description: 'Nombre o CUIT, coincidencia parcial sin distinguir mayúsculas; el CUIT va sin guiones (ej. "30716219190"). Opcional si pasás provincia.' },
         provincia: { type: 'string', description: 'Provincia, coincidencia parcial y sin tildes (ej. "cordoba", "entre rios"). "buenos aires" trae también CABA. Se combina con query.' },
-        limite: { type: 'number', description: 'Máximo de resultados (default 10). Hay un techo por llamada.' },
+        limite: { type: 'number', minimum: 1, maximum: 30, description: 'Máximo de resultados (default 10, tope 30)' },
       },
       additionalProperties: false,
     },

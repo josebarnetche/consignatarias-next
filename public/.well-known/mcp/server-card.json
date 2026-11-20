@@ -222,7 +222,9 @@
           },
           "limite": {
             "type": "number",
-            "description": "Máximo de remates (default 10)"
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Máximo de remates (default 10, tope 50)"
           }
         },
         "additionalProperties": false
@@ -274,7 +276,9 @@
           },
           "limite": {
             "type": "number",
-            "description": "Máximo de resultados (default 8)"
+            "minimum": 1,
+            "maximum": 25,
+            "description": "Máximo de resultados (default 8, tope 25)"
           }
         },
         "additionalProperties": false
@@ -308,7 +312,9 @@
           },
           "limite": {
             "type": "number",
-            "description": "Máximo de firmas en el ranking (default 15)"
+            "minimum": 1,
+            "maximum": 45,
+            "description": "Máximo de firmas en el ranking (default 15, tope 45)"
           }
         },
         "additionalProperties": false
@@ -411,7 +417,9 @@
           },
           "limite": {
             "type": "number",
-            "description": "Máximo de resultados (default 10). Hay un techo por llamada."
+            "minimum": 1,
+            "maximum": 30,
+            "description": "Máximo de resultados (default 10, tope 30)"
           }
         },
         "additionalProperties": false
