@@ -1,5 +1,5 @@
 {
-  "generado": "2026-11-28T03:12:23.711Z",
+  "generado": "2026-11-28T22:41:11.943Z",
   "leads_de_compra": 14,
   "matches": [
     {
@@ -24,6 +24,39 @@
           "url": "https://www.decampoacampo.com/__dcac/130-Terneros-195kg-invernada-34623"
         },
         {
+          "sku": "34946",
+          "titulo": "60 Terneros y Terneras Aberdeen Angus Negro y Colorado de 225kg",
+          "score": 85,
+          "motivos": [
+            "misma categoría",
+            "misma provincia",
+            "el lote es chico (60 contra 130 pedidas)"
+          ],
+          "url": "https://www.decampoacampo.com/__dcac/60-Terneros-y-Terneras-225kg-invernada-34946"
+        },
+        {
+          "sku": "34928",
+          "titulo": "70 Terneros y Terneras Aberdeen Angus Negro y Colorado de 235kg",
+          "score": 70,
+          "motivos": [
+            "misma categoría",
+            "otra provincia (Santa Fe)",
+            "cantidad compatible"
+          ],
+          "url": "https://www.decampoacampo.com/__dcac/70-Terneros-y-Terneras-235kg-invernada-34928"
+        },
+        {
+          "sku": "34927",
+          "titulo": "70 Terneros Aberdeen Angus Negro y Colorado de 225kg",
+          "score": 70,
+          "motivos": [
+            "misma categoría",
+            "otra provincia (Buenos Aires)",
+            "cantidad compatible"
+          ],
+          "url": "https://www.decampoacampo.com/__dcac/70-Terneros-225kg-invernada-34927"
+        },
+        {
           "sku": "34926",
           "titulo": "75 Terneros Holando Argentino de 240kg",
           "score": 70,
@@ -33,39 +66,6 @@
             "cantidad compatible"
           ],
           "url": "https://www.decampoacampo.com/__dcac/75-Terneros-240kg-invernada-34926"
-        },
-        {
-          "sku": "34925",
-          "titulo": "70 Terneros Aberdeen Angus Negro y Colorado de 185kg",
-          "score": 70,
-          "motivos": [
-            "misma categoría",
-            "otra provincia (Buenos Aires)",
-            "cantidad compatible"
-          ],
-          "url": "https://www.decampoacampo.com/__dcac/70-Terneros-185kg-invernada-34925"
-        },
-        {
-          "sku": "34905",
-          "titulo": "65 Terneros Careta de 230kg",
-          "score": 70,
-          "motivos": [
-            "misma categoría",
-            "otra provincia (Entre Ríos)",
-            "cantidad compatible"
-          ],
-          "url": "https://www.decampoacampo.com/__dcac/65-Terneros-230kg-invernada-34905"
-        },
-        {
-          "sku": "34904",
-          "titulo": "100 Terneros Aberdeen Angus Negro y Colorado de 255kg",
-          "score": 70,
-          "motivos": [
-            "misma categoría",
-            "otra provincia (Entre Ríos)",
-            "cantidad compatible"
-          ],
-          "url": "https://www.decampoacampo.com/__dcac/100-Terneros-255kg-invernada-34904"
         }
       ]
     },
@@ -325,15 +325,15 @@
           "url": "https://www.decampoacampo.com/__dcac/100-Terneras-220kg-invernada-34903"
         },
         {
-          "sku": "34926",
-          "titulo": "75 Terneros Holando Argentino de 240kg",
+          "sku": "34946",
+          "titulo": "60 Terneros y Terneras Aberdeen Angus Negro y Colorado de 225kg",
           "score": 70,
           "motivos": [
             "misma categoría",
-            "otra provincia (Buenos Aires)",
+            "otra provincia (La Pampa)",
             "cantidad compatible"
           ],
-          "url": "https://www.decampoacampo.com/__dcac/75-Terneros-240kg-invernada-34926"
+          "url": "https://www.decampoacampo.com/__dcac/60-Terneros-y-Terneras-225kg-invernada-34946"
         }
       ]
     },
@@ -414,6 +414,16 @@
         "estado": "new"
       },
       "lotes": [
+        {
+          "sku": "34928",
+          "titulo": "70 Terneros y Terneras Aberdeen Angus Negro y Colorado de 235kg",
+          "score": 50,
+          "motivos": [
+            "el lead no declaró categoría",
+            "misma provincia"
+          ],
+          "url": "https://www.decampoacampo.com/__dcac/70-Terneros-y-Terneras-235kg-invernada-34928"
+        },
         {
           "sku": "34807",
           "titulo": "115 Terneras Braford de 205kg",
@@ -621,6 +631,16 @@
           "url": "https://www.decampoacampo.com/__dcac/55-Vaquillonas-270kg-invernada-34938"
         },
         {
+          "sku": "34927",
+          "titulo": "70 Terneros Aberdeen Angus Negro y Colorado de 225kg",
+          "score": 50,
+          "motivos": [
+            "el lead no declaró categoría",
+            "misma provincia"
+          ],
+          "url": "https://www.decampoacampo.com/__dcac/70-Terneros-225kg-invernada-34927"
+        },
+        {
           "sku": "34926",
           "titulo": "75 Terneros Holando Argentino de 240kg",
           "score": 50,
@@ -639,16 +659,6 @@
             "misma provincia"
           ],
           "url": "https://www.decampoacampo.com/__dcac/70-Terneros-185kg-invernada-34925"
-        },
-        {
-          "sku": "34915",
-          "titulo": "40 Novillitos Aberdeen Angus Negro y Colorado de 290kg",
-          "score": 50,
-          "motivos": [
-            "el lead no declaró categoría",
-            "misma provincia"
-          ],
-          "url": "https://www.decampoacampo.com/__dcac/40-Novillitos-290kg-invernada-34915"
         }
       ]
     },
@@ -730,15 +740,15 @@
           "url": "https://www.decampoacampo.com/__dcac/70-Vaquillonas-para-madre-270kg-invernada-34948"
         },
         {
-          "sku": "34941",
-          "titulo": "75 Terneras Aberdeen Angus Negro de 250kg",
+          "sku": "34946",
+          "titulo": "60 Terneros y Terneras Aberdeen Angus Negro y Colorado de 225kg",
           "score": 35,
           "motivos": [
             "el lead no declaró categoría",
-            "otra provincia (Buenos Aires)",
+            "otra provincia (La Pampa)",
             "cantidad compatible"
           ],
-          "url": "https://www.decampoacampo.com/__dcac/75-Terneras-250kg-invernada-34941"
+          "url": "https://www.decampoacampo.com/__dcac/60-Terneros-y-Terneras-225kg-invernada-34946"
         }
       ]
     },
