@@ -29,10 +29,11 @@ import { MemolaBridge } from '@/components/MemolaBridge'
 const inmag = marketData.inmag
 const series = inmag.series as Array<{ date: string; value: number; volume?: number }>
 
-// Índice OFICIAL de arrendamiento del MAG (haciinfo000013, "índice sugerido para
-// arrendamientos rurales"). Es la cifra correcta para arrendamiento — más precisa que usar
-// el INMAG diario como proxy. `index` = valor del día; `periodIndex` = promedio del período
-// vigente (lo que se liquida). El INMAG diario queda como referencia secundaria.
+// Índice sugerido para arrendamientos rurales del MAG (haciinfo000013).
+// `index` = valor del día; `periodIndex` = promedio del período vigente.
+// En esta página el valor principal es el INMAG (haciinfo000011): es la referencia
+// que más se usa para liquidar arrendamientos. El índice sugerido queda como
+// referencia secundaria, rotulada.
 const arr = marketData.arrendamientoOficial as {
   date: string
   index: number
@@ -42,15 +43,12 @@ const arr = marketData.arrendamientoOficial as {
   source: string
 }
 
-// Cierres MENSUALES del índice oficial de arrendamiento (haciinfo000013, fila Totales del
-// mes; scripts/arrendamiento-mensual.mjs). OJO: no es el INMAG mensual de
-// inmag_monthly_close (haciinfo000011, todas las categorías). Octubre 2026: índice
-// arrendamiento $4.186,564 vs. INMAG $4.122,039, ambos con 80.045 cab. ingresadas.
-// Antes la página presentaba el INMAG como "el índice de arrendamiento mensual".
+// Cierres MENSUALES del índice sugerido (haciinfo000013, fila Totales del mes;
+// scripts/arrendamiento-mensual.mjs). Se muestran como referencia secundaria.
+// El cierre mensual principal es el INMAG de inmag_monthly_close (haciinfo000011).
 type ArrMes = { year: number; month: number; label: string; index: number; cabezas: number | null }
 const arrMensual = (arrMensualData as { months: ArrMes[] }).months
 const arrMes = arrMensual[0] as ArrMes | undefined // el mes cerrado más reciente
-const arrMesPrev = arrMensual[1] as ArrMes | undefined
 const arrPorMes = new Map(arrMensual.map((m) => [`${m.year}-${m.month}`, m.index]))
 
 // Snapshot server para "Desde tu última visita" (mismo patrón que /overview).
@@ -66,12 +64,11 @@ const rematesUpcomingSnapshot = rematesData
 export const revalidate = 3600
 
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
-const MESES_CORTOS = ['ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.', 'jul.', 'ago.', 'sep.', 'oct.', 'nov.', 'dic.']
 
 /**
- * Cierres mensuales OFICIALES del MAG (tabla inmag_monthly_close) — el promedio
- * ponderado del mes que se usa para liquidar arrendamientos. Coincide EXACTO con
- * el MAG (ej. junio 2026 = 4.164,558), a diferencia del promedio simple de la serie.
+ * Cierres mensuales del INMAG (tabla inmag_monthly_close) — el promedio
+ * ponderado del mes. Es la referencia que más se usa para liquidar arrendamientos.
+ * Coincide EXACTO con el MAG (ej. junio 2026 = 4.164,558), a diferencia del promedio simple de la serie.
  */
 async function getMonthlyCloses() {
   // Opcional: en un build de preview sin service-role se prerenderiza sin la tabla de
@@ -102,19 +99,14 @@ export const metadata: Metadata = {
   // Oct-2026 (GSC W29→W39): el CTR del hub cayó de 1,7 % a 0,95 % mientras crecían
   // /liniers, /canuelas y /mensual. Title absoluto (sin el sufijo de marca, que lo
   // cortaba) y con el mes del índice que se liquida, para diferenciarlo de las hijas.
-  // Nov-2026 (GSC 28d: CTR 1,05 % en pos 6,8): el title decía el mes en curso sin
-  // número mensual, y la description llamaba "mensual" al promedio del período (una
-  // semana). Ahora: número del día + cierre mensual oficial con su mes, ambos del MAG.
+  // Nov-2026: el número principal de title y description es el INMAG (la referencia
+  // que más se usa para liquidar arrendamientos), no el índice sugerido haciinfo000013.
   title: {
-    absolute: arrMes
-      ? `Índice novillo arrendamiento hoy $${fmt(arr.index)}/kg · ${MESES_CORTOS[arrMes.month - 1]} $${fmt(arrMes.index)}`
-      : `Precio e índice novillo arrendamiento hoy: $${fmt(arr.index)}/kg`,
+    absolute: `INMAG índice novillo arrendamiento hoy: $${fmt(inmag.current)}/kg`,
   },
   // ≤160 caracteres con el dato primero: Google cortaba la anterior (~330) antes del
   // índice mensual, que es el que se liquida.
-  description: arrMes
-    ? `Precio del novillo para arrendamiento: $${fmt(arr.index)}/kg al ${fmtFecha(arr.date)}. Cierre de ${arrMes.label}: $${fmt(arrMes.index)}/kg. Índice oficial del MAG. Calculá tu canon.`
-    : `Índice novillo arrendamiento hoy: $${fmt(arr.index)}/kg (MAG, ${fmtFecha(arr.date)}). Calculá tu canon.`,
+  description: `INMAG hoy: $${fmt(inmag.current)}/kg (${fmtFecha(inmagSnapshotDate)}). Es la referencia que más se usa para liquidar arrendamientos. Calculá tu canon.`,
   keywords: [
     'índice novillo arrendamiento',
     'indice de arrendamiento',
@@ -131,8 +123,8 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     images: [{ url: '/og-mercado.png', width: 1200, height: 630 }],
-    title: `Índice Novillo Arrendamiento Hoy: $${arr.index.toLocaleString('es-AR', { maximumFractionDigits: 0 })}/kg | Consignatarias`,
-    description: `Índice oficial del novillo para arrendamiento: $${arr.index.toLocaleString('es-AR', { maximumFractionDigits: 0 })}/kg (act. ${fmtFecha(arr.date)}). Referencia para contratos de arrendamiento rural en Argentina.`,
+    title: `INMAG Novillo Arrendamiento Hoy: $${inmag.current.toLocaleString('es-AR', { maximumFractionDigits: 0 })}/kg | Consignatarias`,
+    description: `INMAG hoy: $${inmag.current.toLocaleString('es-AR', { maximumFractionDigits: 0 })}/kg (act. ${fmtFecha(inmagSnapshotDate)}). La referencia que más se usa para liquidar arrendamientos rurales en Argentina.`,
     url: 'https://www.consignatarias.com.ar/mercado/arrendamiento',
     type: 'website',
   },
@@ -145,7 +137,7 @@ function ArrendamientoSchema() {
     '@context': 'https://schema.org',
     '@type': 'Dataset',
     name: 'Índice Novillo Arrendamiento - Mercado Agroganadero',
-    description: 'Índice oficial sugerido para arrendamientos rurales del Mercado Agroganadero (haciinfo000013), usado como referencia para el canon de contratos de arrendamiento rural en Argentina. Incluye el INMAG del novillo diario como referencia secundaria.',
+    description: 'INMAG del novillo (haciinfo000011), la referencia que más se usa para liquidar arrendamientos rurales en Argentina. Incluye el índice sugerido para arrendamientos rurales del Mercado Agroganadero (haciinfo000013) como referencia secundaria.',
     url: 'https://www.consignatarias.com.ar/mercado/arrendamiento',
     keywords: ['índice novillo', 'arrendamiento rural', 'índice arrendamiento', 'INMAG', 'precio ganado', 'mercado ganadero'],
     // C11: entidad única MAG Cañuelas (coherente con /mercado/inmag y mercado/canuelas).
@@ -159,48 +151,41 @@ function ArrendamientoSchema() {
     spatialCoverage: { '@type': 'Place', name: 'Argentina' },
     // Los valores VIGENTES dentro del Dataset → una IA que lee el structured data tiene el
     // número del día sin scrapear la página, y el feed machine-readable para verificarlo.
-    // Primario: índice OFICIAL de arrendamiento; secundario: INMAG novillo diario.
+    // Primario: INMAG; secundario: índice sugerido para arrendamientos rurales.
     variableMeasured: [
       {
         '@type': 'PropertyValue',
-        name: 'Índice Novillo Arrendamiento (oficial MAG)',
-        alternateName: 'Índice sugerido para arrendamientos rurales',
-        value: arr.index,
+        name: 'INMAG Novillo',
+        alternateName: 'Índice novillo arrendamiento',
+        value: inmag.current,
         unitText: 'ARS/kg vivo',
-        measurementTechnique: 'Índice oficial sugerido para arrendamientos rurales del Mercado Agroganadero (haciinfo000013)',
+        measurementTechnique: 'INMAG del Mercado Agroganadero (haciinfo000011). Es la referencia que más se usa para liquidar arrendamientos',
       },
       {
         '@type': 'PropertyValue',
-        name: 'Índice de arrendamiento del período',
-        value: arr.periodIndex,
+        name: 'Índice sugerido para arrendamientos rurales (MAG)',
+        value: arr.index,
         unitText: 'ARS/kg vivo',
-        measurementTechnique: `Promedio del período ${arr.periodStart}/${arr.periodEnd} — el valor que se usa para liquidar`,
+        measurementTechnique: 'Índice sugerido para arrendamientos rurales del Mercado Agroganadero (haciinfo000013)',
       },
       ...(arrMes
         ? [
             {
               '@type': 'PropertyValue',
-              name: `Índice de arrendamiento mensual (${arrMes.label})`,
+              name: `Índice sugerido mensual (${arrMes.label})`,
               value: arrMes.index,
               unitText: 'ARS/kg vivo',
               measurementTechnique: 'Fila Totales del mes del índice sugerido para arrendamientos rurales del Mercado Agroganadero (haciinfo000013)',
             },
           ]
         : []),
-      {
-        '@type': 'PropertyValue',
-        name: 'INMAG Novillo (referencia diaria)',
-        value: inmag.current,
-        unitText: 'ARS/kg vivo',
-        measurementTechnique: 'Promedio ponderado por volumen del novillo en el Mercado Agroganadero de Cañuelas',
-      },
     ],
     distribution: {
       '@type': 'DataDownload',
       encodingFormat: 'application/json',
       contentUrl: 'https://www.consignatarias.com.ar/precios.json',
     },
-    dateModified: arr.date,
+    dateModified: inmagSnapshotDate,
   }
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
 }
@@ -215,7 +200,7 @@ function ArrendamientoDefinedTermSchema() {
     '@id': 'https://www.consignatarias.com.ar/glosario#indice-novillo-arrendamiento',
     name: 'Índice Novillo Arrendamiento',
     alternateName: 'Precio novillo para arrendamiento',
-    description: `El índice novillo arrendamiento es el precio del novillo (en pesos por kilo vivo) usado como referencia para calcular y ajustar el canon de los contratos de arrendamiento rural en Argentina. Hoy el índice oficial sugerido para arrendamientos rurales del Mercado Agroganadero es $${fmt(arr.index)}/kg (act. ${fmtFecha(arr.date)}). El canon se pacta en kilos de novillo por hectárea y se liquida al promedio mensual del índice.`,
+    description: `El índice novillo arrendamiento es el precio del novillo (en pesos por kilo vivo) usado como referencia para calcular y ajustar el canon de los contratos de arrendamiento rural en Argentina. Hoy el INMAG es $${fmt(inmag.current)}/kg (act. ${fmtFecha(inmagSnapshotDate)}): es la referencia que más se usa para liquidar arrendamientos. El canon se pacta en kilos de novillo por hectárea y se liquida al promedio mensual del INMAG.`,
     inDefinedTermSet: 'https://www.consignatarias.com.ar/glosario#set',
     url: 'https://www.consignatarias.com.ar/mercado/arrendamiento',
   }
@@ -234,13 +219,12 @@ function fmtFecha(iso: string): string {
 
 export default async function ArrendamientoPage() {
   const closes = await getMonthlyCloses()
-  const cierre = closes[0] // el mes cerrado más reciente — el número para facturar
-  // El número mensual que se muestra como ÍNDICE DE ARRENDAMIENTO: el oficial del MAG.
-  // Si el JSON no tuviera el mes, cae al promedio del período vigente (nunca al INMAG).
-  const mensual = arrMes ? arrMes.index : arr.periodIndex
-  const arrMesChange = arrMes && arrMesPrev ? ((arrMes.index - arrMesPrev.index) / arrMesPrev.index) * 100 : null
-  // El INMAG del MISMO mes, para aclarar la diferencia (sólo si coincide el mes).
-  const inmagMismoMes = arrMes && cierre && cierre.year === arrMes.year && cierre.month === arrMes.month ? cierre : null
+  const cierre = closes[0] // el mes cerrado más reciente de INMAG — el número para facturar
+  const cierrePrev = closes[1]
+  const cierreChange = cierre && cierrePrev ? ((cierre.inmag - cierrePrev.inmag) / cierrePrev.inmag) * 100 : null
+  // El número mensual principal es el INMAG, la referencia que más se usa para liquidar.
+  const mensual = cierre ? cierre.inmag : inmag.current
+  const oficialMismoMes = cierre ? (arrPorMes.get(`${cierre.year}-${cierre.month}`) ?? null) : null
 
   const recentSeries = series.slice(-90) // 90 days for better trend visibility
   const last30 = series.slice(-30)
@@ -269,7 +253,7 @@ export default async function ArrendamientoPage() {
     },
   ]
 
-  // Cierres mensuales OFICIALES del MAG (el número para liquidar), variación mes a mes.
+  // Últimas ruedas del INMAG y cierres mensuales (variación mes a mes sobre el INMAG).
   const ultimasRuedas = series.slice(-13).map((pt, i, arrSerie) => ({
     date: pt.date,
     value: pt.value,
@@ -295,19 +279,8 @@ export default async function ArrendamientoPage() {
       cell: (r) => <span className="text-zinc-300 capitalize">{r.label}</span>,
     },
     {
-      key: 'arrendamiento',
-      header: 'Índice arrendamiento',
-      numeric: true,
-      cell: (r) =>
-        r.arrendamiento != null ? (
-          <PriceCell value={r.arrendamiento} prefix="$" suffix="/kg" />
-        ) : (
-          <span className="text-zinc-600">—</span>
-        ),
-    },
-    {
       key: 'inmag',
-      header: 'INMAG (todas las cat.)',
+      header: 'INMAG',
       numeric: true,
       cell: (r) => (
         <span className="inline-flex items-baseline gap-2">
@@ -315,6 +288,17 @@ export default async function ArrendamientoPage() {
           <Delta change={r.change} format={(abs) => abs.toFixed(1)} className="text-xxs" />
         </span>
       ),
+    },
+    {
+      key: 'arrendamiento',
+      header: 'Índice sugerido MAG',
+      numeric: true,
+      cell: (r) =>
+        r.arrendamiento != null ? (
+          <PriceCell value={r.arrendamiento} prefix="$" suffix="/kg" />
+        ) : (
+          <span className="text-zinc-600">—</span>
+        ),
     },
     {
       key: 'cabezas',
@@ -331,7 +315,7 @@ export default async function ArrendamientoPage() {
       // La query #1 del sitio en Search Console es "precio novillo (para) arrendamiento
       // hoy": la responde con el NÚMERO VIVO, y es lo que cita una IA.
       q: '¿Cuál es el precio del novillo para arrendamiento hoy?',
-      a: `El precio del novillo para arrendamiento hoy es $${fmt(arr.index)} por kilo vivo, según el índice oficial sugerido para arrendamientos rurales del Mercado Agroganadero (haciinfo000013), correspondiente al período ${fmtFecha(arr.periodStart)}–${fmtFecha(arr.periodEnd)} y actualizado el ${fmtFecha(arr.date)}; el promedio del período es $${fmt(arr.periodIndex)}/kg. Como referencia, el INMAG del novillo diario cotiza a $${fmt(inmag.current)}/kg (${inmag.change >= 0 ? '+' : ''}${inmag.change.toFixed(1)}% respecto de la jornada previa). Para calcular el canon: kilos de novillo pactados por hectárea × precio del índice × cantidad de hectáreas. Para liquidar contratos suele usarse el promedio mensual del índice, no el valor de un día.`,
+      a: `El precio del novillo para arrendamiento hoy es $${fmt(inmag.current)} por kilo vivo, según el INMAG del Mercado Agroganadero, actualizado el ${fmtFecha(inmagSnapshotDate)} (${inmag.change >= 0 ? '+' : ''}${inmag.change.toFixed(1)}% respecto de la jornada previa). El INMAG es la referencia que más se usa para liquidar arrendamientos.${cierre ? ` El último cierre mensual (${cierre.label}) fue $${fmt(cierre.inmag)}/kg.` : ''} Para calcular el canon: kilos de novillo pactados por hectárea × precio del INMAG × cantidad de hectáreas. Para liquidar contratos suele usarse el promedio mensual del INMAG, no el valor de un día.`,
     },
     {
       q: '¿Qué es el índice novillo arrendamiento?',
@@ -339,11 +323,11 @@ export default async function ArrendamientoPage() {
     },
     {
       q: '¿Qué es el índice de arrendamiento y cuánto vale hoy?',
-      a: `El índice de arrendamiento (índice de arrendamiento rural, o índice novillo arrendamiento) es el precio del kilo vivo de novillo que publica el Mercado Agroganadero como referencia para pasar a pesos los contratos rurales pactados en kilos de novillo por hectárea. Hoy vale $${fmt(arr.index)} por kilo (actualizado el ${fmtFecha(arr.date)}) y el promedio del período en curso, $${fmt(arr.periodIndex)}/kg.${arrMes ? ` El último cierre mensual (${arrMes.label}) fue $${fmt(arrMes.index)}/kg.` : ''} No es un índice agrícola en quintales de soja: es la referencia ganadera que usan los contratos de campo en toda la Argentina.`
+      a: `El índice de arrendamiento (índice de arrendamiento rural, o índice novillo arrendamiento) es el precio del kilo vivo de novillo que publica el Mercado Agroganadero como referencia para pasar a pesos los contratos rurales pactados en kilos de novillo por hectárea. Hoy el INMAG vale $${fmt(inmag.current)} por kilo (actualizado el ${fmtFecha(inmagSnapshotDate)}): es la referencia que más se usa para liquidar arrendamientos.${cierre ? ` El último cierre mensual (${cierre.label}) fue $${fmt(cierre.inmag)}/kg.` : ''} No es un índice agrícola en quintales de soja: es la referencia ganadera que usan los contratos de campo en toda la Argentina.`
     },
     {
       q: '¿Cuál es el índice novillo arrendamiento mensual?',
-      a: `Para los contratos de arrendamiento se usa el índice novillo arrendamiento mensual —el promedio del período, no el valor de un solo día— para evitar la volatilidad diaria. ${arrMes ? `El último cierre mensual del índice oficial es el de ${arrMes.label}: $${fmt(arrMes.index)} por kilo vivo.` : `El promedio del período vigente del índice oficial es $${fmt(arr.periodIndex)} por kilo vivo.`} El canon mensual se calcula como kilos de novillo por hectárea × ese promedio mensual × cantidad de hectáreas; el canon anual es ese valor multiplicado por 12.`
+      a: `Para los contratos de arrendamiento se usa el INMAG mensual —el promedio del mes, no el valor de un solo día— para evitar la volatilidad diaria. Es la referencia que más se usa para liquidar arrendamientos. ${cierre ? `El último cierre mensual del INMAG es el de ${cierre.label}: $${fmt(cierre.inmag)} por kilo vivo.` : `El INMAG vigente es $${fmt(inmag.current)} por kilo vivo.`} El canon mensual se calcula como kilos de novillo por hectárea × ese promedio mensual × cantidad de hectáreas; el canon anual es ese valor multiplicado por 12.`
     },
     {
       q: '¿Cómo se calcula el arrendamiento con el índice novillo?',
@@ -376,7 +360,7 @@ export default async function ArrendamientoPage() {
       <FAQPageSchema items={faqs.map((f) => ({ question: f.q, answer: f.a }))} />
       <SpeakableSchema
         url="https://www.consignatarias.com.ar/mercado/arrendamiento"
-        headline={`Precio novillo arrendamiento hoy: $${fmt(arr.index)}/kg`}
+        headline={`INMAG novillo arrendamiento hoy: $${fmt(inmag.current)}/kg`}
       />
 
       <SinceLastVisit
@@ -404,7 +388,7 @@ export default async function ArrendamientoPage() {
           <div className="relative">
         <MarketHero
           accent="amber"
-          priceLabel="INMAG novillo hoy (referencia)"
+          priceLabel="INMAG hoy"
           priceValue={inmag.current}
           priceChange={inmag.change}
           prevValue={fmt(inmag.prev)}
@@ -435,13 +419,13 @@ export default async function ArrendamientoPage() {
 
             {/* AnswerBlock — respuesta answer-first a la query head, con fecha explícita.
                 Señal de frescura para saltar a top-3 en "precio novillo para arrendamiento hoy".
-                Número oficial de arrendamiento + período vigente + fecha de actualización. */}
+                INMAG + cierre mensual + fecha de actualización. */}
             <div className="mt-6 max-w-xl rounded-xl border border-sky-500/20 bg-sky-500/[0.06] p-4">
               <p className="text-zinc-200 text-base leading-relaxed">
-                <strong className="text-ink">Precio novillo para arrendamiento hoy: ${fmt(arr.index)}/kg.</strong>{' '}
-                Índice oficial sugerido para arrendamientos rurales del Mercado Agroganadero.
-                Período {fmtFecha(arr.periodStart)}–{fmtFecha(arr.periodEnd)} (promedio del período ${fmt(arr.periodIndex)}/kg).
-                {arrMes && <> Cierre de {arrMes.label}: ${fmt(arrMes.index)}/kg.</>} Actualizado {fmtFecha(arr.date)}.
+                <strong className="text-ink">INMAG hoy: ${fmt(inmag.current)}/kg.</strong>{' '}
+                Es la referencia que más se usa para liquidar arrendamientos.
+                {cierre && <> Cierre de {cierre.label}: ${fmt(cierre.inmag)}/kg.</>}{' '}
+                Actualizado {fmtFecha(inmagSnapshotDate)}.
               </p>
             </div>
           </div>
@@ -470,32 +454,29 @@ export default async function ArrendamientoPage() {
         <section className="max-w-3xl mx-auto px-4 pt-6">
           <div className="rounded-xl border border-terminal-border bg-terminal-panel/40 p-5">
             <h2 className="text-zinc-100 text-lg font-medium mb-2">
-              Índice novillo arrendamiento mensual: ${fmt(mensual)}/kg
+              INMAG mensual: ${fmt(mensual)}/kg
             </h2>
             <p className="speakable-content text-zinc-200 text-base leading-relaxed mb-3">
-              {arrMes ? (
+              {cierre ? (
                 <>
-                  El índice novillo arrendamiento mensual de{' '}
-                  <strong className="text-ink">{arrMes.label}</strong> cerró en{' '}
-                  <strong className="text-ink">${fmt(arrMes.index)} por kilo vivo</strong>: es el índice
-                  sugerido para arrendamientos rurales que publica el Mercado Agroganadero para el mes
-                  completo. Para el canon se usa el valor del mes y no el precio de un día suelto, así la
-                  volatilidad diaria no lo mueve.
-                  {inmagMismoMes && (
+                  El INMAG mensual de{' '}
+                  <strong className="text-ink">{cierre.label}</strong> cerró en{' '}
+                  <strong className="text-ink">${fmt(cierre.inmag)} por kilo vivo</strong>
+                  {cierre.cabezas ? <> sobre {cierre.cabezas.toLocaleString('es-AR')} cabezas</> : null}
+                  : es la referencia que más se usa para liquidar arrendamientos. Para el canon se usa el
+                  valor del mes y no el precio de un día suelto, así la volatilidad diaria no lo mueve.
+                  {oficialMismoMes != null && (
                     <>
-                      {' '}No es lo mismo que el INMAG de {inmagMismoMes.label} (${fmt(inmagMismoMes.inmag)}/kg),
-                      que promedia todas las categorías
-                      {inmagMismoMes.cabezas ? ` sobre ${inmagMismoMes.cabezas.toLocaleString('es-AR')} cabezas` : ''}.
+                      {' '}El índice sugerido para arrendamientos rurales del MAG del mismo mes fue ${fmt(oficialMismoMes)}/kg.
                     </>
                   )}
                 </>
               ) : (
                 <>
-                  El índice novillo arrendamiento mensual vigente es de{' '}
-                  <strong className="text-ink">${fmt(arr.periodIndex)} por kilo vivo</strong>,
-                  promedio del período {fmtFecha(arr.periodStart)}–{fmtFecha(arr.periodEnd)}. Ese es
-                  el valor con el que se liquidan los contratos: se usa el promedio del período y no
-                  el precio de un día suelto.
+                  El INMAG vigente es de{' '}
+                  <strong className="text-ink">${fmt(inmag.current)} por kilo vivo</strong>,
+                  actualizado el {fmtFecha(inmagSnapshotDate)}. Es la referencia que más se usa para
+                  liquidar arrendamientos: se usa el promedio del mes y no el precio de un día suelto.
                 </>
               )}
             </p>
@@ -515,7 +496,7 @@ export default async function ArrendamientoPage() {
               al año si el canon se mantiene.
             </p>
             <p className="text-zinc-500 text-xs">
-              El valor del día ―${fmt(arr.index)}/kg― sirve de referencia y para seguir la
+              El valor del día ―${fmt(inmag.current)}/kg― sirve de referencia y para seguir la
               tendencia, pero no es el que se liquida.
             </p>
           </div>
@@ -533,15 +514,16 @@ export default async function ArrendamientoPage() {
         <section className="max-w-3xl mx-auto px-4 pt-6">
           <div className="rounded-xl border border-terminal-border bg-terminal-panel/40 p-5">
             <h2 className="text-zinc-100 text-lg font-medium mb-2">
-              Índice de arrendamiento hoy: ${fmt(arr.index)}/kg
+              Índice de arrendamiento hoy: ${fmt(inmag.current)}/kg
             </h2>
             <p className="speakable-content text-zinc-200 text-base leading-relaxed mb-3">
               El <strong className="text-ink">índice de arrendamiento</strong> —índice de arrendamiento
               rural, o índice novillo arrendamiento— es el precio del kilo vivo de novillo que publica el
               Mercado Agroganadero para pasar a pesos los contratos de campo pactados en kilos de novillo
-              por hectárea. Hoy vale <strong className="text-ink">${fmt(arr.index)} por kilo</strong>{' '}
-              (actualizado el {fmtFecha(arr.date)}); el promedio del período en curso,{' '}
-              <strong className="text-ink">${fmt(arr.periodIndex)}/kg</strong>.
+              por hectárea. Hoy el INMAG vale <strong className="text-ink">${fmt(inmag.current)} por kilo</strong>{' '}
+              (actualizado el {fmtFecha(inmagSnapshotDate)}): es la referencia que más se usa para liquidar
+              arrendamientos
+              {cierre ? <>{'. '}El último cierre mensual ({cierre.label}) fue ${fmt(cierre.inmag)}/kg</> : null}.
             </p>
             <p className="text-zinc-500 text-xs">
               No es un índice agrícola en quintales de soja: es la referencia ganadera de los contratos
@@ -697,11 +679,10 @@ export default async function ArrendamientoPage() {
         {/* Últimas ruedas: la tabla con FECHAS que la búsqueda "…hoy" espera. GSC 20-09-2026: la
             página no tenía una sola fecha en el cuerpo; los que rankean arriba son archivos por fecha. */}
         <section className="max-w-6xl mx-auto px-4 pb-12">
-          <h2 className="text-xl font-semibold text-ink mb-2">Precio del novillo para arrendamiento: últimas ruedas</h2>
+          <h2 className="text-xl font-semibold text-ink mb-2">INMAG: últimas ruedas</h2>
           <p className="text-zinc-500 text-sm mb-4">
-            INMAG del novillo por rueda en el Mercado Agroganadero, la base del índice. El valor sugerido vigente para
-            arrendamientos es <strong className="text-zinc-300">${fmt(arr.index)}/kg</strong> ({fmtFecha(arr.date)}); el que se
-            liquida es el{' '}
+            INMAG del novillo por rueda en el Mercado Agroganadero, la referencia que más se usa para liquidar
+            arrendamientos. El cierre mensual está en el{' '}
             <Link href="/mercado/arrendamiento/mensual" className="text-accent hover:underline">índice novillo arrendamiento mensual</Link>.
           </p>
           <div className="bg-zinc-900/30 border border-zinc-800/50 rounded-2xl overflow-x-auto">
@@ -735,47 +716,47 @@ export default async function ArrendamientoPage() {
           </p>
         </section>
 
-        {/* Cierre mensual oficial (el número para facturar) + tabla */}
+        {/* Cierre mensual INMAG (el número para facturar) + tabla */}
         <section className="max-w-6xl mx-auto px-4 pb-12">
-          {arrMes && (
+          {cierre && (
             <div className="terminal-panel mb-6" style={{ borderColor: 'rgba(56,189,248,0.4)' }}>
               <div
                 className="terminal-panel-header flex items-center justify-between"
                 style={{ color: '#38bdf8', borderBottomColor: 'rgba(56,189,248,0.25)' }}
               >
-                <span>Cierre del mes · el número para tu factura</span>
+                <span>Cierre del mes · INMAG</span>
                 <span className="text-zinc-500 text-xxs font-terminal normal-case tracking-normal">
-                  fuente: MAG — índice sugerido para arrendamientos rurales
+                  fuente: MAG — INMAG (haciinfo000011)
                 </span>
               </div>
               <div className="px-panel py-5">
                 <div className="flex items-baseline gap-3 flex-wrap">
                   <span className="text-3xl font-terminal tabular-nums text-sky-300">
-                    ${arrMes.index.toLocaleString('es-AR', { minimumFractionDigits: 3, maximumFractionDigits: 3 })}
+                    ${cierre.inmag.toLocaleString('es-AR', { minimumFractionDigits: 3, maximumFractionDigits: 3 })}
                   </span>
                   <span className="text-zinc-500 text-data">
-                    /kg · cierre de <span className="capitalize text-zinc-300">{arrMes.label}</span>
+                    /kg · cierre de <span className="capitalize text-zinc-300">{cierre.label}</span>
                   </span>
-                  {arrMesChange != null && (
-                    <span className={`text-data ${arrMesChange >= 0 ? 'text-positive' : 'text-negative'}`}>
-                      {arrMesChange >= 0 ? '+' : ''}
-                      {arrMesChange.toFixed(1)}% vs. mes anterior
+                  {cierreChange != null && (
+                    <span className={`text-data ${cierreChange >= 0 ? 'text-positive' : 'text-negative'}`}>
+                      {cierreChange >= 0 ? '+' : ''}
+                      {cierreChange.toFixed(1)}% vs. mes anterior
                     </span>
                   )}
                 </div>
                 <p className="text-zinc-600 text-xxs mt-2">
-                  Índice del mes cerrado que el Mercado Agroganadero publica para arrendamientos rurales
-                  (haciinfo000013).
-                  {inmagMismoMes && ` El INMAG del mismo mes, que promedia todas las categorías, fue $${fmt(inmagMismoMes.inmag)}/kg.`}
+                  INMAG del mes cerrado, la referencia que más se usa para liquidar arrendamientos
+                  (haciinfo000011).
+                  {oficialMismoMes != null && ` El índice sugerido para arrendamientos rurales del mismo mes fue $${fmt(oficialMismoMes)}/kg.`}
                 </p>
               </div>
             </div>
           )}
 
-          <h2 className="text-xl font-semibold text-ink mb-2">Cierres mensuales: índice de arrendamiento e INMAG</h2>
+          <h2 className="text-xl font-semibold text-ink mb-2">Cierres mensuales: INMAG e índice sugerido MAG</h2>
           <p className="text-zinc-500 text-sm mb-4">
-            Mes a mes, el índice sugerido para arrendamientos rurales y el INMAG (todas las categorías), los dos
-            publicados por el Mercado Agroganadero. Para el canon se usa el índice de arrendamiento.
+            Mes a mes, el INMAG (la referencia que más se usa para liquidar arrendamientos) y el índice sugerido
+            para arrendamientos rurales, los dos publicados por el Mercado Agroganadero. Para el canon se usa el INMAG.
           </p>
 
           <div className="bg-zinc-900/30 border border-zinc-800/50 rounded-2xl overflow-hidden">
@@ -999,7 +980,7 @@ export default async function ArrendamientoPage() {
             </p>
             <p className="text-xs text-zinc-500 mt-4 pt-3 border-t border-terminal-border">
               <span className="text-zinc-400 font-medium">Cómo citar:</span> Consignatarias.com.ar —
-              Índice del novillo para arrendamiento (Mercado Agroganadero, haciinfo000013).
+              INMAG del novillo para arrendamiento (Mercado Agroganadero, haciinfo000011).
               Recuperado de https://www.consignatarias.com.ar/mercado/arrendamiento
             </p>
           </div>
