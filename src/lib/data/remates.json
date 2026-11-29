@@ -18279,25 +18279,6 @@
     "id": 963
   },
   {
-    "title": "Faena",
-    "consignatariaName": "Sivero y Cía. S.A.",
-    "consignatariaSlug": "sivero-y-cia-s-a",
-    "date": "2026-10-13",
-    "time": null,
-    "location": "Saladillo, Buenos Aires",
-    "province": "BUENOS AIRES",
-    "type": "general",
-    "mainCategory": "mixto",
-    "estimatedHeads": null,
-    "description": "Saladillo Faena",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 964,
-    "status": "completed"
-  },
-  {
     "title": "Remate por Internet - 9.30hs.",
     "consignatariaName": "Madelán y Cía.",
     "consignatariaSlug": "madelan-y-cia",
@@ -18313,7 +18294,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 965,
+    "id": 964,
     "status": "completed"
   },
   {
@@ -18332,7 +18313,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6673-rosgan-invernada-y-cria",
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 966,
+    "id": 965,
     "status": "completed"
   },
   {
@@ -18351,7 +18332,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 967,
+    "id": 966,
     "status": "completed"
   },
   {
@@ -18370,7 +18351,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 968,
+    "id": 967,
     "status": "completed"
   },
   {
@@ -18389,11 +18370,11 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 969,
+    "id": 968,
     "status": "completed"
   },
   {
-    "id": 970,
+    "id": 969,
     "title": "Abasto y Consumo",
     "consignatariaName": "Bressan y Cia. SRL",
     "consignatariaSlug": "bressan-y-cia-srl",
@@ -18428,7 +18409,7 @@
     "source": "tv",
     "sourceUrl": "https://clicrural.com.ar/remate/29272",
     "status": "completed",
-    "id": 971
+    "id": 970
   },
   {
     "title": ". Remate por Internet - 9.30hs.",
@@ -18446,7 +18427,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 972,
+    "id": 971,
     "status": "completed"
   },
   {
@@ -18465,7 +18446,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 973,
+    "id": 972,
     "status": "completed"
   },
   {
@@ -18485,7 +18466,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 974
+    "id": 973
   },
   {
     "title": "Faena, Invernada, Cria y Reproductores - 10.30hs.",
@@ -18503,7 +18484,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 975,
+    "id": 974,
     "status": "completed"
   },
   {
@@ -18522,7 +18503,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 976,
+    "id": 975,
     "status": "completed"
   },
   {
@@ -18541,7 +18522,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 977,
+    "id": 976,
     "status": "completed"
   },
   {
@@ -18560,7 +18541,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 978,
+    "id": 977,
     "status": "completed"
   },
   {
@@ -18579,7 +18560,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 979,
+    "id": 978,
     "status": "completed"
   },
   {
@@ -18598,7 +18579,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 980,
+    "id": 979,
     "status": "completed"
   },
   {
@@ -18617,7 +18598,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 981,
+    "id": 980,
     "status": "completed"
   },
   {
@@ -18636,7 +18617,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 982,
+    "id": 981,
     "status": "completed"
   },
   {
@@ -18655,7 +18636,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 983,
+    "id": 982,
     "status": "completed"
   },
   {
@@ -18675,7 +18656,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 984
+    "id": 983
   },
   {
     "title": "Faena, Invernada y Cria - 11.30hs.",
@@ -18693,7 +18674,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 985,
+    "id": 984,
     "status": "completed"
   },
   {
@@ -18712,7 +18693,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 986,
+    "id": 985,
     "status": "completed"
   },
   {
@@ -18731,7 +18712,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://umchv.ar/auctions/view/a3fed8f8-3484-47f5-8ac1-86f2e360d1f9",
-    "id": 987,
+    "id": 986,
     "status": "completed"
   },
   {
@@ -18750,7 +18731,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 988,
+    "id": 987,
     "status": "completed"
   },
   {
@@ -18769,7 +18750,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 989,
+    "id": 988,
     "status": "completed"
   },
   {
@@ -18788,7 +18769,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 990,
+    "id": 989,
     "status": "completed"
   },
   {
@@ -18808,7 +18789,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 991
+    "id": 990
   },
   {
     "title": ". Faena, Invernada y Cria - 10.30hs.",
@@ -18826,7 +18807,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 992,
+    "id": 991,
     "status": "completed"
   },
   {
@@ -18845,7 +18826,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 993,
+    "id": 992,
     "status": "completed"
   },
   {
@@ -18864,7 +18845,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 994,
+    "id": 993,
     "status": "completed"
   },
   {
@@ -18883,11 +18864,11 @@
     "catalogUrl": "https://remates.elrural.com/remate/6699-colombo-y-magliano-invernada-y-faena",
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 995,
+    "id": 994,
     "status": "completed"
   },
   {
-    "id": 996,
+    "id": 995,
     "title": "Invernada y Cria",
     "consignatariaName": "Bressan y Cia. SRL",
     "consignatariaSlug": "bressan-y-cia-srl",
@@ -18922,26 +18903,7 @@
     "source": "tv",
     "sourceUrl": "https://clicrural.com.ar/remate/29274",
     "status": "completed",
-    "id": 997
-  },
-  {
-    "title": "Remate 76 Aniversario 350 Tros. y Tras de Cab. Santo Domingo -110 Novs. y Vaqs. de Las Dos Marías - 80 Vacas par. y 60 Gtía. preñez de San Miguel",
-    "consignatariaName": "SIVERO Y CIA. S.A.",
-    "consignatariaSlug": "sivero-y-cia-s-a",
-    "date": "2026-10-16",
-    "time": "14:30",
-    "location": "GENERAL ALVEAR, BUENOS AIRES",
-    "province": "BUENOS AIRES",
-    "type": "general",
-    "mainCategory": "mixto",
-    "estimatedHeads": 3000,
-    "description": "1200 Machos - 1200 Hembras - 280 Vientres preñ y par. -20 Toros p/Servicio - 280 Vacas y Toros al kilo",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "facebook.com/siveroycia/?loc",
-    "id": 998,
-    "status": "completed"
+    "id": 996
   },
   {
     "title": "Haciendas Generales - 15.00hs.",
@@ -18959,7 +18921,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 999,
+    "id": 997,
     "status": "completed"
   },
   {
@@ -18978,7 +18940,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1000,
+    "id": 998,
     "status": "completed"
   },
   {
@@ -18997,26 +18959,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1001,
-    "status": "completed"
-  },
-  {
-    "title": "Faena",
-    "consignatariaName": "Sivero y Cía. S.A.",
-    "consignatariaSlug": "sivero-y-cia-s-a",
-    "date": "2026-10-20",
-    "time": null,
-    "location": "Saladillo, Buenos Aires",
-    "province": "BUENOS AIRES",
-    "type": "general",
-    "mainCategory": "mixto",
-    "estimatedHeads": null,
-    "description": "Saladillo Faena",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1002,
+    "id": 999,
     "status": "completed"
   },
   {
@@ -19036,7 +18979,7 @@
     "source": "tv",
     "sourceUrl": "https://clicrural.com.ar/remate/29275",
     "status": "completed",
-    "id": 1003
+    "id": 1000
   },
   {
     "title": "Remate por Internet - 9.30hs.",
@@ -19054,7 +18997,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1004,
+    "id": 1001,
     "status": "completed"
   },
   {
@@ -19073,7 +19016,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6679-colombo-y-magliano-invernada-y-cria",
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1005,
+    "id": 1002,
     "status": "completed"
   },
   {
@@ -19093,7 +19036,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1006
+    "id": 1003
   },
   {
     "title": "Faena - 10.30hs.",
@@ -19111,7 +19054,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1007,
+    "id": 1004,
     "status": "completed"
   },
   {
@@ -19130,7 +19073,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1008,
+    "id": 1005,
     "status": "completed"
   },
   {
@@ -19149,7 +19092,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1009,
+    "id": 1006,
     "status": "completed"
   },
   {
@@ -19168,7 +19111,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1010,
+    "id": 1007,
     "status": "completed"
   },
   {
@@ -19187,7 +19130,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1011,
+    "id": 1008,
     "status": "completed"
   },
   {
@@ -19206,7 +19149,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1012,
+    "id": 1009,
     "status": "completed"
   },
   {
@@ -19225,7 +19168,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1013,
+    "id": 1010,
     "status": "completed"
   },
   {
@@ -19245,7 +19188,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1014
+    "id": 1011
   },
   {
     "title": "Faena - 10.30hs.",
@@ -19263,7 +19206,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1015,
+    "id": 1012,
     "status": "completed"
   },
   {
@@ -19282,7 +19225,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1016,
+    "id": 1013,
     "status": "completed"
   },
   {
@@ -19301,7 +19244,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1017,
+    "id": 1014,
     "status": "completed"
   },
   {
@@ -19320,7 +19263,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1018,
+    "id": 1015,
     "status": "completed"
   },
   {
@@ -19339,7 +19282,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1019,
+    "id": 1016,
     "status": "completed"
   },
   {
@@ -19359,7 +19302,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1020
+    "id": 1017
   },
   {
     "title": "Talano Hnos. | Invernada y cría",
@@ -19378,7 +19321,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1021
+    "id": 1018
   },
   {
     "title": "O'farrell | Chaco",
@@ -19397,7 +19340,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1022
+    "id": 1019
   },
   {
     "title": ". Faena, Invernada y Cria",
@@ -19415,11 +19358,11 @@
     "catalogUrl": "https://remates.elrural.com/remate/6700-colombo-y-magliano-olavarria-inv-y-faena",
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1023,
+    "id": 1020,
     "status": "completed"
   },
   {
-    "id": 1024,
+    "id": 1021,
     "title": "Haciendas Generales",
     "consignatariaName": "Bressan y Cia. SRL",
     "consignatariaSlug": "bressan-y-cia-srl",
@@ -19453,7 +19396,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1025,
+    "id": 1022,
     "status": "completed"
   },
   {
@@ -19472,7 +19415,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1026,
+    "id": 1023,
     "status": "completed"
   },
   {
@@ -19491,7 +19434,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1027,
+    "id": 1024,
     "status": "completed"
   },
   {
@@ -19510,7 +19453,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1028,
+    "id": 1025,
     "status": "completed"
   },
   {
@@ -19529,7 +19472,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1029,
+    "id": 1026,
     "status": "completed"
   },
   {
@@ -19548,7 +19491,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://umchv.ar/auctions/view/d6524930-4e43-4cb9-bbc2-4c4b3f52a4a6",
-    "id": 1030,
+    "id": 1027,
     "status": "completed"
   },
   {
@@ -19568,7 +19511,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1031
+    "id": 1028
   },
   {
     "title": ". Faena, Invernada y Cria - 14.30hs.",
@@ -19586,7 +19529,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6701-colombo-y-magliano-bahia-blanca-inv-y-cria",
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1032,
+    "id": 1029,
     "status": "completed"
   },
   {
@@ -19605,7 +19548,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1033,
+    "id": 1030,
     "status": "completed"
   },
   {
@@ -19625,7 +19568,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1034
+    "id": 1031
   },
   {
     "title": ". Remate Virtual - 11.00hs",
@@ -19643,7 +19586,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1035,
+    "id": 1032,
     "status": "completed"
   },
   {
@@ -19662,7 +19605,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1036,
+    "id": 1033,
     "status": "completed"
   },
   {
@@ -19681,7 +19624,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6702-colombo-y-magliano-invernada-y-cria",
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1037,
+    "id": 1034,
     "status": "completed"
   },
   {
@@ -19700,7 +19643,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1039,
+    "id": 1036,
     "status": "completed"
   },
   {
@@ -19719,26 +19662,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.feriaslitoaraneta.com.ar",
-    "id": 1041,
-    "status": "completed"
-  },
-  {
-    "title": "Faena",
-    "consignatariaName": "Sivero y Cía. S.A.",
-    "consignatariaSlug": "sivero-y-cia-s-a",
-    "date": "2026-10-27",
-    "time": null,
-    "location": "Saladillo, Buenos Aires",
-    "province": "BUENOS AIRES",
-    "type": "general",
-    "mainCategory": "mixto",
-    "estimatedHeads": null,
-    "description": "Saladillo Faena",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1042,
+    "id": 1038,
     "status": "completed"
   },
   {
@@ -19758,7 +19682,7 @@
     "source": "tv",
     "sourceUrl": "https://clicrural.com.ar/remate/29277",
     "status": "completed",
-    "id": 1043
+    "id": 1039
   },
   {
     "title": "Remate por Internet - 9.30hs.",
@@ -19776,7 +19700,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1044,
+    "id": 1040,
     "status": "completed"
   },
   {
@@ -19796,7 +19720,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1045
+    "id": 1041
   },
   {
     "title": "O'farrell | Santiago del Estero",
@@ -19815,7 +19739,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1046
+    "id": 1042
   },
   {
     "title": "Haciendas Generales - 15.00hs.",
@@ -19833,7 +19757,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1047,
+    "id": 1043,
     "status": "completed"
   },
   {
@@ -19852,7 +19776,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1048,
+    "id": 1044,
     "status": "completed"
   },
   {
@@ -19871,7 +19795,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1049,
+    "id": 1045,
     "status": "completed"
   },
   {
@@ -19890,7 +19814,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1050,
+    "id": 1046,
     "status": "completed"
   },
   {
@@ -19910,7 +19834,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1051
+    "id": 1047
   },
   {
     "title": ". Faena, Invernda y Cria",
@@ -19928,7 +19852,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1052,
+    "id": 1048,
     "status": "completed"
   },
   {
@@ -19948,7 +19872,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1053
+    "id": 1049
   },
   {
     "title": "Faena, Invernada y Cria - 14.30hs.",
@@ -19966,7 +19890,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6707-colombo-y-magliano-origen-formosa",
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1054,
+    "id": 1050,
     "status": "completed"
   },
   {
@@ -19985,7 +19909,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1055,
+    "id": 1051,
     "status": "completed"
   },
   {
@@ -20004,7 +19928,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1056,
+    "id": 1052,
     "status": "completed"
   },
   {
@@ -20023,11 +19947,11 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1057,
+    "id": 1053,
     "status": "completed"
   },
   {
-    "id": 1058,
+    "id": 1054,
     "title": "Abasto y Consumo",
     "consignatariaName": "Bressan y Cia. SRL",
     "consignatariaSlug": "bressan-y-cia-srl",
@@ -20061,7 +19985,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1059,
+    "id": 1055,
     "status": "completed"
   },
   {
@@ -20080,7 +20004,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1060,
+    "id": 1056,
     "status": "completed"
   },
   {
@@ -20099,7 +20023,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6703-colombo-y-magliano-invernada-y-faena",
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1061,
+    "id": 1057,
     "status": "completed"
   },
   {
@@ -20118,7 +20042,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1062,
+    "id": 1058,
     "status": "completed"
   },
   {
@@ -20137,7 +20061,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6758-calos-j-lanser-sa-coronel-moldes",
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1063,
+    "id": 1059,
     "status": "completed"
   },
   {
@@ -20156,7 +20080,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1064,
+    "id": 1060,
     "status": "completed"
   },
   {
@@ -20175,7 +20099,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1065,
+    "id": 1061,
     "status": "completed"
   },
   {
@@ -20194,7 +20118,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1066,
+    "id": 1062,
     "status": "completed"
   },
   {
@@ -20213,7 +20137,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://umchv.ar/auctions/view/559fbd3b-9fe2-4446-86d0-c74130197efe",
-    "id": 1067,
+    "id": 1063,
     "status": "completed"
   },
   {
@@ -20232,7 +20156,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://umchv.ar/auctions/view/83f0155f-7b1d-406b-9c05-b4fcabe93c9d",
-    "id": 1068,
+    "id": 1064,
     "status": "completed"
   },
   {
@@ -20251,26 +20175,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1069,
-    "status": "completed"
-  },
-  {
-    "title": "Faena",
-    "consignatariaName": "Sivero y Cía. S.A.",
-    "consignatariaSlug": "sivero-y-cia-s-a",
-    "date": "2026-11-03",
-    "time": null,
-    "location": "Saladillo, Buenos Aires",
-    "province": "BUENOS AIRES",
-    "type": "general",
-    "mainCategory": "mixto",
-    "estimatedHeads": null,
-    "description": "Saladillo Faena",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1070,
+    "id": 1065,
     "status": "completed"
   },
   {
@@ -20290,7 +20195,7 @@
     "source": "tv",
     "sourceUrl": "https://clicrural.com.ar/remate/29278",
     "status": "completed",
-    "id": 1071
+    "id": 1066
   },
   {
     "title": ". Remate por Internet - 9.30hs",
@@ -20308,7 +20213,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1072,
+    "id": 1067,
     "status": "completed"
   },
   {
@@ -20327,7 +20232,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1073,
+    "id": 1068,
     "status": "completed"
   },
   {
@@ -20346,7 +20251,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1074,
+    "id": 1069,
     "status": "completed"
   },
   {
@@ -20365,7 +20270,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1075,
+    "id": 1070,
     "status": "completed"
   },
   {
@@ -20384,7 +20289,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://umchv.ar/auctions/view/b04cf6cf-a036-457f-88b8-a0f72463b259",
-    "id": 1076,
+    "id": 1071,
     "status": "completed"
   },
   {
@@ -20403,7 +20308,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1077,
+    "id": 1072,
     "status": "completed"
   },
   {
@@ -20422,7 +20327,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1078,
+    "id": 1073,
     "status": "completed"
   },
   {
@@ -20441,7 +20346,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1079,
+    "id": 1074,
     "status": "completed"
   },
   {
@@ -20461,7 +20366,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1080
+    "id": 1075
   },
   {
     "title": "Faena, Invernada y Cria - 10.00hs.",
@@ -20479,7 +20384,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1081,
+    "id": 1076,
     "status": "completed"
   },
   {
@@ -20498,7 +20403,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1082,
+    "id": 1077,
     "status": "completed"
   },
   {
@@ -20517,7 +20422,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1083,
+    "id": 1078,
     "status": "completed"
   },
   {
@@ -20536,7 +20441,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1084,
+    "id": 1079,
     "status": "completed"
   },
   {
@@ -20555,7 +20460,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6757-colombo-y-magliano-invernada-y-cria",
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1085,
+    "id": 1080,
     "status": "completed"
   },
   {
@@ -20575,7 +20480,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1086
+    "id": 1081
   },
   {
     "title": "Faena, Invernada y Cria - 14.00hs.",
@@ -20593,11 +20498,11 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1087,
+    "id": 1082,
     "status": "completed"
   },
   {
-    "id": 1088,
+    "id": 1083,
     "title": "Haciendas Generales",
     "consignatariaName": "Bressan y Cia. SRL",
     "consignatariaSlug": "bressan-y-cia-srl",
@@ -20631,7 +20536,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1089,
+    "id": 1084,
     "status": "completed"
   },
   {
@@ -20651,7 +20556,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1090
+    "id": 1085
   },
   {
     "title": "Faena, Invernada y Cria - 11.00hs.",
@@ -20669,7 +20574,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1091,
+    "id": 1086,
     "status": "completed"
   },
   {
@@ -20688,7 +20593,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1092,
+    "id": 1087,
     "status": "completed"
   },
   {
@@ -20707,7 +20612,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1093,
+    "id": 1088,
     "status": "completed"
   },
   {
@@ -20726,7 +20631,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6744-campos-y-ganados-invernada-y-cria",
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1094,
+    "id": 1089,
     "status": "completed"
   },
   {
@@ -20745,7 +20650,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://umchv.ar/auctions/view/1cbc9d61-997b-4d4b-b81e-1be868f6edfd",
-    "id": 1095,
+    "id": 1090,
     "status": "completed"
   },
   {
@@ -20764,7 +20669,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1096,
+    "id": 1091,
     "status": "completed"
   },
   {
@@ -20783,7 +20688,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1097,
+    "id": 1092,
     "status": "completed"
   },
   {
@@ -20802,7 +20707,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1098,
+    "id": 1093,
     "status": "completed"
   },
   {
@@ -20821,7 +20726,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1099,
+    "id": 1094,
     "status": "completed"
   },
   {
@@ -20841,7 +20746,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1100
+    "id": 1095
   },
   {
     "title": "Alfredo S. Mondino | Feria Mensual Villa Huidobro",
@@ -20860,7 +20765,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1101
+    "id": 1096
   },
   {
     "title": "Faena, Invernada y Cria - 14.00hs.",
@@ -20878,7 +20783,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1102,
+    "id": 1097,
     "status": "completed"
   },
   {
@@ -20897,7 +20802,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1103,
+    "id": 1098,
     "status": "completed"
   },
   {
@@ -20917,7 +20822,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1104
+    "id": 1099
   },
   {
     "title": "UMC HV — TV 218 7-11 San Salvador ER",
@@ -20935,11 +20840,11 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://umchv.ar/auctions/view/32b49286-4349-4465-ba1e-840dc533fcfd",
-    "id": 1105,
+    "id": 1100,
     "status": "completed"
   },
   {
-    "id": 1106,
+    "id": 1101,
     "title": "Rosgan Remate Habitual",
     "consignatariaName": "Rosgan",
     "consignatariaSlug": "rosgan",
@@ -20974,7 +20879,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1107
+    "id": 1102
   },
   {
     "title": "AFA | Totoras | Gordos, Conserva e Invernada",
@@ -20993,7 +20898,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1108
+    "id": 1103
   },
   {
     "title": "Feria Maria Dolores",
@@ -21012,7 +20917,7 @@
     "source": "tv",
     "sourceUrl": "https://clicrural.com.ar/remate/29279",
     "status": "completed",
-    "id": 1109
+    "id": 1104
   },
   {
     "title": ". Remate por Internet - 9.30hs",
@@ -21030,7 +20935,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1110,
+    "id": 1105,
     "status": "completed"
   },
   {
@@ -21050,7 +20955,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1111
+    "id": 1106
   },
   {
     "title": "Faena, Invernada y Cria - 10.30hs.",
@@ -21068,26 +20973,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1112,
-    "status": "completed"
-  },
-  {
-    "title": "Faena",
-    "consignatariaName": "Sivero y Cía. S.A.",
-    "consignatariaSlug": "sivero-y-cia-s-a",
-    "date": "2026-11-10",
-    "time": "14:00",
-    "location": "Saladillo, Buenos Aires",
-    "province": "BUENOS AIRES",
-    "type": "general",
-    "mainCategory": "mixto",
-    "estimatedHeads": 500,
-    "description": "Saladillo Faena",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1113,
+    "id": 1107,
     "status": "completed"
   },
   {
@@ -21107,7 +20993,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1114
+    "id": 1108
   },
   {
     "title": ". Faena, Invernada y Cria - 14.30hs",
@@ -21125,7 +21011,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6730-colombo-y-magliano-invernada-y-faena",
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1115,
+    "id": 1109,
     "status": "completed"
   },
   {
@@ -21144,7 +21030,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1116,
+    "id": 1110,
     "status": "completed"
   },
   {
@@ -21163,11 +21049,11 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1117,
+    "id": 1111,
     "status": "completed"
   },
   {
-    "id": 1118,
+    "id": 1112,
     "title": "Abasto y Consumo",
     "consignatariaName": "Bressan y Cia. SRL",
     "consignatariaSlug": "bressan-y-cia-srl",
@@ -21201,7 +21087,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1119,
+    "id": 1113,
     "status": "completed"
   },
   {
@@ -21220,7 +21106,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6748-rosgan-invernada-y-cria",
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1120,
+    "id": 1114,
     "status": "completed"
   },
   {
@@ -21239,7 +21125,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1121,
+    "id": 1115,
     "status": "completed"
   },
   {
@@ -21258,7 +21144,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1122,
+    "id": 1116,
     "status": "completed"
   },
   {
@@ -21277,7 +21163,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1123,
+    "id": 1117,
     "status": "completed"
   },
   {
@@ -21296,7 +21182,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.jymdelaserna.com",
-    "id": 1124,
+    "id": 1118,
     "status": "completed"
   },
   {
@@ -21315,7 +21201,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1125,
+    "id": 1119,
     "status": "completed"
   },
   {
@@ -21334,7 +21220,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://umchv.ar/auctions/view/db5d1a17-3aed-422a-a2e2-2ca9701e71d9",
-    "id": 1126,
+    "id": 1120,
     "status": "completed"
   },
   {
@@ -21353,7 +21239,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1127,
+    "id": 1121,
     "status": "completed"
   },
   {
@@ -21372,7 +21258,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1128,
+    "id": 1122,
     "status": "completed"
   },
   {
@@ -21391,7 +21277,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1129,
+    "id": 1123,
     "status": "completed"
   },
   {
@@ -21410,7 +21296,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1130,
+    "id": 1124,
     "status": "completed"
   },
   {
@@ -21429,7 +21315,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1131,
+    "id": 1125,
     "status": "completed"
   },
   {
@@ -21448,11 +21334,11 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1132,
+    "id": 1126,
     "status": "completed"
   },
   {
-    "id": 1133,
+    "id": 1127,
     "title": "Gordo, Invernada y Cria",
     "consignatariaName": "Ferias Rauch SA",
     "consignatariaSlug": "ferias-rauch",
@@ -21486,7 +21372,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1134,
+    "id": 1128,
     "status": "completed"
   },
   {
@@ -21505,7 +21391,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.instagram.com/ferias25m/",
-    "id": 1135,
+    "id": 1129,
     "status": "completed"
   },
   {
@@ -21524,7 +21410,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1136,
+    "id": 1130,
     "status": "completed"
   },
   {
@@ -21543,7 +21429,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6786-gananor-pujol-invernada-y-cria",
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1137,
+    "id": 1131,
     "status": "completed"
   },
   {
@@ -21562,7 +21448,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.casausandizaga.com.ar",
-    "id": 1138,
+    "id": 1132,
     "status": "completed"
   },
   {
@@ -21582,7 +21468,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1139
+    "id": 1133
   },
   {
     "title": "Remate Nocturno - 9º Aniversario - Desde las 19.00hs",
@@ -21600,11 +21486,11 @@
     "catalogUrl": "https://remates.elrural.com/remate/6751-campos-y-ganados-especial-feria-claraz",
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1140,
+    "id": 1134,
     "status": "completed"
   },
   {
-    "id": 1141,
+    "id": 1135,
     "title": "9° Remate Aniversario Federal",
     "consignatariaName": "Etchevehere Rural SRL",
     "consignatariaSlug": "etchevehere-rural",
@@ -21638,7 +21524,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1142,
+    "id": 1136,
     "status": "completed"
   },
   {
@@ -21657,7 +21543,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6752-colombo-y-magliano-invernada-y-cria",
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1143,
+    "id": 1137,
     "status": "completed"
   },
   {
@@ -21676,7 +21562,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1144,
+    "id": 1138,
     "status": "completed"
   },
   {
@@ -21695,7 +21581,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1145,
+    "id": 1139,
     "status": "completed"
   },
   {
@@ -21715,7 +21601,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1146
+    "id": 1140
   },
   {
     "title": "Faena, Invernada y Cria",
@@ -21733,7 +21619,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1147,
+    "id": 1141,
     "status": "completed"
   },
   {
@@ -21753,7 +21639,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1148
+    "id": 1142
   },
   {
     "title": "Faena, Inernada y Cria",
@@ -21771,7 +21657,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1149,
+    "id": 1143,
     "status": "completed"
   },
   {
@@ -21790,30 +21676,11 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1150,
+    "id": 1144,
     "status": "completed"
   },
   {
-    "title": "Invernada, cria y Faena - 14.00hs.",
-    "consignatariaName": "Sivero y Cía. S.A.",
-    "consignatariaSlug": "sivero-y-cia-s-a",
-    "date": "2026-11-13",
-    "time": "14:00",
-    "location": "General Alvear, Buenos Aires",
-    "province": "BUENOS AIRES",
-    "type": "invernada",
-    "mainCategory": "mixto",
-    "estimatedHeads": 1200,
-    "description": "General Alvear Invernada, cria y Faena - 14.00hs.",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1151,
-    "status": "completed"
-  },
-  {
-    "id": 1152,
+    "id": 1145,
     "title": "Invernada y Cria",
     "consignatariaName": "Bressan y Cia. SRL",
     "consignatariaSlug": "bressan-y-cia-srl",
@@ -21848,7 +21715,7 @@
     "source": "tv",
     "sourceUrl": "https://clicrural.com.ar/remate/29280",
     "status": "completed",
-    "id": 1153
+    "id": 1146
   },
   {
     "title": ". Faena, Invernada y Cria - 14.30hs.",
@@ -21866,26 +21733,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1154,
-    "status": "completed"
-  },
-  {
-    "title": "Faena",
-    "consignatariaName": "Sivero y Cía. S.A.",
-    "consignatariaSlug": "sivero-y-cia-s-a",
-    "date": "2026-11-17",
-    "time": null,
-    "location": "Saladillo, Buenos Aires",
-    "province": "BUENOS AIRES",
-    "type": "general",
-    "mainCategory": "mixto",
-    "estimatedHeads": 500,
-    "description": "Saladillo Faena",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1155,
+    "id": 1147,
     "status": "completed"
   },
   {
@@ -21904,7 +21752,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1156,
+    "id": 1148,
     "status": "completed"
   },
   {
@@ -21923,7 +21771,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1157,
+    "id": 1149,
     "status": "completed"
   },
   {
@@ -21943,7 +21791,7 @@
     "source": "tv",
     "sourceUrl": "https://clicrural.com.ar/remate/29281",
     "status": "completed",
-    "id": 1158
+    "id": 1150
   },
   {
     "title": ". Remate por Internet - 9.30hs",
@@ -21961,7 +21809,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1159,
+    "id": 1151,
     "status": "completed"
   },
   {
@@ -21981,7 +21829,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1160
+    "id": 1152
   },
   {
     "title": "Faena, Invernada y Cria - 12.00hs.",
@@ -21999,7 +21847,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1161,
+    "id": 1153,
     "status": "completed"
   },
   {
@@ -22018,7 +21866,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6731-colombo-y-magliano-invernada-y-faena",
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1162,
+    "id": 1154,
     "status": "completed"
   },
   {
@@ -22037,7 +21885,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1163,
+    "id": 1155,
     "status": "completed"
   },
   {
@@ -22056,7 +21904,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://umchv.ar/auctions/view/127bd92f-ff72-4b60-935c-4f4ed4e534de",
-    "id": 1164,
+    "id": 1156,
     "status": "completed"
   },
   {
@@ -22075,7 +21923,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1165,
+    "id": 1157,
     "status": "completed"
   },
   {
@@ -22094,7 +21942,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1166,
+    "id": 1158,
     "status": "completed"
   },
   {
@@ -22113,7 +21961,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1167,
+    "id": 1159,
     "status": "completed"
   },
   {
@@ -22132,7 +21980,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1168,
+    "id": 1160,
     "status": "completed"
   },
   {
@@ -22151,7 +21999,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1169,
+    "id": 1161,
     "status": "completed"
   },
   {
@@ -22170,7 +22018,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1170,
+    "id": 1162,
     "status": "completed"
   },
   {
@@ -22189,7 +22037,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1171,
+    "id": 1163,
     "status": "completed"
   },
   {
@@ -22208,7 +22056,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1172,
+    "id": 1164,
     "status": "completed"
   },
   {
@@ -22227,7 +22075,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1173,
+    "id": 1165,
     "status": "completed"
   },
   {
@@ -22246,7 +22094,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1174,
+    "id": 1166,
     "status": "completed"
   },
   {
@@ -22266,7 +22114,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1175
+    "id": 1167
   },
   {
     "title": "Faena, invernada y cria.",
@@ -22284,7 +22132,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1176,
+    "id": 1168,
     "status": "completed"
   },
   {
@@ -22303,11 +22151,11 @@
     "catalogUrl": "https://remates.elrural.com/remate/6732-colombo-y-magliano-invernada-y-faena-chascomus",
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1177,
+    "id": 1169,
     "status": "completed"
   },
   {
-    "id": 1178,
+    "id": 1170,
     "title": "Haciendas Generales",
     "consignatariaName": "Bressan y Cia. SRL",
     "consignatariaSlug": "bressan-y-cia-srl",
@@ -22341,7 +22189,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1179,
+    "id": 1171,
     "status": "completed"
   },
   {
@@ -22360,7 +22208,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1180,
+    "id": 1172,
     "status": "completed"
   },
   {
@@ -22379,7 +22227,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1181,
+    "id": 1173,
     "status": "completed"
   },
   {
@@ -22398,26 +22246,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1182,
-    "status": "completed"
-  },
-  {
-    "title": "Remate Fin de Año",
-    "consignatariaName": "CAMPOS y GANADOS S.A.",
-    "consignatariaSlug": "campos-y-ganados-s-a",
-    "date": "2026-11-19",
-    "time": "08:00",
-    "location": "CAÑUELAS, BUENOS AIRES",
-    "province": "BUENOS AIRES",
-    "type": "general",
-    "mainCategory": "mixto",
-    "estimatedHeads": null,
-    "description": "Remate Fin de Año",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "www.camposyganados.com",
-    "id": 1183,
+    "id": 1174,
     "status": "completed"
   },
   {
@@ -22436,7 +22265,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1184,
+    "id": 1175,
     "status": "completed"
   },
   {
@@ -22455,7 +22284,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1185,
+    "id": 1176,
     "status": "completed"
   },
   {
@@ -22475,7 +22304,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1186
+    "id": 1177
   },
   {
     "title": "Faena, Invernada y Cria - 11.00hs.",
@@ -22493,7 +22322,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1187,
+    "id": 1178,
     "status": "completed"
   },
   {
@@ -22512,7 +22341,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1188,
+    "id": 1179,
     "status": "completed"
   },
   {
@@ -22531,26 +22360,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1189,
-    "status": "completed"
-  },
-  {
-    "title": "Invernada, Cria y Faena - 14.00hs.",
-    "consignatariaName": "Sivero y Cía. S.A.",
-    "consignatariaSlug": "sivero-y-cia-s-a",
-    "date": "2026-11-19",
-    "time": "14:00",
-    "location": "Tapalqué, Buenos Aires",
-    "province": "BUENOS AIRES",
-    "type": "invernada",
-    "mainCategory": "mixto",
-    "estimatedHeads": 400,
-    "description": "Tapalqué Invernada, Cria y Faena - 14.00hs.",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1190,
+    "id": 1180,
     "status": "completed"
   },
   {
@@ -22570,7 +22380,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1191
+    "id": 1181
   },
   {
     "title": "HACIENDAS GENERALES",
@@ -22588,7 +22398,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://cacg.org.ar/remates",
-    "id": 1192,
+    "id": 1182,
     "status": "completed"
   },
   {
@@ -22607,7 +22417,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6733-colombo-y-magliano-invernada-y-faena-saladillo",
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1193,
+    "id": 1183,
     "status": "completed"
   },
   {
@@ -22626,7 +22436,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1194,
+    "id": 1184,
     "status": "completed"
   },
   {
@@ -22645,7 +22455,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1195,
+    "id": 1185,
     "status": "completed"
   },
   {
@@ -22664,7 +22474,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1196,
+    "id": 1186,
     "status": "completed"
   },
   {
@@ -22683,7 +22493,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://cacg.org.ar/remates",
-    "id": 1197,
+    "id": 1187,
     "status": "completed"
   },
   {
@@ -22702,7 +22512,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1198,
+    "id": 1188,
     "status": "completed"
   },
   {
@@ -22721,7 +22531,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1199,
+    "id": 1189,
     "status": "completed"
   },
   {
@@ -22740,7 +22550,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1200,
+    "id": 1190,
     "status": "completed"
   },
   {
@@ -22759,7 +22569,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1201,
+    "id": 1191,
     "status": "completed"
   },
   {
@@ -22778,7 +22588,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.ganaderasalliquelo.com",
-    "id": 1202,
+    "id": 1192,
     "status": "completed"
   },
   {
@@ -22797,7 +22607,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1203,
+    "id": 1193,
     "status": "completed"
   },
   {
@@ -22816,7 +22626,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1204,
+    "id": 1194,
     "status": "completed"
   },
   {
@@ -22836,7 +22646,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1205
+    "id": 1195
   },
   {
     "title": "Paz Hnos. | Remate primavera",
@@ -22855,7 +22665,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1206
+    "id": 1196
   },
   {
     "title": "Remate de Gordo e Invernada",
@@ -22873,7 +22683,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://cacg.org.ar/remates",
-    "id": 1207,
+    "id": 1197,
     "status": "completed"
   },
   {
@@ -22893,7 +22703,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1208
+    "id": 1198
   },
   {
     "title": "AFA | Totoras | Gordos, Conserva e Invernada",
@@ -22912,7 +22722,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1209
+    "id": 1199
   },
   {
     "title": "AFA | Totoras | Gordos, Conserva e Invernada",
@@ -22931,7 +22741,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1210
+    "id": 1200
   },
   {
     "title": "AFA | Totoras | Gordos, Conserva e Invernada",
@@ -22950,26 +22760,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1211
-  },
-  {
-    "title": "Faena",
-    "consignatariaName": "Sivero y Cía. S.A.",
-    "consignatariaSlug": "sivero-y-cia-s-a",
-    "date": "2026-11-24",
-    "time": null,
-    "location": "Saladillo, Buenos Aires",
-    "province": "BUENOS AIRES",
-    "type": "general",
-    "mainCategory": "mixto",
-    "estimatedHeads": null,
-    "description": "Saladillo Faena",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1212,
-    "status": "completed"
+    "id": 1201
   },
   {
     "title": "Faena, Invernada y Cria",
@@ -22987,7 +22778,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1213,
+    "id": 1202,
     "status": "completed"
   },
   {
@@ -23007,7 +22798,7 @@
     "source": "tv",
     "sourceUrl": "https://clicrural.com.ar/remate/29282",
     "status": "completed",
-    "id": 1214
+    "id": 1203
   },
   {
     "title": ". Remate por Internet - 9.30hs",
@@ -23025,7 +22816,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1215,
+    "id": 1204,
     "status": "completed"
   },
   {
@@ -23045,7 +22836,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1216
+    "id": 1205
   },
   {
     "title": "Faena, Invernada y Cria",
@@ -23063,7 +22854,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1217,
+    "id": 1206,
     "status": "completed"
   },
   {
@@ -23082,7 +22873,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1218,
+    "id": 1207,
     "status": "completed"
   },
   {
@@ -23101,7 +22892,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "pkf.com.ar/",
-    "id": 1219,
+    "id": 1208,
     "status": "completed"
   },
   {
@@ -23120,7 +22911,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1220,
+    "id": 1209,
     "status": "completed"
   },
   {
@@ -23139,7 +22930,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://cacg.org.ar/remates",
-    "id": 1221,
+    "id": 1210,
     "status": "completed"
   },
   {
@@ -23158,7 +22949,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1222,
+    "id": 1211,
     "status": "completed"
   },
   {
@@ -23177,7 +22968,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1223,
+    "id": 1212,
     "status": "completed"
   },
   {
@@ -23196,7 +22987,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://cacg.org.ar/remates",
-    "id": 1224,
+    "id": 1213,
     "status": "completed"
   },
   {
@@ -23215,11 +23006,11 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "epastore.com.ar",
-    "id": 1225,
+    "id": 1214,
     "status": "completed"
   },
   {
-    "id": 1226,
+    "id": 1215,
     "title": "Abasto y Consumo",
     "consignatariaName": "Bressan y Cia. SRL",
     "consignatariaSlug": "bressan-y-cia-srl",
@@ -23253,7 +23044,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1227,
+    "id": 1216,
     "status": "completed"
   },
   {
@@ -23273,7 +23064,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1228
+    "id": 1217
   },
   {
     "title": ". Televisado Pampa Humeda. - 10.00HS.",
@@ -23291,7 +23082,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6764-colombo-y-magliano-invernada-y-cria",
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1229,
+    "id": 1218,
     "status": "completed"
   },
   {
@@ -23310,7 +23101,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1230,
+    "id": 1219,
     "status": "completed"
   },
   {
@@ -23329,7 +23120,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1231,
+    "id": 1220,
     "status": "completed"
   },
   {
@@ -23348,7 +23139,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1232,
+    "id": 1221,
     "status": "completed"
   },
   {
@@ -23367,7 +23158,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1233,
+    "id": 1222,
     "status": "completed"
   },
   {
@@ -23386,7 +23177,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.instagram.com/sucesoresdebrivio",
-    "id": 1234,
+    "id": 1223,
     "status": "completed"
   },
   {
@@ -23405,7 +23196,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1235,
+    "id": 1224,
     "status": "completed"
   },
   {
@@ -23424,7 +23215,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1236,
+    "id": 1225,
     "status": "completed"
   },
   {
@@ -23443,7 +23234,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1237,
+    "id": 1226,
     "status": "completed"
   },
   {
@@ -23462,7 +23253,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1238,
+    "id": 1227,
     "status": "completed"
   },
   {
@@ -23481,7 +23272,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1239,
+    "id": 1228,
     "status": "completed"
   },
   {
@@ -23501,7 +23292,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1240
+    "id": 1229
   },
   {
     "title": "Esteban Abelenda | La Guampita",
@@ -23520,7 +23311,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1241
+    "id": 1230
   },
   {
     "title": "Haciendas Generales - 11.00hs",
@@ -23538,7 +23329,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1242,
+    "id": 1231,
     "status": "completed"
   },
   {
@@ -23557,7 +23348,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1243,
+    "id": 1232,
     "status": "completed"
   },
   {
@@ -23576,7 +23367,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1244,
+    "id": 1233,
     "status": "completed"
   },
   {
@@ -23595,7 +23386,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1245,
+    "id": 1234,
     "status": "completed"
   },
   {
@@ -23614,7 +23405,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.reggiycia-srl.com.ar",
-    "id": 1246,
+    "id": 1235,
     "status": "completed"
   },
   {
@@ -23633,7 +23424,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.vicar.com.ar",
-    "id": 1247,
+    "id": 1236,
     "status": "completed"
   },
   {
@@ -23653,7 +23444,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1248
+    "id": 1237
   },
   {
     "title": "UMC HV — TV 219 - Esquina - 26-11",
@@ -23671,7 +23462,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://umchv.ar/auctions/view/4a4d8c3d-7be3-4178-92cf-11c1e52dff0c",
-    "id": 1249,
+    "id": 1238,
     "status": "completed"
   },
   {
@@ -23690,7 +23481,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1250,
+    "id": 1239,
     "status": "completed"
   },
   {
@@ -23709,7 +23500,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1251,
+    "id": 1240,
     "status": "completed"
   },
   {
@@ -23728,7 +23519,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.chsrl.com.ar",
-    "id": 1252,
+    "id": 1241,
     "status": "completed"
   },
   {
@@ -23747,7 +23538,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6827-carlos-j-lanser-coronel-moldes",
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1253,
+    "id": 1242,
     "status": "completed"
   },
   {
@@ -23766,7 +23557,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "ganaderosdeceres.com.ar",
-    "id": 1254,
+    "id": 1243,
     "status": "completed"
   },
   {
@@ -23785,7 +23576,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1255,
+    "id": 1244,
     "status": "completed"
   },
   {
@@ -23805,7 +23596,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1256
+    "id": 1245
   },
   {
     "title": "Invernada - 14.00hs.",
@@ -23823,7 +23614,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1257,
+    "id": 1246,
     "status": "completed"
   },
   {
@@ -23843,7 +23634,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1258
+    "id": 1247
   },
   {
     "title": "Ultimo remate del año - Faena, Invernaeda y Cria - 11.00hs.",
@@ -23861,7 +23652,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1259,
+    "id": 1248,
     "status": "scheduled"
   },
   {
@@ -23881,7 +23672,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "scheduled",
-    "id": 1260
+    "id": 1249
   },
   {
     "title": "76º Remate Tv Aniversario",
@@ -23899,7 +23690,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.ildarraz.com.ar",
-    "id": 1261,
+    "id": 1250,
     "status": "scheduled"
   },
   {
@@ -23918,11 +23709,11 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.ivanofarrell.com.ar/remates",
-    "id": 1262,
+    "id": 1251,
     "status": "scheduled"
   },
   {
-    "title": "Reproductores GENÉTICA DE ELITE 2026 48 Cabañas: Angus - Braford - Brangus - Hereford - Limangus - Shorthorn y Speckle Park Ovinos: Dorper",
+    "title": "Reproductores GENÉTICA DE ELITE 2026 48 Cabañas: Angus - Braford - Brangus - Hereford - Limangus - Shorthorn y Speckle Park - Ovinos: Dorper",
     "consignatariaName": "SÁENZ VALIENTE, BULLRICH Y CIA. S.A.",
     "consignatariaSlug": "saenz-valiente-bullrich-y-cia-s-a",
     "date": "2026-11-30",
@@ -23932,31 +23723,12 @@
     "type": "reproductores",
     "mainCategory": "toros",
     "estimatedHeads": null,
-    "description": "Reproductores\r\nGENÉTICA DE ELITE 2026\r\n48 Cabañas: Angus - Braford - Brangus - Hereford - Limangus - Shorthorn y Speckle Park  Ovinos: Dorper",
+    "description": "Reproductores\r\nGENÉTICA DE ELITE 2026\r\n48 Cabañas: Angus - Braford - Brangus - Hereford - Limangus - Shorthorn y Speckle Park - Ovinos: Dorper",
     "youtubeUrl": null,
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.saenz-valiente.com.ar",
-    "id": 1263,
-    "status": "scheduled"
-  },
-  {
-    "title": "Faena",
-    "consignatariaName": "Sivero y Cía. S.A.",
-    "consignatariaSlug": "sivero-y-cia-s-a",
-    "date": "2026-12-01",
-    "time": null,
-    "location": "Saladillo, Buenos Aires",
-    "province": "BUENOS AIRES",
-    "type": "general",
-    "mainCategory": "mixto",
-    "estimatedHeads": null,
-    "description": "Saladillo Faena",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1264,
+    "id": 1252,
     "status": "scheduled"
   },
   {
@@ -23975,26 +23747,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1265,
-    "status": "scheduled"
-  },
-  {
-    "title": "GORDO, INVERNADA y CRÍA",
-    "consignatariaName": "SÁENZ VALIENTE, BULLRICH Y CIA. S.A.",
-    "consignatariaSlug": "saenz-valiente-bullrich-y-cia-s-a",
-    "date": "2026-12-01",
-    "time": null,
-    "location": "AYACUCHO, BUENOS AIRES",
-    "province": "BUENOS AIRES",
-    "type": "invernada",
-    "mainCategory": "vaca_gorda",
-    "estimatedHeads": 500,
-    "description": "GORDO, INVERNADA y CRÍA",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "www.saenz-valiente.com.ar",
-    "id": 1266,
+    "id": 1253,
     "status": "scheduled"
   },
   {
@@ -24013,7 +23766,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.umcsa.net/",
-    "id": 1267,
+    "id": 1254,
     "status": "scheduled"
   },
   {
@@ -24032,7 +23785,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.umcsa.net/",
-    "id": 1268,
+    "id": 1255,
     "status": "scheduled"
   },
   {
@@ -24051,7 +23804,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1269,
+    "id": 1256,
     "status": "scheduled"
   },
   {
@@ -24071,26 +23824,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "scheduled",
-    "id": 1270
-  },
-  {
-    "title": "Remate Televisado - Especial Fín de Año - 10.30hs.",
-    "consignatariaName": "Pedro Noel Irey S.R.L.",
-    "consignatariaSlug": "pedro-noel-irey-s-r-l",
-    "date": "2026-12-01",
-    "time": "10:30",
-    "location": "Brandsen, Buenos Aires",
-    "province": "BUENOS AIRES",
-    "type": "general",
-    "mainCategory": "mixto",
-    "estimatedHeads": 30000,
-    "description": "Brandsen Remate Televisado - Especial Fín de Año - 10.30hs.",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1271,
-    "status": "scheduled"
+    "id": 1257
   },
   {
     "title": "hacienda gorda invernada y cría",
@@ -24108,7 +23842,26 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.facebook.com/TravagliayCiaSA/",
-    "id": 1272,
+    "id": 1258,
+    "status": "scheduled"
+  },
+  {
+    "title": "GORDO, INVERNADA y CRÍA",
+    "consignatariaName": "SÁENZ VALIENTE, BULLRICH Y CIA. S.A.",
+    "consignatariaSlug": "saenz-valiente-bullrich-y-cia-s-a",
+    "date": "2026-12-01",
+    "time": "11:00",
+    "location": "AYACUCHO, BUENOS AIRES",
+    "province": "BUENOS AIRES",
+    "type": "invernada",
+    "mainCategory": "vaca_gorda",
+    "estimatedHeads": 600,
+    "description": "GORDO, INVERNADA y CRÍA",
+    "youtubeUrl": null,
+    "catalogUrl": null,
+    "source": "web",
+    "sourceUrl": "www.saenz-valiente.com.ar",
+    "id": 1259,
     "status": "scheduled"
   },
   {
@@ -24127,7 +23880,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.danielblancosa.com.ar",
-    "id": 1273,
+    "id": 1260,
     "status": "scheduled"
   },
   {
@@ -24146,7 +23899,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6826-pedro-noel-irey-invernada-y-cria",
     "source": "web",
     "sourceUrl": "www.pedronoelireysrl.com.ar",
-    "id": 1274,
+    "id": 1261,
     "status": "scheduled"
   },
   {
@@ -24165,7 +23918,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://umchv.ar/auctions/view/fa117ce6-bc1f-433b-9008-9ddeb9aa9d51",
-    "id": 1275,
+    "id": 1262,
     "status": "scheduled"
   },
   {
@@ -24184,26 +23937,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1276,
-    "status": "scheduled"
-  },
-  {
-    "title": "GORDO, INVERNADA y CRÍA",
-    "consignatariaName": "SÁENZ VALIENTE, BULLRICH Y CIA. S.A.",
-    "consignatariaSlug": "saenz-valiente-bullrich-y-cia-s-a",
-    "date": "2026-12-02",
-    "time": null,
-    "location": "SUIPACHA, BUENOS AIRES",
-    "province": "BUENOS AIRES",
-    "type": "invernada",
-    "mainCategory": "vaca_gorda",
-    "estimatedHeads": null,
-    "description": "GORDO, INVERNADA y CRÍA",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "www.saenz-valiente.com.ar",
-    "id": 1277,
+    "id": 1263,
     "status": "scheduled"
   },
   {
@@ -24222,7 +23956,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.colomboycolombo.com.ar/remates",
-    "id": 1278,
+    "id": 1264,
     "status": "scheduled"
   },
   {
@@ -24241,7 +23975,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.saenz-valiente.com.ar",
-    "id": 1279,
+    "id": 1265,
     "status": "scheduled"
   },
   {
@@ -24260,7 +23994,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1280,
+    "id": 1266,
     "status": "scheduled"
   },
   {
@@ -24279,7 +24013,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1281,
+    "id": 1267,
     "status": "scheduled"
   },
   {
@@ -24299,7 +24033,26 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "scheduled",
-    "id": 1282
+    "id": 1268
+  },
+  {
+    "title": "Exportación EXPORTACIÓN U.E. y Cuota Hilton",
+    "consignatariaName": "COLOMBO Y MAGLIANO S.A.",
+    "consignatariaSlug": "colombo-y-magliano-s-a",
+    "date": "2026-12-02",
+    "time": "10:00",
+    "location": "CAÑUELAS, BUENOS AIRES",
+    "province": "BUENOS AIRES",
+    "type": "especial",
+    "mainCategory": "mixto",
+    "estimatedHeads": null,
+    "description": "Exportación\r\nEXPORTACIÓN U.E. y Cuota Hilton",
+    "youtubeUrl": null,
+    "catalogUrl": null,
+    "source": "web",
+    "sourceUrl": "www.colomboymagliano.com.ar",
+    "id": 1269,
+    "status": "scheduled"
   },
   {
     "title": "Remate Especial de Fin de Año GORDO e INVERNADA",
@@ -24317,7 +24070,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "consignatariaserrano.com",
-    "id": 1283,
+    "id": 1270,
     "status": "scheduled"
   },
   {
@@ -24336,7 +24089,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.facebook.com/fraccarollironconi",
-    "id": 1284,
+    "id": 1271,
     "status": "scheduled"
   },
   {
@@ -24355,7 +24108,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.nestorhugofuentes.com",
-    "id": 1285,
+    "id": 1272,
     "status": "scheduled"
   },
   {
@@ -24374,7 +24127,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1286,
+    "id": 1273,
     "status": "scheduled"
   },
   {
@@ -24393,7 +24146,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1287,
+    "id": 1274,
     "status": "scheduled"
   },
   {
@@ -24412,7 +24165,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6803-colombo-y-magliano-invernada-y-cria",
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1288,
+    "id": 1275,
     "status": "scheduled"
   },
   {
@@ -24431,7 +24184,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1289,
+    "id": 1276,
     "status": "scheduled"
   },
   {
@@ -24450,7 +24203,26 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.ivanofarrell.com.ar/remates",
-    "id": 1290,
+    "id": 1277,
+    "status": "scheduled"
+  },
+  {
+    "title": "GORDO, INVERNADA y CRÍA",
+    "consignatariaName": "SÁENZ VALIENTE, BULLRICH Y CIA. S.A.",
+    "consignatariaSlug": "saenz-valiente-bullrich-y-cia-s-a",
+    "date": "2026-12-02",
+    "time": "14:30",
+    "location": "SUIPACHA, BUENOS AIRES",
+    "province": "BUENOS AIRES",
+    "type": "invernada",
+    "mainCategory": "vaca_gorda",
+    "estimatedHeads": 500,
+    "description": "GORDO, INVERNADA y CRÍA",
+    "youtubeUrl": null,
+    "catalogUrl": null,
+    "source": "web",
+    "sourceUrl": "www.saenz-valiente.com.ar",
+    "id": 1278,
     "status": "scheduled"
   },
   {
@@ -24470,7 +24242,7 @@
     "source": "web",
     "sourceUrl": "https://reggiycia.com/remate/32211",
     "status": "scheduled",
-    "id": 1291
+    "id": 1279
   },
   {
     "title": "Especial Fin de Año",
@@ -24488,7 +24260,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1292,
+    "id": 1280,
     "status": "scheduled"
   },
   {
@@ -24507,26 +24279,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1293,
-    "status": "scheduled"
-  },
-  {
-    "title": "GORDO, INVERNADA y CRÍA",
-    "consignatariaName": "SÁENZ VALIENTE, BULLRICH Y CIA. S.A.",
-    "consignatariaSlug": "saenz-valiente-bullrich-y-cia-s-a",
-    "date": "2026-12-03",
-    "time": null,
-    "location": "LAS FLORES, BUENOS AIRES",
-    "province": "BUENOS AIRES",
-    "type": "invernada",
-    "mainCategory": "vaca_gorda",
-    "estimatedHeads": null,
-    "description": "GORDO, INVERNADA y CRÍA",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "www.saenz-valiente.com.ar",
-    "id": 1294,
+    "id": 1281,
     "status": "scheduled"
   },
   {
@@ -24545,26 +24298,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.umcsa.net/",
-    "id": 1295,
-    "status": "scheduled"
-  },
-  {
-    "title": ". Remate Televisado.",
-    "consignatariaName": "Cyg N Hacienda",
-    "consignatariaSlug": "cyg-n-hacienda",
-    "date": "2026-12-03",
-    "time": null,
-    "location": "Capital Federal, Capital Federal",
-    "province": "CAPITAL FEDERAL",
-    "type": "general",
-    "mainCategory": "mixto",
-    "estimatedHeads": null,
-    "description": "Capital Federal. Remate Televisado.",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1296,
+    "id": 1282,
     "status": "scheduled"
   },
   {
@@ -24583,7 +24317,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.edgardovittori.com.ar",
-    "id": 1297,
+    "id": 1283,
     "status": "scheduled"
   },
   {
@@ -24602,7 +24336,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1298,
+    "id": 1284,
     "status": "scheduled"
   },
   {
@@ -24622,7 +24356,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "scheduled",
-    "id": 1299
+    "id": 1285
   },
   {
     "title": "Especial de INVERNADA y CRÎA",
@@ -24640,7 +24374,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.afascl.com",
-    "id": 1300,
+    "id": 1286,
     "status": "scheduled"
   },
   {
@@ -24659,7 +24393,26 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.facebook.com/TravagliayCiaSA/",
-    "id": 1301,
+    "id": 1287,
+    "status": "scheduled"
+  },
+  {
+    "title": "GORDO, INVERNADA y CRÍA",
+    "consignatariaName": "SÁENZ VALIENTE, BULLRICH Y CIA. S.A.",
+    "consignatariaSlug": "saenz-valiente-bullrich-y-cia-s-a",
+    "date": "2026-12-03",
+    "time": "11:00",
+    "location": "LAS FLORES, BUENOS AIRES",
+    "province": "BUENOS AIRES",
+    "type": "invernada",
+    "mainCategory": "vaca_gorda",
+    "estimatedHeads": 1200,
+    "description": "GORDO, INVERNADA y CRÍA",
+    "youtubeUrl": null,
+    "catalogUrl": null,
+    "source": "web",
+    "sourceUrl": "www.saenz-valiente.com.ar",
+    "id": 1288,
     "status": "scheduled"
   },
   {
@@ -24678,7 +24431,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://umchv.ar/auctions/view/54d14227-1da1-475f-a402-b641b10cfc5c",
-    "id": 1302,
+    "id": 1289,
     "status": "scheduled"
   },
   {
@@ -24697,7 +24450,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6805-campos-y-ganados-invernada-y-cria",
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1303,
+    "id": 1290,
     "status": "scheduled"
   },
   {
@@ -24716,7 +24469,26 @@
     "catalogUrl": "https://remates.elrural.com/remate/6806-colombo-y-magliano-especial-esencial-2026",
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1304,
+    "id": 1291,
+    "status": "scheduled"
+  },
+  {
+    "title": "Remate Televisado N° 264 Gordo, Invernada y Cría Por y desde Canal Rural",
+    "consignatariaName": "CAMPOS y GANADOS S.A.",
+    "consignatariaSlug": "campos-y-ganados-s-a",
+    "date": "2026-12-03",
+    "time": "14:00",
+    "location": "Canal Rural - Honduras 5952 Palermo, CATAMARCA",
+    "province": "CATAMARCA",
+    "type": "invernada",
+    "mainCategory": "vaca_gorda",
+    "estimatedHeads": 3000,
+    "description": "Remate Televisado N° 264\r\nGordo, Invernada y Cría\r\nPor y desde Canal Rural",
+    "youtubeUrl": null,
+    "catalogUrl": null,
+    "source": "web",
+    "sourceUrl": "www.camposyganados.com",
+    "id": 1292,
     "status": "scheduled"
   },
   {
@@ -24735,7 +24507,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.danielblancosa.com.ar",
-    "id": 1305,
+    "id": 1293,
     "status": "scheduled"
   },
   {
@@ -24754,7 +24526,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.pedronoelireysrl.com.ar",
-    "id": 1306,
+    "id": 1294,
     "status": "scheduled"
   },
   {
@@ -24773,7 +24545,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.ildarraz.com.ar",
-    "id": 1307,
+    "id": 1295,
     "status": "scheduled"
   },
   {
@@ -24792,26 +24564,26 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1308,
+    "id": 1296,
     "status": "scheduled"
   },
   {
-    "title": "Faena, Invernada y Cria",
-    "consignatariaName": "Colombo y Magliano SA",
-    "consignatariaSlug": "colombo-y-magliano",
-    "date": "2026-12-04",
-    "time": null,
-    "location": "Lincoln, Buenos Aires",
-    "province": "BUENOS AIRES",
-    "type": "invernada",
+    "title": "ESENCIAL Genética de Excelencia",
+    "consignatariaName": "COLOMBO Y MAGLIANO S.A.",
+    "consignatariaSlug": "colombo-y-magliano-s-a",
+    "date": "2026-12-03",
+    "time": "20:00",
+    "location": "CORRIENTES, CORRIENTES",
+    "province": "CORRIENTES",
+    "type": "reproductores",
     "mainCategory": "mixto",
-    "estimatedHeads": 800,
-    "description": "Lincoln Faena, Invernada y Cria",
+    "estimatedHeads": null,
+    "description": "ESENCIAL\r\nGenética de Excelencia",
     "youtubeUrl": null,
     "catalogUrl": null,
     "source": "web",
-    "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1309,
+    "sourceUrl": "www.colomboymagliano.com.ar",
+    "id": 1297,
     "status": "scheduled"
   },
   {
@@ -24830,45 +24602,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1310,
-    "status": "scheduled"
-  },
-  {
-    "title": "GORDO, INVERNADA y CRÍA",
-    "consignatariaName": "SÁENZ VALIENTE, BULLRICH Y CIA. S.A.",
-    "consignatariaSlug": "saenz-valiente-bullrich-y-cia-s-a",
-    "date": "2026-12-04",
-    "time": null,
-    "location": "SAN JOSE DE FELICIANO, ENTRE RÍOS",
-    "province": "ENTRE RIOS",
-    "type": "invernada",
-    "mainCategory": "vaca_gorda",
-    "estimatedHeads": null,
-    "description": "GORDO, INVERNADA y CRÍA",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "www.saenz-valiente.com.ar",
-    "id": 1311,
-    "status": "scheduled"
-  },
-  {
-    "title": ". Especial Fin de Ano.",
-    "consignatariaName": "Colombo y Magliano S.A.",
-    "consignatariaSlug": "colombo-y-magliano-s-a",
-    "date": "2026-12-04",
-    "time": null,
-    "location": "Brandsen, Buenos Aires",
-    "province": "BUENOS AIRES",
-    "type": "general",
-    "mainCategory": "mixto",
-    "estimatedHeads": 20000,
-    "description": "Brandsen. Especial Fin de Ano.",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1312,
+    "id": 1298,
     "status": "scheduled"
   },
   {
@@ -24887,7 +24621,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "alfredosmondino.com",
-    "id": 1313,
+    "id": 1299,
     "status": "scheduled"
   },
   {
@@ -24900,13 +24634,13 @@
     "province": "BUENOS AIRES",
     "type": "invernada",
     "mainCategory": "mixto",
-    "estimatedHeads": null,
+    "estimatedHeads": 20000,
     "description": "1947 - 79° - 2026\r\nRemate ANIVERSARIO\r\nEspecial INVERNADA y CRÍA\r\nTelevisado por Canal Rural",
     "youtubeUrl": null,
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.jaureguilorda.com.ar",
-    "id": 1314,
+    "id": 1300,
     "status": "scheduled"
   },
   {
@@ -24925,7 +24659,26 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.ivanofarrell.com.ar/remates",
-    "id": 1315,
+    "id": 1301,
+    "status": "scheduled"
+  },
+  {
+    "title": "Faena, Invernada y Cria",
+    "consignatariaName": "Colombo y Magliano SA",
+    "consignatariaSlug": "colombo-y-magliano",
+    "date": "2026-12-04",
+    "time": "14:30",
+    "location": "Lincoln, Buenos Aires",
+    "province": "BUENOS AIRES",
+    "type": "invernada",
+    "mainCategory": "mixto",
+    "estimatedHeads": 800,
+    "description": "Lincoln Faena, Invernada y Cria",
+    "youtubeUrl": null,
+    "catalogUrl": null,
+    "source": "web",
+    "sourceUrl": "https://www.entresurcosycorrales.com",
+    "id": 1302,
     "status": "scheduled"
   },
   {
@@ -24944,7 +24697,26 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.arielsaenzycia.com",
-    "id": 1316,
+    "id": 1303,
+    "status": "scheduled"
+  },
+  {
+    "title": "GORDO, INVERNADA y CRÍA",
+    "consignatariaName": "SÁENZ VALIENTE, BULLRICH Y CIA. S.A.",
+    "consignatariaSlug": "saenz-valiente-bullrich-y-cia-s-a",
+    "date": "2026-12-04",
+    "time": "15:00",
+    "location": "SAN JOSE DE FELICIANO, ENTRE RÍOS",
+    "province": "ENTRE RIOS",
+    "type": "invernada",
+    "mainCategory": "vaca_gorda",
+    "estimatedHeads": 500,
+    "description": "GORDO, INVERNADA y CRÍA",
+    "youtubeUrl": null,
+    "catalogUrl": null,
+    "source": "web",
+    "sourceUrl": "www.saenz-valiente.com.ar",
+    "id": 1304,
     "status": "scheduled"
   },
   {
@@ -24963,7 +24735,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1317,
+    "id": 1305,
     "status": "scheduled"
   },
   {
@@ -24983,7 +24755,7 @@
     "source": "tv",
     "sourceUrl": "https://reggiycia.com/remate/32143",
     "status": "scheduled",
-    "id": 1318
+    "id": 1306
   },
   {
     "title": "MARCANGUS Remate Especial de Vientres La Pastoriza - Cabaña La Unión -Cabaña Los Bichos - La Fija - Cabaña Capiqui - La Nueva Choza - Est. Carlos Luft SA - Cabaña El Bueno - Don Félix SRL Auspicia Angus",
@@ -25001,7 +24773,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.ganadosremates.com.ar",
-    "id": 1319,
+    "id": 1307,
     "status": "scheduled"
   },
   {
@@ -25020,7 +24792,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1320,
+    "id": 1308,
     "status": "scheduled"
   },
   {
@@ -25039,7 +24811,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1321,
+    "id": 1309,
     "status": "scheduled"
   },
   {
@@ -25058,7 +24830,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1322,
+    "id": 1310,
     "status": "scheduled"
   },
   {
@@ -25077,7 +24849,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1323,
+    "id": 1311,
     "status": "scheduled"
   },
   {
@@ -25096,11 +24868,11 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.saenz-valiente.com.ar",
-    "id": 1324,
+    "id": 1312,
     "status": "scheduled"
   },
   {
-    "id": 1325,
+    "id": 1313,
     "title": "Gordo, Invernada y Cria",
     "consignatariaName": "Ferias Rauch SA",
     "consignatariaSlug": "ferias-rauch",
@@ -25134,7 +24906,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1326,
+    "id": 1314,
     "status": "scheduled"
   },
   {
@@ -25153,7 +24925,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "alfredosmondino.com",
-    "id": 1327,
+    "id": 1315,
     "status": "scheduled"
   },
   {
@@ -25172,7 +24944,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1328,
+    "id": 1316,
     "status": "scheduled"
   },
   {
@@ -25191,7 +24963,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1329,
+    "id": 1317,
     "status": "scheduled"
   },
   {
@@ -25210,7 +24982,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1330,
+    "id": 1318,
     "status": "scheduled"
   },
   {
@@ -25229,7 +25001,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.umcsa.net/",
-    "id": 1331,
+    "id": 1319,
     "status": "scheduled"
   },
   {
@@ -25248,11 +25020,11 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.afascl.com",
-    "id": 1332,
+    "id": 1320,
     "status": "scheduled"
   },
   {
-    "title": "Especial Fin de Año INVERNADA y GORDO de EXPORTACIÓN 242° RemaTV en vivo por Canal Rural",
+    "title": "Especial Fin de Año INVERNADA y GORDO de EXPORTACIÓN 242° RemaTV en vivo por Canal Rural A continuación, Remate Físico 48° Aniversario - 500 Cabezas",
     "consignatariaName": "SÁENZ VALIENTE, BULLRICH Y CIA. S.A.",
     "consignatariaSlug": "saenz-valiente-bullrich-y-cia-s-a",
     "date": "2026-12-10",
@@ -25261,13 +25033,13 @@
     "province": "BUENOS AIRES",
     "type": "invernada",
     "mainCategory": "vaca_gorda",
-    "estimatedHeads": null,
-    "description": "Especial Fin de Año\r\nINVERNADA y GORDO de EXPORTACIÓN\r\n242° RemaTV en vivo por Canal Rural",
+    "estimatedHeads": 2500,
+    "description": "Especial Fin de Año\r\nINVERNADA y GORDO de EXPORTACIÓN\r\n242° RemaTV en vivo por Canal Rural\r\nA continuación, Remate Físico\r\n48° Aniversario - 500 Cabezas",
     "youtubeUrl": null,
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.saenz-valiente.com.ar",
-    "id": 1333,
+    "id": 1321,
     "status": "scheduled"
   },
   {
@@ -25286,7 +25058,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1334,
+    "id": 1322,
     "status": "scheduled"
   },
   {
@@ -25305,7 +25077,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.danielblancosa.com.ar",
-    "id": 1335,
+    "id": 1323,
     "status": "scheduled"
   },
   {
@@ -25324,7 +25096,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.facebook.com/TravagliayCiaSA/",
-    "id": 1336,
+    "id": 1324,
     "status": "scheduled"
   },
   {
@@ -25344,7 +25116,7 @@
     "source": "tv",
     "sourceUrl": "https://www.hre.com.ar",
     "status": "scheduled",
-    "id": 1337
+    "id": 1325
   },
   {
     "title": "GORDO, INVERNADA Y CRÍA",
@@ -25362,7 +25134,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.feriasrauch.com",
-    "id": 1338,
+    "id": 1326,
     "status": "scheduled"
   },
   {
@@ -25381,7 +25153,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1339,
+    "id": 1327,
     "status": "scheduled"
   },
   {
@@ -25400,7 +25172,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.hre.com.ar",
-    "id": 1340,
+    "id": 1328,
     "status": "scheduled"
   },
   {
@@ -25419,7 +25191,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.ivanofarrell.com.ar/remates",
-    "id": 1341,
+    "id": 1329,
     "status": "scheduled"
   },
   {
@@ -25438,7 +25210,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://umchv.ar/auctions/view/1862fb6f-e837-4adc-b73f-56ef9e4aa97d",
-    "id": 1342,
+    "id": 1330,
     "status": "scheduled"
   },
   {
@@ -25457,7 +25229,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.ildarraz.com.ar",
-    "id": 1343,
+    "id": 1331,
     "status": "scheduled"
   },
   {
@@ -25476,7 +25248,26 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1344,
+    "id": 1332,
+    "status": "scheduled"
+  },
+  {
+    "title": "Remate Elite SEMEX - Genetics for Life Auspicia Asoc. Holando Argentino En vivo por Canal Rural",
+    "consignatariaName": "SÁENZ VALIENTE, BULLRICH Y CIA. S.A.",
+    "consignatariaSlug": "saenz-valiente-bullrich-y-cia-s-a",
+    "date": "2026-12-10",
+    "time": "19:30",
+    "location": "BUENOS AIRES",
+    "province": "BUENOS AIRES",
+    "type": "general",
+    "mainCategory": "mixto",
+    "estimatedHeads": 65,
+    "description": "65 Embriones / 15 Lotes\r\nBiopsiados, sexados y con genómica propia",
+    "youtubeUrl": null,
+    "catalogUrl": null,
+    "source": "web",
+    "sourceUrl": "www.saenz-valiente.com.ar",
+    "id": 1333,
     "status": "scheduled"
   },
   {
@@ -25495,7 +25286,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1345,
+    "id": 1334,
     "status": "scheduled"
   },
   {
@@ -25514,7 +25305,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1346,
+    "id": 1335,
     "status": "scheduled"
   },
   {
@@ -25533,7 +25324,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1347,
+    "id": 1336,
     "status": "scheduled"
   },
   {
@@ -25552,26 +25343,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1348,
-    "status": "scheduled"
-  },
-  {
-    "title": ". Especial de Invernada y Cria",
-    "consignatariaName": "Sivero y Cía. S.A.",
-    "consignatariaSlug": "sivero-y-cia-s-a",
-    "date": "2026-12-11",
-    "time": null,
-    "location": "Saladillo, Buenos Aires",
-    "province": "BUENOS AIRES",
-    "type": "invernada",
-    "mainCategory": "mixto",
-    "estimatedHeads": 2000,
-    "description": "Saladillo. Especial de Invernada y Cria",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1349,
+    "id": 1337,
     "status": "scheduled"
   },
   {
@@ -25590,45 +25362,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.umcsa.net/",
-    "id": 1350,
-    "status": "scheduled"
-  },
-  {
-    "title": "Especial de Invernada y Cria",
-    "consignatariaName": "Fontana",
-    "consignatariaSlug": "fontana",
-    "date": "2026-12-11",
-    "time": null,
-    "location": "Balcarce, Buenos Aires",
-    "province": "BUENOS AIRES",
-    "type": "invernada",
-    "mainCategory": "mixto",
-    "estimatedHeads": 980,
-    "description": "Balcarce Especial de Invernada y Cria",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1351,
-    "status": "scheduled"
-  },
-  {
-    "title": "Remate Fín de Año",
-    "consignatariaName": "Bermejo Y Cia",
-    "consignatariaSlug": "bermejo-y-cia",
-    "date": "2026-12-11",
-    "time": null,
-    "location": "Salliqueló, Buenos Aires",
-    "province": "BUENOS AIRES",
-    "type": "general",
-    "mainCategory": "mixto",
-    "estimatedHeads": null,
-    "description": "Salliqueló Remate Fín de Año",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1352,
+    "id": 1338,
     "status": "scheduled"
   },
   {
@@ -25647,7 +25381,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1353,
+    "id": 1339,
     "status": "scheduled"
   },
   {
@@ -25666,7 +25400,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.afascl.com",
-    "id": 1354,
+    "id": 1340,
     "status": "scheduled"
   },
   {
@@ -25685,7 +25419,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "alfredosmondino.com",
-    "id": 1355,
+    "id": 1341,
     "status": "scheduled"
   },
   {
@@ -25704,7 +25438,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1356,
+    "id": 1342,
     "status": "scheduled"
   },
   {
@@ -25723,7 +25457,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1357,
+    "id": 1343,
     "status": "scheduled"
   },
   {
@@ -25742,7 +25476,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.ganaderoselordi.com.ar",
-    "id": 1358,
+    "id": 1344,
     "status": "scheduled"
   },
   {
@@ -25761,7 +25495,26 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1359,
+    "id": 1345,
+    "status": "scheduled"
+  },
+  {
+    "title": "49° Aniversario INVERNADA y CRÍA",
+    "consignatariaName": "SIVERO Y CIA. S.A.",
+    "consignatariaSlug": "sivero-y-cia-s-a",
+    "date": "2026-12-11",
+    "time": "14:00",
+    "location": "SALADILLO, BUENOS AIRES",
+    "province": "BUENOS AIRES",
+    "type": "invernada",
+    "mainCategory": "mixto",
+    "estimatedHeads": 2000,
+    "description": "49° Aniversario\r\nINVERNADA y CRÍA",
+    "youtubeUrl": null,
+    "catalogUrl": null,
+    "source": "web",
+    "sourceUrl": "facebook.com/siveroycia/?loc",
+    "id": 1346,
     "status": "scheduled"
   },
   {
@@ -25780,7 +25533,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1360,
+    "id": 1347,
     "status": "scheduled"
   },
   {
@@ -25799,7 +25552,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.facebook.com/Carlosjlansersa",
-    "id": 1361,
+    "id": 1348,
     "status": "scheduled"
   },
   {
@@ -25818,7 +25571,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.afascl.com",
-    "id": 1362,
+    "id": 1349,
     "status": "scheduled"
   },
   {
@@ -25837,7 +25590,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.saenz-valiente.com.ar",
-    "id": 1363,
+    "id": 1350,
     "status": "scheduled"
   },
   {
@@ -25856,7 +25609,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "alfredosmondino.com",
-    "id": 1364,
+    "id": 1351,
     "status": "scheduled"
   },
   {
@@ -25875,7 +25628,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.talanohermanos.com.ar",
-    "id": 1365,
+    "id": 1352,
     "status": "scheduled"
   },
   {
@@ -25894,7 +25647,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1366,
+    "id": 1353,
     "status": "scheduled"
   },
   {
@@ -25913,7 +25666,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1367,
+    "id": 1354,
     "status": "scheduled"
   },
   {
@@ -25932,7 +25685,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "alfredosmondino.com",
-    "id": 1368,
+    "id": 1355,
     "status": "scheduled"
   },
   {
@@ -25951,7 +25704,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.afascl.com",
-    "id": 1369,
+    "id": 1356,
     "status": "scheduled"
   },
   {
@@ -25970,7 +25723,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.facebook.com/TravagliayCiaSA/",
-    "id": 1370,
+    "id": 1357,
     "status": "scheduled"
   },
   {
@@ -25989,7 +25742,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1371,
+    "id": 1358,
     "status": "scheduled"
   },
   {
@@ -26008,7 +25761,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1372,
+    "id": 1359,
     "status": "scheduled"
   },
   {
@@ -26027,7 +25780,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.danielblancosa.com.ar",
-    "id": 1373,
+    "id": 1360,
     "status": "scheduled"
   },
   {
@@ -26046,7 +25799,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.pedronoelireysrl.com.ar",
-    "id": 1374,
+    "id": 1361,
     "status": "scheduled"
   },
   {
@@ -26065,7 +25818,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.ivanofarrell.com.ar/remates",
-    "id": 1375,
+    "id": 1362,
     "status": "scheduled"
   },
   {
@@ -26084,7 +25837,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1376,
+    "id": 1363,
     "status": "scheduled"
   },
   {
@@ -26103,7 +25856,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1377,
+    "id": 1364,
     "status": "scheduled"
   },
   {
@@ -26122,7 +25875,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1378,
+    "id": 1365,
     "status": "scheduled"
   },
   {
@@ -26141,7 +25894,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1379,
+    "id": 1366,
     "status": "scheduled"
   },
   {
@@ -26160,7 +25913,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1380,
+    "id": 1367,
     "status": "scheduled"
   },
   {
@@ -26179,7 +25932,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.saenz-valiente.com.ar",
-    "id": 1381,
+    "id": 1368,
     "status": "scheduled"
   },
   {
@@ -26198,7 +25951,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.saenz-valiente.com.ar",
-    "id": 1382,
+    "id": 1369,
     "status": "scheduled"
   },
   {
@@ -26217,7 +25970,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1383,
+    "id": 1370,
     "status": "scheduled"
   },
   {
@@ -26236,7 +25989,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.afascl.com",
-    "id": 1384,
+    "id": 1371,
     "status": "scheduled"
   },
   {
@@ -26255,7 +26008,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1385,
+    "id": 1372,
     "status": "scheduled"
   },
   {
@@ -26274,7 +26027,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1386,
+    "id": 1373,
     "status": "scheduled"
   },
   {
@@ -26293,7 +26046,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1387,
+    "id": 1374,
     "status": "scheduled"
   },
   {
@@ -26312,7 +26065,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1388,
+    "id": 1375,
     "status": "scheduled"
   },
   {
@@ -26331,26 +26084,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1389,
-    "status": "scheduled"
-  },
-  {
-    "title": ". Faena, Invernada, Cria y Reproductores",
-    "consignatariaName": "Pedro Noel Irey S.R.L.",
-    "consignatariaSlug": "pedro-noel-irey-s-r-l",
-    "date": "2026-12-17",
-    "time": null,
-    "location": "Tres Arroyos, Buenos Aires",
-    "province": "BUENOS AIRES",
-    "type": "invernada",
-    "mainCategory": "toros",
-    "estimatedHeads": 400,
-    "description": "Tres Arroyos. Faena, Invernada, Cria y Reproductores",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1390,
+    "id": 1376,
     "status": "scheduled"
   },
   {
@@ -26369,7 +26103,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1391,
+    "id": 1377,
     "status": "scheduled"
   },
   {
@@ -26388,7 +26122,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.afascl.com",
-    "id": 1392,
+    "id": 1378,
     "status": "scheduled"
   },
   {
@@ -26407,7 +26141,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1393,
+    "id": 1379,
     "status": "scheduled"
   },
   {
@@ -26426,7 +26160,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.danielblancosa.com.ar",
-    "id": 1394,
+    "id": 1380,
     "status": "scheduled"
   },
   {
@@ -26445,26 +26179,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.facebook.com/TravagliayCiaSA/",
-    "id": 1395,
-    "status": "scheduled"
-  },
-  {
-    "title": "Haciendas Generales - 11.00hs.",
-    "consignatariaName": "Sociedad Agricola Ganadera Ltda",
-    "consignatariaSlug": "sociedad-agricola-ganadera-ltda",
-    "date": "2026-12-17",
-    "time": "11:00",
-    "location": "General San Martín, Buenos Aires",
-    "province": "BUENOS AIRES",
-    "type": "general",
-    "mainCategory": "mixto",
-    "estimatedHeads": null,
-    "description": "General San Martín Haciendas Generales - 11.00hs.",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1396,
+    "id": 1381,
     "status": "scheduled"
   },
   {
@@ -26483,7 +26198,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://cacg.org.ar/remates",
-    "id": 1397,
+    "id": 1382,
     "status": "scheduled"
   },
   {
@@ -26502,7 +26217,7 @@
     "catalogUrl": "https://www.aguerresrl.com.ar/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-21-at-09.10.55-1.jpeg",
     "source": "web",
     "sourceUrl": "www.aguerresrl.com.ar",
-    "id": 1398,
+    "id": 1383,
     "status": "scheduled"
   },
   {
@@ -26521,7 +26236,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://cacg.org.ar/remates",
-    "id": 1399,
+    "id": 1384,
     "status": "scheduled"
   },
   {
@@ -26540,7 +26255,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1400,
+    "id": 1385,
     "status": "scheduled"
   },
   {
@@ -26559,7 +26274,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.saenz-valiente.com.ar",
-    "id": 1401,
+    "id": 1386,
     "status": "scheduled"
   },
   {
@@ -26578,7 +26293,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.umcsa.net/",
-    "id": 1402,
+    "id": 1387,
     "status": "scheduled"
   },
   {
@@ -26597,7 +26312,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1403,
+    "id": 1388,
     "status": "scheduled"
   },
   {
@@ -26616,7 +26331,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://umchv.ar/auctions/view/1d3dcdf8-7f0c-47f6-8623-a2b2ec7af182",
-    "id": 1404,
+    "id": 1389,
     "status": "scheduled"
   },
   {
@@ -26636,7 +26351,7 @@
     "source": "web",
     "sourceUrl": "https://reggiycia.com/remate/32212",
     "status": "scheduled",
-    "id": 1405
+    "id": 1390
   },
   {
     "title": "hacienda gorda",
@@ -26654,7 +26369,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.facebook.com/TravagliayCiaSA/",
-    "id": 1406,
+    "id": 1391,
     "status": "scheduled"
   },
   {
@@ -26673,7 +26388,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1407,
+    "id": 1392,
     "status": "scheduled"
   },
   {
@@ -26692,7 +26407,26 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1408,
+    "id": 1393,
+    "status": "scheduled"
+  },
+  {
+    "title": "INVERNADA, CRÍA y GORDO",
+    "consignatariaName": "SÁENZ VALIENTE, BULLRICH Y CIA. S.A.",
+    "consignatariaSlug": "saenz-valiente-bullrich-y-cia-s-a",
+    "date": "2026-12-29",
+    "time": null,
+    "location": "GENERAL VILLEGAS, BUENOS AIRES",
+    "province": "BUENOS AIRES",
+    "type": "invernada",
+    "mainCategory": "vaca_gorda",
+    "estimatedHeads": 500,
+    "description": "INVERNADA, CRÍA y GORDO",
+    "youtubeUrl": null,
+    "catalogUrl": null,
+    "source": "web",
+    "sourceUrl": "www.saenz-valiente.com.ar",
+    "id": 1394,
     "status": "scheduled"
   },
   {
@@ -26712,7 +26446,7 @@
     "source": "tv",
     "sourceUrl": "https://reggiycia.com/remate/32215",
     "status": "scheduled",
-    "id": 1409
+    "id": 1395
   },
   {
     "title": "HACIENDAS GENERALES",
@@ -26730,7 +26464,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1410,
+    "id": 1396,
     "status": "scheduled"
   },
   {
@@ -26749,7 +26483,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1411,
+    "id": 1397,
     "status": "scheduled"
   },
   {
@@ -26768,7 +26502,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1412,
+    "id": 1398,
     "status": "scheduled"
   },
   {
@@ -26787,7 +26521,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1413,
+    "id": 1399,
     "status": "scheduled"
   },
   {
@@ -26806,7 +26540,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1414,
+    "id": 1400,
     "status": "scheduled"
   },
   {
@@ -26825,7 +26559,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1415,
+    "id": 1401,
     "status": "scheduled"
   },
   {
@@ -26844,7 +26578,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1416,
+    "id": 1402,
     "status": "scheduled"
   },
   {
@@ -26863,7 +26597,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1417,
+    "id": 1403,
     "status": "scheduled"
   },
   {
@@ -26882,7 +26616,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1418,
+    "id": 1404,
     "status": "scheduled"
   },
   {
@@ -26901,7 +26635,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1419,
+    "id": 1405,
     "status": "scheduled"
   },
   {
@@ -26920,7 +26654,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1420,
+    "id": 1406,
     "status": "scheduled"
   },
   {
@@ -26939,7 +26673,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1421,
+    "id": 1407,
     "status": "scheduled"
   },
   {
@@ -26958,7 +26692,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1422,
+    "id": 1408,
     "status": "scheduled"
   },
   {
@@ -26977,7 +26711,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1423,
+    "id": 1409,
     "status": "scheduled"
   },
   {
@@ -26996,7 +26730,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1424,
+    "id": 1410,
     "status": "scheduled"
   },
   {
@@ -27015,7 +26749,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1425,
+    "id": 1411,
     "status": "scheduled"
   },
   {
@@ -27034,7 +26768,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1426,
+    "id": 1412,
     "status": "scheduled"
   },
   {
@@ -27053,7 +26787,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1427,
+    "id": 1413,
     "status": "scheduled"
   },
   {
@@ -27072,7 +26806,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1428,
+    "id": 1414,
     "status": "scheduled"
   },
   {
@@ -27091,7 +26825,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1429,
+    "id": 1415,
     "status": "scheduled"
   },
   {
@@ -27110,7 +26844,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1430,
+    "id": 1416,
     "status": "scheduled"
   },
   {
@@ -27129,7 +26863,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1431,
+    "id": 1417,
     "status": "scheduled"
   },
   {
@@ -27148,7 +26882,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1432,
+    "id": 1418,
     "status": "scheduled"
   },
   {
@@ -27167,7 +26901,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1433,
+    "id": 1419,
     "status": "scheduled"
   },
   {
@@ -27186,7 +26920,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1434,
+    "id": 1420,
     "status": "scheduled"
   },
   {
@@ -27205,7 +26939,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1435,
+    "id": 1421,
     "status": "scheduled"
   },
   {
@@ -27224,7 +26958,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1436,
+    "id": 1422,
     "status": "scheduled"
   },
   {
@@ -27243,7 +26977,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1437,
+    "id": 1423,
     "status": "scheduled"
   },
   {
@@ -27262,7 +26996,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1438,
+    "id": 1424,
     "status": "scheduled"
   },
   {
@@ -27281,7 +27015,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1439,
+    "id": 1425,
     "status": "scheduled"
   },
   {
@@ -27300,7 +27034,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1440,
+    "id": 1426,
     "status": "scheduled"
   },
   {
@@ -27319,7 +27053,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1441,
+    "id": 1427,
     "status": "scheduled"
   },
   {
@@ -27338,7 +27072,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.ferialvarez.com.ar",
-    "id": 1442,
+    "id": 1428,
     "status": "scheduled"
   },
   {
@@ -27357,7 +27091,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1443,
+    "id": 1429,
     "status": "scheduled"
   },
   {
@@ -27376,7 +27110,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1444,
+    "id": 1430,
     "status": "scheduled"
   },
   {
@@ -27395,7 +27129,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1445,
+    "id": 1431,
     "status": "scheduled"
   },
   {
@@ -27414,7 +27148,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1446,
+    "id": 1432,
     "status": "scheduled"
   },
   {
@@ -27433,7 +27167,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1447,
+    "id": 1433,
     "status": "scheduled"
   },
   {
@@ -27452,7 +27186,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1448,
+    "id": 1434,
     "status": "scheduled"
   },
   {
@@ -27471,7 +27205,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1449,
+    "id": 1435,
     "status": "scheduled"
   },
   {
@@ -27490,7 +27224,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1450,
+    "id": 1436,
     "status": "scheduled"
   },
   {
@@ -27509,7 +27243,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1451,
+    "id": 1437,
     "status": "scheduled"
   },
   {
@@ -27528,7 +27262,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1452,
+    "id": 1438,
     "status": "scheduled"
   },
   {
@@ -27547,7 +27281,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1453,
+    "id": 1439,
     "status": "scheduled"
   },
   {
@@ -27566,7 +27300,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1454,
+    "id": 1440,
     "status": "scheduled"
   },
   {
@@ -27585,7 +27319,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1455,
+    "id": 1441,
     "status": "scheduled"
   },
   {
@@ -27604,7 +27338,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1456,
+    "id": 1442,
     "status": "scheduled"
   },
   {
@@ -27623,7 +27357,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1457,
+    "id": 1443,
     "status": "scheduled"
   },
   {
@@ -27642,7 +27376,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1458,
+    "id": 1444,
     "status": "scheduled"
   },
   {
@@ -27661,7 +27395,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1459,
+    "id": 1445,
     "status": "scheduled"
   },
   {
@@ -27680,7 +27414,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1460,
+    "id": 1446,
     "status": "scheduled"
   },
   {
@@ -27699,7 +27433,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1461,
+    "id": 1447,
     "status": "scheduled"
   },
   {
@@ -27718,7 +27452,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1462,
+    "id": 1448,
     "status": "scheduled"
   },
   {
@@ -27737,7 +27471,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1463,
+    "id": 1449,
     "status": "scheduled"
   },
   {
@@ -27756,7 +27490,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1464,
+    "id": 1450,
     "status": "scheduled"
   },
   {
@@ -27775,7 +27509,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1465,
+    "id": 1451,
     "status": "scheduled"
   },
   {
@@ -27794,7 +27528,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1466,
+    "id": 1452,
     "status": "scheduled"
   },
   {
@@ -27813,7 +27547,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1467,
+    "id": 1453,
     "status": "scheduled"
   },
   {
@@ -27832,7 +27566,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1468,
+    "id": 1454,
     "status": "scheduled"
   },
   {
@@ -27851,7 +27585,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1469,
+    "id": 1455,
     "status": "scheduled"
   },
   {
@@ -27870,7 +27604,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1470,
+    "id": 1456,
     "status": "scheduled"
   },
   {
@@ -27889,7 +27623,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1471,
+    "id": 1457,
     "status": "scheduled"
   },
   {
@@ -27908,7 +27642,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1472,
+    "id": 1458,
     "status": "scheduled"
   },
   {
@@ -27927,7 +27661,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1473,
+    "id": 1459,
     "status": "scheduled"
   },
   {
@@ -27946,7 +27680,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1474,
+    "id": 1460,
     "status": "scheduled"
   },
   {
@@ -27965,7 +27699,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1475,
+    "id": 1461,
     "status": "scheduled"
   },
   {
@@ -27984,7 +27718,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.bressanycompania.com.ar",
-    "id": 1476,
+    "id": 1462,
     "status": "scheduled"
   },
   {
