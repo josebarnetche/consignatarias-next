@@ -1,10 +1,10 @@
-# Indexación — 2026-11-29
+# Indexación — 2026-11-30
 
-Inspeccionadas 4120 de 3006 URLs del sitemap.
+Inspeccionadas 4127 de 2996 URLs del sitemap.
 
 | Sección | Inspeccionadas | Indexadas | NO indexadas | % |
 |---|---:|---:|---:|---:|
-| /remates | 1956 | 1458 | 498 | 25% |
+| /remates | 1963 | 1465 | 498 | 25% |
 | /productividad | 479 | 168 | 311 | 65% |
 | /consignatarias | 94 | 72 | 22 | 23% |
 | /frigorificos | 1150 | 1138 | 12 | 1% |
@@ -114,7 +114,7 @@ Inspeccionadas 4120 de 3006 URLs del sitemap.
 
 | Motivo | URLs |
 |---|---:|
-| Enviada e indexada | 3254 |
+| Enviada e indexada | 3261 |
 | Descubierta: actualmente sin indexar | 505 |
 | Google no reconoce esta URL | 280 |
 | Rastreada: actualmente sin indexar | 41 |
