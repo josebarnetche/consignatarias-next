@@ -7,6 +7,12 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.264.9] — 2026-11-29
+
+### Corregido
+- **CI de `main` en verde otra vez.** `precio-estimado.route.test.ts` clasificaba las categorías solo por `source` y daba por hecho que el ternero siempre es INMAG × 1,10. Desde que el scraper trae el ternero observado de MAGyP (`observado: true`, primer dato el 20-11), el MCP lo informaba bien y el test fallaba: CI rojo del 21-11 al 29-11, que además frenaba las PRs #155 y #156. El test ahora usa la misma regla que el route (observado = `observado: true` o fuente MAG) y la rama ESTIMADO se prueba aparte con un dato fijo, para que no quede sin cubrir el día que todas las categorías vienen observadas.
+- **MCP `livestock_prices`: la fecha deja de ser «Sem 9».** `sioWeek` se escribió a mano el 10-03 y el scraper nunca lo actualizó, así que cada respuesta decía «observación SIO (Sem 9)» durante nueve meses. Ahora `week` (mismo campo, mismo contrato string|null) lleva la fecha de la última rueda observada del MAG (`observedDate`) y el texto dice «última rueda: 27/11/2026».
+
 ## [1.264.6] — 2026-11-20
 
 ### Corregido

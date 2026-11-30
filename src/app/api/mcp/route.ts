@@ -641,7 +641,10 @@ const TOOLS: Tool[] = [
       const cat = typeof args.categoria === 'string' ? args.categoria : null
       const entries = Object.entries(prices.categories).filter(([k]) => !cat || k === cat)
       if (entries.length === 0) return fail(`Categoría desconocida. Válidas: ${Object.keys(prices.categories).join(', ')}`)
-      const week = entries.map(([, v]) => v.sioWeek).find(Boolean) || null
+      // `sioWeek` quedó fosilizado en "Sem 9" desde el 10-03 (el scraper nunca lo escribe):
+      // la referencia temporal es la fecha de la última rueda observada del MAG.
+      const week =
+        entries.filter(([, v]) => v.source === MAG_OBSERVADO).map(([, v]) => v.observedDate).find(Boolean) || null
       // Solo es observación lo que el scraper trajo del MAG. El resto (terneros siempre:
       // el MAG no los opera) es INMAG × ratio fijo y se declara así, nunca como dato del SIO.
       // También a la integración anónima (Misiones): es quien más recibe este número
@@ -668,7 +671,7 @@ const TOOLS: Tool[] = [
         })),
       }
       return okData(
-        `Precios de hacienda por categoría — observación SIO ${week ? `(${week})` : 'semanal'}, ARS/kg vivo\n` +
+        `Precios de hacienda por categoría — observación SIO ${week ? `(última rueda: ${week})` : 'semanal'}, ARS/kg vivo\n` +
           `⚠ Métrica SEMANAL por categoría — distinta del índice INMAG diario (ver cattle_price_index). No comparar 1:1.\n` +
           `${lines.join('\n')}\n\n` +
           JSON.stringify(data),
