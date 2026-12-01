@@ -1919,13 +1919,13 @@
   "lastUpdate": "2026-12-01",
   "provinceEntry": {
     "date": "2026-12-01",
-    "totalCabezas": 10621,
+    "totalCabezas": 10620,
     "provinces": [
       {
         "province": "BUENOS AIRES",
         "enPie": 8517,
         "total": 8531,
-        "percentage": 80.32
+        "percentage": 80.33
       },
       {
         "province": "LA PAMPA",
@@ -1941,8 +1941,8 @@
       },
       {
         "province": "ENTRE RIOS",
-        "enPie": 420,
-        "total": 420,
+        "enPie": 419,
+        "total": 419,
         "percentage": 3.95
       },
       {
