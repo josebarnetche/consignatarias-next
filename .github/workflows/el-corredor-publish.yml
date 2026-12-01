@@ -85,7 +85,15 @@ jobs:
           # Read manifest to get edition label for commit message
           EDITION=$(python3 -c "import json; print(json.load(open('public/el-corredor/manifest.json'))['current']['edition_label'])")
           git commit -m "data: El Corredor — $EDITION publicado"
-          git push
+          # El pipeline tarda ~5 min y en ese rato otros workflows empujan a main:
+          # el 01-12-2026 el push se rechazó (fetch first) y la edición no salió.
+          # Se rebasea sobre lo nuevo y se reintenta. Solo toca public/el-corredor y
+          # los caches externa-*.json, así que el rebase no choca con código.
+          for i in 1 2 3 4 5; do
+            if git pull --rebase -q origin main && git push; then break; fi
+            if [ "$i" = "5" ]; then echo "::error::No se pudo empujar la edición tras 5 intentos"; exit 1; fi
+            echo "push rechazado (intento $i), reintentando…"; sleep $((i*10))
+          done
           echo "changed=true" >> $GITHUB_OUTPUT
 
       - name: Wait for Vercel deploy
