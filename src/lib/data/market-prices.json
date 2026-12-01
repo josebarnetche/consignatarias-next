@@ -1896,60 +1896,60 @@
     }
   },
   "corn": {
-    "current": 222.1,
+    "current": 219.9,
     "prev": 222.1,
-    "change": 0,
+    "change": -1,
     "unit": "USD/tn",
     "source": "MAGYP FOB API"
   },
   "usdBlue": {
-    "current": 1695,
+    "current": 1680,
     "prev": 1695,
-    "change": 0,
+    "change": -0.9,
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/blue"
   },
   "usdOficial": {
-    "current": 1625,
+    "current": 1630,
     "prev": 1625,
-    "change": 0,
+    "change": 0.3,
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/oficial"
   },
-  "lastUpdate": "2026-11-30",
+  "lastUpdate": "2026-12-01",
   "provinceEntry": {
-    "date": "2026-11-28",
-    "totalCabezas": 6116,
+    "date": "2026-12-01",
+    "totalCabezas": 10472,
     "provinces": [
       {
         "province": "BUENOS AIRES",
-        "enPie": 5717,
-        "total": 5729,
-        "percentage": 93.67
-      },
-      {
-        "province": "ENTRE RIOS",
-        "enPie": 129,
-        "total": 129,
-        "percentage": 2.11
-      },
-      {
-        "province": "CORDOBA",
-        "enPie": 108,
-        "total": 108,
-        "percentage": 1.77
+        "enPie": 8493,
+        "total": 8506,
+        "percentage": 81.23
       },
       {
         "province": "LA PAMPA",
-        "enPie": 83,
-        "total": 83,
-        "percentage": 1.36
+        "enPie": 654,
+        "total": 655,
+        "percentage": 6.25
       },
       {
         "province": "SANTA FE",
-        "enPie": 67,
-        "total": 67,
-        "percentage": 1.1
+        "enPie": 581,
+        "total": 581,
+        "percentage": 5.55
+      },
+      {
+        "province": "CORDOBA",
+        "enPie": 366,
+        "total": 366,
+        "percentage": 3.5
+      },
+      {
+        "province": "ENTRE RIOS",
+        "enPie": 364,
+        "total": 364,
+        "percentage": 3.48
       }
     ]
   },
@@ -2399,17 +2399,17 @@
   "arrendamientoOficial": {
     "date": "2026-11-27",
     "index": 4102.422,
-    "periodStart": "2026-11-20",
+    "periodStart": "2026-11-24",
     "periodEnd": "2026-11-27",
-    "periodIndex": 4084.311,
+    "periodIndex": 4122.622,
     "source": "Mercado Agroganadero — haciinfo000013 (índice sugerido para arrendamientos rurales)"
   },
   "soy": {
-    "current": 479.5,
+    "current": 476.5,
     "prev": 479.5,
-    "change": 0,
+    "change": -0.6,
     "unit": "USD/tn",
     "source": "MAGYP FOB API",
-    "date": "2026-11-27"
+    "date": "2026-11-30"
   }
 }
