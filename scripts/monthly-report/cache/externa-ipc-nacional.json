@@ -592,13 +592,18 @@
    "periodo": "2026-09",
    "indice": 12514.1508,
    "var_mensual_pct": 1.9
+  },
+  {
+   "periodo": "2026-10",
+   "indice": 12785.9321,
+   "var_mensual_pct": 2.2
   }
  ],
  "procedencia": {
   "fuente": "INDEC · IPC nacional, nivel general, base dic-2016=100",
   "url": "https://www.indec.gob.ar/ftp/cuadros/economia/serie_ipc_divisiones.csv",
-  "fecha_observacion": "2026-11-02",
-  "fecha_dato": "2026-09",
+  "fecha_observacion": "2026-12-01",
+  "fecha_dato": "2026-10",
   "rezago": "~día 12-15 del mes siguiente (INDEC); la API de datos.gob.ar suma ~1 mes más",
   "licencia": "CC BY-SA 4.0 · INDEC (https://www.indec.gob.ar/indec/web/Institucional-Indec-TerminosCondiciones). Citar: INDEC, IPC.",
   "nota": "Arranca en 2016-12. Para 2006-2016 usar ipc-empalmado-2006 (ver docstring)."

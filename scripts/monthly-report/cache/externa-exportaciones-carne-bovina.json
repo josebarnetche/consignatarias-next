@@ -3558,25 +3558,37 @@
   },
   {
    "periodo": "2026-09",
-   "toneladas_peso_producto": 71880.853,
-   "fob_musd": 492.717569,
-   "usd_por_t": 6854.64,
-   "toneladas_enfriada": 10716.101,
-   "fob_musd_enfriada": 146.725194,
-   "toneladas_congelada": 61164.753,
-   "fob_musd_congelada": 345.992375,
-   "toneladas_congelada_con_hueso": 19200.464,
-   "fob_musd_congelada_con_hueso": 56.470379
+   "toneladas_peso_producto": 72683.969,
+   "fob_musd": 499.860083,
+   "usd_por_t": 6877.17,
+   "toneladas_enfriada": 10913.377,
+   "fob_musd_enfriada": 149.987188,
+   "toneladas_congelada": 61770.592,
+   "fob_musd_congelada": 349.872896,
+   "toneladas_congelada_con_hueso": 19295.501,
+   "fob_musd_congelada_con_hueso": 56.64538
+  },
+  {
+   "periodo": "2026-10",
+   "toneladas_peso_producto": 76097.225,
+   "fob_musd": 518.242417,
+   "usd_por_t": 6810.27,
+   "toneladas_enfriada": 10360.719,
+   "fob_musd_enfriada": 159.373573,
+   "toneladas_congelada": 65736.506,
+   "fob_musd_congelada": 358.868844,
+   "toneladas_congelada_con_hueso": 20527.201,
+   "fob_musd_congelada_con_hueso": 60.79232
   }
  ],
  "procedencia": {
   "fuente": "INDEC · Comercio exterior de bienes, base usuario de exportaciones mensuales (NCM × país)",
   "url": "https://comex.indec.gob.ar/files/zips/exports_2026_M.zip",
-  "fecha_observacion": "2026-11-02",
-  "fecha_dato": "2026-09",
+  "fecha_observacion": "2026-12-01",
+  "fecha_dato": "2026-10",
   "rezago": "~45-50 días: el mes M sale con el ICA hacia el día 15-20 de M+2",
   "licencia": "CC BY-SA 4.0, citar «Fuente: INDEC» y declarar cambios · https://creativecommons.org/licenses/by-sa/4.0/deed.es · https://www.indec.gob.ar/ftp/cuadros/publicaciones/politica_difusion_indec.pdf",
-  "nota": "Historia armada con 25 ZIP anuales https://comex.indec.gob.ar/files/zips/exports_AAAA_M.zip (2002–2026); `url` es el del último año."
+  "nota": "2 ZIP anuales https://comex.indec.gob.ar/files/zips/exports_AAAA_M.zip bajados el 2026-12-01 (2025, 2026); 2002-01 a 2024-12 vienen del cache anterior (observado el 2026-11-02), armado con los mismos ZIP desde 2002. `url` es el del último año bajado."
  },
  "columnas": {
   "periodo": "AAAA-MM",
