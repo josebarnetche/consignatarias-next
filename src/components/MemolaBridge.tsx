@@ -77,7 +77,12 @@ export function MemolaBridge({
   className?: string
   onClose?: () => void
 }) {
-  const abVariant: MemolaVariant | undefined = variant === 'inline' && INLINE_B.has(placement) ? 'b' : undefined
+  const abVariant: MemolaVariant | undefined =
+    variant === 'inline' && INLINE_B.has(placement)
+      ? 'b'
+      : variant === 'bloque' && placement === 'guia_medio'
+        ? 'c'
+        : undefined
   const href = memolaUrl(placement, abVariant)
   const onClick = () => trackMemolaClick(placement, abVariant)
   const [el, setEl] = useState<HTMLElement | null>(null)
@@ -184,6 +189,7 @@ export function MemolaBridge({
           target="_blank"
           rel="noopener"
           onClick={onClick}
+          data-memola-variant={abVariant}
           className="terminal-btn inline-block text-accent"
         >
           {cta}
@@ -204,6 +210,30 @@ export function MemolaBridge({
     >
       {children}
     </a>
+  )
+}
+
+
+/** Copy compartido de la variante C: tarjeta a mitad de las guías (placement guia_medio). */
+export const MEMOLA_PUENTE_C = {
+  titulo: '¿Cómo se hizo esta plataforma?',
+  cta: 'Ver el caso →',
+  cuerpo:
+    'consignatarias.com.ar es una plataforma propia de MEMOLA, empresa de medios de Mercedes, Corrientes. En 9 meses llegó a 1,4 millones de impresiones en Google. En el caso contamos el método, con la evidencia de Search Console.',
+} as const
+
+/** Tarjeta de la variante C. El inline de arriba de la guía no se toca. */
+export function MemolaBridgeGuiaMedio({ className = 'mb-8' }: { className?: string }) {
+  return (
+    <MemolaBridge
+      placement="guia_medio"
+      variant="bloque"
+      titulo={MEMOLA_PUENTE_C.titulo}
+      cta={MEMOLA_PUENTE_C.cta}
+      className={className}
+    >
+      {MEMOLA_PUENTE_C.cuerpo}
+    </MemolaBridge>
   )
 }
 

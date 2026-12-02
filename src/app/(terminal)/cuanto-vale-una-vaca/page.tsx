@@ -13,8 +13,7 @@ import { DESCARGA_PRECIOS, FUENTE_MAG } from '@/lib/seo/schemas'
 import marketPrices from '@/lib/data/market-prices.json'
 import { SiguientePaso } from '@/components/seo/SiguientePaso'
 import PuenteHacienda from '@/components/PuenteHacienda'
-import { MemolaBridge } from '@/components/MemolaBridge'
-
+import { MemolaBridge, MemolaBridgeGuiaMedio } from '@/components/MemolaBridge'
 export const revalidate = 86400 // daily rebuild via Vercel
 
 const PAGE_URL = 'https://www.consignatarias.com.ar/cuanto-vale-una-vaca'
@@ -215,6 +214,8 @@ export default function CuantoValeUnaVacaPage() {
         </p>
 
         {/* Las mismas preguntas del FAQPageSchema, visibles. */}
+        <MemolaBridgeGuiaMedio />
+
         <FaqList items={VACA_FAQ} className="mb-4" />
 
         <div className="border border-terminal-border bg-terminal-panel/40 px-panel py-3 space-y-2">

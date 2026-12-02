@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { memolaUrl, trackMemolaBlockView, trackMemolaClick, type MemolaPlacement } from '@/lib/analytics'
 import arrMensual from '@/lib/data/arrendamiento-mensual.json'
 
-const PLACEMENTS: MemolaPlacement[] = ['footer', 'quienes_somos', 'quienes_somos_cta', 'para_consignatarias', 'arrendamiento', 'frigorificos', 'consignatarias_directorio', 'ficha', 'sumar', 'remates', 'arrendamiento_top', 'arrendamiento_plaza', 'arrendamiento_mensual', 'inmag', 'canuelas', 'liniers', 'guia', 'frigorifico_ficha', 'remates_plaza']
+const PLACEMENTS: MemolaPlacement[] = ['footer', 'quienes_somos', 'quienes_somos_cta', 'para_consignatarias', 'arrendamiento', 'frigorificos', 'consignatarias_directorio', 'ficha', 'sumar', 'remates', 'arrendamiento_top', 'arrendamiento_plaza', 'arrendamiento_mensual', 'inmag', 'canuelas', 'liniers', 'guia', 'guia_medio', 'frigorifico_ficha', 'remates_plaza']
 
 describe('puente a MEMOLA', () => {
   afterEach(() => {
@@ -73,6 +73,28 @@ describe('puente a MEMOLA', () => {
     ])
   })
 
+
+  it('variante C: va a /caso-consignatarias/ con la UTM del puente y utm_content=c', () => {
+    const u = new URL(memolaUrl('guia_medio', 'c'))
+    expect(u.origin + u.pathname).toBe('https://memola.com.ar/caso-consignatarias/')
+    expect(Object.fromEntries(u.searchParams)).toEqual({
+      utm_source: 'consignatarias',
+      utm_medium: 'guia_medio',
+      utm_campaign: 'puente_memola',
+      utm_content: 'c',
+    })
+  })
+
+  it('variante C: click y exposición llevan variant=c', () => {
+    const w = { location: { hostname: 'localhost' }, __CNSG_TRACK_TEST__: true, __cnsgEvents: [] as Array<{ event: string; params?: Record<string, unknown> }> }
+    ;(globalThis as { window?: unknown }).window = w
+    trackMemolaClick('guia_medio', 'c')
+    trackMemolaBlockView({ placement: 'guia_medio', page_path: '/que-es-el-renspa', variant: 'c' })
+    expect(w.__cnsgEvents).toEqual([
+      { event: 'memola_click', params: { placement: 'guia_medio', link_url: memolaUrl('guia_medio', 'c'), variant: 'c' } },
+      { event: 'memola_block_view', params: { placement: 'guia_medio', page_path: '/que-es-el-renspa', variant: 'c' } },
+    ])
+  })
   it('la exposición emite memola_block_view con placement y page_path', () => {
     const w = { location: { hostname: 'localhost' }, __CNSG_TRACK_TEST__: true, __cnsgEvents: [] as Array<{ event: string; params?: Record<string, unknown> }> }
     ;(globalThis as { window?: unknown }).window = w

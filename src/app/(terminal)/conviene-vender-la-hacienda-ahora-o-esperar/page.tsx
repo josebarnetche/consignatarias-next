@@ -10,8 +10,7 @@ import {
 import marketPrices from '@/lib/data/market-prices.json'
 import { terneroDato, terneroCalificador } from '@/lib/ternero'
 import { INMAG_DATE } from '@/lib/inmag'
-import { MemolaBridge } from '@/components/MemolaBridge'
-
+import { MemolaBridge, MemolaBridgeGuiaMedio } from '@/components/MemolaBridge'
 export const revalidate = 86400 // rebuild diario vía Vercel
 
 const BASE_URL = 'https://www.consignatarias.com.ar'
@@ -355,6 +354,8 @@ export default function ConvieneVenderLaHaciendaAhoraOEsperarPage() {
         </p>
 
         {/* FAQ visible — mismo array que el schema */}
+        <MemolaBridgeGuiaMedio />
+
         <h2 className="text-zinc-100 text-lg font-medium mb-2">Preguntas frecuentes</h2>
         <dl className="mb-6 space-y-3">
           {FAQ.map((f) => (

@@ -8,8 +8,7 @@ import {
   HowToSchema,
 } from '@/components/seo/JsonLd'
 import marketPrices from '@/lib/data/market-prices.json'
-import { MemolaBridge } from '@/components/MemolaBridge'
-
+import { MemolaBridge, MemolaBridgeGuiaMedio } from '@/components/MemolaBridge'
 export const revalidate = 86400 // rebuild diario vía Vercel
 
 const BASE_URL = 'https://www.consignatarias.com.ar'
@@ -260,6 +259,8 @@ export default function QueEsElRenspaPage() {
         </ul>
 
         {/* FAQ visible (refuerza el schema y da respuesta extraíble) */}
+        <MemolaBridgeGuiaMedio />
+
         <h2 className="text-zinc-200 text-lg font-medium mb-3">Preguntas frecuentes</h2>
         <dl className="space-y-5 mb-8">
           {FAQ.map((item) => (

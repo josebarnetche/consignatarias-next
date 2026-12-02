@@ -10,8 +10,7 @@ import {
 } from '@/components/seo/JsonLd'
 import { FUENTE_MAG } from '@/lib/seo/schemas'
 import marketPrices from '@/lib/data/market-prices.json'
-import { MemolaBridge } from '@/components/MemolaBridge'
-
+import { MemolaBridge, MemolaBridgeGuiaMedio } from '@/components/MemolaBridge'
 export const revalidate = 86400 // daily rebuild via Vercel
 
 const PAGE_URL = 'https://www.consignatarias.com.ar/como-se-calcula-el-canon-de-arrendamiento'
@@ -248,6 +247,8 @@ export default function ComoSeCalculaElCanonDeArrendamientoPage() {
           </Link>
           .
         </p>
+
+        <MemolaBridgeGuiaMedio />
 
         <h2 className="text-zinc-100 text-lg font-medium mb-3">Preguntas frecuentes</h2>
         <dl className="space-y-4 mb-6">

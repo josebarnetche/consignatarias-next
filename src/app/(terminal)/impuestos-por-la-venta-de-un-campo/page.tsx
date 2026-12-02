@@ -1,8 +1,7 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { SectionBreadcrumbSchema, FAQPageSchema } from '@/components/seo/JsonLd'
-import { MemolaBridge } from '@/components/MemolaBridge'
-
+import { MemolaBridge, MemolaBridgeGuiaMedio } from '@/components/MemolaBridge'
 export const revalidate = 86400
 
 const BASE_URL = 'https://www.consignatarias.com.ar'
@@ -192,6 +191,8 @@ export default function ImpuestosVentaCampoPage() {
         </section>
 
         <section className="mb-8">
+          <MemolaBridgeGuiaMedio />
+
           <h2 className="text-zinc-200 text-lg font-medium mb-3">Preguntas frecuentes</h2>
           <dl className="space-y-5">
             {FAQ.map((f) => (

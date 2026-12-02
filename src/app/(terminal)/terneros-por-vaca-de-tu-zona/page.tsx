@@ -11,8 +11,7 @@ import {
   TECHO_BIOLOGICO_INDICE,
   PROPORCION_VIENTRES_NEA,
 } from '@/lib/productividad/panel'
-import { MemolaBridge } from '@/components/MemolaBridge'
-
+import { MemolaBridge, MemolaBridgeGuiaMedio } from '@/components/MemolaBridge'
 const APP_URL = 'https://www.consignatarias.com.ar'
 
 export const metadata: Metadata = {
@@ -202,6 +201,8 @@ export default function Page() {
       </section>
 
       <section className="mt-12">
+        <MemolaBridgeGuiaMedio />
+
         <h2 className="text-xl font-semibold text-slate-100">Preguntas</h2>
         <dl className="mt-5 space-y-6">
           {FAQ.map((f) => (
