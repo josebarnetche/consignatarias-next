@@ -1,6 +1,7 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { SectionBreadcrumbSchema, FAQPageSchema } from '@/components/seo/JsonLd'
+import { MemolaBridgeGuiaMedio } from '@/components/MemolaBridge'
 
 export const revalidate = 86400
 
@@ -120,6 +121,8 @@ export default function InmobiliariasRuralesPage() {
         </section>
 
         <section className="mb-8">
+          <MemolaBridgeGuiaMedio />
+
           <h2 className="text-zinc-200 text-lg font-medium mb-3">Preguntas frecuentes</h2>
           <dl className="space-y-5">
             {FAQ.map((f) => (

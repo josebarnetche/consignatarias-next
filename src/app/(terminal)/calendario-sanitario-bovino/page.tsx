@@ -13,8 +13,7 @@ import {
   ZONAS_AFTOSA, FUENTES, fuentesDe, COMO_FUNCIONA, TRAMITES, FAQ_SANIDAD, VACUNADOR_2027,
 } from '@/lib/data/senasa-sanidad'
 import marketPrices from '@/lib/data/market-prices.json'
-import { MemolaBridge } from '@/components/MemolaBridge'
-
+import { MemolaBridge, MemolaBridgeGuiaMedio } from '@/components/MemolaBridge'
 /**
  * Sanidad del rodeo: una sola página.
  *
@@ -537,6 +536,8 @@ export default function CalendarioSanitarioBovinoPage() {
 
         {/* FAQ — mismo array que el FAQPageSchema */}
         <section id="faq" className="mt-10 scroll-mt-24">
+          <MemolaBridgeGuiaMedio />
+
           <h2 className="text-lg font-medium text-zinc-200 mb-4">Preguntas frecuentes</h2>
           <div className="space-y-3">
             {FAQ.map((f) => (

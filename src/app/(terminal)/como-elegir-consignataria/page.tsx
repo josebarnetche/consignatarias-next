@@ -1,8 +1,7 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { SectionBreadcrumbSchema, HowToSchema, FAQPageSchema } from '@/components/seo/JsonLd'
-import { MemolaBridge } from '@/components/MemolaBridge'
-
+import { MemolaBridge, MemolaBridgeGuiaMedio } from '@/components/MemolaBridge'
 const APP_URL = 'https://www.consignatarias.com.ar'
 
 export const metadata: Metadata = {
@@ -138,6 +137,8 @@ export default function ComoElegirConsignatariaPage() {
 
         {/* FAQ */}
         <div className="border-t border-zinc-800 pt-6 mt-10">
+          <MemolaBridgeGuiaMedio />
+
           <h2 className="text-zinc-300 font-medium mb-4">Preguntas frecuentes</h2>
           <div className="space-y-4">
             {FAQS.map((f) => (

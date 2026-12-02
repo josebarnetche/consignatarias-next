@@ -104,6 +104,7 @@ export type MemolaPlacement =
   | 'canuelas'
   | 'liniers'
   | 'guia'
+  | 'guia_medio'
   | 'frigorifico_ficha'
   | 'remates_plaza'
   // Oferta B2B de MEMOLA para consignatarias (corrida 228): junto a la burbuja «Sumá tu
@@ -119,14 +120,14 @@ export type MemolaPlacement =
  * utm_content=<placement>, para leerlos aparte del puente.
  */
 /** Variante de copy/destino del puente en prueba (sin variante = línea original). */
-export type MemolaVariant = 'b'
+export type MemolaVariant = 'b' | 'c'
 
 export function memolaUrl(placement: MemolaPlacement | 'newsletter_digest', variant?: MemolaVariant): string {
   if (placement.startsWith('oferta_')) {
     return `https://memola.com.ar/servicios/?utm_source=consignatarias&utm_medium=referral&utm_campaign=oferta_consignatarias&utm_content=${placement}`
   }
-  if (variant === 'b') {
-    return `https://memola.com.ar/caso-consignatarias/?utm_source=consignatarias&utm_medium=${placement}&utm_campaign=puente_memola&utm_content=b`
+  if (variant === 'b' || variant === 'c') {
+    return `https://memola.com.ar/caso-consignatarias/?utm_source=consignatarias&utm_medium=${placement}&utm_campaign=puente_memola&utm_content=${variant}`
   }
   return `https://memola.com.ar/?utm_source=consignatarias&utm_medium=${placement}&utm_campaign=puente_memola`
 }

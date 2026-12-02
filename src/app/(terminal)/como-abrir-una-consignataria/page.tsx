@@ -5,6 +5,7 @@ import { SectionBreadcrumbSchema, HowToSchema, FAQPageSchema, GuiaPremiumSchema 
 import { getGuiaPremium, formatArs } from '@/lib/guias-premium'
 import { ComprarGuia } from './ComprarGuia'
 import { GuiaViewTracker } from './GuiaViewTracker'
+import { MemolaBridgeGuiaMedio } from '@/components/MemolaBridge'
 
 const APP_URL = 'https://www.consignatarias.com.ar'
 const GUIA = getGuiaPremium('abrir-una-consignataria')!
@@ -349,6 +350,8 @@ export default function ComoAbrirUnaConsignatariaPage() {
 
       {/* FAQ */}
       <section className="mb-10">
+        <MemolaBridgeGuiaMedio />
+
         <h2 className="text-lg font-heading text-zinc-100 mb-4">Preguntas frecuentes</h2>
         <div className="space-y-3">
           {FAQS.map((f) => (
