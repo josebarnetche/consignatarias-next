@@ -1,16 +1,11 @@
 {
   "inmag": {
-    "current": 4061.44,
-    "prev": 4061.6,
-    "change": 0,
+    "current": 3938.48,
+    "prev": 4061.44,
+    "change": -3,
     "unit": "$/kg vivo",
     "source": "mercadoagroganadero.com.ar",
     "series": [
-      {
-        "date": "2024-05-24",
-        "value": 1814.53,
-        "volume": 7639
-      },
       {
         "date": "2024-05-28",
         "value": 1894.24,
@@ -1830,59 +1825,64 @@
         "date": "2026-11-27",
         "value": 4061.44,
         "volume": 6116
+      },
+      {
+        "date": "2026-12-01",
+        "value": 3938.48,
+        "volume": 10626
       }
     ],
-    "latestVolume": 6116,
-    "periodVolume": 144706
+    "latestVolume": 10626,
+    "periodVolume": 148104
   },
   "categories": {
     "novillos": {
-      "current": 4061.5,
+      "current": 3938.48,
       "prev": 4061.5,
-      "change": 0,
+      "change": -3,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
-      "latestVolume": 746,
-      "observedDate": "27/11/2026",
+      "latestVolume": 1612,
+      "observedDate": "01/12/2026",
       "observado": true
     },
     "novillitos": {
-      "current": 4296.54,
+      "current": 4326.6,
       "prev": 4296.54,
-      "change": 0,
+      "change": 0.7,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
-      "latestVolume": 1178,
-      "observedDate": "27/11/2026",
+      "latestVolume": 2323,
+      "observedDate": "01/12/2026",
       "observado": true
     },
     "vaquillonas": {
-      "current": 3926.24,
+      "current": 3931.11,
       "prev": 3926.24,
-      "change": 0,
+      "change": 0.1,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
-      "latestVolume": 1608,
-      "observedDate": "27/11/2026",
+      "latestVolume": 2942,
+      "observedDate": "01/12/2026",
       "observado": true
     },
     "vacas": {
-      "current": 2674.18,
+      "current": 2725.81,
       "prev": 2674.18,
-      "change": 0,
+      "change": 1.9,
       "source": "mercadoagroganadero.com.ar (observed)",
-      "latestVolume": 2157,
-      "observedDate": "27/11/2026",
+      "latestVolume": 3042,
+      "observedDate": "01/12/2026",
       "observado": true
     },
     "toros": {
-      "current": 3190.23,
+      "current": 3176.33,
       "prev": 3190.23,
-      "change": 0,
+      "change": -0.4,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
-      "latestVolume": 276,
-      "observedDate": "27/11/2026",
+      "latestVolume": 331,
+      "observedDate": "01/12/2026",
       "observado": true
     },
     "terneros": {
@@ -1896,318 +1896,367 @@
     }
   },
   "corn": {
-    "current": 219.9,
+    "current": 220.83,
     "prev": 219.9,
-    "change": 0,
+    "change": 0.4,
     "unit": "USD/tn",
     "source": "MAGYP FOB API"
   },
   "usdBlue": {
-    "current": 1680,
+    "current": 1665,
     "prev": 1680,
-    "change": 0,
+    "change": -0.9,
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/blue"
   },
   "usdOficial": {
-    "current": 1630,
+    "current": 1645,
     "prev": 1630,
-    "change": 0,
+    "change": 0.9,
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/oficial"
   },
-  "lastUpdate": "2026-12-01",
+  "lastUpdate": "2026-12-02",
   "provinceEntry": {
-    "date": "2026-12-01",
-    "totalCabezas": 10620,
+    "date": "2026-12-02",
+    "totalCabezas": 3821,
     "provinces": [
       {
         "province": "BUENOS AIRES",
-        "enPie": 8517,
-        "total": 8531,
-        "percentage": 80.33
+        "enPie": 2948,
+        "total": 2951,
+        "percentage": 77.23
       },
       {
         "province": "LA PAMPA",
-        "enPie": 722,
-        "total": 723,
-        "percentage": 6.81
+        "enPie": 464,
+        "total": 464,
+        "percentage": 12.14
+      },
+      {
+        "province": "SAN LUIS",
+        "enPie": 240,
+        "total": 240,
+        "percentage": 6.28
+      },
+      {
+        "province": "CORRIENTES",
+        "enPie": 64,
+        "total": 64,
+        "percentage": 1.67
       },
       {
         "province": "SANTA FE",
-        "enPie": 581,
-        "total": 581,
-        "percentage": 5.47
+        "enPie": 52,
+        "total": 52,
+        "percentage": 1.36
       },
       {
         "province": "ENTRE RIOS",
-        "enPie": 419,
-        "total": 419,
-        "percentage": 3.95
+        "enPie": 34,
+        "total": 34,
+        "percentage": 0.89
       },
       {
         "province": "CORDOBA",
-        "enPie": 366,
-        "total": 366,
-        "percentage": 3.45
+        "enPie": 12,
+        "total": 13,
+        "percentage": 0.34
+      },
+      {
+        "province": "RIO NEGRO",
+        "enPie": 3,
+        "total": 3,
+        "percentage": 0.08
       }
     ]
   },
   "detailedCategories": {
-    "date": "2026-11-28",
+    "date": "2026-12-02",
     "categories": [
       {
         "category": "NOVILLOS Esp.Joven + 430",
-        "minPrice": 3200,
-        "maxPrice": 4500,
-        "avgPrice": 4093.38,
-        "cabezas": 604
+        "minPrice": 3000,
+        "maxPrice": 4300,
+        "avgPrice": 3805.55,
+        "cabezas": 450
       },
       {
         "category": "NOVILLOS Regular h 430",
-        "minPrice": 3200,
-        "maxPrice": 3700,
-        "avgPrice": 3480.73,
-        "cabezas": 21
+        "minPrice": 3500,
+        "maxPrice": 3500,
+        "avgPrice": 3500,
+        "cabezas": 7
       },
       {
         "category": "NOVILLOS Regular + 430",
-        "minPrice": 3700,
-        "maxPrice": 4500,
-        "avgPrice": 3989.6,
-        "cabezas": 121
+        "minPrice": 3200,
+        "maxPrice": 4300,
+        "avgPrice": 3683.95,
+        "cabezas": 137
       },
       {
         "category": "NOVILLITOS Esp. h 390",
-        "minPrice": 2400,
-        "maxPrice": 5050,
-        "avgPrice": 4459.59,
-        "cabezas": 573
+        "minPrice": 3100,
+        "maxPrice": 4800,
+        "avgPrice": 4296.18,
+        "cabezas": 367
       },
       {
         "category": "NOVILLITOS Esp. + 390",
-        "minPrice": 3500,
-        "maxPrice": 4600,
-        "avgPrice": 4177.58,
-        "cabezas": 481
+        "minPrice": 3900,
+        "maxPrice": 4500,
+        "avgPrice": 4306.79,
+        "cabezas": 207
       },
       {
         "category": "NOVILLITOS Regular",
-        "minPrice": 3600,
-        "maxPrice": 4400,
-        "avgPrice": 4072.18,
-        "cabezas": 124
+        "minPrice": 3000,
+        "maxPrice": 4300,
+        "avgPrice": 3505.34,
+        "cabezas": 101
       },
       {
         "category": "VAQUILLONAS Esp. h 390",
-        "minPrice": 2900,
-        "maxPrice": 5100,
-        "avgPrice": 4315.19,
-        "cabezas": 808
+        "minPrice": 3500,
+        "maxPrice": 4800,
+        "avgPrice": 4333.32,
+        "cabezas": 696
       },
       {
         "category": "VAQUILLONAS Esp. + 390",
-        "minPrice": 3100,
-        "maxPrice": 4300,
-        "avgPrice": 3777.34,
-        "cabezas": 474
+        "minPrice": 3000,
+        "maxPrice": 4000,
+        "avgPrice": 3574.24,
+        "cabezas": 265
       },
       {
         "category": "VAQUILLONAS Regular",
-        "minPrice": 2500,
-        "maxPrice": 4300,
-        "avgPrice": 3318.91,
-        "cabezas": 326
+        "minPrice": 3000,
+        "maxPrice": 4000,
+        "avgPrice": 3612.3,
+        "cabezas": 222
       },
       {
         "category": "VACAS Esp.Joven h 430",
-        "minPrice": 2500,
-        "maxPrice": 3150,
-        "avgPrice": 2658.24,
-        "cabezas": 102
+        "minPrice": 2200,
+        "maxPrice": 3100,
+        "avgPrice": 2485.18,
+        "cabezas": 44
       },
       {
         "category": "VACAS Esp.Joven + 430",
-        "minPrice": 2400,
-        "maxPrice": 3150,
-        "avgPrice": 2939.01,
-        "cabezas": 443
+        "minPrice": 2300,
+        "maxPrice": 3200,
+        "avgPrice": 2830.36,
+        "cabezas": 239
       },
       {
         "category": "VACAS Regular",
-        "minPrice": 1900,
-        "maxPrice": 3300,
-        "avgPrice": 2656.31,
-        "cabezas": 1272
+        "minPrice": 2150,
+        "maxPrice": 3200,
+        "avgPrice": 2620.47,
+        "cabezas": 651
       },
       {
         "category": "VACAS Conserva Buena",
         "minPrice": 2000,
-        "maxPrice": 3000,
-        "avgPrice": 2392.8,
-        "cabezas": 234
+        "maxPrice": 2700,
+        "avgPrice": 2474.14,
+        "cabezas": 148
       },
       {
         "category": "VACAS Conserva Inferior",
-        "minPrice": 2000,
-        "maxPrice": 2600,
-        "avgPrice": 2376.26,
-        "cabezas": 106
+        "minPrice": 1900,
+        "maxPrice": 2500,
+        "avgPrice": 2257.43,
+        "cabezas": 92
       },
       {
         "category": "TOROS Esp.",
         "minPrice": 2700,
-        "maxPrice": 3600,
-        "avgPrice": 3320.63,
-        "cabezas": 165
+        "maxPrice": 3700,
+        "avgPrice": 3187.83,
+        "cabezas": 105
       },
       {
         "category": "TOROS Regular",
-        "minPrice": 2700,
-        "maxPrice": 3600,
-        "avgPrice": 2965.51,
-        "cabezas": 111
+        "minPrice": 2600,
+        "maxPrice": 3500,
+        "avgPrice": 2881.26,
+        "cabezas": 77
       },
       {
         "category": "MEJ Esp. h 430",
-        "minPrice": 3400,
-        "maxPrice": 4500,
-        "avgPrice": 3989.18,
-        "cabezas": 135
+        "minPrice": 3000,
+        "maxPrice": 4400,
+        "avgPrice": 3884.33,
+        "cabezas": 64
       },
       {
         "category": "MEJ Regular",
-        "minPrice": 3800,
-        "maxPrice": 3800,
-        "avgPrice": 3316.59,
-        "cabezas": 3
+        "minPrice": 3500,
+        "maxPrice": 3500,
+        "avgPrice": 2834.65,
+        "cabezas": 9
       },
       {
         "category": "Totales",
         "minPrice": 0,
         "maxPrice": 0,
-        "avgPrice": 3460.45,
-        "cabezas": 6103
+        "avgPrice": 3452.74,
+        "cabezas": 3881
       }
     ]
   },
   "auctionDayEntries": {
-    "date": "2026-11-27",
+    "date": "2026-12-02",
     "consignatarias": {
       "colombo-y-colombo": {
         "magId": "18",
-        "totalCabezas": 307,
+        "totalCabezas": 112,
         "entries": [
           {
-            "remitente": "AGROPECUARIA CATTALANO S.A",
-            "localidad": "GRAL. ROCA      (COR",
-            "provincia": "CBA",
-            "cabezas": 41
-          },
-          {
-            "remitente": "CHAMICO VIEJO S.A.",
-            "localidad": "MAIPU",
+            "remitente": "DEAGRO S.A.",
+            "localidad": "DAIREAUX",
             "provincia": "BUE",
-            "cabezas": 10
-          },
-          {
-            "remitente": "CROP AGRO SRL",
-            "localidad": "25 DE MAYO",
-            "provincia": "BUE",
-            "cabezas": 42
-          },
-          {
-            "remitente": "DOS CACIQUES S.R.L.",
-            "localidad": "RAUCH",
-            "provincia": "BUE",
-            "cabezas": 34
-          },
-          {
-            "remitente": "ERNALZ MARIA G",
-            "localidad": "GRAL. MADARIAGA",
-            "provincia": "BUE",
-            "cabezas": 5
-          },
-          {
-            "remitente": "EST. LA CELINA S.A.",
-            "localidad": "GRAL. LAVALLE   B",
-            "provincia": "BUE",
-            "cabezas": 2
-          },
-          {
-            "remitente": "FERNANDEZ GRACIELA CECILIA",
-            "localidad": "GRAL. MADARIAGA",
-            "provincia": "BUE",
-            "cabezas": 5
-          },
-          {
-            "remitente": "HACIENDAS Y GRANOS S.A.",
-            "localidad": "PERGAMINO",
-            "provincia": "BUE",
-            "cabezas": 4
-          },
-          {
-            "remitente": "HACIENDAS Y GRANOS S.A.",
-            "localidad": "PERGAMINO",
-            "provincia": "BUE",
-            "cabezas": 29
-          },
-          {
-            "remitente": "JOSE RICARDO KLING",
-            "localidad": "BRAGADO",
-            "provincia": "BUE",
-            "cabezas": 45
-          },
-          {
-            "remitente": "JUCEDAR S.A.",
-            "localidad": "H. IRIGOYEN",
-            "provincia": "BUE",
-            "cabezas": 20
-          },
-          {
-            "remitente": "LOS TRES BENGOLEA",
-            "localidad": "MAIPU",
-            "provincia": "BUE",
-            "cabezas": 21
+            "cabezas": 50
           },
           {
             "remitente": "MAFRAVA GANADERA S.R.L.",
             "localidad": "GRAL. BELGRANO",
             "provincia": "BUE",
-            "cabezas": 31
+            "cabezas": 30
           },
           {
-            "remitente": "PACCHIANI RODOLFO DANIEL",
-            "localidad": "GRAL. MADARIAGA",
+            "remitente": "ZABALEGUI HERMANOS",
+            "localidad": "FLORENTINO AMEGHINO",
             "provincia": "BUE",
-            "cabezas": 5
-          },
+            "cabezas": 32
+          }
+        ],
+        "period": "02/11/2026 - 02/12/2026"
+      },
+      "colombo-y-magliano": {
+        "magId": "165",
+        "totalCabezas": 465,
+        "entries": [
           {
-            "remitente": "PINEIRO PEARSON MARIA",
-            "localidad": "GRAL. MADARIAGA",
+            "remitente": "AVESTRUZ S.A.S.",
+            "localidad": "SAN A. DE ARECO",
             "provincia": "BUE",
-            "cabezas": 3
+            "cabezas": 25
           },
           {
-            "remitente": "PUNTACOR S.A.",
-            "localidad": "RUFINO          S.FE",
+            "remitente": "BIOFEEDS ARGENTINA S.R.L.",
+            "localidad": "CONSTITUCION",
             "provincia": "SFE",
+            "cabezas": 14
+          },
+          {
+            "remitente": "BRAVO JORGE OSCAR",
+            "localidad": "RIVADAVIA         B",
+            "provincia": "BUE",
+            "cabezas": 85
+          },
+          {
+            "remitente": "CLAUDIO JOSE VALLIER",
+            "localidad": "ESCOBAR",
+            "provincia": "BUE",
+            "cabezas": 25
+          },
+          {
+            "remitente": "COLOMBO Y MAGLIANO SA AGRICOLA",
+            "localidad": "CURUZU CUATIA",
+            "provincia": "COR",
+            "cabezas": 64
+          },
+          {
+            "remitente": "DA-NES S.R.L.",
+            "localidad": "OLAVARRIA",
+            "provincia": "BUE",
+            "cabezas": 20
+          },
+          {
+            "remitente": "DO�A JULIA S.A.",
+            "localidad": "CASTELLI",
+            "provincia": "BUE",
+            "cabezas": 20
+          },
+          {
+            "remitente": "ESTANCIA LA BRAVA S.A.",
+            "localidad": "BRAGADO",
+            "provincia": "BUE",
+            "cabezas": 17
+          },
+          {
+            "remitente": "ESTANCIA LA BRAVA S.A.",
+            "localidad": "BRAGADO",
+            "provincia": "BUE",
             "cabezas": 1
           },
           {
-            "remitente": "TALISMAN VIEJO S.A.",
-            "localidad": "COLON",
+            "remitente": "ESTANCIA LA BRAVA S.A.",
+            "localidad": "BRAGADO",
+            "provincia": "BUE",
+            "cabezas": 1
+          },
+          {
+            "remitente": "GUGLIELMETTI GERMAN ALFREDO",
+            "localidad": "GRAL. MADARIAGA",
+            "provincia": "BUE",
+            "cabezas": 17
+          },
+          {
+            "remitente": "GUGLIELMETTI LUCAS",
+            "localidad": "GRAL. MADARIAGA",
             "provincia": "BUE",
             "cabezas": 4
           },
           {
-            "remitente": "TETAZ MERCEDES Q. DE",
+            "remitente": "GUGLIELMETTI OSMAR ALFREDO",
             "localidad": "GRAL. MADARIAGA",
             "provincia": "BUE",
             "cabezas": 5
+          },
+          {
+            "remitente": "MONSALVO S.A",
+            "localidad": "MAIPU",
+            "provincia": "BUE",
+            "cabezas": 30
+          },
+          {
+            "remitente": "MONSALVO S.A",
+            "localidad": "MAIPU",
+            "provincia": "BUE",
+            "cabezas": 36
+          },
+          {
+            "remitente": "NABAES MANUEL ANTONIO",
+            "localidad": "BOLIVAR",
+            "provincia": "BUE",
+            "cabezas": 10
+          },
+          {
+            "remitente": "NAUDISTAR S.A.",
+            "localidad": "LOBOS",
+            "provincia": "BUE",
+            "cabezas": 37
+          },
+          {
+            "remitente": "RINCON DEL ARROYO S.A.",
+            "localidad": "GRAL. MADARIAGA",
+            "provincia": "BUE",
+            "cabezas": 4
+          },
+          {
+            "remitente": "ZAMEMA S,A,",
+            "localidad": "MAIPU",
+            "provincia": "BUE",
+            "cabezas": 50
           }
         ],
-        "period": "28/10/2026 - 27/11/2026"
+        "period": "02/11/2026 - 02/12/2026"
       }
     }
   },
@@ -2397,19 +2446,19 @@
     ]
   },
   "arrendamientoOficial": {
-    "date": "2026-11-27",
-    "index": 4102.422,
+    "date": "2026-12-01",
+    "index": 4002.813,
     "periodStart": "2026-11-24",
-    "periodEnd": "2026-11-27",
-    "periodIndex": 4122.622,
+    "periodEnd": "2026-12-01",
+    "periodIndex": 4040.794,
     "source": "Mercado Agroganadero — haciinfo000013 (índice sugerido para arrendamientos rurales)"
   },
   "soy": {
-    "current": 476.5,
+    "current": 480.5,
     "prev": 476.5,
-    "change": 0,
+    "change": 0.8,
     "unit": "USD/tn",
     "source": "MAGYP FOB API",
-    "date": "2026-11-30"
+    "date": "2026-12-01"
   }
 }
