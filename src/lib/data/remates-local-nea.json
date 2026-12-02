@@ -1,77 +1,5 @@
 [
   {
-    "title": "Faena",
-    "consignatariaName": "Sivero y Cía. S.A.",
-    "consignatariaSlug": "sivero-y-cia-s-a",
-    "date": "2026-12-01",
-    "time": null,
-    "location": "Saladillo, Buenos Aires",
-    "province": "BUENOS AIRES",
-    "type": "general",
-    "mainCategory": "mixto",
-    "estimatedHeads": null,
-    "description": "Saladillo Faena",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "https://www.entresurcosycorrales.com",
-    "liveLink": null
-  },
-  {
-    "title": ". Faena, Invernada y Cria",
-    "consignatariaName": "Brivio y Arzoz",
-    "consignatariaSlug": "brivio-y-arzoz",
-    "date": "2026-12-01",
-    "time": null,
-    "location": "Tres Arroyos, Buenos Aires",
-    "province": "BUENOS AIRES",
-    "type": "invernada",
-    "mainCategory": "mixto",
-    "estimatedHeads": null,
-    "description": "Tres Arroyos. Faena, Invernada y Cria",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "https://www.entresurcosycorrales.com",
-    "liveLink": null
-  },
-  {
-    "title": "Faena, Invernada y Cria - 15.00hs.",
-    "consignatariaName": "Martín G. Lalor",
-    "consignatariaSlug": "martin-g-lalor",
-    "date": "2026-12-01",
-    "time": "15:00",
-    "location": "Venado Tuerto, Santa Fe",
-    "province": "SANTA FE",
-    "type": "invernada",
-    "mainCategory": "mixto",
-    "estimatedHeads": 850,
-    "description": "Venado Tuerto Faena, Invernada y Cria - 15.00hs.",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "https://www.entresurcosycorrales.com",
-    "liveLink": null
-  },
-  {
-    "title": "Haciendas Generales - 11.30hs.",
-    "consignatariaName": "Martín G. Lalor",
-    "consignatariaSlug": "martin-g-lalor",
-    "date": "2026-12-02",
-    "time": "11:30",
-    "location": "25 de Mayo, Buenos Aires",
-    "province": "BUENOS AIRES",
-    "type": "general",
-    "mainCategory": "mixto",
-    "estimatedHeads": null,
-    "description": "25 de Mayo Haciendas Generales - 11.30hs.",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "https://www.entresurcosycorrales.com",
-    "liveLink": null
-  },
-  {
     "title": "Remate por Internet - Invernada y Cria - 9.30hs.",
     "consignatariaName": "Gregorio Aberasturi S.R.L.",
     "consignatariaSlug": "gregorio-aberasturi-s-r-l",
@@ -171,7 +99,7 @@
     "province": "BUENOS AIRES",
     "type": "invernada",
     "mainCategory": "mixto",
-    "estimatedHeads": 3800,
+    "estimatedHeads": 4200,
     "description": "Bahía Blanca Faena, Invernada y Cria - 10.00hs.",
     "youtubeUrl": null,
     "catalogUrl": null,
@@ -351,7 +279,7 @@
     "province": "BUENOS AIRES",
     "type": "general",
     "mainCategory": "mixto",
-    "estimatedHeads": 25000,
+    "estimatedHeads": 29000,
     "description": "Brandsen. Especial Fin de Año.",
     "youtubeUrl": null,
     "catalogUrl": null,
@@ -612,24 +540,6 @@
     "liveLink": null
   },
   {
-    "title": "Subasta Integral Premium - Especial Fín de Año - 16.00hs.",
-    "consignatariaName": "Lanser",
-    "consignatariaSlug": "lanser",
-    "date": "2026-12-10",
-    "time": "16:00",
-    "location": "Coronel Moldes, Córdoba",
-    "province": "CORDOBA",
-    "type": "general",
-    "mainCategory": "mixto",
-    "estimatedHeads": null,
-    "description": "Coronel Moldes Subasta Integral Premium - Especial Fín de Año - 16.00hs.",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "https://www.entresurcosycorrales.com",
-    "liveLink": null
-  },
-  {
     "title": "ESPECIAL PASION GANADERA - 10.30HS.",
     "consignatariaName": "Martin Y Alonso",
     "consignatariaSlug": "martin-y-alonso",
@@ -792,6 +702,24 @@
     "liveLink": null
   },
   {
+    "title": "Remate Virtual - 11.00hs.",
+    "consignatariaName": "Lartirigoyen",
+    "consignatariaSlug": "lartirigoyen",
+    "date": "2026-12-11",
+    "time": "11:00",
+    "location": "Capital Federal, Buenos Aires",
+    "province": "BUENOS AIRES",
+    "type": "general",
+    "mainCategory": "mixto",
+    "estimatedHeads": null,
+    "description": "Capital Federal Remate Virtual - 11.00hs.",
+    "youtubeUrl": null,
+    "catalogUrl": null,
+    "source": "web",
+    "sourceUrl": "https://www.entresurcosycorrales.com",
+    "liveLink": null
+  },
+  {
     "title": "Remate Fin de Año - Especial Banco Macro - 17.00hs.",
     "consignatariaName": "Gananor Pujol",
     "consignatariaSlug": "gananor-pujol",
@@ -803,6 +731,24 @@
     "mainCategory": "mixto",
     "estimatedHeads": 10000,
     "description": "Capital Federal Remate Fin de Año - Especial Banco Macro - 17.00hs.",
+    "youtubeUrl": null,
+    "catalogUrl": null,
+    "source": "web",
+    "sourceUrl": "https://www.entresurcosycorrales.com",
+    "liveLink": null
+  },
+  {
+    "title": "Especial Overos - Remate Fín de Año",
+    "consignatariaName": "Lanser",
+    "consignatariaSlug": "lanser",
+    "date": "2026-12-11",
+    "time": null,
+    "location": "Coronel Moldes, Córdoba",
+    "province": "CORDOBA",
+    "type": "general",
+    "mainCategory": "mixto",
+    "estimatedHeads": 3000,
+    "description": "Coronel Moldes Especial Overos - Remate Fín de Año",
     "youtubeUrl": null,
     "catalogUrl": null,
     "source": "web",
@@ -1530,60 +1476,6 @@
     "liveLink": null
   },
   {
-    "title": "Pedro Noel Irey | Invernada y cría",
-    "consignatariaName": "Pedro Noel Irey S.R.L.",
-    "consignatariaSlug": "pedro-noel-irey-s-r-l",
-    "date": "2026-12-01",
-    "time": "10:30",
-    "location": "",
-    "province": null,
-    "type": "invernada",
-    "mainCategory": "mixto",
-    "estimatedHeads": null,
-    "description": "Pedro Noel Irey | Invernada y cría",
-    "youtubeUrl": null,
-    "catalogUrl": "https://remates.elrural.com/remate/6826-pedro-noel-irey-invernada-y-cria",
-    "source": "tv",
-    "sourceUrl": "https://remates.elrural.com/",
-    "status": "live"
-  },
-  {
-    "title": "Pedro Noel Irey | Invernada y cría",
-    "consignatariaName": "Pedro Noel Irey S.R.L.",
-    "consignatariaSlug": "pedro-noel-irey-s-r-l",
-    "date": "2026-12-01",
-    "time": "14:00",
-    "location": "",
-    "province": null,
-    "type": "invernada",
-    "mainCategory": "mixto",
-    "estimatedHeads": null,
-    "description": "Pedro Noel Irey | Invernada y cría",
-    "youtubeUrl": null,
-    "catalogUrl": "https://remates.elrural.com/remate/6801-pedro-noel-irey-invernada-y-cria",
-    "source": "tv",
-    "sourceUrl": "https://remates.elrural.com/",
-    "status": "live"
-  },
-  {
-    "title": "AFA | Providencia | Gordos, Conserva e Invernada",
-    "consignatariaName": "AFA",
-    "consignatariaSlug": "afa",
-    "date": "2026-12-01",
-    "time": "14:00",
-    "location": "",
-    "province": null,
-    "type": "invernada",
-    "mainCategory": "vaca_gorda",
-    "estimatedHeads": null,
-    "description": "AFA | Providencia | Gordos, Conserva e Invernada",
-    "youtubeUrl": null,
-    "catalogUrl": "https://remates.elrural.com/remate/6727-afa-providencia-gordos-conserva-e-invernada",
-    "source": "tv",
-    "sourceUrl": "https://remates.elrural.com/",
-    "status": "live"
-  },
-  {
     "title": "MAG | Especial Exportación",
     "consignatariaName": "MAG",
     "consignatariaSlug": "mag",
@@ -1599,7 +1491,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6802-mag-especial-exportacion",
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
-    "status": "scheduled"
+    "status": "live"
   },
   {
     "title": "Colombo y Magliano | Invernada y cría",
@@ -1617,7 +1509,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6803-colombo-y-magliano-invernada-y-cria",
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
-    "status": "scheduled"
+    "status": "live"
   },
   {
     "title": "Colombo y Magliano | Invernada y cría",
@@ -1635,7 +1527,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6831-colombo-y-magliano-invernada-y-cria",
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
-    "status": "scheduled"
+    "status": "live"
   },
   {
     "title": "Haciendas Federales | 13° Remate General",
@@ -1653,7 +1545,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6832-haciendas-federales-13-remate-general",
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
-    "status": "scheduled"
+    "status": "live"
   },
   {
     "title": "Campos y Ganados | Invernada y cría",
@@ -1692,6 +1584,24 @@
     "status": "scheduled"
   },
   {
+    "title": "AFA | Marcos Juárez | Remate Fin de Año",
+    "consignatariaName": "AFA",
+    "consignatariaSlug": "afa",
+    "date": "2026-12-04",
+    "time": "10:00",
+    "location": "",
+    "province": null,
+    "type": "general",
+    "mainCategory": "mixto",
+    "estimatedHeads": null,
+    "description": "AFA | Marcos Juárez | Remate Fin de Año",
+    "youtubeUrl": null,
+    "catalogUrl": "https://remates.elrural.com/remate/6833-afa-marcos-juarez-remate-fin-de-ano",
+    "source": "tv",
+    "sourceUrl": "https://remates.elrural.com/",
+    "status": "scheduled"
+  },
+  {
     "title": "Esteban Abelenda | Invernada y Cría",
     "consignatariaName": "Esteban I. Abelenda S.A.",
     "consignatariaSlug": "esteban-i-abelenda-s-a",
@@ -1710,58 +1620,40 @@
     "status": "scheduled"
   },
   {
-    "title": "Pedro Noel Irey | Invernada y cría",
-    "consignatariaName": "Pedro Noel Irey S.R.L.",
-    "consignatariaSlug": "pedro-noel-irey-s-r-l",
-    "date": "2026-12-01",
-    "time": "10:30",
+    "title": "Jauregui Lorda | Invernada y Cría.",
+    "consignatariaName": "Jauregui Lorda Haciendas",
+    "consignatariaSlug": "jauregui-lorda-haciendas",
+    "date": "2026-12-04",
+    "time": "13:30",
     "location": "",
     "province": null,
     "type": "invernada",
     "mainCategory": "mixto",
     "estimatedHeads": null,
-    "description": "Pedro Noel Irey | Invernada y cría",
+    "description": "Jauregui Lorda | Invernada y Cría.",
     "youtubeUrl": null,
-    "catalogUrl": "https://remates.elrural.com/remate/6826-pedro-noel-irey-invernada-y-cria",
+    "catalogUrl": "https://remates.elrural.com/remate/6808-jauregui-lorda-invernada-y-cria",
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
-    "status": "live"
+    "status": "scheduled"
   },
   {
-    "title": "Pedro Noel Irey | Invernada y cría",
-    "consignatariaName": "Pedro Noel Irey S.R.L.",
-    "consignatariaSlug": "pedro-noel-irey-s-r-l",
-    "date": "2026-12-01",
+    "title": "Reggi & CIA | Invernada y cría",
+    "consignatariaName": "Reggi y Cía. S.R.L.",
+    "consignatariaSlug": "reggi-y-cia-s-r-l",
+    "date": "2026-12-07",
     "time": "14:00",
     "location": "",
     "province": null,
     "type": "invernada",
     "mainCategory": "mixto",
     "estimatedHeads": null,
-    "description": "Pedro Noel Irey | Invernada y cría",
+    "description": "Reggi & CIA | Invernada y cría",
     "youtubeUrl": null,
-    "catalogUrl": "https://remates.elrural.com/remate/6801-pedro-noel-irey-invernada-y-cria",
+    "catalogUrl": "https://remates.elrural.com/remate/6809-reggi-cia-invernada-y-cria",
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
-    "status": "live"
-  },
-  {
-    "title": "AFA | Providencia | Gordos, Conserva e Invernada",
-    "consignatariaName": "AFA",
-    "consignatariaSlug": "afa",
-    "date": "2026-12-01",
-    "time": "14:00",
-    "location": "",
-    "province": null,
-    "type": "invernada",
-    "mainCategory": "vaca_gorda",
-    "estimatedHeads": null,
-    "description": "AFA | Providencia | Gordos, Conserva e Invernada",
-    "youtubeUrl": null,
-    "catalogUrl": "https://remates.elrural.com/remate/6727-afa-providencia-gordos-conserva-e-invernada",
-    "source": "tv",
-    "sourceUrl": "https://remates.elrural.com/",
-    "status": "live"
+    "status": "scheduled"
   },
   {
     "title": "MAG | Especial Exportación",
@@ -1779,7 +1671,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6802-mag-especial-exportacion",
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
-    "status": "scheduled"
+    "status": "live"
   },
   {
     "title": "Colombo y Magliano | Invernada y cría",
@@ -1797,7 +1689,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6803-colombo-y-magliano-invernada-y-cria",
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
-    "status": "scheduled"
+    "status": "live"
   },
   {
     "title": "Colombo y Magliano | Invernada y cría",
@@ -1815,7 +1707,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6831-colombo-y-magliano-invernada-y-cria",
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
-    "status": "scheduled"
+    "status": "live"
   },
   {
     "title": "Haciendas Federales | 13° Remate General",
@@ -1833,7 +1725,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6832-haciendas-federales-13-remate-general",
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
-    "status": "scheduled"
+    "status": "live"
   },
   {
     "title": "Campos y Ganados | Invernada y cría",
@@ -1872,6 +1764,24 @@
     "status": "scheduled"
   },
   {
+    "title": "AFA | Marcos Juárez | Remate Fin de Año",
+    "consignatariaName": "AFA",
+    "consignatariaSlug": "afa",
+    "date": "2026-12-04",
+    "time": "10:00",
+    "location": "",
+    "province": null,
+    "type": "general",
+    "mainCategory": "mixto",
+    "estimatedHeads": null,
+    "description": "AFA | Marcos Juárez | Remate Fin de Año",
+    "youtubeUrl": null,
+    "catalogUrl": "https://remates.elrural.com/remate/6833-afa-marcos-juarez-remate-fin-de-ano",
+    "source": "tv",
+    "sourceUrl": "https://remates.elrural.com/",
+    "status": "scheduled"
+  },
+  {
     "title": "Esteban Abelenda | Invernada y Cría",
     "consignatariaName": "Esteban I. Abelenda S.A.",
     "consignatariaSlug": "esteban-i-abelenda-s-a",
@@ -1885,6 +1795,42 @@
     "description": "Esteban Abelenda | Invernada y Cría",
     "youtubeUrl": null,
     "catalogUrl": "https://remates.elrural.com/remate/6807-esteban-abelenda-invernada-y-cria",
+    "source": "tv",
+    "sourceUrl": "https://remates.elrural.com/",
+    "status": "scheduled"
+  },
+  {
+    "title": "Jauregui Lorda | Invernada y Cría.",
+    "consignatariaName": "Jauregui Lorda Haciendas",
+    "consignatariaSlug": "jauregui-lorda-haciendas",
+    "date": "2026-12-04",
+    "time": "13:30",
+    "location": "",
+    "province": null,
+    "type": "invernada",
+    "mainCategory": "mixto",
+    "estimatedHeads": null,
+    "description": "Jauregui Lorda | Invernada y Cría.",
+    "youtubeUrl": null,
+    "catalogUrl": "https://remates.elrural.com/remate/6808-jauregui-lorda-invernada-y-cria",
+    "source": "tv",
+    "sourceUrl": "https://remates.elrural.com/",
+    "status": "scheduled"
+  },
+  {
+    "title": "Reggi & CIA | Invernada y cría",
+    "consignatariaName": "Reggi y Cía. S.R.L.",
+    "consignatariaSlug": "reggi-y-cia-s-r-l",
+    "date": "2026-12-07",
+    "time": "14:00",
+    "location": "",
+    "province": null,
+    "type": "invernada",
+    "mainCategory": "mixto",
+    "estimatedHeads": null,
+    "description": "Reggi & CIA | Invernada y cría",
+    "youtubeUrl": null,
+    "catalogUrl": "https://remates.elrural.com/remate/6809-reggi-cia-invernada-y-cria",
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "scheduled"
