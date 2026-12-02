@@ -3584,11 +3584,11 @@
  "procedencia": {
   "fuente": "INDEC · Comercio exterior de bienes, base usuario de exportaciones mensuales (NCM × país)",
   "url": "https://comex.indec.gob.ar/files/zips/exports_2026_M.zip",
-  "fecha_observacion": "2026-12-01",
+  "fecha_observacion": "2026-12-02",
   "fecha_dato": "2026-10",
   "rezago": "~45-50 días: el mes M sale con el ICA hacia el día 15-20 de M+2",
   "licencia": "CC BY-SA 4.0, citar «Fuente: INDEC» y declarar cambios · https://creativecommons.org/licenses/by-sa/4.0/deed.es · https://www.indec.gob.ar/ftp/cuadros/publicaciones/politica_difusion_indec.pdf",
-  "nota": "2 ZIP anuales https://comex.indec.gob.ar/files/zips/exports_AAAA_M.zip bajados el 2026-12-01 (2025, 2026); 2002-01 a 2024-12 vienen del cache anterior (observado el 2026-11-02), armado con los mismos ZIP desde 2002. `url` es el del último año bajado."
+  "nota": "2 ZIP anuales https://comex.indec.gob.ar/files/zips/exports_AAAA_M.zip bajados el 2026-12-02 (2025, 2026); 2002-01 a 2024-12 vienen del cache anterior (observado el 2026-12-01), armado con los mismos ZIP desde 2002. `url` es el del último año bajado."
  },
  "columnas": {
   "periodo": "AAAA-MM",

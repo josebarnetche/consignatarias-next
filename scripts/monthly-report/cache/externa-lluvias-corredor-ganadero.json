@@ -5438,7 +5438,7 @@
  "procedencia": {
   "fuente": "SMN · mensajes CLIMAT (OMM), publicados por el Deutscher Wetterdienst",
   "url": "https://opendata.dwd.de/climate_environment/CDC/observations_global/CLIMAT/monthly/qc/precipitation_total/recent/",
-  "fecha_observacion": "2026-12-01",
+  "fecha_observacion": "2026-12-02",
   "fecha_dato": "2026-10",
   "rezago": "~4 semanas después del cierre del mes; no todas las estaciones llegan al mismo mes",
   "licencia": "CC BY 4.0 · https://opendata.dwd.de/climate_environment/CDC/Terms_of_use.txt · citar «SMN vía CLIMAT/OMM, Deutscher Wetterdienst»",

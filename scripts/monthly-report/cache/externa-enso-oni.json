@@ -8297,7 +8297,7 @@
  "procedencia": {
   "fuente": "NOAA Climate Prediction Center · ONI y RONI (Niño 3.4, ERSSTv5)",
   "url": "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt",
-  "fecha_observacion": "2026-12-01",
+  "fecha_observacion": "2026-12-02",
   "fecha_dato": "2026-09",
   "rezago": "~1 mes después del cierre del trimestre móvil (actualiza la 1.ª semana de cada mes)",
   "licencia": "Dominio público (gobierno federal de EE.UU., 17 U.S.C. §105) · https://www.weather.gov/disclaimer",
