@@ -7,6 +7,11 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.264.10] — 2026-12-02
+
+### Corregido
+- MCP, tools de listado: el `limite` del inputSchema declara `minimum: 1` y `maximum` con el tope real de cada tool (upcoming_auctions 50, find_livestock_broker 25, broker_activity_ranking 45, find_meat_plant 30), así un agente sabe cuánto pedir. El servidor sigue recortando igual. Server card en espejo. Nota de d4.
+
 ## [1.264.9] — 2026-11-29
 
 ### Corregido
