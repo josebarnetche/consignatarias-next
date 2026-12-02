@@ -1,10 +1,10 @@
-# Indexación — 2026-11-30
+# Indexación — 2026-12-02
 
-Inspeccionadas 4127 de 2996 URLs del sitemap.
+Inspeccionadas 4149 de 3013 URLs del sitemap.
 
 | Sección | Inspeccionadas | Indexadas | NO indexadas | % |
 |---|---:|---:|---:|---:|
-| /remates | 1963 | 1465 | 498 | 25% |
+| /remates | 1984 | 1484 | 500 | 25% |
 | /productividad | 479 | 168 | 311 | 65% |
 | /consignatarias | 94 | 72 | 22 | 23% |
 | /frigorificos | 1150 | 1138 | 12 | 1% |
@@ -18,6 +18,7 @@ Inspeccionadas 4127 de 2996 URLs del sitemap.
 | /valor-tierra.json | 1 | 0 | 1 | 100% |
 | /que-es-la-invernada | 1 | 0 | 1 | 100% |
 | /metodologia | 2 | 1 | 1 | 50% |
+| /el-corredor | 9 | 8 | 1 | 11% |
 | /el-oraculo | 1 | 0 | 1 | 100% |
 | /precios.json | 1 | 0 | 1 | 100% |
 | /valuar-hacienda | 1 | 0 | 1 | 100% |
@@ -90,7 +91,6 @@ Inspeccionadas 4127 de 2996 URLs del sitemap.
 | /calidad | 1 | 1 | 0 | 0% |
 | /glosario | 1 | 1 | 0 | 0% |
 | /preguntas-frecuentes | 1 | 1 | 0 | 0% |
-| /el-corredor | 8 | 8 | 0 | 0% |
 | /terminos | 1 | 1 | 0 | 0% |
 | /privacidad | 1 | 1 | 0 | 0% |
 | /aviso-legal | 1 | 1 | 0 | 0% |
@@ -114,9 +114,9 @@ Inspeccionadas 4127 de 2996 URLs del sitemap.
 
 | Motivo | URLs |
 |---|---:|
-| Enviada e indexada | 3261 |
-| Descubierta: actualmente sin indexar | 505 |
-| Google no reconoce esta URL | 280 |
+| Enviada e indexada | 3280 |
+| Descubierta: actualmente sin indexar | 507 |
+| Google no reconoce esta URL | 281 |
 | Rastreada: actualmente sin indexar | 41 |
 | Excluida por una etiqueta "noindex" | 22 |
 | Soft 404 | 8 |
