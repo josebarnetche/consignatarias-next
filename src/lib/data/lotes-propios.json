@@ -1,5 +1,12 @@
 [
   {
+    "id": 80,
+    "categoria": "vacas",
+    "cabezas": 10,
+    "provincia": "Chaco",
+    "desde": "2026-12-03"
+  },
+  {
     "id": 65,
     "categoria": "vaquillonas",
     "cabezas": 50,
