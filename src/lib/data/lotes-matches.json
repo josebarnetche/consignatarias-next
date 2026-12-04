@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-04T10:36:41.907Z",
+  "generado": "2026-12-04T23:39:21.543Z",
   "leads_de_compra": 14,
   "matches": [
     {
@@ -348,6 +348,17 @@
       },
       "lotes": [
         {
+          "sku": "35077",
+          "titulo": "30 Novillos Aberdeen Angus Negro y Colorado de 405kg",
+          "score": 85,
+          "motivos": [
+            "misma categoría",
+            "misma provincia",
+            "el lote es chico (30 contra 300 pedidas)"
+          ],
+          "url": "https://www.decampoacampo.com/__dcac/30-Novillos-405kg-invernada-35077"
+        },
+        {
           "sku": "35065",
           "titulo": "70 Novillos Aberdeen Angus Negro de 370kg",
           "score": 85,
@@ -390,17 +401,6 @@
             "cantidad compatible"
           ],
           "url": "https://www.decampoacampo.com/__dcac/260-Novillitos-330kg-invernada-34893"
-        },
-        {
-          "sku": "34822",
-          "titulo": "45 Novillos Aberdeen Angus Negro y Colorado de 420kg",
-          "score": 85,
-          "motivos": [
-            "misma categoría",
-            "misma provincia",
-            "el lote es chico (45 contra 300 pedidas)"
-          ],
-          "url": "https://www.decampoacampo.com/__dcac/45-Novillos-420kg-invernada-34822"
         }
       ]
     },
@@ -567,15 +567,15 @@
           "url": "https://www.decampoacampo.com/__dcac/80-Terneros-220kg-invernada-34884"
         },
         {
-          "sku": "34891",
-          "titulo": "270 Vaquillonas para madre Aberdeen Angus Negro de 310kg",
+          "sku": "35096",
+          "titulo": "170 Vaquillonas Preñadas Aberdeen Angus Colorado de 420kg",
           "score": 35,
           "motivos": [
             "el lead no declaró categoría",
             "otra provincia (Buenos Aires)",
             "cantidad compatible"
           ],
-          "url": "https://www.decampoacampo.com/__dcac/270-Vaquillonas-para-madre-310kg-invernada-34891"
+          "url": "https://www.decampoacampo.com/__dcac/170-Vaquillonas-Prenadas-420kg-invernada-35096"
         },
         {
           "sku": "35023",
@@ -601,6 +601,36 @@
       },
       "lotes": [
         {
+          "sku": "35111",
+          "titulo": "105 Novillitos Holando Argentino de 305kg",
+          "score": 50,
+          "motivos": [
+            "el lead no declaró categoría",
+            "misma provincia"
+          ],
+          "url": "https://www.decampoacampo.com/__dcac/105-Novillitos-305kg-invernada-35111"
+        },
+        {
+          "sku": "35101",
+          "titulo": "70 Vacas preñadas Aberdeen Angus Negro de 490kg",
+          "score": 50,
+          "motivos": [
+            "el lead no declaró categoría",
+            "misma provincia"
+          ],
+          "url": "https://www.decampoacampo.com/__dcac/70-Vacas-prenadas-490kg-invernada-35101"
+        },
+        {
+          "sku": "35096",
+          "titulo": "170 Vaquillonas Preñadas Aberdeen Angus Colorado de 420kg",
+          "score": 50,
+          "motivos": [
+            "el lead no declaró categoría",
+            "misma provincia"
+          ],
+          "url": "https://www.decampoacampo.com/__dcac/170-Vaquillonas-Prenadas-420kg-invernada-35096"
+        },
+        {
           "sku": "35086",
           "titulo": "60 Terneros y Terneras Aberdeen Angus Negro y Colorado de 210kg",
           "score": 50,
@@ -611,44 +641,14 @@
           "url": "https://www.decampoacampo.com/__dcac/60-Terneros-y-Terneras-210kg-invernada-35086"
         },
         {
-          "sku": "35079",
-          "titulo": "50 Novillitos Aberdeen Angus Negro y Colorado de 345kg",
+          "sku": "35080",
+          "titulo": "65 Terneras Brangus Negro y Colorado de 210kg",
           "score": 50,
           "motivos": [
             "el lead no declaró categoría",
             "misma provincia"
           ],
-          "url": "https://www.decampoacampo.com/__dcac/50-Novillitos-345kg-invernada-35079"
-        },
-        {
-          "sku": "35076",
-          "titulo": "100 Terneros y Terneras Hereford de 215kg",
-          "score": 50,
-          "motivos": [
-            "el lead no declaró categoría",
-            "misma provincia"
-          ],
-          "url": "https://www.decampoacampo.com/__dcac/100-Terneros-y-Terneras-215kg-invernada-35076"
-        },
-        {
-          "sku": "34975",
-          "titulo": "110 Vacas con cría Aberdeen Angus Negro y Colorado de 420kg",
-          "score": 50,
-          "motivos": [
-            "el lead no declaró categoría",
-            "misma provincia"
-          ],
-          "url": "https://www.decampoacampo.com/__dcac/110-Vacas-con-cria-420kg-invernada-34975"
-        },
-        {
-          "sku": "34891",
-          "titulo": "270 Vaquillonas para madre Aberdeen Angus Negro de 310kg",
-          "score": 50,
-          "motivos": [
-            "el lead no declaró categoría",
-            "misma provincia"
-          ],
-          "url": "https://www.decampoacampo.com/__dcac/270-Vaquillonas-para-madre-310kg-invernada-34891"
+          "url": "https://www.decampoacampo.com/__dcac/65-Terneras-210kg-invernada-35080"
         }
       ]
     },
@@ -696,26 +696,26 @@
           "url": "https://www.decampoacampo.com/__dcac/225-Terneros-y-Terneras-230kg-invernada-34720"
         },
         {
-          "sku": "35086",
-          "titulo": "60 Terneros y Terneras Aberdeen Angus Negro y Colorado de 210kg",
+          "sku": "35101",
+          "titulo": "70 Vacas preñadas Aberdeen Angus Negro de 490kg",
           "score": 35,
           "motivos": [
             "el lead no declaró categoría",
             "otra provincia (Buenos Aires)",
             "cantidad compatible"
           ],
-          "url": "https://www.decampoacampo.com/__dcac/60-Terneros-y-Terneras-210kg-invernada-35086"
+          "url": "https://www.decampoacampo.com/__dcac/70-Vacas-prenadas-490kg-invernada-35101"
         },
         {
-          "sku": "35079",
-          "titulo": "50 Novillitos Aberdeen Angus Negro y Colorado de 345kg",
+          "sku": "35099",
+          "titulo": "80 Vaquillonas para madre Aberdeen Angus Negro de 275kg",
           "score": 35,
           "motivos": [
             "el lead no declaró categoría",
-            "otra provincia (Buenos Aires)",
+            "otra provincia (Córdoba)",
             "cantidad compatible"
           ],
-          "url": "https://www.decampoacampo.com/__dcac/50-Novillitos-345kg-invernada-35079"
+          "url": "https://www.decampoacampo.com/__dcac/80-Vaquillonas-para-madre-275kg-invernada-35099"
         }
       ]
     },
@@ -774,15 +774,15 @@
           "url": "https://www.decampoacampo.com/__dcac/145-Novillitos-280kg-invernada-35039"
         },
         {
-          "sku": "35079",
-          "titulo": "50 Novillitos Aberdeen Angus Negro y Colorado de 345kg",
+          "sku": "35111",
+          "titulo": "105 Novillitos Holando Argentino de 305kg",
           "score": 70,
           "motivos": [
             "misma categoría",
             "otra provincia (Buenos Aires)",
             "cantidad compatible"
           ],
-          "url": "https://www.decampoacampo.com/__dcac/50-Novillitos-345kg-invernada-35079"
+          "url": "https://www.decampoacampo.com/__dcac/105-Novillitos-305kg-invernada-35111"
         }
       ]
     }
