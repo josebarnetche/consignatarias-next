@@ -42,3 +42,21 @@ export function entradaObservada(previa, { current, cabezas, date }, source) {
     ...(cabezas ? { latestVolume: cabezas } : {}),
   };
 }
+
+/**
+ * ¿Hubo rueda? Las ruedas traen miles de cabezas (2.004 la más chica de noviembre de
+ * 2026); un día sin rueda el MAG informa igual algún ingreso suelto (30 el 03/12) y ese
+ * día desaparecían del sitio todas las provincias menos una.
+ */
+export const esRueda = (cabezas) => cabezas >= 1000;
+
+/**
+ * Nivel diario (maíz, soja, dólar) con su variación contra el día anterior. El scraper
+ * corre varias veces por día: `prev` se mueve solo cuando cambia el día argentino.
+ */
+export function nivelDiario(previa, current, ahora = new Date()) {
+  const p = previa || {};
+  const dia = new Date(ahora.getTime() - 3 * 3_600_000).toISOString().slice(0, 10);
+  const prev = (p.dia === dia ? p.prev : p.current) || current;
+  return { ...p, current, prev, change: parseFloat((((current - prev) / prev) * 100).toFixed(1)), dia };
+}

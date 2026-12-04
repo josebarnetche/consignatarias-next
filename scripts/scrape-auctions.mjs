@@ -22,7 +22,7 @@ import { scrapeNEA } from "./scrapers/nea.mjs";
 import { scrapeLotesDcac } from "./scrapers/dcac-lotes.mjs";
 import { parseOFarrellHtml } from "./ofarrell-parse.mjs";
 import { scrapeTerneroMagyp, entradaTernero } from "./ternero-magyp.mjs";
-import { fechasRueda, entradaObservada } from "./rueda-categoria.mjs";
+import { fechasRueda, entradaObservada, nivelDiario, esRueda } from "./rueda-categoria.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = resolve(__dirname, "../src/lib/data");
@@ -2039,23 +2039,15 @@ async function main() {
 
   // Update corn price if available
   if (cornPrice != null) {
-    const prev = market.corn.current;
-    market.corn.prev = prev;
-    market.corn.current = cornPrice;
-    market.corn.change = prev
-      ? parseFloat((((cornPrice - prev) / prev) * 100).toFixed(1))
-      : 0;
+    market.corn = nivelDiario(market.corn, cornPrice);
     market.corn.source = "MAGYP FOB API";
     console.log(`Updated corn: $${cornPrice} USD/tn`);
   }
 
   // Update soy price if available (arrendamiento agrícola en quintales)
   if (soyPrice != null) {
-    const prev = market.soy?.current ?? null;
     market.soy = {
-      current: soyPrice.price,
-      prev: prev ?? soyPrice.price,
-      change: prev ? parseFloat((((soyPrice.price - prev) / prev) * 100).toFixed(1)) : 0,
+      ...nivelDiario(market.soy, soyPrice.price),
       unit: "USD/tn",
       source: "MAGYP FOB API",
       date: soyPrice.date,
@@ -2066,21 +2058,11 @@ async function main() {
   // Update dollar rates if available
   if (dollar) {
     if (dollar.blue) {
-      const prev = market.usdBlue.current;
-      market.usdBlue.prev = prev;
-      market.usdBlue.current = dollar.blue.venta;
-      market.usdBlue.change = prev
-        ? parseFloat((((dollar.blue.venta - prev) / prev) * 100).toFixed(1))
-        : 0;
+      market.usdBlue = nivelDiario(market.usdBlue, dollar.blue.venta);
       market.usdBlue.source = "dolarapi.com/v1/dolares/blue";
     }
     if (dollar.oficial) {
-      const prev = market.usdOficial.current;
-      market.usdOficial.prev = prev;
-      market.usdOficial.current = dollar.oficial.venta;
-      market.usdOficial.change = prev
-        ? parseFloat((((dollar.oficial.venta - prev) / prev) * 100).toFixed(1))
-        : 0;
+      market.usdOficial = nivelDiario(market.usdOficial, dollar.oficial.venta);
       market.usdOficial.source = "dolarapi.com/v1/dolares/oficial";
     }
     console.log(
@@ -2089,7 +2071,7 @@ async function main() {
   }
 
   // Update province market share data (haciinfo000003)
-  if (provinceEntry) {
+  if (provinceEntry && esRueda(provinceEntry.totalCabezas)) {
     market.provinceEntry = {
       date: provinceEntry.date,
       totalCabezas: provinceEntry.totalCabezas,

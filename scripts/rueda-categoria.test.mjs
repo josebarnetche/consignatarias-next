@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { fechasRueda, entradaObservada } from "./rueda-categoria.mjs";
+import { fechasRueda, entradaObservada, nivelDiario, esRueda } from "./rueda-categoria.mjs";
 
 const MAG = "mercadoagroganadero.com.ar (observed)";
 // Caso real: novillo, ruedas del 01/12 y 02/12/2026.
@@ -40,4 +40,23 @@ describe("fechasRueda", () => {
       "02/12/2026", "01/12/2026", "30/11/2026", "29/11/2026", "28/11/2026", "27/11/2026",
     ]);
   });
+});
+
+describe("nivelDiario", () => {
+  const lunes = new Date("2026-12-01T18:00:00Z");
+  const a = nivelDiario({ current: 100, prev: 90, unit: "ARS" }, 110, lunes);
+  it("día nuevo: varía contra el último nivel", () => {
+    expect(a).toMatchObject({ current: 110, prev: 100, change: 10, unit: "ARS" });
+  });
+  it("otra corrida el mismo día (también pasada la medianoche UTC) no borra la variación", () => {
+    expect(nivelDiario(a, 110, new Date("2026-12-02T01:00:00Z"))).toEqual(a);
+    expect(nivelDiario(a, 105, lunes)).toMatchObject({ prev: 100, change: 5 });
+  });
+  it("al día siguiente mueve la base", () => {
+    expect(nivelDiario(a, 110, new Date("2026-12-02T18:00:00Z"))).toMatchObject({ prev: 110, change: 0 });
+  });
+});
+
+it("esRueda distingue una rueda de un ingreso suelto", () => {
+  expect([2004, 3821, 30, 0].map(esRueda)).toEqual([true, true, false, false]);
 });
