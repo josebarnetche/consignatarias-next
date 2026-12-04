@@ -1,11 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireServiceClient } from '@/lib/supabase'
 import { logEvent } from '@/lib/ops'
-import { sendInformePurchaseDelivery, sendGuiaPurchaseDelivery } from '@/lib/email'
+import {
+  sendEnterpriseWelcome,
+  sendGuiaPurchaseDelivery,
+  sendInformePurchaseDelivery,
+  sendProductoSubscriptionWelcome,
+} from '@/lib/email'
 import { getProducto } from '@/lib/productos-datos'
 import { getGuiaPremium } from '@/lib/guias-premium'
 import { getCanonicalSlug } from '@/lib/data/consignataria-slugs'
 import { asegurarReclamoPorPago } from '@/lib/claims/reclamo-por-pago'
+import { cubreHasta, enterpriseAplicado, esTierApi, periodoCubierto } from '@/lib/rebill-reconciliar'
 import { revalidatePath } from 'next/cache'
 
 export const runtime = 'nodejs'
@@ -153,13 +159,14 @@ export async function POST(req: NextRequest) {
         if (!slug) continue
         const { data: existe } = await sb
           .from('informe_purchases')
-          .select('id')
+          .select('id, delivery_email_at')
           .eq('rebill_payment_id', p.id)
           .maybeSingle()
-        if (existe) { yaEstaban.push(p.id); continue }
+        // Con la compra guardada pero sin acuse del mail, se reintenta la entrega.
+        if (existe?.delivery_email_at) { yaEstaban.push(p.id); continue }
 
         const producto = getProducto(slug)
-        const { error } = await sb.from('informe_purchases').insert({
+        const { error } = existe ? { error: null } : await sb.from('informe_purchases').insert({
           producto_slug: slug,
           variante_slug: variante,
           variante_label: p.metadata?.varianteLabel || null,
@@ -184,7 +191,7 @@ export async function POST(req: NextRequest) {
             .update({ delivery_email_at: new Date().toISOString() })
             .eq('rebill_payment_id', p.id)
         }
-        otorgados.push(`${p.id} · informe ${slug}${variante ? `/${variante}` : ''} → ${email}`)
+        otorgados.push(`${p.id} · informe ${slug}${variante ? `/${variante}` : ''}`)
       } else if (kind === 'guia_purchase') {
         const slug = p.metadata?.guiaSlug || p.metadata?.productoSlug
         if (!slug) continue
@@ -208,7 +215,87 @@ export async function POST(req: NextRequest) {
 
         const guia = getGuiaPremium(slug)
         if (guia) await sendGuiaPurchaseDelivery({ to: email, guia: { slug: guia.slug, title: guia.title, tagline: guia.tagline } })
-        otorgados.push(`${p.id} · guía ${slug} → ${email}`)
+        otorgados.push(`${p.id} · guía ${slug}`)
+      } else if (kind === 'producto_subscription') {
+        const producto = getProducto(String(p.metadata?.productoSlug || ''))
+        if (!producto) throw new Error('producto_subscription sin producto conocido')
+        const { data: sub } = await sb
+          .from('producto_subscriptions')
+          .select('status, current_period_end')
+          .eq('producto_slug', producto.slug)
+          .eq('email', email)
+          .maybeSingle()
+        if (periodoCubierto(sub, p.createdAt)) { yaEstaban.push(p.id); continue }
+
+        const { error } = await sb.from('producto_subscriptions').upsert(
+          {
+            producto_slug: producto.slug,
+            email,
+            status: 'active',
+            current_period_end: cubreHasta(p.createdAt).toISOString(),
+            amount_ars: p.currency === 'ARS' ? p.amount : null,
+            rebill_customer_id: p.customer?.id || null,
+            cancelled_at: null,
+            factura_razon_social: p.metadata?.razonSocial || null,
+            factura_cuit: p.metadata?.cuit || null,
+            updated_at: new Date().toISOString(),
+          },
+          { onConflict: 'producto_slug,email' },
+        )
+        if (error) throw new Error(error.message)
+        otorgados.push(`${p.id} · suscripción ${producto.slug}`)
+        if (!sub) await sendProductoSubscriptionWelcome({ to: email, producto })
+      } else if (kind === 'user_pro_subscription') {
+        const userId = p.metadata?.userId
+        if (!userId) throw new Error('user_pro_subscription sin userId')
+        const { data: sub } = await sb
+          .from('user_subscriptions')
+          .select('email, tier, status, current_period_end')
+          .eq('user_id', userId)
+          .maybeSingle()
+        if (sub?.tier === 'pro' && periodoCubierto(sub, p.createdAt)) { yaEstaban.push(p.id); continue }
+
+        const { error } = await sb.from('user_subscriptions').upsert(
+          {
+            user_id: userId,
+            email: sub?.email || email,
+            tier: 'pro',
+            status: 'active',
+            current_period_end: cubreHasta(p.createdAt).toISOString(),
+            rebill_customer_id: p.customer?.id || null,
+            upgraded_at: new Date().toISOString(),
+            updated_at: new Date().toISOString(),
+          },
+          { onConflict: 'user_id' },
+        )
+        if (error) throw new Error(error.message)
+        otorgados.push(`${p.id} · PRO usuario`)
+      } else if (kind === 'enterprise_subscription' || kind === 'enterprise_starter_subscription') {
+        const userId = p.metadata?.userId
+        const tier = p.metadata?.api_tier
+        if (!userId || !esTierApi(tier)) throw new Error('enterprise sin userId o api_tier válido')
+        const { data: sub } = await sb
+          .from('user_subscriptions')
+          .select('email, tier, api_tier, api_tier_activated_at, api_tier_cancelled_at')
+          .eq('user_id', userId)
+          .maybeSingle()
+        if (enterpriseAplicado(sub, tier, p.createdAt)) { yaEstaban.push(p.id); continue }
+
+        const { error } = await sb.from('user_subscriptions').upsert(
+          {
+            user_id: userId,
+            email: sub?.email || email,
+            tier: sub?.tier ?? 'free',
+            api_tier: tier,
+            api_tier_activated_at: new Date().toISOString(),
+            rebill_customer_id: p.customer?.id || null,
+            updated_at: new Date().toISOString(),
+          },
+          { onConflict: 'user_id' },
+        )
+        if (error) throw new Error(error.message)
+        otorgados.push(`${p.id} · Enterprise ${tier}`)
+        await sendEnterpriseWelcome({ to: email, plan: tier })
       }
     } catch (e) {
       errores.push(`${p.id}: ${e instanceof Error ? e.message : 'error'}`)
@@ -224,6 +311,7 @@ export async function POST(req: NextRequest) {
     metadata: { revisados: pagos.length, otorgados: otorgados.length, ya_estaban: yaEstaban.length, errores },
   })
 
+  // Sin mails de compradores: el workflow imprime esta respuesta en un log público.
   return NextResponse.json({
     ok: errores.length === 0,
     revisados: pagos.length,

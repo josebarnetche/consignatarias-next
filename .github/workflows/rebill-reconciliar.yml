@@ -37,3 +37,9 @@ jobs:
           if [ "$OTORGADOS" != "0" ]; then
             echo "::warning::$OTORGADOS pago(s) otorgados por reconciliación — el webhook no los procesó. Revisar REBILL_WEBHOOK_SECRET."
           fi
+          # La ruta responde 200 aunque un otorgamiento falle: ese verde escondía a un
+          # cliente que pagó y no recibió nada.
+          if ! echo "$BODY" | python3 -c "import sys,json;sys.exit(0 if json.load(sys.stdin).get('ok') else 1)"; then
+            echo "::error::hay pagos cobrados sin otorgar"
+            exit 1
+          fi
