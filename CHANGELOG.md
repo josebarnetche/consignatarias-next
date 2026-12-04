@@ -15,7 +15,7 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 - **Origen de la hacienda: un día sin rueda ya no borra las provincias.** El 03/12, jueves sin rueda, el sitio pasó de 3.821 cabezas a 30, todas de Buenos Aires, y `/mercado/origen/*` deja sin página a las provincias que faltan. Con menos de 1.000 cabezas se conserva la última rueda.
 - **Maíz, soja y dólar: la variación es contra el día anterior**, no contra la corrida anterior (se borraba en la segunda corrida del día).
 - **`/mercado`, comparativa por categoría:** decía «Precio actual» sobre un dato de diciembre de 2024. Ahora dice el mes.
-- **Respaldo para el atraso de los crons de GitHub.** Si el scraper no corrió desde las 14:00, lo lanza el agente de operaciones (`agente.yml`), que siempre está vivo. Entre el 29-11 y el 02-12 el cron llegó a salir 21 h tarde.
+- **Respaldo para el atraso de los crons de GitHub.** Si el scraper no corrió desde las 14:00, lo lanza el agente de operaciones (`agente.yml`), que siempre está vivo. Entre el 29-11 y el 02-12 el cron llegó a salir 21 h tarde. También lanza cada 30 minutos la reconciliación de pagos, que está programada cada 10 y corría una vez por día.
 
 ## [1.264.11] — 2026-12-03
 

@@ -74,6 +74,8 @@ jobs:
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then Q="?dryRun=1"; VUELTAS=1; fi
           for i in $(seq 1 $VUELTAS); do
             [ -n "$Q" ] || respaldo_scraper || true
+            # Pagos de Rebill: su cron es cada 10 min y GitHub lo corre una vez por día.
+            [ -n "$Q" ] || gh workflow run rebill-reconciliar.yml -R "$GITHUB_REPOSITORY" --ref main || true
             RESP=$(curl -sS -m 320 -w $'\n%{http_code}' -X POST \
               "https://www.consignatarias.com.ar/api/cron/agente$Q" \
               -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" || printf '\n000')
