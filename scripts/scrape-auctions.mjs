@@ -22,6 +22,7 @@ import { scrapeNEA } from "./scrapers/nea.mjs";
 import { scrapeLotesDcac } from "./scrapers/dcac-lotes.mjs";
 import { parseOFarrellHtml } from "./ofarrell-parse.mjs";
 import { scrapeTerneroMagyp, entradaTernero } from "./ternero-magyp.mjs";
+import { fechasRueda, entradaObservada } from "./rueda-categoria.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = resolve(__dirname, "../src/lib/data");
@@ -1040,11 +1041,15 @@ async function scrapeSoyPrice() {
 async function scrapeCategoryPrices() {
   console.log("[9/9] Scraping category prices from mercadoagroganadero.com.ar...");
 
-  // Fetch yesterday's data (today might not be available yet if market hasn't closed)
-  const d = new Date();
-  d.setDate(d.getDate() - 1);
-  const dateStr = `${d.getDate().toString().padStart(2, "0")}/${(d.getMonth() + 1).toString().padStart(2, "0")}/${d.getFullYear()}`;
-  
+  // La última rueda con datos: hoy si ya cerró, y si no hacia atrás.
+  for (const fecha of fechasRueda()) {
+    const r = await scrapeCategoryPricesDe(fecha);
+    if (r && Object.keys(r.categories).length >= 3) return r;
+  }
+  return null;
+}
+
+async function scrapeCategoryPricesDe(dateStr) {
   const url = `https://www.mercadoagroganadero.com.ar/dll/hacienda1.dll/haciinfo000002?txtFECHAINI=${dateStr}&txtFECHAFIN=${dateStr}&CP=&LISTADO=SI`;
   const html = await fetchHTML(url);
   if (!html) return null;
@@ -1987,17 +1992,15 @@ async function main() {
         continue;
       }
       let newVal, source;
-      
-      if (useReal && realCategories[key]) {
-        // Use real observed price
-        newVal = realCategories[key].current;
-        source = "mercadoagroganadero.com.ar (observed)";
-        market.categories[key].observedDate = categoryPrices?.date || null;
 
-        // Store volume if available
-        if (realCategories[key].cabezas) {
-          market.categories[key].latestVolume = realCategories[key].cabezas;
-        }
+      if (useReal && realCategories[key]) {
+        // Precio observado: la variación se mide entre ruedas, no entre corridas.
+        market.categories[key] = entradaObservada(
+          market.categories[key],
+          { ...realCategories[key], date: categoryPrices.date },
+          "mercadoagroganadero.com.ar (observed)",
+        );
+        continue;
       } else if (
         market.categories[key]?.source === "mercadoagroganadero.com.ar (observed)" &&
         market.categories[key]?.current > 0
@@ -2023,7 +2026,7 @@ async function main() {
         ? parseFloat((((newVal - prevVal) / prevVal) * 100).toFixed(1))
         : 0;
       market.categories[key].source = source;
-      market.categories[key].observado = source === "mercadoagroganadero.com.ar (observed)";
+      market.categories[key].observado = false;
     }
 
     // Calculate total volume traded in the period

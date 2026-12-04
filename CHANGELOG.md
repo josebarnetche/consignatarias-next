@@ -7,6 +7,13 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.264.13] — 2026-12-04
+
+### Corregido
+- **La variación por categoría ya no cae a 0 %.** El scraper corre varias veces por día y en la segunda corrida medía la rueda contra sí misma: el novillo bajó 4,2 % en la rueda del 02/12 y se publicaba 0 %. Ahora la variación se mide entre ruedas (`scripts/rueda-categoria.mjs`).
+- **Los precios por categoría salen el mismo día que el INMAG.** El scraper pedía solo la rueda de ayer, así que iban una rueda atrás hasta la madrugada, y una corrida salteada perdía esa rueda. Ahora pide la de hoy si ya pasó el cierre (14:00) y, si no hay datos, retrocede hasta 5 días. Una rueda más vieja nunca pisa a la publicada.
+- **Respaldo para el atraso de los crons de GitHub.** Si el scraper no corrió desde las 14:00, lo lanza el agente de operaciones (`agente.yml`), que siempre está vivo. Entre el 29-11 y el 02-12 el cron llegó a salir 21 h tarde.
+
 ## [1.264.11] — 2026-12-03
 
 ### Corregido

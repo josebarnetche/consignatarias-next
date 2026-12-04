@@ -56,10 +56,24 @@ jobs:
           echo "T0=$(date +%s)" >> "$GITHUB_ENV"
           gh workflow run agente.yml -R "$GITHUB_REPOSITORY" --ref main -f dry_run=false
       - name: Correr el agente cada 30 minutos
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          # Respaldo del scraper de precios: el cron de GitHub llegó a atrasarse 21 h
+          # (1-12-2026). Si pasó el cierre del MAG (17 UTC) y hoy todavía no corrió, se
+          # lanza desde acá. Como mucho uno por día. Nunca frena al agente.
+          respaldo_scraper() {
+            [ "$(date -u +%-H)" -ge 17 ] || return 0
+            N=$(gh run list -R "$GITHUB_REPOSITORY" -w scrape-auctions.yml \
+              --created ">=$(date -u +%Y-%m-%d)T17:00:00Z" --json databaseId -q length) || return 0
+            [ "$N" = "0" ] || return 0
+            echo "scraper de precios sin correr desde las 17 UTC: se lanza"
+            gh workflow run scrape-auctions.yml -R "$GITHUB_REPOSITORY" --ref main
+          }
           Q=""; VUELTAS=10
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then Q="?dryRun=1"; VUELTAS=1; fi
           for i in $(seq 1 $VUELTAS); do
+            [ -n "$Q" ] || respaldo_scraper || true
             RESP=$(curl -sS -m 320 -w $'\n%{http_code}' -X POST \
               "https://www.consignatarias.com.ar/api/cron/agente$Q" \
               -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" || printf '\n000')
