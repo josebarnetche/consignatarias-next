@@ -62,9 +62,10 @@ export const metadata: Metadata = {
   // Distinta de /mercado/vacas y /precios/vacas (intención mayorista/serie) para no canibalizar.
   // Search Console (28 días a sep-2026): esta página GANA "cuánto vale una vaca"
   // (posición 4,7, 12.629 impresiones) con CTR de 0,72 %. Se queda con la intención de
-  // precio; el title lleva el número del día y "kg vivo, hoy" para subir el CTR.
-  title: { absolute: `Cuánto vale una vaca hoy: $${fmt(vacaKg)} el kg vivo` },
-  description: `Una vaca de 420 kg vale hoy unos $${fmt(vaca420)} (US$ ${fmt(Math.round(vaca420 / usdBlue))}): $${fmt(vacaKg)} el kilo vivo en el Mercado Agroganadero. Tabla por peso, de 380 a 450 kg.`,
+  // precio; el title lleva el valor por cabeza (420 kg) y "en Argentina": las consultas genéricas
+  // ("cuánto sale una vaca") piden el animal entero (GSC 05/11–02/12, corrida 354). La description abre con el kilo vivo.
+  title: { absolute: `Cuánto vale una vaca hoy en Argentina: unos $${fmt(vaca420)} (420 kg)` },
+  description: `$${fmt(vacaKg)} el kilo vivo en el Mercado Agroganadero: una vaca de 420 kg vale hoy unos $${fmt(vaca420)} (US$ ${fmt(Math.round(vaca420 / usdBlue))}). Tabla por peso, de 380 a 450 kg.`,
   keywords: [
     'cuanto vale una vaca',
     'cuanto sale una vaca viva en argentina',
@@ -78,7 +79,7 @@ export const metadata: Metadata = {
     'precio vaca kilo vivo',
   ],
   openGraph: {
-    title: `Cuánto vale una vaca hoy: $${fmt(vacaKg)} el kg vivo`,
+    title: `Cuánto vale una vaca hoy en Argentina: unos $${fmt(vaca420)} (420 kg)`,
     description: `Una vaca de 420 kg ronda los $${fmt(vaca420)} al valor del Mercado Agroganadero (${lastUpdate}). Tabla por peso + valor en dólares.`,
     url: PAGE_URL,
     type: 'article',
