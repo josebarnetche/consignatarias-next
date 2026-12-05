@@ -1838,8 +1838,8 @@
   "categories": {
     "novillos": {
       "current": 3836.55,
-      "prev": 3773.61,
-      "change": 1.7,
+      "prev": 3836.55,
+      "change": 0,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
       "latestVolume": 609,
@@ -1848,8 +1848,8 @@
     },
     "novillitos": {
       "current": 4225.36,
-      "prev": 4175.64,
-      "change": 1.2,
+      "prev": 4225.36,
+      "change": 0,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
       "latestVolume": 1268,
@@ -1858,8 +1858,8 @@
     },
     "vaquillonas": {
       "current": 3833,
-      "prev": 3989.44,
-      "change": -3.9,
+      "prev": 3833,
+      "change": 0,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
       "latestVolume": 1700,
@@ -1868,8 +1868,8 @@
     },
     "vacas": {
       "current": 2654.42,
-      "prev": 2630.08,
-      "change": 0.9,
+      "prev": 2654.42,
+      "change": 0,
       "source": "mercadoagroganadero.com.ar (observed)",
       "latestVolume": 2079,
       "observedDate": "04/12/2026",
@@ -1877,8 +1877,8 @@
     },
     "toros": {
       "current": 3141.12,
-      "prev": 3067.22,
-      "change": 2.4,
+      "prev": 3141.12,
+      "change": 0,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
       "latestVolume": 207,
