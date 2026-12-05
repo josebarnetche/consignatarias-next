@@ -1921,7 +1921,7 @@ async function main() {
       market.inmag.prev = inmagPrev;
       market.inmag.current = inmagValue;
       market.inmag.change = inmagPrev
-        ? parseFloat((((inmagValue - inmagPrev) / inmagPrev) * 100).toFixed(1))
+        ? parseFloat((((inmagValue - inmagPrev) / inmagPrev) * 100).toFixed(2))
         : 0;
       market.inmag.source = "mercadoagroganadero.com.ar";
     } else {
