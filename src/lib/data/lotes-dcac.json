@@ -1,5 +1,181 @@
 [
   {
+    "sku": "35089",
+    "titulo": "180 Vaquillonas Aberdeen Angus Negro y Colorado de 195kg",
+    "categoria": "vaquillonas",
+    "cabezas": 180,
+    "kg_promedio": 195,
+    "raza": "Vaquillonas Aberdeen Angus Negro y Colorado",
+    "provincia": "Buenos Aires",
+    "descripcion": "Lote de invernada de 180 Vaquillonas de 195kg, raza Aberdeen Angus Negro y Colorado de la zona de Buenos Aires muy buena calidad y estado corporal regular.",
+    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/4694e69d9c2eeaf44d78025ff650f2fa06d6171a.0000001.jpg",
+    "url": "https://www.decampoacampo.com/__dcac/180-Vaquillonas-195kg-invernada-35089",
+    "fuente": "deCampoaCampo",
+    "primera_vez": "2026-12-05",
+    "ultima_vez": "2026-12-05",
+    "activo": true
+  },
+  {
+    "sku": "35077",
+    "titulo": "30 Novillos Aberdeen Angus Negro y Colorado de 405kg",
+    "categoria": "novillos",
+    "cabezas": 30,
+    "kg_promedio": 405,
+    "raza": "Novillos Aberdeen Angus Negro y Colorado - Careta",
+    "provincia": "Buenos Aires",
+    "descripcion": "Tropa de invernada de 30 Novillos de 405kg, raza Aberdeen Angus Negro y Colorado de la zona de Buenos Aires muy buena calidad y estado corporal muy bueno.",
+    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/472a895911389ecd81f868014c0b97d9fda15b2a.0000001.jpg",
+    "url": "https://www.decampoacampo.com/__dcac/30-Novillos-405kg-invernada-35077",
+    "fuente": "deCampoaCampo",
+    "primera_vez": "2026-12-04",
+    "ultima_vez": "2026-12-05",
+    "activo": true
+  },
+  {
+    "sku": "35075",
+    "titulo": "35 Vacas de invernada Careta de 450kg",
+    "categoria": "vacas",
+    "cabezas": 35,
+    "kg_promedio": 450,
+    "raza": "Vacas de invernada Careta - Aberdeen Angus Negro y Colorado - Brangus Negro y Colorado",
+    "provincia": "Entre Ríos",
+    "descripcion": "Tropa de invernada de 35 Vacas de invernada de 450kg, raza Careta de la zona de Entre Rios buena calidad y estado corporal muy bueno.",
+    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/3202e2982fcdf1f4d3087e3ef2b520522b03a494.0000001.jpg",
+    "url": "https://www.decampoacampo.com/__dcac/35-Vacas-de-invernada-450kg-invernada-35075",
+    "fuente": "deCampoaCampo",
+    "primera_vez": "2026-12-03",
+    "ultima_vez": "2026-12-05",
+    "activo": true
+  },
+  {
+    "sku": "35060",
+    "titulo": "60 Terneros Aberdeen Angus Negro y Colorado de 210kg",
+    "categoria": "terneros",
+    "cabezas": 60,
+    "kg_promedio": 210,
+    "raza": "Terneros Aberdeen Angus Negro y Colorado",
+    "provincia": "Entre Ríos",
+    "descripcion": "Tropa de invernada de 60 Terneros de 210kg, raza Aberdeen Angus Negro y Colorado de la zona de Entre Rios muy buena calidad y estado corporal muy bueno.",
+    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/3f12ce7e4f272289412ad2825c147dc825c7e8e4.0000001.jpg",
+    "url": "https://www.decampoacampo.com/__dcac/60-Terneros-210kg-invernada-35060",
+    "fuente": "deCampoaCampo",
+    "primera_vez": "2026-12-03",
+    "ultima_vez": "2026-12-05",
+    "activo": true
+  },
+  {
+    "sku": "35010",
+    "titulo": "70 Vacas preñadas Aberdeen Angus Negro y Colorado de 470kg",
+    "categoria": "vacas_prenadas",
+    "cabezas": 70,
+    "kg_promedio": 470,
+    "raza": "Vacas preñadas Aberdeen Angus Negro y Colorado - Careta",
+    "provincia": "Buenos Aires",
+    "descripcion": "Tropa de invernada de 70 Vacas preñadas de 470kg, raza Aberdeen Angus Negro y Colorado de la zona de Buenos Aires muy buena calidad y estado corporal muy bueno.",
+    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/ec74c0242c47ead0a10b7e9e7847ea3ea6fb7877.0000001.jpg",
+    "url": "https://www.decampoacampo.com/__dcac/70-Vacas-prenadas-470kg-invernada-35010",
+    "fuente": "deCampoaCampo",
+    "primera_vez": "2026-12-02",
+    "ultima_vez": "2026-12-05",
+    "activo": true
+  },
+  {
+    "sku": "34999",
+    "titulo": "35 Novillos Braford de 440kg",
+    "categoria": "novillos",
+    "cabezas": 35,
+    "kg_promedio": 440,
+    "raza": "Novillos Braford - Brangus Negro y Colorado",
+    "provincia": "Formosa",
+    "descripcion": "Lote de invernada de 35 Novillos de 440kg, raza Braford de la zona de Formosa muy buena calidad y estado corporal muy bueno.",
+    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/f5c39db0cacc2f9c191821c847e4826ea6f05228.0000001.jpg",
+    "url": "https://www.decampoacampo.com/__dcac/35-Novillos-440kg-invernada-34999",
+    "fuente": "deCampoaCampo",
+    "primera_vez": "2026-12-03",
+    "ultima_vez": "2026-12-05",
+    "activo": true
+  },
+  {
+    "sku": "34975",
+    "titulo": "110 Vacas con cría Aberdeen Angus Negro y Colorado de 420kg",
+    "categoria": "vacas",
+    "cabezas": 110,
+    "kg_promedio": 420,
+    "raza": "Vacas con cría Aberdeen Angus Negro y Colorado",
+    "provincia": "Buenos Aires",
+    "descripcion": "Lote de invernada de 110 Vacas con cría de 420kg, raza Aberdeen Angus Negro y Colorado de la zona de Buenos Aires muy buena calidad y estado corporal muy bueno.",
+    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/b61f206b8c96ff67707f55834fc369ca51121cfb.0000001.jpg",
+    "url": "https://www.decampoacampo.com/__dcac/110-Vacas-con-cria-420kg-invernada-34975",
+    "fuente": "deCampoaCampo",
+    "primera_vez": "2026-12-04",
+    "ultima_vez": "2026-12-05",
+    "activo": true
+  },
+  {
+    "sku": "34942",
+    "titulo": "30 Vacas preñadas Aberdeen Angus Negro de 460kg",
+    "categoria": "vacas_prenadas",
+    "cabezas": 30,
+    "kg_promedio": 460,
+    "raza": "Vacas preñadas Aberdeen Angus Negro",
+    "provincia": "Buenos Aires",
+    "descripcion": "Lote de invernada de 30 Vacas preñadas de 460kg, raza Aberdeen Angus Negro de la zona de Buenos Aires muy buena calidad y estado corporal muy bueno.",
+    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/69419d8206207caaab3a922199e57272.0000002.jpg",
+    "url": "https://www.decampoacampo.com/__dcac/30-Vacas-prenadas-460kg-invernada-34942",
+    "fuente": "deCampoaCampo",
+    "primera_vez": "2026-12-05",
+    "ultima_vez": "2026-12-05",
+    "activo": true
+  },
+  {
+    "sku": "34931",
+    "titulo": "50 Novillitos Aberdeen Angus Colorado de 310kg",
+    "categoria": "novillitos",
+    "cabezas": 50,
+    "kg_promedio": 310,
+    "raza": "Novillitos Aberdeen Angus Colorado - Aberdeen Angus Negro",
+    "provincia": "La Pampa",
+    "descripcion": "Lote de invernada de 50 Novillitos de 310kg, raza Aberdeen Angus Colorado de la zona de La Pampa muy buena calidad y estado corporal muy bueno.",
+    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/b53d86e35d6b9c6ccf66564e9a8c7dfa8f614a59.0000001.jpg",
+    "url": "https://www.decampoacampo.com/__dcac/50-Novillitos-310kg-invernada-34931",
+    "fuente": "deCampoaCampo",
+    "primera_vez": "2026-11-30",
+    "ultima_vez": "2026-12-05",
+    "activo": true
+  },
+  {
+    "sku": "34899",
+    "titulo": "70 Vaquillonas Preñadas Aberdeen Angus Negro y Colorado de 430kg",
+    "categoria": "vaquillonas_prenadas",
+    "cabezas": 70,
+    "kg_promedio": 430,
+    "raza": "Vaquillonas Preñadas Aberdeen Angus Negro y Colorado",
+    "provincia": "Buenos Aires",
+    "descripcion": "Lote de invernada de 70 Vaquillonas Preñadas de 430kg, raza Aberdeen Angus Negro y Colorado de la zona de Buenos Aires muy buena calidad y estado corporal muy bueno.",
+    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/10edf0d8ee54403c75a55a8f9e7fdf28.0000001.jpg",
+    "url": "https://www.decampoacampo.com/__dcac/70-Vaquillonas-Prenadas-430kg-invernada-34899",
+    "fuente": "deCampoaCampo",
+    "primera_vez": "2026-12-01",
+    "ultima_vez": "2026-12-05",
+    "activo": true
+  },
+  {
+    "sku": "34891",
+    "titulo": "270 Vaquillonas para madre Aberdeen Angus Negro de 310kg",
+    "categoria": "vaquillonas_madre",
+    "cabezas": 270,
+    "kg_promedio": 310,
+    "raza": "Vaquillonas para madre Aberdeen Angus Negro - Aberdeen Angus Colorado",
+    "provincia": "Buenos Aires",
+    "descripcion": "Lote de invernada de 270 Vaquillonas para madre de 310kg, raza Aberdeen Angus Negro de la zona de Buenos Aires muy buena calidad y estado corporal muy bueno.",
+    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/8dd7f86479c4874c656b769dbe03df21745cb3bc.0000002.jpg",
+    "url": "https://www.decampoacampo.com/__dcac/270-Vaquillonas-para-madre-310kg-invernada-34891",
+    "fuente": "deCampoaCampo",
+    "primera_vez": "2026-11-26",
+    "ultima_vez": "2026-12-05",
+    "activo": true
+  },
+  {
     "sku": "35111",
     "titulo": "105 Novillitos Holando Argentino de 305kg",
     "categoria": "novillitos",
@@ -128,22 +304,6 @@
     "activo": true
   },
   {
-    "sku": "35077",
-    "titulo": "30 Novillos Aberdeen Angus Negro y Colorado de 405kg",
-    "categoria": "novillos",
-    "cabezas": 30,
-    "kg_promedio": 405,
-    "raza": "Novillos Aberdeen Angus Negro y Colorado - Careta",
-    "provincia": "Buenos Aires",
-    "descripcion": "Lote de invernada de 30 Novillos de 405kg, raza Aberdeen Angus Negro y Colorado de la zona de Buenos Aires muy buena calidad y estado corporal muy bueno.",
-    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/472a895911389ecd81f868014c0b97d9fda15b2a.0000001.jpg",
-    "url": "https://www.decampoacampo.com/__dcac/30-Novillos-405kg-invernada-35077",
-    "fuente": "deCampoaCampo",
-    "primera_vez": "2026-12-04",
-    "ultima_vez": "2026-12-04",
-    "activo": true
-  },
-  {
     "sku": "35076",
     "titulo": "100 Terneros y Terneras Hereford de 215kg",
     "categoria": "terneros",
@@ -156,22 +316,6 @@
     "url": "https://www.decampoacampo.com/__dcac/100-Terneros-y-Terneras-215kg-invernada-35076",
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-04",
-    "ultima_vez": "2026-12-04",
-    "activo": true
-  },
-  {
-    "sku": "35075",
-    "titulo": "35 Vacas de invernada Careta de 450kg",
-    "categoria": "vacas",
-    "cabezas": 35,
-    "kg_promedio": 450,
-    "raza": "Vacas de invernada Careta - Aberdeen Angus Negro y Colorado - Brangus Negro y Colorado",
-    "provincia": "Entre Ríos",
-    "descripcion": "Tropa de invernada de 35 Vacas de invernada de 450kg, raza Careta de la zona de Entre Rios buena calidad y estado corporal muy bueno.",
-    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/3202e2982fcdf1f4d3087e3ef2b520522b03a494.0000001.jpg",
-    "url": "https://www.decampoacampo.com/__dcac/35-Vacas-de-invernada-450kg-invernada-35075",
-    "fuente": "deCampoaCampo",
-    "primera_vez": "2026-12-03",
     "ultima_vez": "2026-12-04",
     "activo": true
   },
@@ -252,38 +396,6 @@
     "url": "https://www.decampoacampo.com/__dcac/285-Vaquillonas-Prenadas-430kg-invernada-35023",
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-03",
-    "ultima_vez": "2026-12-04",
-    "activo": true
-  },
-  {
-    "sku": "34975",
-    "titulo": "110 Vacas con cría Aberdeen Angus Negro y Colorado de 420kg",
-    "categoria": "vacas",
-    "cabezas": 110,
-    "kg_promedio": 420,
-    "raza": "Vacas con cría Aberdeen Angus Negro y Colorado",
-    "provincia": "Buenos Aires",
-    "descripcion": "Lote de invernada de 110 Vacas con cría de 420kg, raza Aberdeen Angus Negro y Colorado de la zona de Buenos Aires muy buena calidad y estado corporal muy bueno.",
-    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/b61f206b8c96ff67707f55834fc369ca51121cfb.0000001.jpg",
-    "url": "https://www.decampoacampo.com/__dcac/110-Vacas-con-cria-420kg-invernada-34975",
-    "fuente": "deCampoaCampo",
-    "primera_vez": "2026-12-04",
-    "ultima_vez": "2026-12-04",
-    "activo": true
-  },
-  {
-    "sku": "34891",
-    "titulo": "270 Vaquillonas para madre Aberdeen Angus Negro de 310kg",
-    "categoria": "vaquillonas_madre",
-    "cabezas": 270,
-    "kg_promedio": 310,
-    "raza": "Vaquillonas para madre Aberdeen Angus Negro - Aberdeen Angus Colorado",
-    "provincia": "Buenos Aires",
-    "descripcion": "Tropa de invernada de 270 Vaquillonas para madre de 310kg, raza Aberdeen Angus Negro de la zona de Buenos Aires muy buena calidad y estado corporal muy bueno.",
-    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/8dd7f86479c4874c656b769dbe03df21745cb3bc.0000002.jpg",
-    "url": "https://www.decampoacampo.com/__dcac/270-Vaquillonas-para-madre-310kg-invernada-34891",
-    "fuente": "deCampoaCampo",
-    "primera_vez": "2026-11-26",
     "ultima_vez": "2026-12-04",
     "activo": true
   },
@@ -400,22 +512,6 @@
     "activo": true
   },
   {
-    "sku": "35060",
-    "titulo": "60 Terneros Aberdeen Angus Negro y Colorado de 210kg",
-    "categoria": "terneros",
-    "cabezas": 60,
-    "kg_promedio": 210,
-    "raza": "Terneros Aberdeen Angus Negro y Colorado",
-    "provincia": "Entre Ríos",
-    "descripcion": "Tropa de invernada de 60 Terneros de 210kg, raza Aberdeen Angus Negro y Colorado de la zona de Entre Rios muy buena calidad y estado corporal muy bueno.",
-    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/3f12ce7e4f272289412ad2825c147dc825c7e8e4.0000001.jpg",
-    "url": "https://www.decampoacampo.com/__dcac/60-Terneros-210kg-invernada-35060",
-    "fuente": "deCampoaCampo",
-    "primera_vez": "2026-12-03",
-    "ultima_vez": "2026-12-03",
-    "activo": true
-  },
-  {
     "sku": "35056",
     "titulo": "65 Novillitos Aberdeen Angus Negro de 320kg",
     "categoria": "novillitos",
@@ -522,38 +618,6 @@
     "descripcion": "Tropa de invernada de 85 Vaquillonas Preñadas de 400kg, raza Aberdeen Angus Negro y Colorado de la zona de Buenos Aires muy buena calidad y estado corporal muy bueno.",
     "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/e61f78684100610b3d4668a8ee68dd92.0000001.jpg",
     "url": "https://www.decampoacampo.com/__dcac/85-Vaquillonas-Prenadas-400kg-invernada-35013",
-    "fuente": "deCampoaCampo",
-    "primera_vez": "2026-12-03",
-    "ultima_vez": "2026-12-03",
-    "activo": true
-  },
-  {
-    "sku": "35010",
-    "titulo": "70 Vacas preñadas Aberdeen Angus Negro y Colorado de 470kg",
-    "categoria": "vacas_prenadas",
-    "cabezas": 70,
-    "kg_promedio": 470,
-    "raza": "Vacas preñadas Aberdeen Angus Negro y Colorado - Careta",
-    "provincia": "Buenos Aires",
-    "descripcion": "Tropa de invernada de 70 Vacas preñadas de 470kg, raza Aberdeen Angus Negro y Colorado de la zona de Buenos Aires muy buena calidad y estado corporal muy bueno.",
-    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/ec74c0242c47ead0a10b7e9e7847ea3ea6fb7877.0000001.jpg",
-    "url": "https://www.decampoacampo.com/__dcac/70-Vacas-prenadas-470kg-invernada-35010",
-    "fuente": "deCampoaCampo",
-    "primera_vez": "2026-12-02",
-    "ultima_vez": "2026-12-03",
-    "activo": true
-  },
-  {
-    "sku": "34999",
-    "titulo": "35 Novillos Braford de 440kg",
-    "categoria": "novillos",
-    "cabezas": 35,
-    "kg_promedio": 440,
-    "raza": "Novillos Braford - Brangus Negro y Colorado",
-    "provincia": "Formosa",
-    "descripcion": "Lote de invernada de 35 Novillos de 440kg, raza Braford de la zona de Formosa muy buena calidad y estado corporal muy bueno.",
-    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/f5c39db0cacc2f9c191821c847e4826ea6f05228.0000001.jpg",
-    "url": "https://www.decampoacampo.com/__dcac/35-Novillos-440kg-invernada-34999",
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-03",
     "ultima_vez": "2026-12-03",
@@ -1232,22 +1296,6 @@
     "activo": true
   },
   {
-    "sku": "34931",
-    "titulo": "50 Novillitos Aberdeen Angus Colorado de 300kg",
-    "categoria": "novillitos",
-    "cabezas": 50,
-    "kg_promedio": 300,
-    "raza": "Novillitos Aberdeen Angus Colorado - Aberdeen Angus Negro",
-    "provincia": "La Pampa",
-    "descripcion": "Lote de invernada de 50 Novillitos de 300kg, raza Aberdeen Angus Colorado de la zona de La Pampa muy buena calidad y estado corporal muy bueno.",
-    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/b53d86e35d6b9c6ccf66564e9a8c7dfa8f614a59.0000001.jpg",
-    "url": "https://www.decampoacampo.com/__dcac/50-Novillitos-300kg-invernada-34931",
-    "fuente": "deCampoaCampo",
-    "primera_vez": "2026-11-30",
-    "ultima_vez": "2026-12-01",
-    "activo": true
-  },
-  {
     "sku": "34926",
     "titulo": "75 Terneros Holando Argentino de 240kg",
     "categoria": "terneros",
@@ -1292,22 +1340,6 @@
     "url": "https://www.decampoacampo.com/__dcac/35-Novillitos-380kg-invernada-34907",
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-11-28",
-    "ultima_vez": "2026-12-01",
-    "activo": true
-  },
-  {
-    "sku": "34899",
-    "titulo": "70 Vaquillonas Preñadas Aberdeen Angus Negro y Colorado de 430kg",
-    "categoria": "vaquillonas_prenadas",
-    "cabezas": 70,
-    "kg_promedio": 430,
-    "raza": "Vaquillonas Preñadas Aberdeen Angus Negro y Colorado",
-    "provincia": "Buenos Aires",
-    "descripcion": "Lote de invernada de 70 Vaquillonas Preñadas de 430kg, raza Aberdeen Angus Negro y Colorado de la zona de Buenos Aires muy buena calidad y estado corporal muy bueno.",
-    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/10edf0d8ee54403c75a55a8f9e7fdf28.0000001.jpg",
-    "url": "https://www.decampoacampo.com/__dcac/70-Vaquillonas-Prenadas-430kg-invernada-34899",
-    "fuente": "deCampoaCampo",
-    "primera_vez": "2026-12-01",
     "ultima_vez": "2026-12-01",
     "activo": true
   },
@@ -3597,7 +3629,7 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-11-13",
     "ultima_vez": "2026-11-13",
-    "activo": true
+    "activo": false
   },
   {
     "sku": "34667",
@@ -3613,7 +3645,7 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-11-12",
     "ultima_vez": "2026-11-13",
-    "activo": true
+    "activo": false
   },
   {
     "sku": "34649",
@@ -3629,7 +3661,7 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-11-12",
     "ultima_vez": "2026-11-13",
-    "activo": true
+    "activo": false
   },
   {
     "sku": "34647",
@@ -3645,7 +3677,7 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-11-13",
     "ultima_vez": "2026-11-13",
-    "activo": true
+    "activo": false
   },
   {
     "sku": "34646",
@@ -3661,7 +3693,7 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-11-12",
     "ultima_vez": "2026-11-13",
-    "activo": true
+    "activo": false
   },
   {
     "sku": "34644",
@@ -3677,7 +3709,7 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-11-13",
     "ultima_vez": "2026-11-13",
-    "activo": true
+    "activo": false
   },
   {
     "sku": "34637",
@@ -3693,7 +3725,7 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-11-13",
     "ultima_vez": "2026-11-13",
-    "activo": true
+    "activo": false
   },
   {
     "sku": "34608",
@@ -3709,7 +3741,7 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-11-12",
     "ultima_vez": "2026-11-13",
-    "activo": true
+    "activo": false
   },
   {
     "sku": "34605",
@@ -3725,7 +3757,7 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-11-11",
     "ultima_vez": "2026-11-13",
-    "activo": true
+    "activo": false
   },
   {
     "sku": "34534",
@@ -3741,7 +3773,7 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-11-06",
     "ultima_vez": "2026-11-13",
-    "activo": true
+    "activo": false
   },
   {
     "sku": "34678",
