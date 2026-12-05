@@ -144,9 +144,10 @@ async function main() {
     bloques.join('') +
     `<p style="margin:18px 0 0;font-size:12px;color:#777">Board: https://www.consignatarias.com.ar/admin/leads · umbrales en src/lib/leads/calidad.ts</p></div>`
 
-  for (const to of LEAD_ALERT_TO) {
+  for (const [i, to] of LEAD_ALERT_TO.entries()) {
     const r = await sendDigestEmail(to, { subject: `Leads abiertos: ${filas.length} · ${porNivel('pro').length} pro · el más viejo ${masViejo}d`, html })
-    console.log(r.success ? `enviado a ${to}` : `falló a ${to}: ${r.error}`)
+    // El log de Actions es público: sin la dirección.
+    console.log(r.success ? `enviado a la casilla ${i + 1}` : `falló la casilla ${i + 1}: ${r.error}`)
   }
 }
 
