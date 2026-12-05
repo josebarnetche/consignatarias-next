@@ -228,7 +228,7 @@ export function CategoryComparison() {
                 <span className="text-emerald-400 tabular-nums">
                   {fmtChange(data.bestPerformer.yoy ?? 0)}
                 </span>
-                {' '}interanual. Precio actual: ${fmt(data.bestPerformer.current, 2)}/kg vivo.
+                {' '}interanual. Precio de {formatPeriod(data.latestPeriod)}: ${fmt(data.bestPerformer.current, 2)}/kg vivo.
               </p>
             </div>
           </div>
