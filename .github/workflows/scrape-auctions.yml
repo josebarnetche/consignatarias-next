@@ -12,6 +12,7 @@ on:
     - cron: '0 17 * * *'   # 14:00 ART (primary)
     - cron: '0 19 * * *'   # 16:00 ART (backup)
     - cron: '0 21 * * *'   # 18:00 ART (backup)
+    - cron: '30 22 * * *'  # 19:30 ART (backup tardío: el 2026-12-04 no corrió ninguna ventana entre 14:00 y 20:37 ART)
   workflow_dispatch: # Manual trigger anytime
 
 permissions:
