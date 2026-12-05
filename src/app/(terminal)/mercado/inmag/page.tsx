@@ -23,6 +23,7 @@ import { Delta, DataTable, PriceCell, type DataColumn } from '@/components/ui'
 import { signedTone, SEMANTIC_HEX } from '@/lib/ui/tokens'
 import SinceLastVisit from '@/components/landing/SinceLastVisit'
 import FreshnessStamp from '@/components/landing/FreshnessStamp'
+import { fechaDatoCorta } from '@/lib/fecha-dato'
 import rematesData from '@/lib/data/remates.json'
 import { MemolaBridge } from '@/components/MemolaBridge'
 
@@ -32,6 +33,9 @@ const series = inmag.series as Array<{ date: string; value: number; volume?: num
 // Snapshot server para "Desde tu última visita" (mismo patrón que /overview).
 const TODAY = new Date().toISOString().slice(0, 10)
 const inmagSnapshotDate = series[series.length - 1]?.date ?? marketData.lastUpdate
+// Fecha del último dato de la serie (no marketData.lastUpdate, que es la fecha UTC
+// de la corrida del scraper y puede ser posterior al dato).
+const inmagDatoFecha = fechaDatoCorta(inmagSnapshotDate, true) ?? inmagSnapshotDate
 const rematesUpcomingSnapshot = rematesData
   .filter((r) => r.date >= TODAY && r.status === 'scheduled')
   .map((r) => ({ date: r.date }))
@@ -307,7 +311,7 @@ export default function InmagPage() {
               <span className="px-2.5 py-1 bg-emerald-500/10 text-emerald-400 text-xs font-medium rounded-full border border-emerald-500/20">
                 EN VIVO
               </span>
-              <FreshnessStamp updatedAt={marketData.lastUpdate} />
+              <FreshnessStamp updatedAt={inmagSnapshotDate} dateLabel="Dato del" />
             </div>
             {/* Answer-first H1: opens with the exact term + the live value, so the
                 insignia query "inmag" / "inmag hoy" is answered in the heading itself. */}
@@ -322,7 +326,7 @@ export default function InmagPage() {
             <p className="speakable-content text-zinc-400 max-w-xl text-lg">
               <strong className="text-zinc-200">INMAG</strong> es el Índice Novillo del Mercado
               Agroganadero de Cañuelas; hoy vale <strong className="text-zinc-200">${fmt(inmag.current)}</strong> por
-              kilo vivo, actualizado {marketData.lastUpdate}. Es el precio promedio ponderado del novillo
+              kilo vivo, con dato del {inmagDatoFecha}. Es el precio promedio ponderado del novillo
               (ex Liniers), publicado al cierre de cada día hábil, y la referencia de precio más usada del
               mercado ganadero argentino, con histórico desde 2015 y metodología abierta.
             </p>
@@ -337,7 +341,7 @@ export default function InmagPage() {
             <Compartir
               titulo={`INMAG hoy: $${fmt(inmag.current)}/kg vivo`}
               path="/mercado/inmag"
-              resumen={`Índice Novillo del Mercado Agroganadero, ${marketData.lastUpdate}.`}
+              resumen={`Índice Novillo del Mercado Agroganadero, dato del ${inmagDatoFecha}.`}
               className="mb-6"
             />
           </div>
