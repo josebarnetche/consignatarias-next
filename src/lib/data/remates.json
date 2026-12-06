@@ -24280,7 +24280,7 @@
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
     "id": 1281,
-    "status": "live"
+    "status": "completed"
   },
   {
     "title": "AFA | Marcos Juárez | Remate Fin de Año",
@@ -24298,7 +24298,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6833-afa-marcos-juarez-remate-fin-de-ano",
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
-    "status": "live",
+    "status": "completed",
     "id": 1282
   },
   {
@@ -24318,24 +24318,24 @@
     "source": "web",
     "sourceUrl": "https://uriostecanessa.com/",
     "id": 1283,
-    "status": "live"
+    "status": "completed"
   },
   {
-    "title": "9° Remate creando vientres",
+    "title": "Remate Especial de Fin de Año",
     "consignatariaName": "Reggi & Cía",
     "consignatariaSlug": "reggi-y-cia",
     "date": "2026-12-07",
     "time": "14:00",
     "location": "Curuzú Cuatiá, CORRIENTES",
     "province": "CORRIENTES",
-    "type": "general",
+    "type": "especial",
     "mainCategory": "mixto",
     "estimatedHeads": null,
-    "description": "Rte. Televisado — 9° Remate creando vientres",
+    "description": "Rte. Televisado — Remate Especial de Fin de Año",
     "youtubeUrl": null,
     "catalogUrl": "https://remates.elrural.com/remate/6809-reggi-cia-invernada-y-cria",
     "source": "tv",
-    "sourceUrl": "https://reggiycia.com/remate/32214",
+    "sourceUrl": "https://reggiycia.com/remate/32143",
     "status": "scheduled",
     "id": 1284
   },
