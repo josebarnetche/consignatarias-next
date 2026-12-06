@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-06T02:13:01.536Z",
+  "generado": "2026-12-06T23:54:57.989Z",
   "leads_de_compra": 14,
   "matches": [
     {
@@ -236,6 +236,17 @@
           "url": "https://www.decampoacampo.com/__dcac/20-Vacas-con-cria-480kg-invernada-35028"
         },
         {
+          "sku": "35011",
+          "titulo": "50 Vacas con cría Braford de 440kg",
+          "score": 55,
+          "motivos": [
+            "misma categoría",
+            "otra provincia (Entre Ríos)",
+            "el lote es chico (50 contra 200 pedidas)"
+          ],
+          "url": "https://www.decampoacampo.com/__dcac/50-Vacas-con-cria-440kg-invernada-35011"
+        },
+        {
           "sku": "35075",
           "titulo": "35 Vacas de invernada Careta de 450kg",
           "score": 55,
@@ -256,17 +267,6 @@
             "cantidad compatible"
           ],
           "url": "https://www.decampoacampo.com/__dcac/100-Vacas-prenadas-420kg-invernada-34707"
-        },
-        {
-          "sku": "34969",
-          "titulo": "50 Vacas CUT Preñadas Aberdeen Angus Negro y Colorado de 450kg",
-          "score": 55,
-          "motivos": [
-            "misma categoría",
-            "otra provincia (La Pampa)",
-            "el lote es chico (50 contra 200 pedidas)"
-          ],
-          "url": "https://www.decampoacampo.com/__dcac/50-Vacas-CUT-Prenadas-450kg-invernada-34969"
         }
       ]
     },
@@ -774,15 +774,15 @@
           "url": "https://www.decampoacampo.com/__dcac/145-Novillitos-280kg-invernada-35039"
         },
         {
-          "sku": "35079",
-          "titulo": "50 Novillitos Aberdeen Angus Negro y Colorado de 345kg",
+          "sku": "35081",
+          "titulo": "65 Novillitos Brangus Negro y Colorado de 315kg",
           "score": 70,
           "motivos": [
             "misma categoría",
-            "otra provincia (Buenos Aires)",
+            "otra provincia (Córdoba)",
             "cantidad compatible"
           ],
-          "url": "https://www.decampoacampo.com/__dcac/50-Novillitos-345kg-invernada-35079"
+          "url": "https://www.decampoacampo.com/__dcac/65-Novillitos-315kg-invernada-35081"
         }
       ]
     }
