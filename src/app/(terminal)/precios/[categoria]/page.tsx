@@ -159,6 +159,11 @@ function getCategoryData(slug: CategorySlug) {
   return { ...cat, ...data }
 }
 
+/** 1150020 → '$1,15 millones'. */
+function millones(n: number): string {
+  return `$${(n / 1_000_000).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} millones`
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -188,7 +193,9 @@ export async function generateMetadata({
       : `Precio del ${c.singular} hoy: $${fmt(price)}/kg vivo · ${c.promedioKg} kg ≈ $${fmt(price * c.promedioKg)}`
   const description = categoria === 'terneros'
     ? T.observado
-      ? `El Mercado Agroganadero no opera terneros: el último dato, ${terneroFuenteFrase(T)}, es $${fmt(price)}/kg vivo. El precio de cada lote, en los próximos remates de invernada que te listamos.`
+      ? // Dic-2026 (corrida 393, T1/P1): arranca con el número y el peso que se busca, no con
+        // «el Mercado Agroganadero no opera terneros». Mismo dato y mismo mes que antes.
+        `Ternero de 160–180 kg: $${fmt(price)}/kg vivo (MAGyP, ${mesLargo(T.mes)}), unos ${millones(price * c.promedioKg)} por cabeza de ${c.promedioKg} kg. Y los próximos remates de invernada.`
       : `El Mercado Agroganadero no opera terneros: estimamos $${fmt(price)}/kg vivo (${T.metodo}). El precio real, en los próximos remates de invernada que te listamos.`
     : banda
       ? `Hoy $${fmt(price)} por kilo vivo de ${c.singular}. Los lotes se vendieron de $${fmt(banda.p10)} a $${fmt(banda.p90)}; uno de ${c.promedioKg} kg ronda $${fmt(price * c.promedioKg)}.`
@@ -240,6 +247,10 @@ export default async function PreciosCategoriaPage({
   const T = terneroDato()
   const lastUpdate = marketPrices.lastUpdate
   const promedioPeso = price * c.promedioKg
+  // T3/P5 (corrida 393): el primer dato de MAGyP no tiene mes previo contra qué comparar y
+  // scripts/ternero-magyp.mjs (entradaTernero) rellena prev = current → «+0 %» falso.
+  // Con el mismo valor en los dos meses se muestra «sin dato» en vez de inventar la variación.
+  const terneroSinPrevio = esTernero && T.observado && prev === price
 
   // Observed MAG sub-category figures (P1 shared filter) — distinct from the modeled INMAG headline.
   const observed = getDetailedRowsForCategory(categoria)
@@ -268,7 +279,9 @@ export default async function PreciosCategoriaPage({
   // live price. Honest: leads with the INMAG reference, then the per-head figure.
   const convoAnswer = (q: string): string => {
     if (esTernero && T.observado) {
-      return `El Mercado Agroganadero no opera terneros. El último dato, ${terneroFuenteFrase(T)}, es $${fmt(price)} por kilo vivo: un ternero de ${c.promedioKg} kg rondaría los $${fmt(promedioPeso)}. El precio de cada lote lo marcan los remates de invernada.`
+      // P3 (corrida 393): cada respuesta empieza con el número; «no opera terneros» queda una sola
+      // vez, en «¿De dónde sale el precio del ternero?».
+      return `$${fmt(price)} por kilo vivo, ${terneroFuenteFrase(T)} (último dato mensual): un ternero de ${c.promedioKg} kg rondaría los $${fmt(promedioPeso)}. El precio de cada lote lo marcan los remates de invernada.`
     }
     if (esTernero) {
       return `No hay un precio observado del ternero en el Mercado Agroganadero, porque ahí no se operan terneros. Nuestra estimación es $${fmt(price)} por kilo vivo (${T.metodo}, ${INMAG_DATE}): un ternero de ${c.promedioKg} kg rondaría los $${fmt(promedioPeso)}. El precio real lo marcan los remates de invernada.`
@@ -287,7 +300,7 @@ export default async function PreciosCategoriaPage({
     T.observado
       ? {
           question: '¿Cuánto está el kilo vivo de ternero?',
-          answer: `$${fmt(price)} por kilo vivo, ${terneroFuenteFrase(T)} (último dato mensual). El Mercado Agroganadero no opera terneros; el precio de cada lote se forma en los remates de invernada.`,
+          answer: `$${fmt(price)} por kilo vivo, ${terneroFuenteFrase(T)} (último dato mensual). Un ternero de ${c.promedioKg} kg rondaría los $${fmt(promedioPeso)}; el precio de cada lote se forma en los remates de invernada.`,
         }
       : {
           question: '¿Cuánto está el kilo vivo de ternero hoy?',
@@ -346,7 +359,7 @@ export default async function PreciosCategoriaPage({
             : `Precio de referencia del kilo vivo de ${c.singular} en el Mercado Agroganadero al ${INMAG_DATE}: $${fmt(price)}/kg vivo.`
         }
         url={`https://www.consignatarias.com.ar/precios/${categoria}`}
-        keywords={[`precio ${c.singular}`, `kilo vivo ${c.singular}`, 'hacienda en pie', 'INMAG']}
+        keywords={[`precio ${c.singular}`, `kilo vivo ${c.singular}`, 'hacienda en pie', esTernero && T.observado ? 'remates de invernada' : 'INMAG']}
         dateModified={INMAG_DATE}
         temporalCoverage={esTernero && T.mes ? T.mes : INMAG_DATE}
         variableMeasured={{ name: `Precio del kilo vivo de ${c.singular}`, unitText: 'ARS/kg vivo', value: price, observationDate: esTernero && T.mes ? T.mes : INMAG_DATE }}
@@ -409,7 +422,7 @@ export default async function PreciosCategoriaPage({
               <>
                 {T.observado ? (
                   <>
-                    El Mercado Agroganadero no opera terneros. El último dato, {terneroFuenteFrase(T)}, es{' '}
+                    El último dato, {terneroFuenteFrase(T)}, es{' '}
                     <strong className="text-ink">${fmt(price)}/kg</strong>; un ternero de{' '}
                   </>
                 ) : (
@@ -474,7 +487,7 @@ export default async function PreciosCategoriaPage({
                 {esTernero && T.observado ? 'Mes previo' : 'Semana previa'}
               </div>
               <div className="text-zinc-400 text-2xl font-terminal tabular-nums">
-                ${fmt(prev)}
+                {terneroSinPrevio ? 'sin dato' : `$${fmt(prev)}`}
               </div>
               <div className="text-zinc-600 text-xxs">$/kg vivo</div>
             </div>
@@ -482,8 +495,8 @@ export default async function PreciosCategoriaPage({
               <div className="text-zinc-500 text-xxs font-terminal uppercase tracking-wider mb-1">
                 Variación
               </div>
-              <div className={`text-2xl font-terminal tabular-nums ${changeClass}`}>
-                {changeStr}
+              <div className={`text-2xl font-terminal tabular-nums ${terneroSinPrevio ? 'text-zinc-500' : changeClass}`}>
+                {terneroSinPrevio ? 'sin dato' : changeStr}
               </div>
               <div className="text-zinc-600 text-xxs">{esTernero && T.observado ? 'vs mes previo (MAGyP)' : 'vs semana previa'}</div>
             </div>
@@ -548,7 +561,12 @@ export default async function PreciosCategoriaPage({
             `Dónde quedó el ${c.singular} contra su propio promedio, y qué categorías se apartaron del suyo.`,
             'Once años de contexto y los remates de los próximos siete días.',
           ]}
-          gratisAca="El precio del día, la variación semanal y la alerta de zona de venta de esta página son gratis y van a seguir siéndolo."
+          gratisAca={
+            esTernero && T.observado
+              ? // P4 (corrida 393): el ternero no tiene precio del día ni variación semanal.
+                'El último dato de MAGyP y los próximos remates de invernada de esta página son gratis y van a seguir siéndolo.'
+              : 'El precio del día, la variación semanal y la alerta de zona de venta de esta página son gratis y van a seguir siéndolo.'
+          }
         />
 
         {/* Serie histórica 20 años en USD (solo novillos/novillitos) */}

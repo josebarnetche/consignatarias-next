@@ -10,6 +10,7 @@ import { SubscribeForm } from './SubscribeForm'
 import { SectionBreadcrumbSchema, TechArticleSchema } from '@/components/seo/JsonLd'
 import { getEdiciones } from '@/lib/el-corredor-archivo'
 import { fechaLarga } from '@/lib/el-corredor-ediciones'
+import { fechaDatoCorta } from '@/lib/fecha-dato'
 
 // El stat de cabezas por consignatario lee la DB en vivo; sin esto, el Data Cache
 // de Next sirve el query de Supabase con lag (se veía 7.5k vs 35.6k reales).
@@ -54,7 +55,10 @@ export const metadata: Metadata = {
 }
 
 const inmag = marketData.inmag
-const closeFmt = `$${Math.round(inmag.current).toLocaleString('es-AR')}`
+// Dato del día: se muestra rotulado con su fecha. Antes iba como «INMAG cerró $X» al lado
+// del rótulo de la edición y se leía como el cierre del mes (corrida 381, H1).
+const inmagHoyFmt = `$${Math.round(inmag.current).toLocaleString('es-AR')}`
+const inmagHoyFecha = fechaDatoCorta(inmag.series[inmag.series.length - 1]?.date) ?? ''
 
 const INCLUYE = [
   { num: '01', title: 'Resumen ejecutivo', body: 'Lectura del editor con datos duros + disclosure FCV-UBA del 71% opaco' },
@@ -105,6 +109,28 @@ const MESES_C = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
  * calendario cerrado — dato transaccional propio (mag_consignataria_sales_lots),
  * agregado por firma. Devuelve null si todavía no hay datos del mes.
  */
+/**
+ * INMAG mensual oficial (inmag_monthly_close: promedio ponderado del mes, el mismo que usan
+ * /mercado/arrendamiento y el cierre por mail) del mes de la edición vigente. Es la cifra
+ * de la edición en el hero (corrida 381, P1/P2). null si la tabla no responde.
+ */
+async function getInmagMensualEdicion(ym: string): Promise<number | null> {
+  try {
+    const [y, m] = ym.split('-').map(Number)
+    const db = createAdminClient() as unknown as SupabaseClient
+    const { data } = await db
+      .from('inmag_monthly_close')
+      .select('inmag')
+      .eq('year', y)
+      .eq('month', m)
+      .maybeSingle()
+    const v = data ? Number((data as { inmag: number | string }).inmag) : NaN
+    return Number.isFinite(v) && v > 0 ? v : null
+  } catch {
+    return null
+  }
+}
+
 async function getMonthlyConsignatarioStats() {
   try {
     // La agregación va en la DB (rpc): traer los lotes y sumar en JS toca el cap
@@ -130,6 +156,8 @@ export default async function ElCorredorLanding() {
   const { user } = await getCurrentSession()
   const userEmail = user?.email ?? null
   const consigStats = await getMonthlyConsignatarioStats()
+  const inmagMensual = await getInmagMensualEdicion(ED.ym)
+  const mesEdicion = MESES[_edM - 1]
   const ediciones = getEdiciones()
   const vigente = ediciones.find((e) => e.esVigente) ?? ediciones[0]
   return (
@@ -183,9 +211,21 @@ export default async function ElCorredorLanding() {
               <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2 mb-10 pb-6 border-b border-zinc-800">
                 <span className="text-xs font-mono uppercase tracking-widest text-zinc-500">Última edición ·</span>
                 <span className="text-sm font-mono text-zinc-300">{ED_LABEL}</span>
+                {inmagMensual != null && (
+                  <>
+                    <span className="text-zinc-700">·</span>
+                    <span className="text-sm font-mono text-zinc-300">
+                      INMAG de {mesEdicion}{' '}
+                      <span className="text-ink font-semibold">
+                        ${inmagMensual.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                      </span>
+                    </span>
+                  </>
+                )}
                 <span className="text-zinc-700">·</span>
-                <span className="text-sm font-mono text-zinc-300">
-                  INMAG cerró <span className="text-ink font-semibold">{closeFmt}</span>
+                <span className="text-sm font-mono text-zinc-500">
+                  INMAG hoy{inmagHoyFecha ? ` (${inmagHoyFecha})` : ''}{' '}
+                  <span className="text-zinc-300">{inmagHoyFmt}</span>
                 </span>
 
               </div>

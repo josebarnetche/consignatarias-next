@@ -90,7 +90,7 @@ async function getMonthlyCloses() {
   }))
 }
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   // Live price baked into the title — self-answering pattern. GSC (jul-2026): además de
   // "precio novillo arrendamiento hoy" (la que convierte), hay ~8.500 imp/28d en
   // "indice novillo arrendamiento*" a CTR 0,5-1,1% porque el <title> no contenía la
@@ -129,6 +129,20 @@ export const metadata: Metadata = {
     type: 'website',
   },
   alternates: { canonical: 'https://www.consignatarias.com.ar/mercado/arrendamiento' },
+}
+
+// Dic-2026 (corrida 379, P3): la description suma el cierre mensual del INMAG —el que se
+// usa para liquidar— para la intención «mensual» (1.201 imp./28 d y 6 clics en el hub).
+// El TITLE NO CAMBIA (regla de un cambio cada 4 semanas: el último fue el 1/12).
+// Sin la tabla de cierres (build de preview sin service-role) queda la description anterior.
+export async function generateMetadata(): Promise<Metadata> {
+  const cierre = (await getMonthlyCloses())[0]
+  if (!cierre) return baseMetadata
+  const cierreStr = cierre.inmag.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+  return {
+    ...baseMetadata,
+    description: `INMAG hoy: $${fmt(inmag.current)}/kg (${fmtFecha(inmagSnapshotDate)}). Cierre de ${cierre.label}: $${cierreStr}/kg, el que se usa para liquidar. Calculá tu canon.`,
+  }
 }
 
 // Dataset Schema

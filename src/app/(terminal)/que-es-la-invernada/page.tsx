@@ -10,6 +10,7 @@ import marketPrices from '@/lib/data/market-prices.json'
 import { terneroDato, terneroCalificador } from '@/lib/ternero'
 import { INMAG_DATE } from '@/lib/inmag'
 import { MemolaBridge, MemolaBridgeGuiaMedio } from '@/components/MemolaBridge'
+import { fechaAR } from '@/lib/formato-ar'
 export const revalidate = 86400 // rebuild diario vía Vercel
 
 const BASE_URL = 'https://www.consignatarias.com.ar'
@@ -23,7 +24,9 @@ const terneroKg = Math.round(marketPrices.categories.terneros.current)
 const T = terneroDato()
 const novilloKg = Math.round(marketPrices.categories.novillos.current)
 const novillitoKg = Math.round(marketPrices.categories.novillitos.current)
-const lastUpdate = marketPrices.lastUpdate
+// Fechas en formato argentino en el cuerpo (corrida 394, I4): «4/12/2026», no «2026-12-04».
+const lastUpdate = fechaAR(marketPrices.lastUpdate)
+const inmagFecha = fechaAR(INMAG_DATE)
 const fmt = (n: number) => n.toLocaleString('es-AR')
 
 // La cuenta del invernador: entra ternero de 180 kg, sale novillo de 450 kg.
@@ -88,6 +91,13 @@ const FAQ = [
       'Un animal de invernada a campo come pasturas perennes (alfalfa, festuca), verdeos de invierno y verano (avena, raigrás, sorgo, maíz) y, según el planteo, suplementación con grano o silaje. A corral (feedlot) la dieta se basa en grano —maíz o sorgo— con silaje y un núcleo proteico-mineral, buscando el mayor aumento diario de peso posible en el menor tiempo.',
   },
   {
+    // Corrida 394 (I3/P2): «vaca de invernada» tenía ~50 impr./28 d sin respuesta en la página.
+    // Definición técnica general, sin cifras nuevas.
+    question: '¿Qué es una vaca de invernada?',
+    answer:
+      'Es una vaca que sale del rodeo de cría —por edad, por falla reproductiva o por descarte— y, en lugar de ir directo a faena, se compra flaca para engordarla y venderla con más kilos y mejor terminación. Es la misma lógica de la invernada del ternero: el negocio está en los kilos que se agregan entre la compra y la venta. En los remates de invernada se ofrece junto a terneros, novillitos y vaquillonas.',
+  },
+  {
     question: '¿Diferencia entre invernada y cría?',
     answer:
       'La cría produce el ternero (la vaca madre pare y amamanta hasta el destete); la invernada compra o recibe ese ternero destetado y lo engorda hasta el peso de faena. Son dos negocios distintos del ciclo ganadero: el criador vende terneros por kilo de destete, el invernador agrega kilos y vende el novillo terminado. En muchos campos ambas etapas se integran en el ciclo completo.',
@@ -96,8 +106,10 @@ const FAQ = [
 
 export const metadata: Metadata = {
   title: 'Qué es la invernada en ganadería: el engorde del ternero al novillo',
+  // Dic-2026 (corrida 394, P1): la anterior tenía ~290 caracteres y Google cortaba en ~155.
+  // El title no se toca (el problema es de snippet y de cobertura).
   description:
-    'La invernada es la etapa del ciclo ganadero en la que un animal destetado (ternero o novillito) se engorda hasta el peso de faena, ganando 0,5 a 1 kg por día hasta los 400-500 kg del novillo terminado. Diferencia con cría y recría, campo vs. feedlot y la cuenta del invernador con precios de mercado.',
+    'La invernada es el engorde del ternero destetado hasta el peso de faena (400–500 kg). Cuánto dura a campo y a corral, y la cuenta del invernador con precios de mercado.',
   keywords: [
     'qué es la invernada ganado',
     'que es la invernada en ganaderia',
@@ -158,8 +170,12 @@ export default function QueEsLaInvernadaPage() {
           Es la fase que agrega kilos: el productor que la realiza —el <span className="text-zinc-300">invernador</span>—
           compra o recibe el ternero flaco al destete y lo vende gordo para faena. Su negocio está en
           el valor que suma entre esos dos momentos. A precio de mercado actual, el ternero se paga
-          alrededor de ${fmt(terneroKg)}/kg vivo {terneroCalificador(T)} y el novillo terminado ${fmt(novilloKg)}/kg
-          (Mercado Agroganadero, INMAG del {INMAG_DATE}); estos son valores de referencia del mercado,
+          alrededor de{' '}
+          <Link href="/precios/terneros" className="text-accent hover:underline">
+            ${fmt(terneroKg)}/kg vivo
+          </Link>{' '}
+          {terneroCalificador(T)} y el novillo terminado ${fmt(novilloKg)}/kg
+          (Mercado Agroganadero, INMAG del {inmagFecha}); estos son valores de referencia del mercado,
           no precios fijados por esta página.
         </p>
 
@@ -226,15 +242,18 @@ export default function QueEsLaInvernadaPage() {
         <h2 className="text-zinc-200 text-lg font-medium mb-3">La cuenta del invernador</h2>
         <p className="text-zinc-400 mb-4">
           El negocio del invernador se ve en una cuenta simple: cuánto paga el animal flaco, cuánto
-          cobra el animal gordo, y qué le cuesta el engorde en el medio. Con precios de mercado del{' '}
-          {lastUpdate}:
+          cobra el animal gordo, y qué le cuesta el engorde en el medio. Con el último dato de cada
+          precio (son períodos distintos: el ternero {terneroCalificador(T)}, el novillo del INMAG del{' '}
+          {inmagFecha}):
         </p>
         <div className="overflow-x-auto mb-2">
           <table className="w-full text-data border border-terminal-border">
             <tbody>
               <tr className="border-b border-terminal-border/60">
                 <td className="px-3 py-2 text-zinc-300">
-                  Compra: ternero de {PESO_ENTRADA} kg a ${fmt(terneroKg)}/kg {terneroCalificador(T)}
+                  Compra: ternero de {PESO_ENTRADA} kg a{' '}
+                  <Link href="/precios/terneros" className="text-accent hover:underline">${fmt(terneroKg)}/kg</Link>{' '}
+                  {terneroCalificador(T)}
                 </td>
                 <td className="px-3 py-2 text-right text-zinc-200">${fmt(compraTernero)}</td>
               </tr>
@@ -255,7 +274,7 @@ export default function QueEsLaInvernadaPage() {
         </div>
         <p className="text-xxs text-zinc-500 mb-4">
           Ternero ${fmt(terneroKg)}/kg {terneroCalificador(T)} y novillo ${fmt(novilloKg)}/kg (Mercado Agroganadero, INMAG del{' '}
-          {INMAG_DATE}). Valores de referencia del mercado.
+          {inmagFecha}). Valores de referencia del mercado.
         </p>
         <p className="text-zinc-400 mb-8">
           Esa diferencia de ${fmt(margenBruto)} es <span className="text-zinc-300">margen bruto</span>,
