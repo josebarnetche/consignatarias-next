@@ -1833,7 +1833,7 @@
       }
     ],
     "latestVolume": 6015,
-    "periodVolume": 148666
+    "periodVolume": 140669
   },
   "categories": {
     "novillos": {
@@ -1916,7 +1916,7 @@
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/oficial"
   },
-  "lastUpdate": "2026-12-06",
+  "lastUpdate": "2026-12-07",
   "provinceEntry": {
     "date": "2026-12-05",
     "totalCabezas": 6015,
