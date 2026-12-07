@@ -2,11 +2,11 @@
   "total": 1125,
   "habilitados": 870,
   "provincias": 25,
-  "generadoEl": "2026-11-30",
+  "generadoEl": "2026-12-07",
   "byProvince": {
-    "BUENOS AIRES": 400,
+    "BUENOS AIRES": 401,
     "SANTA FE": 126,
-    "CORDOBA": 87,
+    "CORDOBA": 86,
     "CIUDAD AUTONOMA DE BUENOS AIRES": 85,
     "ENTRE RIOS": 66,
     "CHACO": 57,
@@ -38,7 +38,7 @@
   "topProvinces": [
     {
       "province": "BUENOS AIRES",
-      "count": 400,
+      "count": 401,
       "pct": 35.6
     },
     {
@@ -48,8 +48,8 @@
     },
     {
       "province": "CORDOBA",
-      "count": 87,
-      "pct": 7.7
+      "count": 86,
+      "pct": 7.6
     },
     {
       "province": "CIUDAD AUTONOMA DE BUENOS AIRES",

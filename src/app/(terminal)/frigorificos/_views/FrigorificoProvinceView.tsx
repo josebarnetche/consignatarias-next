@@ -101,7 +101,12 @@ export async function frigorificoProvinceMetadata(provincia: string) {
     // Front-loads the exact query "frigoríficos en <provincia>" + count +
     // "Habilitados SENASA". This class (e.g. /buenos-aires: 2.8k imp, ~1.0%
     // CTR at pos ~7) is the site's worst CTR offender. MAGYP stays in the desc.
-    title: `Frigoríficos en ${config.displayName}: ${provinceFrigorificos.length} Habilitados SENASA (2026)`,
+    // Dic-2026 (corrida 386, F1): el title decía «N Habilitados» con el total indexado
+    // (400 en Buenos Aires) mientras el H1 y la description dan los habilitados (345).
+    // Ahora usa el mismo conteo. Último cambio de este title: oct-2026 (> 4 semanas).
+    // Hipótesis: un title que coincide con el snippet no baja el CTR y saca una cifra
+    // inexacta de la SERP. Se mide el CTR de los hubs a 28 días.
+    title: `Frigoríficos en ${config.displayName}: ${habilitados} habilitados SENASA (2026)`,
     description: `¿Dónde faenar en ${config.displayName}? ${habilitados} frigoríficos y mataderos habilitados por SENASA/MAGYP, con matrícula, CUIT y ciclo de habilitación (I/II/III). Directorio oficial actualizado en 2026.`,
     keywords: [
       `frigoríficos ${config.displayName.toLowerCase()}`,
