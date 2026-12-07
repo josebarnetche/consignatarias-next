@@ -1,5 +1,5 @@
 {
-  "total": 1125,
+  "total": 1127,
   "habilitados": 870,
   "provincias": 25,
   "generadoEl": "2026-12-07",
@@ -9,7 +9,7 @@
     "CORDOBA": 86,
     "CIUDAD AUTONOMA DE BUENOS AIRES": 85,
     "ENTRE RIOS": 66,
-    "CHACO": 57,
+    "CHACO": 59,
     "CORRIENTES": 42,
     "CHUBUT": 32,
     "SALTA": 31,
@@ -33,7 +33,7 @@
   "byStage": {
     "1": 187,
     "2": 538,
-    "3": 400
+    "3": 402
   },
   "topProvinces": [
     {
@@ -54,7 +54,7 @@
     {
       "province": "CIUDAD AUTONOMA DE BUENOS AIRES",
       "count": 85,
-      "pct": 7.6
+      "pct": 7.5
     },
     {
       "province": "ENTRE RIOS",
@@ -63,8 +63,8 @@
     },
     {
       "province": "CHACO",
-      "count": 57,
-      "pct": 5.1
+      "count": 59,
+      "pct": 5.2
     },
     {
       "province": "CORRIENTES",
