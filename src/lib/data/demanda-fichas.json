@@ -1,27 +1,937 @@
 {
-  "generado": "2026-12-07T21:44:46.538Z",
+  "generado": "2026-12-08T20:16:39.647Z",
   "ventanaDias": 30,
   "minimoPublicable": 8,
   "totales": {
     "fichasConDato": 489,
-    "fichasVistas": 1066,
-    "visitas": 9274,
+    "fichasVistas": 1067,
+    "visitas": 9351,
     "consultas": 3
   },
   "fichas": {
-    "30707502505": {
+    "30717626156": {
+      "tipo": "frigorifico",
+      "visitas": 18,
+      "consultas": 0
+    },
+    "30710949529": {
       "tipo": "frigorifico",
       "visitas": 19,
       "consultas": 0
     },
-    "30611921086": {
+    "30710439245": {
+      "tipo": "frigorifico",
+      "visitas": 14,
+      "consultas": 0
+    },
+    "hasenkamp": {
+      "tipo": "consignataria",
+      "visitas": 19,
+      "consultas": 0
+    },
+    "20180823892": {
+      "tipo": "frigorifico",
+      "visitas": 12,
+      "consultas": 0
+    },
+    "30714124842": {
+      "tipo": "frigorifico",
+      "visitas": 26,
+      "consultas": 0
+    },
+    "33714880069": {
+      "tipo": "frigorifico",
+      "visitas": 16,
+      "consultas": 0
+    },
+    "30666277550": {
+      "tipo": "frigorifico",
+      "visitas": 16,
+      "consultas": 0
+    },
+    "30501092696": {
+      "tipo": "frigorifico",
+      "visitas": 12,
+      "consultas": 0
+    },
+    "30709880027": {
+      "tipo": "frigorifico",
+      "visitas": 12,
+      "consultas": 0
+    },
+    "30680773366": {
+      "tipo": "frigorifico",
+      "visitas": 16,
+      "consultas": 0
+    },
+    "33707751059": {
+      "tipo": "frigorifico",
+      "visitas": 23,
+      "consultas": 0
+    },
+    "30560378056": {
+      "tipo": "frigorifico",
+      "visitas": 24,
+      "consultas": 0
+    },
+    "30515642362": {
+      "tipo": "frigorifico",
+      "visitas": 15,
+      "consultas": 0
+    },
+    "30715140175": {
+      "tipo": "frigorifico",
+      "visitas": 15,
+      "consultas": 0
+    },
+    "30709194506": {
+      "tipo": "frigorifico",
+      "visitas": 26,
+      "consultas": 0
+    },
+    "30718914104": {
+      "tipo": "frigorifico",
+      "visitas": 27,
+      "consultas": 1
+    },
+    "30690103768": {
+      "tipo": "frigorifico",
+      "visitas": 16,
+      "consultas": 0
+    },
+    "20061489313": {
+      "tipo": "frigorifico",
+      "visitas": 20,
+      "consultas": 0
+    },
+    "jauregui-lorda": {
+      "tipo": "consignataria",
+      "visitas": 23,
+      "consultas": 0
+    },
+    "30601502778": {
+      "tipo": "frigorifico",
+      "visitas": 14,
+      "consultas": 0
+    },
+    "30540573421": {
+      "tipo": "frigorifico",
+      "visitas": 12,
+      "consultas": 0
+    },
+    "20359521538": {
+      "tipo": "frigorifico",
+      "visitas": 16,
+      "consultas": 0
+    },
+    "33708693079": {
+      "tipo": "frigorifico",
+      "visitas": 27,
+      "consultas": 0
+    },
+    "30710239696": {
+      "tipo": "frigorifico",
+      "visitas": 11,
+      "consultas": 0
+    },
+    "30708465646": {
+      "tipo": "frigorifico",
+      "visitas": 20,
+      "consultas": 0
+    },
+    "30715288334": {
+      "tipo": "frigorifico",
+      "visitas": 15,
+      "consultas": 0
+    },
+    "30504131889": {
+      "tipo": "frigorifico",
+      "visitas": 32,
+      "consultas": 0
+    },
+    "30714227102": {
+      "tipo": "frigorifico",
+      "visitas": 18,
+      "consultas": 0
+    },
+    "20108158671": {
+      "tipo": "frigorifico",
+      "visitas": 15,
+      "consultas": 0
+    },
+    "30715747169": {
+      "tipo": "frigorifico",
+      "visitas": 16,
+      "consultas": 0
+    },
+    "30718110005": {
+      "tipo": "frigorifico",
+      "visitas": 15,
+      "consultas": 0
+    },
+    "20130081542": {
+      "tipo": "frigorifico",
+      "visitas": 14,
+      "consultas": 0
+    },
+    "30717058948": {
+      "tipo": "frigorifico",
+      "visitas": 11,
+      "consultas": 0
+    },
+    "30714583014": {
+      "tipo": "frigorifico",
+      "visitas": 17,
+      "consultas": 0
+    },
+    "30698890556": {
+      "tipo": "frigorifico",
+      "visitas": 23,
+      "consultas": 0
+    },
+    "30715508946": {
+      "tipo": "frigorifico",
+      "visitas": 14,
+      "consultas": 0
+    },
+    "30709340243": {
+      "tipo": "frigorifico",
+      "visitas": 12,
+      "consultas": 0
+    },
+    "30709777978": {
+      "tipo": "frigorifico",
+      "visitas": 21,
+      "consultas": 0
+    },
+    "30564189657": {
+      "tipo": "frigorifico",
+      "visitas": 23,
+      "consultas": 0
+    },
+    "33714356459": {
+      "tipo": "frigorifico",
+      "visitas": 15,
+      "consultas": 0
+    },
+    "lanusse-santillan": {
+      "tipo": "consignataria",
+      "visitas": 32,
+      "consultas": 0
+    },
+    "33505092819": {
+      "tipo": "frigorifico",
+      "visitas": 11,
+      "consultas": 0
+    },
+    "30716598590": {
+      "tipo": "frigorifico",
+      "visitas": 18,
+      "consultas": 0
+    },
+    "30687827518": {
+      "tipo": "frigorifico",
+      "visitas": 15,
+      "consultas": 0
+    },
+    "reggi": {
+      "tipo": "consignataria",
+      "visitas": 58,
+      "consultas": 0
+    },
+    "30704584357": {
+      "tipo": "frigorifico",
+      "visitas": 17,
+      "consultas": 0
+    },
+    "30718189221": {
+      "tipo": "frigorifico",
+      "visitas": 19,
+      "consultas": 0
+    },
+    "colombo-y-magliano": {
+      "tipo": "consignataria",
+      "visitas": 35,
+      "consultas": 0
+    },
+    "30715492616": {
+      "tipo": "frigorifico",
+      "visitas": 20,
+      "consultas": 0
+    },
+    "30707148345": {
+      "tipo": "frigorifico",
+      "visitas": 29,
+      "consultas": 0
+    },
+    "30500977848": {
+      "tipo": "frigorifico",
+      "visitas": 16,
+      "consultas": 0
+    },
+    "30507785316": {
+      "tipo": "frigorifico",
+      "visitas": 9,
+      "consultas": 0
+    },
+    "30589621499": {
+      "tipo": "frigorifico",
+      "visitas": 12,
+      "consultas": 0
+    },
+    "30694464056": {
+      "tipo": "frigorifico",
+      "visitas": 21,
+      "consultas": 0
+    },
+    "30548083156": {
+      "tipo": "frigorifico",
+      "visitas": 31,
+      "consultas": 0
+    },
+    "rosgan": {
+      "tipo": "consignataria",
+      "visitas": 45,
+      "consultas": 0
+    },
+    "33653249549": {
+      "tipo": "frigorifico",
+      "visitas": 19,
+      "consultas": 0
+    },
+    "30631536790": {
+      "tipo": "frigorifico",
+      "visitas": 17,
+      "consultas": 0
+    },
+    "30562566798": {
+      "tipo": "frigorifico",
+      "visitas": 17,
+      "consultas": 0
+    },
+    "30717113493": {
+      "tipo": "frigorifico",
+      "visitas": 17,
+      "consultas": 0
+    },
+    "20143512143": {
+      "tipo": "frigorifico",
+      "visitas": 22,
+      "consultas": 0
+    },
+    "30666460061": {
+      "tipo": "frigorifico",
+      "visitas": 14,
+      "consultas": 0
+    },
+    "30716048558": {
+      "tipo": "frigorifico",
+      "visitas": 14,
+      "consultas": 0
+    },
+    "30709092932": {
+      "tipo": "frigorifico",
+      "visitas": 14,
+      "consultas": 0
+    },
+    "30999161789": {
+      "tipo": "frigorifico",
+      "visitas": 18,
+      "consultas": 0
+    },
+    "30715068768": {
+      "tipo": "frigorifico",
+      "visitas": 21,
+      "consultas": 0
+    },
+    "33707965849": {
+      "tipo": "frigorifico",
+      "visitas": 14,
+      "consultas": 0
+    },
+    "30711856141": {
+      "tipo": "frigorifico",
+      "visitas": 23,
+      "consultas": 0
+    },
+    "30708172657": {
+      "tipo": "frigorifico",
+      "visitas": 16,
+      "consultas": 0
+    },
+    "30715532863": {
+      "tipo": "frigorifico",
+      "visitas": 20,
+      "consultas": 0
+    },
+    "lartirigoyen": {
+      "tipo": "consignataria",
+      "visitas": 32,
+      "consultas": 0
+    },
+    "30710345992": {
+      "tipo": "frigorifico",
+      "visitas": 14,
+      "consultas": 0
+    },
+    "pedro-noel-irey": {
+      "tipo": "consignataria",
+      "visitas": 17,
+      "consultas": 0
+    },
+    "30715197819": {
       "tipo": "frigorifico",
       "visitas": 13,
       "consultas": 0
     },
-    "30593740206": {
+    "30598842007": {
+      "tipo": "frigorifico",
+      "visitas": 19,
+      "consultas": 0
+    },
+    "30715191217": {
+      "tipo": "frigorifico",
+      "visitas": 18,
+      "consultas": 0
+    },
+    "30636345454": {
+      "tipo": "frigorifico",
+      "visitas": 16,
+      "consultas": 0
+    },
+    "30707401008": {
+      "tipo": "frigorifico",
+      "visitas": 14,
+      "consultas": 0
+    },
+    "30708572914": {
+      "tipo": "frigorifico",
+      "visitas": 13,
+      "consultas": 0
+    },
+    "30715713299": {
       "tipo": "frigorifico",
       "visitas": 17,
+      "consultas": 0
+    },
+    "30718308204": {
+      "tipo": "frigorifico",
+      "visitas": 25,
+      "consultas": 0
+    },
+    "umc-villaguay": {
+      "tipo": "consignataria",
+      "visitas": 44,
+      "consultas": 0
+    },
+    "talano-hermanos": {
+      "tipo": "consignataria",
+      "visitas": 16,
+      "consultas": 0
+    },
+    "33718068199": {
+      "tipo": "frigorifico",
+      "visitas": 15,
+      "consultas": 0
+    },
+    "30999172632": {
+      "tipo": "frigorifico",
+      "visitas": 11,
+      "consultas": 0
+    },
+    "33553547879": {
+      "tipo": "frigorifico",
+      "visitas": 14,
+      "consultas": 0
+    },
+    "30501924411": {
+      "tipo": "frigorifico",
+      "visitas": 15,
+      "consultas": 0
+    },
+    "30716213354": {
+      "tipo": "frigorifico",
+      "visitas": 15,
+      "consultas": 0
+    },
+    "30707702695": {
+      "tipo": "frigorifico",
+      "visitas": 18,
+      "consultas": 0
+    },
+    "30712060677": {
+      "tipo": "frigorifico",
+      "visitas": 25,
+      "consultas": 0
+    },
+    "33570124949": {
+      "tipo": "frigorifico",
+      "visitas": 12,
+      "consultas": 0
+    },
+    "30707210385": {
+      "tipo": "frigorifico",
+      "visitas": 15,
+      "consultas": 0
+    },
+    "30710915969": {
+      "tipo": "frigorifico",
+      "visitas": 21,
+      "consultas": 0
+    },
+    "30712020527": {
+      "tipo": "frigorifico",
+      "visitas": 12,
+      "consultas": 0
+    },
+    "saenz-valiente-bullrich": {
+      "tipo": "consignataria",
+      "visitas": 31,
+      "consultas": 0
+    },
+    "30715845896": {
+      "tipo": "frigorifico",
+      "visitas": 21,
+      "consultas": 0
+    },
+    "33714110689": {
+      "tipo": "frigorifico",
+      "visitas": 10,
+      "consultas": 0
+    },
+    "30584941053": {
+      "tipo": "frigorifico",
+      "visitas": 13,
+      "consultas": 0
+    },
+    "30643859544": {
+      "tipo": "frigorifico",
+      "visitas": 27,
+      "consultas": 0
+    },
+    "30641193514": {
+      "tipo": "frigorifico",
+      "visitas": 17,
+      "consultas": 0
+    },
+    "30540080298": {
+      "tipo": "frigorifico",
+      "visitas": 12,
+      "consultas": 0
+    },
+    "pepa-knubel-ferrero": {
+      "tipo": "consignataria",
+      "visitas": 13,
+      "consultas": 0
+    },
+    "30663829153": {
+      "tipo": "frigorifico",
+      "visitas": 16,
+      "consultas": 0
+    },
+    "ganadera-salliquelo": {
+      "tipo": "consignataria",
+      "visitas": 15,
+      "consultas": 0
+    },
+    "30712348190": {
+      "tipo": "frigorifico",
+      "visitas": 15,
+      "consultas": 0
+    },
+    "30716377594": {
+      "tipo": "frigorifico",
+      "visitas": 10,
+      "consultas": 0
+    },
+    "30717040135": {
+      "tipo": "frigorifico",
+      "visitas": 18,
+      "consultas": 0
+    },
+    "20082795546": {
+      "tipo": "frigorifico",
+      "visitas": 17,
+      "consultas": 0
+    },
+    "33684058679": {
+      "tipo": "frigorifico",
+      "visitas": 11,
+      "consultas": 0
+    },
+    "30714266175": {
+      "tipo": "frigorifico",
+      "visitas": 11,
+      "consultas": 0
+    },
+    "33718958119": {
+      "tipo": "frigorifico",
+      "visitas": 59,
+      "consultas": 0
+    },
+    "30645516490": {
+      "tipo": "frigorifico",
+      "visitas": 17,
+      "consultas": 0
+    },
+    "30675074417": {
+      "tipo": "frigorifico",
+      "visitas": 14,
+      "consultas": 0
+    },
+    "20252292366": {
+      "tipo": "frigorifico",
+      "visitas": 13,
+      "consultas": 0
+    },
+    "30715740830": {
+      "tipo": "frigorifico",
+      "visitas": 18,
+      "consultas": 0
+    },
+    "30645101169": {
+      "tipo": "frigorifico",
+      "visitas": 15,
+      "consultas": 0
+    },
+    "la-ganadera": {
+      "tipo": "consignataria",
+      "visitas": 15,
+      "consultas": 0
+    },
+    "ofarrell": {
+      "tipo": "consignataria",
+      "visitas": 25,
+      "consultas": 0
+    },
+    "30600489522": {
+      "tipo": "frigorifico",
+      "visitas": 17,
+      "consultas": 0
+    },
+    "30715156594": {
+      "tipo": "frigorifico",
+      "visitas": 14,
+      "consultas": 0
+    },
+    "20058238202": {
+      "tipo": "frigorifico",
+      "visitas": 13,
+      "consultas": 0
+    },
+    "30715529234": {
+      "tipo": "frigorifico",
+      "visitas": 19,
+      "consultas": 0
+    },
+    "30561051794": {
+      "tipo": "frigorifico",
+      "visitas": 19,
+      "consultas": 0
+    },
+    "33693146149": {
+      "tipo": "frigorifico",
+      "visitas": 16,
+      "consultas": 0
+    },
+    "30689138051": {
+      "tipo": "frigorifico",
+      "visitas": 11,
+      "consultas": 0
+    },
+    "30702544226": {
+      "tipo": "frigorifico",
+      "visitas": 15,
+      "consultas": 0
+    },
+    "30517307099": {
+      "tipo": "frigorifico",
+      "visitas": 32,
+      "consultas": 0
+    },
+    "30655538425": {
+      "tipo": "frigorifico",
+      "visitas": 12,
+      "consultas": 0
+    },
+    "30514392001": {
+      "tipo": "frigorifico",
+      "visitas": 17,
+      "consultas": 0
+    },
+    "33622266739": {
+      "tipo": "frigorifico",
+      "visitas": 11,
+      "consultas": 0
+    },
+    "30663197599": {
+      "tipo": "frigorifico",
+      "visitas": 14,
+      "consultas": 0
+    },
+    "30537869158": {
+      "tipo": "frigorifico",
+      "visitas": 20,
+      "consultas": 0
+    },
+    "cooperativa-guillermo-lehmann": {
+      "tipo": "consignataria",
+      "visitas": 34,
+      "consultas": 0
+    },
+    "30715616153": {
+      "tipo": "frigorifico",
+      "visitas": 20,
+      "consultas": 0
+    },
+    "30717528235": {
+      "tipo": "frigorifico",
+      "visitas": 14,
+      "consultas": 0
+    },
+    "30708970677": {
+      "tipo": "frigorifico",
+      "visitas": 10,
+      "consultas": 0
+    },
+    "30683012404": {
+      "tipo": "frigorifico",
+      "visitas": 21,
+      "consultas": 0
+    },
+    "30714725390": {
+      "tipo": "frigorifico",
+      "visitas": 12,
+      "consultas": 0
+    },
+    "30710138911": {
+      "tipo": "frigorifico",
+      "visitas": 32,
+      "consultas": 0
+    },
+    "30596746949": {
+      "tipo": "frigorifico",
+      "visitas": 19,
+      "consultas": 0
+    },
+    "20052143714": {
+      "tipo": "frigorifico",
+      "visitas": 26,
+      "consultas": 0
+    },
+    "30708330295": {
+      "tipo": "frigorifico",
+      "visitas": 33,
+      "consultas": 0
+    },
+    "30681505381": {
+      "tipo": "frigorifico",
+      "visitas": 17,
+      "consultas": 0
+    },
+    "30710235364": {
+      "tipo": "frigorifico",
+      "visitas": 17,
+      "consultas": 0
+    },
+    "30708202025": {
+      "tipo": "frigorifico",
+      "visitas": 28,
+      "consultas": 0
+    },
+    "30710407505": {
+      "tipo": "frigorifico",
+      "visitas": 14,
+      "consultas": 0
+    },
+    "33604223879": {
+      "tipo": "frigorifico",
+      "visitas": 18,
+      "consultas": 0
+    },
+    "30609363785": {
+      "tipo": "frigorifico",
+      "visitas": 18,
+      "consultas": 0
+    },
+    "30551497492": {
+      "tipo": "frigorifico",
+      "visitas": 16,
+      "consultas": 0
+    },
+    "30711840946": {
+      "tipo": "frigorifico",
+      "visitas": 14,
+      "consultas": 0
+    },
+    "30539592676": {
+      "tipo": "frigorifico",
+      "visitas": 17,
+      "consultas": 0
+    },
+    "30711083312": {
+      "tipo": "frigorifico",
+      "visitas": 14,
+      "consultas": 0
+    },
+    "30717137473": {
+      "tipo": "frigorifico",
+      "visitas": 14,
+      "consultas": 0
+    },
+    "de-la-serna": {
+      "tipo": "consignataria",
+      "visitas": 12,
+      "consultas": 0
+    },
+    "30685472534": {
+      "tipo": "frigorifico",
+      "visitas": 15,
+      "consultas": 0
+    },
+    "gananor-pujol": {
+      "tipo": "consignataria",
+      "visitas": 18,
+      "consultas": 0
+    },
+    "30712330992": {
+      "tipo": "frigorifico",
+      "visitas": 14,
+      "consultas": 0
+    },
+    "33999005379": {
+      "tipo": "frigorifico",
+      "visitas": 12,
+      "consultas": 0
+    },
+    "30592088130": {
+      "tipo": "frigorifico",
+      "visitas": 12,
+      "consultas": 0
+    },
+    "30711495238": {
+      "tipo": "frigorifico",
+      "visitas": 16,
+      "consultas": 0
+    },
+    "33716200839": {
+      "tipo": "frigorifico",
+      "visitas": 17,
+      "consultas": 0
+    },
+    "33639585889": {
+      "tipo": "frigorifico",
+      "visitas": 30,
+      "consultas": 0
+    },
+    "30501209984": {
+      "tipo": "frigorifico",
+      "visitas": 16,
+      "consultas": 0
+    },
+    "30703376009": {
+      "tipo": "frigorifico",
+      "visitas": 22,
+      "consultas": 0
+    },
+    "30663060259": {
+      "tipo": "frigorifico",
+      "visitas": 19,
+      "consultas": 0
+    },
+    "30548900820": {
+      "tipo": "frigorifico",
+      "visitas": 15,
+      "consultas": 0
+    },
+    "30709329444": {
+      "tipo": "frigorifico",
+      "visitas": 11,
+      "consultas": 0
+    },
+    "30709555126": {
+      "tipo": "frigorifico",
+      "visitas": 20,
+      "consultas": 0
+    },
+    "30707985468": {
+      "tipo": "frigorifico",
+      "visitas": 17,
+      "consultas": 0
+    },
+    "30577937229": {
+      "tipo": "frigorifico",
+      "visitas": 14,
+      "consultas": 0
+    },
+    "20077757792": {
+      "tipo": "frigorifico",
+      "visitas": 19,
+      "consultas": 0
+    },
+    "30716169703": {
+      "tipo": "frigorifico",
+      "visitas": 17,
+      "consultas": 0
+    },
+    "30699740493": {
+      "tipo": "frigorifico",
+      "visitas": 17,
+      "consultas": 0
+    },
+    "30707973664": {
+      "tipo": "frigorifico",
+      "visitas": 19,
+      "consultas": 0
+    },
+    "30646373693": {
+      "tipo": "frigorifico",
+      "visitas": 14,
+      "consultas": 0
+    },
+    "30716069245": {
+      "tipo": "frigorifico",
+      "visitas": 19,
+      "consultas": 0
+    },
+    "30503861638": {
+      "tipo": "frigorifico",
+      "visitas": 23,
+      "consultas": 0
+    },
+    "30999274869": {
+      "tipo": "frigorifico",
+      "visitas": 11,
+      "consultas": 0
+    },
+    "30707927476": {
+      "tipo": "frigorifico",
+      "visitas": 13,
+      "consultas": 0
+    },
+    "30710781504": {
+      "tipo": "frigorifico",
+      "visitas": 11,
+      "consultas": 0
+    },
+    "30529980856": {
+      "tipo": "frigorifico",
+      "visitas": 16,
+      "consultas": 0
+    },
+    "30707502505": {
+      "tipo": "frigorifico",
+      "visitas": 18,
+      "consultas": 0
+    },
+    "30611921086": {
+      "tipo": "frigorifico",
+      "visitas": 12,
+      "consultas": 0
+    },
+    "30593740206": {
+      "tipo": "frigorifico",
+      "visitas": 16,
       "consultas": 0
     },
     "30709975699": {
@@ -44,14 +954,9 @@
       "visitas": 12,
       "consultas": 0
     },
-    "30717058948": {
-      "tipo": "frigorifico",
-      "visitas": 9,
-      "consultas": 0
-    },
     "33670121149": {
       "tipo": "frigorifico",
-      "visitas": 10,
+      "visitas": 9,
       "consultas": 0
     },
     "30565654019": {
@@ -61,7 +966,7 @@
     },
     "30707475885": {
       "tipo": "frigorifico",
-      "visitas": 17,
+      "visitas": 16,
       "consultas": 0
     },
     "30709066591": {
@@ -71,16 +976,11 @@
     },
     "30678597194": {
       "tipo": "frigorifico",
-      "visitas": 22,
+      "visitas": 21,
       "consultas": 0
     },
     "30714314463": {
       "tipo": "frigorifico",
-      "visitas": 12,
-      "consultas": 0
-    },
-    "de-la-serna": {
-      "tipo": "consignataria",
       "visitas": 12,
       "consultas": 0
     },
@@ -131,7 +1031,7 @@
     },
     "20324163876": {
       "tipo": "frigorifico",
-      "visitas": 17,
+      "visitas": 16,
       "consultas": 0
     },
     "30716549476": {
@@ -141,7 +1041,7 @@
     },
     "30535168608": {
       "tipo": "frigorifico",
-      "visitas": 15,
+      "visitas": 14,
       "consultas": 0
     },
     "30516621385": {
@@ -161,22 +1061,12 @@
     },
     "30712056149": {
       "tipo": "frigorifico",
-      "visitas": 20,
-      "consultas": 0
-    },
-    "reggi": {
-      "tipo": "consignataria",
-      "visitas": 55,
+      "visitas": 19,
       "consultas": 0
     },
     "30708051191": {
       "tipo": "frigorifico",
       "visitas": 20,
-      "consultas": 0
-    },
-    "30715740830": {
-      "tipo": "frigorifico",
-      "visitas": 17,
       "consultas": 0
     },
     "30710454635": {
@@ -186,7 +1076,7 @@
     },
     "30710389205": {
       "tipo": "frigorifico",
-      "visitas": 20,
+      "visitas": 19,
       "consultas": 0
     },
     "30718015487": {
@@ -204,19 +1094,9 @@
       "visitas": 23,
       "consultas": 0
     },
-    "30718914104": {
-      "tipo": "frigorifico",
-      "visitas": 26,
-      "consultas": 1
-    },
-    "jauregui-lorda": {
-      "tipo": "consignataria",
-      "visitas": 22,
-      "consultas": 0
-    },
     "33709828369": {
       "tipo": "frigorifico",
-      "visitas": 13,
+      "visitas": 12,
       "consultas": 0
     },
     "30688400240": {
@@ -227,11 +1107,6 @@
     "30718885740": {
       "tipo": "frigorifico",
       "visitas": 18,
-      "consultas": 0
-    },
-    "pedro-noel-irey": {
-      "tipo": "consignataria",
-      "visitas": 16,
       "consultas": 0
     },
     "23187471419": {
@@ -251,27 +1126,22 @@
     },
     "30670795930": {
       "tipo": "frigorifico",
-      "visitas": 18,
+      "visitas": 17,
       "consultas": 0
     },
     "30711439893": {
       "tipo": "frigorifico",
-      "visitas": 22,
+      "visitas": 21,
       "consultas": 0
     },
     "23125175899": {
       "tipo": "frigorifico",
-      "visitas": 17,
+      "visitas": 16,
       "consultas": 0
     },
     "30708293454": {
       "tipo": "frigorifico",
       "visitas": 9,
-      "consultas": 0
-    },
-    "30663060259": {
-      "tipo": "frigorifico",
-      "visitas": 18,
       "consultas": 0
     },
     "30690008188": {
@@ -284,24 +1154,14 @@
       "visitas": 15,
       "consultas": 0
     },
-    "cooperativa-guillermo-lehmann": {
-      "tipo": "consignataria",
-      "visitas": 31,
-      "consultas": 0
-    },
-    "30714583014": {
-      "tipo": "frigorifico",
-      "visitas": 17,
-      "consultas": 0
-    },
     "30707283250": {
       "tipo": "frigorifico",
-      "visitas": 48,
+      "visitas": 47,
       "consultas": 0
     },
     "30521026622": {
       "tipo": "frigorifico",
-      "visitas": 17,
+      "visitas": 16,
       "consultas": 0
     },
     "30708769734": {
@@ -317,11 +1177,6 @@
     "etchevehere-rural": {
       "tipo": "consignataria",
       "visitas": 13,
-      "consultas": 0
-    },
-    "30715845896": {
-      "tipo": "frigorifico",
-      "visitas": 21,
       "consultas": 0
     },
     "30624054438": {
@@ -349,24 +1204,9 @@
       "visitas": 12,
       "consultas": 0
     },
-    "30715492616": {
-      "tipo": "frigorifico",
-      "visitas": 19,
-      "consultas": 0
-    },
-    "30703376009": {
-      "tipo": "frigorifico",
-      "visitas": 21,
-      "consultas": 0
-    },
     "30717148955": {
       "tipo": "frigorifico",
       "visitas": 12,
-      "consultas": 0
-    },
-    "30714227102": {
-      "tipo": "frigorifico",
-      "visitas": 17,
       "consultas": 0
     },
     "30628280912": {
@@ -390,26 +1230,6 @@
       "consultas": 0
     },
     "30677762345": {
-      "tipo": "frigorifico",
-      "visitas": 14,
-      "consultas": 0
-    },
-    "33639585889": {
-      "tipo": "frigorifico",
-      "visitas": 29,
-      "consultas": 0
-    },
-    "30548083156": {
-      "tipo": "frigorifico",
-      "visitas": 31,
-      "consultas": 0
-    },
-    "30708202025": {
-      "tipo": "frigorifico",
-      "visitas": 28,
-      "consultas": 0
-    },
-    "30501924411": {
       "tipo": "frigorifico",
       "visitas": 14,
       "consultas": 0
@@ -439,11 +1259,6 @@
       "visitas": 15,
       "consultas": 0
     },
-    "30707148345": {
-      "tipo": "frigorifico",
-      "visitas": 29,
-      "consultas": 0
-    },
     "30707337075": {
       "tipo": "frigorifico",
       "visitas": 16,
@@ -461,7 +1276,7 @@
     },
     "33707874959": {
       "tipo": "frigorifico",
-      "visitas": 10,
+      "visitas": 9,
       "consultas": 0
     },
     "30604445902": {
@@ -471,7 +1286,7 @@
     },
     "30718380703": {
       "tipo": "frigorifico",
-      "visitas": 17,
+      "visitas": 16,
       "consultas": 0
     },
     "30710194609": {
@@ -484,14 +1299,9 @@
       "visitas": 12,
       "consultas": 0
     },
-    "30646373693": {
-      "tipo": "frigorifico",
-      "visitas": 13,
-      "consultas": 0
-    },
     "30999069483": {
       "tipo": "frigorifico",
-      "visitas": 13,
+      "visitas": 12,
       "consultas": 0
     },
     "33707409059": {
@@ -509,16 +1319,6 @@
       "visitas": 23,
       "consultas": 0
     },
-    "30716169703": {
-      "tipo": "frigorifico",
-      "visitas": 16,
-      "consultas": 0
-    },
-    "lartirigoyen": {
-      "tipo": "consignataria",
-      "visitas": 31,
-      "consultas": 0
-    },
     "30570080578": {
       "tipo": "frigorifico",
       "visitas": 14,
@@ -529,24 +1329,9 @@
       "visitas": 14,
       "consultas": 0
     },
-    "30560378056": {
-      "tipo": "frigorifico",
-      "visitas": 24,
-      "consultas": 0
-    },
-    "colombo-y-magliano": {
-      "tipo": "consignataria",
-      "visitas": 34,
-      "consultas": 0
-    },
     "30708298375": {
       "tipo": "frigorifico",
       "visitas": 13,
-      "consultas": 0
-    },
-    "30689138051": {
-      "tipo": "frigorifico",
-      "visitas": 10,
       "consultas": 0
     },
     "30590960272": {
@@ -559,24 +1344,14 @@
       "visitas": 14,
       "consultas": 0
     },
-    "30715529234": {
-      "tipo": "frigorifico",
-      "visitas": 18,
-      "consultas": 0
-    },
     "30716886006": {
       "tipo": "frigorifico",
-      "visitas": 19,
+      "visitas": 18,
       "consultas": 0
     },
     "33708289529": {
       "tipo": "frigorifico",
       "visitas": 17,
-      "consultas": 0
-    },
-    "30504131889": {
-      "tipo": "frigorifico",
-      "visitas": 32,
       "consultas": 0
     },
     "30503891863": {
@@ -596,7 +1371,7 @@
     },
     "30502169161": {
       "tipo": "frigorifico",
-      "visitas": 15,
+      "visitas": 14,
       "consultas": 0
     },
     "30717708829": {
@@ -606,22 +1381,12 @@
     },
     "30716096773": {
       "tipo": "frigorifico",
-      "visitas": 19,
+      "visitas": 18,
       "consultas": 0
     },
     "ganaderos-de-general-acha": {
       "tipo": "consignataria",
-      "visitas": 11,
-      "consultas": 0
-    },
-    "30715140175": {
-      "tipo": "frigorifico",
-      "visitas": 14,
-      "consultas": 0
-    },
-    "30707702695": {
-      "tipo": "frigorifico",
-      "visitas": 17,
+      "visitas": 10,
       "consultas": 0
     },
     "30636764155": {
@@ -634,11 +1399,6 @@
       "visitas": 13,
       "consultas": 0
     },
-    "saenz-valiente-bullrich": {
-      "tipo": "consignataria",
-      "visitas": 30,
-      "consultas": 0
-    },
     "30716219190": {
       "tipo": "frigorifico",
       "visitas": 13,
@@ -646,12 +1406,12 @@
     },
     "30716619784": {
       "tipo": "frigorifico",
-      "visitas": 15,
+      "visitas": 14,
       "consultas": 0
     },
     "30714590932": {
       "tipo": "frigorifico",
-      "visitas": 14,
+      "visitas": 13,
       "consultas": 0
     },
     "30529178316": {
@@ -679,11 +1439,6 @@
       "visitas": 21,
       "consultas": 1
     },
-    "30643859544": {
-      "tipo": "frigorifico",
-      "visitas": 26,
-      "consultas": 0
-    },
     "30500858628": {
       "tipo": "frigorifico",
       "visitas": 16,
@@ -696,7 +1451,7 @@
     },
     "30615714085": {
       "tipo": "frigorifico",
-      "visitas": 22,
+      "visitas": 21,
       "consultas": 0
     },
     "33698156509": {
@@ -719,14 +1474,9 @@
       "visitas": 16,
       "consultas": 0
     },
-    "33653249549": {
-      "tipo": "frigorifico",
-      "visitas": 18,
-      "consultas": 0
-    },
     "33710490649": {
       "tipo": "frigorifico",
-      "visitas": 15,
+      "visitas": 14,
       "consultas": 0
     },
     "30715010948": {
@@ -734,24 +1484,14 @@
       "visitas": 14,
       "consultas": 0
     },
-    "umc-villaguay": {
-      "tipo": "consignataria",
-      "visitas": 43,
-      "consultas": 0
-    },
     "30717389782": {
       "tipo": "frigorifico",
-      "visitas": 14,
+      "visitas": 13,
       "consultas": 0
     },
     "20076172650": {
       "tipo": "frigorifico",
-      "visitas": 11,
-      "consultas": 0
-    },
-    "30702544226": {
-      "tipo": "frigorifico",
-      "visitas": 14,
+      "visitas": 10,
       "consultas": 0
     },
     "30505078965": {
@@ -767,11 +1507,6 @@
     "30999260329": {
       "tipo": "frigorifico",
       "visitas": 11,
-      "consultas": 0
-    },
-    "ofarrell": {
-      "tipo": "consignataria",
-      "visitas": 24,
       "consultas": 0
     },
     "30690043226": {
@@ -806,12 +1541,12 @@
     },
     "33653239829": {
       "tipo": "frigorifico",
-      "visitas": 24,
+      "visitas": 22,
       "consultas": 0
     },
     "30715287516": {
       "tipo": "frigorifico",
-      "visitas": 15,
+      "visitas": 14,
       "consultas": 0
     },
     "30709328871": {
@@ -826,17 +1561,12 @@
     },
     "30715845101": {
       "tipo": "frigorifico",
-      "visitas": 19,
+      "visitas": 18,
       "consultas": 0
     },
     "30597318584": {
       "tipo": "frigorifico",
       "visitas": 14,
-      "consultas": 0
-    },
-    "30517307099": {
-      "tipo": "frigorifico",
-      "visitas": 32,
       "consultas": 0
     },
     "30710870515": {
@@ -856,7 +1586,7 @@
     },
     "30670194988": {
       "tipo": "frigorifico",
-      "visitas": 12,
+      "visitas": 11,
       "consultas": 0
     },
     "30708983809": {
@@ -866,12 +1596,12 @@
     },
     "30612929455": {
       "tipo": "frigorifico",
-      "visitas": 19,
+      "visitas": 18,
       "consultas": 0
     },
     "30605624010": {
       "tipo": "frigorifico",
-      "visitas": 20,
+      "visitas": 19,
       "consultas": 0
     },
     "30712064885": {
@@ -906,7 +1636,7 @@
     },
     "30708126191": {
       "tipo": "frigorifico",
-      "visitas": 25,
+      "visitas": 24,
       "consultas": 0
     },
     "33609706959": {
@@ -916,7 +1646,7 @@
     },
     "30711324824": {
       "tipo": "frigorifico",
-      "visitas": 18,
+      "visitas": 17,
       "consultas": 0
     },
     "goenaga": {
@@ -941,22 +1671,12 @@
     },
     "20049834811": {
       "tipo": "frigorifico",
-      "visitas": 21,
+      "visitas": 20,
       "consultas": 0
     },
     "30717409910": {
       "tipo": "frigorifico",
       "visitas": 13,
-      "consultas": 0
-    },
-    "33718068199": {
-      "tipo": "frigorifico",
-      "visitas": 16,
-      "consultas": 0
-    },
-    "30712348190": {
-      "tipo": "frigorifico",
-      "visitas": 14,
       "consultas": 0
     },
     "33716127759": {
@@ -969,19 +1689,9 @@
       "visitas": 8,
       "consultas": 0
     },
-    "30717626156": {
-      "tipo": "frigorifico",
-      "visitas": 17,
-      "consultas": 0
-    },
-    "30715747169": {
-      "tipo": "frigorifico",
-      "visitas": 15,
-      "consultas": 0
-    },
     "30712002820": {
       "tipo": "frigorifico",
-      "visitas": 13,
+      "visitas": 12,
       "consultas": 0
     },
     "30711100950": {
@@ -991,41 +1701,6 @@
     },
     "30710659873": {
       "tipo": "frigorifico",
-      "visitas": 17,
-      "consultas": 0
-    },
-    "30710138911": {
-      "tipo": "frigorifico",
-      "visitas": 31,
-      "consultas": 0
-    },
-    "30710407505": {
-      "tipo": "frigorifico",
-      "visitas": 13,
-      "consultas": 0
-    },
-    "30708465646": {
-      "tipo": "frigorifico",
-      "visitas": 19,
-      "consultas": 0
-    },
-    "30708172657": {
-      "tipo": "frigorifico",
-      "visitas": 15,
-      "consultas": 0
-    },
-    "30707401008": {
-      "tipo": "frigorifico",
-      "visitas": 13,
-      "consultas": 0
-    },
-    "30698890556": {
-      "tipo": "frigorifico",
-      "visitas": 22,
-      "consultas": 0
-    },
-    "30704584357": {
-      "tipo": "frigorifico",
       "visitas": 16,
       "consultas": 0
     },
@@ -1034,44 +1709,9 @@
       "visitas": 9,
       "consultas": 0
     },
-    "30641193514": {
-      "tipo": "frigorifico",
-      "visitas": 16,
-      "consultas": 0
-    },
     "30616750638": {
       "tipo": "frigorifico",
-      "visitas": 19,
-      "consultas": 0
-    },
-    "30598842007": {
-      "tipo": "frigorifico",
       "visitas": 18,
-      "consultas": 0
-    },
-    "30561051794": {
-      "tipo": "frigorifico",
-      "visitas": 19,
-      "consultas": 0
-    },
-    "30564189657": {
-      "tipo": "frigorifico",
-      "visitas": 22,
-      "consultas": 0
-    },
-    "30540573421": {
-      "tipo": "frigorifico",
-      "visitas": 11,
-      "consultas": 0
-    },
-    "30515642362": {
-      "tipo": "frigorifico",
-      "visitas": 14,
-      "consultas": 0
-    },
-    "30503861638": {
-      "tipo": "frigorifico",
-      "visitas": 22,
       "consultas": 0
     },
     "30503579274": {
@@ -1099,11 +1739,6 @@
       "visitas": 15,
       "consultas": 0
     },
-    "30636345454": {
-      "tipo": "frigorifico",
-      "visitas": 15,
-      "consultas": 0
-    },
     "30712246541": {
       "tipo": "frigorifico",
       "visitas": 9,
@@ -1119,14 +1754,9 @@
       "visitas": 14,
       "consultas": 0
     },
-    "rosgan": {
-      "tipo": "consignataria",
-      "visitas": 44,
-      "consultas": 0
-    },
     "30707810692": {
       "tipo": "frigorifico",
-      "visitas": 24,
+      "visitas": 22,
       "consultas": 0
     },
     "30641666781": {
@@ -1139,19 +1769,9 @@
       "visitas": 8,
       "consultas": 0
     },
-    "33708693079": {
-      "tipo": "frigorifico",
-      "visitas": 27,
-      "consultas": 0
-    },
-    "20077757792": {
-      "tipo": "frigorifico",
-      "visitas": 19,
-      "consultas": 0
-    },
     "30710981813": {
       "tipo": "frigorifico",
-      "visitas": 24,
+      "visitas": 23,
       "consultas": 0
     },
     "30712216472": {
@@ -1161,12 +1781,12 @@
     },
     "33716344989": {
       "tipo": "frigorifico",
-      "visitas": 14,
+      "visitas": 13,
       "consultas": 0
     },
     "30714131431": {
       "tipo": "frigorifico",
-      "visitas": 18,
+      "visitas": 17,
       "consultas": 0
     },
     "30709956716": {
@@ -1181,7 +1801,7 @@
     },
     "30601011073": {
       "tipo": "frigorifico",
-      "visitas": 12,
+      "visitas": 11,
       "consultas": 0
     },
     "wallace-hnos": {
@@ -1191,7 +1811,7 @@
     },
     "30710178484": {
       "tipo": "frigorifico",
-      "visitas": 22,
+      "visitas": 21,
       "consultas": 0
     },
     "30625165748": {
@@ -1201,32 +1821,32 @@
     },
     "30642224952": {
       "tipo": "frigorifico",
-      "visitas": 20,
+      "visitas": 19,
       "consultas": 0
     },
     "30710972466": {
       "tipo": "frigorifico",
-      "visitas": 15,
+      "visitas": 14,
       "consultas": 0
     },
     "30718669592": {
       "tipo": "frigorifico",
-      "visitas": 21,
+      "visitas": 20,
       "consultas": 0
     },
     "30716497778": {
       "tipo": "frigorifico",
-      "visitas": 15,
+      "visitas": 14,
       "consultas": 0
     },
     "20373979199": {
       "tipo": "frigorifico",
-      "visitas": 10,
+      "visitas": 9,
       "consultas": 0
     },
     "33626365669": {
       "tipo": "frigorifico",
-      "visitas": 31,
+      "visitas": 29,
       "consultas": 0
     },
     "34546687068": {
@@ -1236,7 +1856,7 @@
     },
     "30660375631": {
       "tipo": "frigorifico",
-      "visitas": 12,
+      "visitas": 11,
       "consultas": 0
     },
     "gregorio-aberasturi": {
@@ -1249,29 +1869,9 @@
       "visitas": 15,
       "consultas": 0
     },
-    "30710949529": {
-      "tipo": "frigorifico",
-      "visitas": 18,
-      "consultas": 0
-    },
-    "talano-hermanos": {
-      "tipo": "consignataria",
-      "visitas": 15,
-      "consultas": 0
-    },
     "30719165636": {
       "tipo": "frigorifico",
       "visitas": 21,
-      "consultas": 0
-    },
-    "20180823892": {
-      "tipo": "frigorifico",
-      "visitas": 11,
-      "consultas": 0
-    },
-    "30707985468": {
-      "tipo": "frigorifico",
-      "visitas": 16,
       "consultas": 0
     },
     "lanser": {
@@ -1279,59 +1879,14 @@
       "visitas": 15,
       "consultas": 0
     },
-    "30501092696": {
-      "tipo": "frigorifico",
-      "visitas": 12,
-      "consultas": 0
-    },
-    "30680773366": {
-      "tipo": "frigorifico",
-      "visitas": 16,
-      "consultas": 0
-    },
-    "33707751059": {
-      "tipo": "frigorifico",
-      "visitas": 23,
-      "consultas": 0
-    },
     "30674829287": {
       "tipo": "frigorifico",
       "visitas": 16,
       "consultas": 0
     },
-    "30709194506": {
-      "tipo": "frigorifico",
-      "visitas": 25,
-      "consultas": 0
-    },
-    "30690103768": {
-      "tipo": "frigorifico",
-      "visitas": 15,
-      "consultas": 0
-    },
     "30504626616": {
       "tipo": "frigorifico",
       "visitas": 12,
-      "consultas": 0
-    },
-    "20061489313": {
-      "tipo": "frigorifico",
-      "visitas": 19,
-      "consultas": 0
-    },
-    "30601502778": {
-      "tipo": "frigorifico",
-      "visitas": 13,
-      "consultas": 0
-    },
-    "20359521538": {
-      "tipo": "frigorifico",
-      "visitas": 15,
-      "consultas": 0
-    },
-    "30666277550": {
-      "tipo": "frigorifico",
-      "visitas": 14,
       "consultas": 0
     },
     "30714794996": {
@@ -1349,11 +1904,6 @@
       "visitas": 11,
       "consultas": 0
     },
-    "30715288334": {
-      "tipo": "frigorifico",
-      "visitas": 14,
-      "consultas": 0
-    },
     "30999064120": {
       "tipo": "frigorifico",
       "visitas": 13,
@@ -1362,21 +1912,6 @@
     "30710802617": {
       "tipo": "frigorifico",
       "visitas": 12,
-      "consultas": 0
-    },
-    "20108158671": {
-      "tipo": "frigorifico",
-      "visitas": 14,
-      "consultas": 0
-    },
-    "20130081542": {
-      "tipo": "frigorifico",
-      "visitas": 13,
-      "consultas": 0
-    },
-    "30718110005": {
-      "tipo": "frigorifico",
-      "visitas": 14,
       "consultas": 0
     },
     "30715228277": {
@@ -1396,37 +1931,7 @@
     },
     "30708195002": {
       "tipo": "frigorifico",
-      "visitas": 13,
-      "consultas": 0
-    },
-    "30715508946": {
-      "tipo": "frigorifico",
-      "visitas": 13,
-      "consultas": 0
-    },
-    "30709777978": {
-      "tipo": "frigorifico",
-      "visitas": 20,
-      "consultas": 0
-    },
-    "33714356459": {
-      "tipo": "frigorifico",
-      "visitas": 15,
-      "consultas": 0
-    },
-    "lanusse-santillan": {
-      "tipo": "consignataria",
-      "visitas": 31,
-      "consultas": 0
-    },
-    "33505092819": {
-      "tipo": "frigorifico",
-      "visitas": 11,
-      "consultas": 0
-    },
-    "30716598590": {
-      "tipo": "frigorifico",
-      "visitas": 18,
+      "visitas": 12,
       "consultas": 0
     },
     "atreuco": {
@@ -1434,19 +1939,9 @@
       "visitas": 10,
       "consultas": 0
     },
-    "30718189221": {
-      "tipo": "frigorifico",
-      "visitas": 19,
-      "consultas": 0
-    },
-    "30500977848": {
-      "tipo": "frigorifico",
-      "visitas": 15,
-      "consultas": 0
-    },
     "33714514429": {
       "tipo": "frigorifico",
-      "visitas": 23,
+      "visitas": 22,
       "consultas": 0
     },
     "30710515642": {
@@ -1459,34 +1954,9 @@
       "visitas": 20,
       "consultas": 0
     },
-    "30589621499": {
-      "tipo": "frigorifico",
-      "visitas": 11,
-      "consultas": 0
-    },
-    "30694464056": {
-      "tipo": "frigorifico",
-      "visitas": 21,
-      "consultas": 0
-    },
     "30710458789": {
       "tipo": "frigorifico",
       "visitas": 11,
-      "consultas": 0
-    },
-    "30666460061": {
-      "tipo": "frigorifico",
-      "visitas": 14,
-      "consultas": 0
-    },
-    "30716048558": {
-      "tipo": "frigorifico",
-      "visitas": 13,
-      "consultas": 0
-    },
-    "30709092932": {
-      "tipo": "frigorifico",
-      "visitas": 13,
       "consultas": 0
     },
     "30710716699": {
@@ -1494,44 +1964,14 @@
       "visitas": 16,
       "consultas": 0
     },
-    "30999161789": {
-      "tipo": "frigorifico",
-      "visitas": 17,
-      "consultas": 0
-    },
-    "33707965849": {
-      "tipo": "frigorifico",
-      "visitas": 13,
-      "consultas": 0
-    },
     "30709684317": {
       "tipo": "frigorifico",
       "visitas": 15,
       "consultas": 0
     },
-    "30711856141": {
-      "tipo": "frigorifico",
-      "visitas": 23,
-      "consultas": 0
-    },
     "30631009103": {
       "tipo": "frigorifico",
       "visitas": 11,
-      "consultas": 0
-    },
-    "30715532863": {
-      "tipo": "frigorifico",
-      "visitas": 20,
-      "consultas": 0
-    },
-    "30710345992": {
-      "tipo": "frigorifico",
-      "visitas": 14,
-      "consultas": 0
-    },
-    "30710239696": {
-      "tipo": "frigorifico",
-      "visitas": 10,
       "consultas": 0
     },
     "33709018049": {
@@ -1541,27 +1981,22 @@
     },
     "30709051632": {
       "tipo": "frigorifico",
-      "visitas": 19,
-      "consultas": 0
-    },
-    "30715191217": {
-      "tipo": "frigorifico",
-      "visitas": 17,
+      "visitas": 18,
       "consultas": 0
     },
     "20203912332": {
       "tipo": "frigorifico",
-      "visitas": 17,
+      "visitas": 16,
       "consultas": 0
     },
     "33709699879": {
       "tipo": "frigorifico",
-      "visitas": 13,
+      "visitas": 12,
       "consultas": 0
     },
     "33565794049": {
       "tipo": "frigorifico",
-      "visitas": 18,
+      "visitas": 17,
       "consultas": 0
     },
     "mondino": {
@@ -1579,14 +2014,9 @@
       "visitas": 10,
       "consultas": 0
     },
-    "20143512143": {
-      "tipo": "frigorifico",
-      "visitas": 21,
-      "consultas": 0
-    },
     "30714905232": {
       "tipo": "frigorifico",
-      "visitas": 19,
+      "visitas": 18,
       "consultas": 0
     },
     "30711223807": {
@@ -1594,29 +2024,9 @@
       "visitas": 11,
       "consultas": 0
     },
-    "33553547879": {
-      "tipo": "frigorifico",
-      "visitas": 13,
-      "consultas": 0
-    },
-    "30717113493": {
-      "tipo": "frigorifico",
-      "visitas": 16,
-      "consultas": 0
-    },
     "30717510476": {
       "tipo": "frigorifico",
       "visitas": 10,
-      "consultas": 0
-    },
-    "33570124949": {
-      "tipo": "frigorifico",
-      "visitas": 11,
-      "consultas": 0
-    },
-    "30712020527": {
-      "tipo": "frigorifico",
-      "visitas": 11,
       "consultas": 0
     },
     "30710585306": {
@@ -1629,19 +2039,9 @@
       "visitas": 11,
       "consultas": 0
     },
-    "30663829153": {
-      "tipo": "frigorifico",
-      "visitas": 15,
-      "consultas": 0
-    },
-    "30716377594": {
-      "tipo": "frigorifico",
-      "visitas": 10,
-      "consultas": 0
-    },
     "30686054272": {
       "tipo": "frigorifico",
-      "visitas": 21,
+      "visitas": 17,
       "consultas": 0
     },
     "33715866809": {
@@ -1649,49 +2049,14 @@
       "visitas": 12,
       "consultas": 0
     },
-    "33718958119": {
-      "tipo": "frigorifico",
-      "visitas": 59,
-      "consultas": 0
-    },
     "30504036827": {
       "tipo": "frigorifico",
       "visitas": 13,
       "consultas": 0
     },
-    "30717040135": {
-      "tipo": "frigorifico",
-      "visitas": 18,
-      "consultas": 0
-    },
-    "hasenkamp": {
-      "tipo": "consignataria",
-      "visitas": 18,
-      "consultas": 0
-    },
-    "30675074417": {
-      "tipo": "frigorifico",
-      "visitas": 13,
-      "consultas": 0
-    },
-    "20252292366": {
-      "tipo": "frigorifico",
-      "visitas": 12,
-      "consultas": 0
-    },
     "30663416975": {
       "tipo": "frigorifico",
-      "visitas": 25,
-      "consultas": 0
-    },
-    "30645101169": {
-      "tipo": "frigorifico",
-      "visitas": 14,
-      "consultas": 0
-    },
-    "la-ganadera": {
-      "tipo": "consignataria",
-      "visitas": 14,
+      "visitas": 24,
       "consultas": 0
     },
     "33641440219": {
@@ -1699,34 +2064,9 @@
       "visitas": 12,
       "consultas": 0
     },
-    "30600489522": {
-      "tipo": "frigorifico",
-      "visitas": 16,
-      "consultas": 0
-    },
     "30708142677": {
       "tipo": "frigorifico",
       "visitas": 12,
-      "consultas": 0
-    },
-    "30715156594": {
-      "tipo": "frigorifico",
-      "visitas": 14,
-      "consultas": 0
-    },
-    "20058238202": {
-      "tipo": "frigorifico",
-      "visitas": 12,
-      "consultas": 0
-    },
-    "33693146149": {
-      "tipo": "frigorifico",
-      "visitas": 15,
-      "consultas": 0
-    },
-    "30655538425": {
-      "tipo": "frigorifico",
-      "visitas": 11,
       "consultas": 0
     },
     "30673137675": {
@@ -1737,11 +2077,6 @@
     "brivio-y-arzoz": {
       "tipo": "consignataria",
       "visitas": 11,
-      "consultas": 0
-    },
-    "30717528235": {
-      "tipo": "frigorifico",
-      "visitas": 13,
       "consultas": 0
     },
     "33708528809": {
@@ -1759,89 +2094,9 @@
       "visitas": 12,
       "consultas": 0
     },
-    "30683012404": {
-      "tipo": "frigorifico",
-      "visitas": 20,
-      "consultas": 0
-    },
-    "30714725390": {
-      "tipo": "frigorifico",
-      "visitas": 12,
-      "consultas": 0
-    },
-    "20052143714": {
-      "tipo": "frigorifico",
-      "visitas": 25,
-      "consultas": 0
-    },
-    "30596746949": {
-      "tipo": "frigorifico",
-      "visitas": 19,
-      "consultas": 0
-    },
-    "30708330295": {
-      "tipo": "frigorifico",
-      "visitas": 32,
-      "consultas": 0
-    },
-    "30681505381": {
-      "tipo": "frigorifico",
-      "visitas": 16,
-      "consultas": 0
-    },
-    "30710235364": {
-      "tipo": "frigorifico",
-      "visitas": 16,
-      "consultas": 0
-    },
     "30602260336": {
       "tipo": "frigorifico",
-      "visitas": 13,
-      "consultas": 0
-    },
-    "33604223879": {
-      "tipo": "frigorifico",
-      "visitas": 17,
-      "consultas": 0
-    },
-    "30551497492": {
-      "tipo": "frigorifico",
-      "visitas": 15,
-      "consultas": 0
-    },
-    "30539592676": {
-      "tipo": "frigorifico",
-      "visitas": 17,
-      "consultas": 0
-    },
-    "30711083312": {
-      "tipo": "frigorifico",
-      "visitas": 14,
-      "consultas": 0
-    },
-    "30717137473": {
-      "tipo": "frigorifico",
-      "visitas": 13,
-      "consultas": 0
-    },
-    "30685472534": {
-      "tipo": "frigorifico",
-      "visitas": 15,
-      "consultas": 0
-    },
-    "30712330992": {
-      "tipo": "frigorifico",
-      "visitas": 13,
-      "consultas": 0
-    },
-    "30592088130": {
-      "tipo": "frigorifico",
-      "visitas": 11,
-      "consultas": 0
-    },
-    "33999005379": {
-      "tipo": "frigorifico",
-      "visitas": 11,
+      "visitas": 12,
       "consultas": 0
     },
     "30715341839": {
@@ -1851,12 +2106,12 @@
     },
     "30715383744": {
       "tipo": "frigorifico",
-      "visitas": 9,
+      "visitas": 8,
       "consultas": 0
     },
     "30604999657": {
       "tipo": "frigorifico",
-      "visitas": 18,
+      "visitas": 17,
       "consultas": 0
     },
     "30500983988": {
@@ -1864,39 +2119,14 @@
       "visitas": 9,
       "consultas": 0
     },
-    "30663197599": {
-      "tipo": "frigorifico",
-      "visitas": 13,
-      "consultas": 0
-    },
-    "30711495238": {
-      "tipo": "frigorifico",
-      "visitas": 15,
-      "consultas": 0
-    },
     "30708419695": {
       "tipo": "frigorifico",
       "visitas": 13,
       "consultas": 0
     },
-    "pepa-knubel-ferrero": {
-      "tipo": "consignataria",
-      "visitas": 12,
-      "consultas": 0
-    },
-    "30548900820": {
-      "tipo": "frigorifico",
-      "visitas": 15,
-      "consultas": 0
-    },
     "30715677454": {
       "tipo": "frigorifico",
-      "visitas": 15,
-      "consultas": 0
-    },
-    "30584941053": {
-      "tipo": "frigorifico",
-      "visitas": 12,
+      "visitas": 14,
       "consultas": 0
     },
     "30709314102": {
@@ -1911,7 +2141,7 @@
     },
     "30670479907": {
       "tipo": "frigorifico",
-      "visitas": 20,
+      "visitas": 19,
       "consultas": 0
     },
     "30707760237": {
@@ -1919,19 +2149,9 @@
       "visitas": 14,
       "consultas": 0
     },
-    "30709555126": {
-      "tipo": "frigorifico",
-      "visitas": 19,
-      "consultas": 0
-    },
-    "30709329444": {
-      "tipo": "frigorifico",
-      "visitas": 10,
-      "consultas": 0
-    },
     "ganaderos-de-ceres": {
       "tipo": "consignataria",
-      "visitas": 16,
+      "visitas": 15,
       "consultas": 0
     },
     "30711458375": {
@@ -1944,11 +2164,6 @@
       "visitas": 16,
       "consultas": 0
     },
-    "30709340243": {
-      "tipo": "frigorifico",
-      "visitas": 11,
-      "consultas": 0
-    },
     "30710412231": {
       "tipo": "frigorifico",
       "visitas": 21,
@@ -1956,30 +2171,10 @@
     },
     "30709465712": {
       "tipo": "frigorifico",
-      "visitas": 10,
-      "consultas": 0
-    },
-    "30707973664": {
-      "tipo": "frigorifico",
-      "visitas": 18,
+      "visitas": 9,
       "consultas": 0
     },
     "33707336469": {
-      "tipo": "frigorifico",
-      "visitas": 10,
-      "consultas": 0
-    },
-    "30609363785": {
-      "tipo": "frigorifico",
-      "visitas": 17,
-      "consultas": 0
-    },
-    "30529980856": {
-      "tipo": "frigorifico",
-      "visitas": 15,
-      "consultas": 0
-    },
-    "30708970677": {
       "tipo": "frigorifico",
       "visitas": 10,
       "consultas": 0
@@ -1994,14 +2189,9 @@
       "visitas": 11,
       "consultas": 0
     },
-    "30715616153": {
-      "tipo": "frigorifico",
-      "visitas": 19,
-      "consultas": 0
-    },
     "30710163592": {
       "tipo": "frigorifico",
-      "visitas": 27,
+      "visitas": 26,
       "consultas": 0
     },
     "30605743230": {
@@ -2014,19 +2204,9 @@
       "visitas": 13,
       "consultas": 0
     },
-    "30710439245": {
-      "tipo": "frigorifico",
-      "visitas": 13,
-      "consultas": 0
-    },
     "30715599542": {
       "tipo": "frigorifico",
       "visitas": 12,
-      "consultas": 0
-    },
-    "30714124842": {
-      "tipo": "frigorifico",
-      "visitas": 25,
       "consultas": 0
     },
     "aristegui": {
@@ -2039,11 +2219,6 @@
       "visitas": 9,
       "consultas": 0
     },
-    "30687827518": {
-      "tipo": "frigorifico",
-      "visitas": 14,
-      "consultas": 0
-    },
     "30595177517": {
       "tipo": "frigorifico",
       "visitas": 9,
@@ -2051,32 +2226,17 @@
     },
     "30695160417": {
       "tipo": "frigorifico",
-      "visitas": 24,
-      "consultas": 0
-    },
-    "30562566798": {
-      "tipo": "frigorifico",
-      "visitas": 17,
+      "visitas": 23,
       "consultas": 0
     },
     "33707877389": {
       "tipo": "frigorifico",
-      "visitas": 15,
-      "consultas": 0
-    },
-    "30715068768": {
-      "tipo": "frigorifico",
-      "visitas": 20,
-      "consultas": 0
-    },
-    "33684058679": {
-      "tipo": "frigorifico",
-      "visitas": 10,
+      "visitas": 14,
       "consultas": 0
     },
     "30708521635": {
       "tipo": "frigorifico",
-      "visitas": 14,
+      "visitas": 13,
       "consultas": 0
     },
     "30517700246": {
@@ -2094,21 +2254,6 @@
       "visitas": 13,
       "consultas": 0
     },
-    "30708572914": {
-      "tipo": "frigorifico",
-      "visitas": 13,
-      "consultas": 0
-    },
-    "30718308204": {
-      "tipo": "frigorifico",
-      "visitas": 24,
-      "consultas": 0
-    },
-    "30715713299": {
-      "tipo": "frigorifico",
-      "visitas": 16,
-      "consultas": 0
-    },
     "33707822819": {
       "tipo": "frigorifico",
       "visitas": 13,
@@ -2124,32 +2269,7 @@
       "visitas": 11,
       "consultas": 0
     },
-    "30999172632": {
-      "tipo": "frigorifico",
-      "visitas": 10,
-      "consultas": 0
-    },
     "30717114066": {
-      "tipo": "frigorifico",
-      "visitas": 10,
-      "consultas": 0
-    },
-    "30712060677": {
-      "tipo": "frigorifico",
-      "visitas": 25,
-      "consultas": 0
-    },
-    "30716213354": {
-      "tipo": "frigorifico",
-      "visitas": 14,
-      "consultas": 0
-    },
-    "30707210385": {
-      "tipo": "frigorifico",
-      "visitas": 15,
-      "consultas": 0
-    },
-    "30714266175": {
       "tipo": "frigorifico",
       "visitas": 10,
       "consultas": 0
@@ -2159,17 +2279,7 @@
       "visitas": 16,
       "consultas": 0
     },
-    "ganadera-salliquelo": {
-      "tipo": "consignataria",
-      "visitas": 14,
-      "consultas": 0
-    },
     "27109932049": {
-      "tipo": "frigorifico",
-      "visitas": 12,
-      "consultas": 0
-    },
-    "30540080298": {
       "tipo": "frigorifico",
       "visitas": 12,
       "consultas": 0
@@ -2179,54 +2289,14 @@
       "visitas": 8,
       "consultas": 0
     },
-    "20082795546": {
-      "tipo": "frigorifico",
-      "visitas": 16,
-      "consultas": 0
-    },
     "30628717679": {
       "tipo": "frigorifico",
       "visitas": 12,
       "consultas": 0
     },
-    "30645516490": {
-      "tipo": "frigorifico",
-      "visitas": 16,
-      "consultas": 0
-    },
     "30693761731": {
       "tipo": "frigorifico",
       "visitas": 13,
-      "consultas": 0
-    },
-    "30514392001": {
-      "tipo": "frigorifico",
-      "visitas": 16,
-      "consultas": 0
-    },
-    "30537869158": {
-      "tipo": "frigorifico",
-      "visitas": 19,
-      "consultas": 0
-    },
-    "30501209984": {
-      "tipo": "frigorifico",
-      "visitas": 16,
-      "consultas": 0
-    },
-    "30631536790": {
-      "tipo": "frigorifico",
-      "visitas": 17,
-      "consultas": 0
-    },
-    "30699740493": {
-      "tipo": "frigorifico",
-      "visitas": 16,
-      "consultas": 0
-    },
-    "30577937229": {
-      "tipo": "frigorifico",
-      "visitas": 14,
       "consultas": 0
     },
     "30708279338": {
@@ -2239,34 +2309,9 @@
       "visitas": 16,
       "consultas": 0
     },
-    "33714880069": {
-      "tipo": "frigorifico",
-      "visitas": 14,
-      "consultas": 0
-    },
-    "30716069245": {
-      "tipo": "frigorifico",
-      "visitas": 18,
-      "consultas": 0
-    },
-    "30707927476": {
-      "tipo": "frigorifico",
-      "visitas": 12,
-      "consultas": 0
-    },
     "30672797957": {
       "tipo": "frigorifico",
       "visitas": 14,
-      "consultas": 0
-    },
-    "30999274869": {
-      "tipo": "frigorifico",
-      "visitas": 10,
-      "consultas": 0
-    },
-    "30710781504": {
-      "tipo": "frigorifico",
-      "visitas": 11,
       "consultas": 0
     },
     "30685849751": {
@@ -2279,24 +2324,14 @@
       "visitas": 16,
       "consultas": 0
     },
-    "30507785316": {
-      "tipo": "frigorifico",
-      "visitas": 8,
-      "consultas": 0
-    },
     "30711679517": {
       "tipo": "frigorifico",
       "visitas": 15,
       "consultas": 0
     },
-    "30709880027": {
-      "tipo": "frigorifico",
-      "visitas": 11,
-      "consultas": 0
-    },
     "30716815311": {
       "tipo": "frigorifico",
-      "visitas": 14,
+      "visitas": 13,
       "consultas": 0
     },
     "30585790822": {
@@ -2304,29 +2339,14 @@
       "visitas": 12,
       "consultas": 0
     },
-    "30711840946": {
-      "tipo": "frigorifico",
-      "visitas": 13,
-      "consultas": 0
-    },
-    "33716200839": {
-      "tipo": "frigorifico",
-      "visitas": 16,
-      "consultas": 0
-    },
     "30707899197": {
       "tipo": "frigorifico",
-      "visitas": 19,
-      "consultas": 0
-    },
-    "gananor-pujol": {
-      "tipo": "consignataria",
       "visitas": 18,
       "consultas": 0
     },
     "33716446749": {
       "tipo": "frigorifico",
-      "visitas": 16,
+      "visitas": 15,
       "consultas": 0
     },
     "30711569703": {
@@ -2354,29 +2374,14 @@
       "visitas": 12,
       "consultas": 0
     },
-    "30715197819": {
-      "tipo": "frigorifico",
-      "visitas": 12,
-      "consultas": 0
-    },
     "30701977188": {
       "tipo": "frigorifico",
       "visitas": 8,
       "consultas": 0
     },
-    "30710915969": {
-      "tipo": "frigorifico",
-      "visitas": 20,
-      "consultas": 0
-    },
-    "33622266739": {
-      "tipo": "frigorifico",
-      "visitas": 9,
-      "consultas": 0
-    },
     "30608708347": {
       "tipo": "frigorifico",
-      "visitas": 15,
+      "visitas": 14,
       "consultas": 0
     },
     "30716537168": {
@@ -2406,7 +2411,7 @@
     },
     "33711217679": {
       "tipo": "frigorifico",
-      "visitas": 9,
+      "visitas": 8,
       "consultas": 0
     },
     "30710878370": {
@@ -2431,17 +2436,12 @@
     },
     "33709191999": {
       "tipo": "frigorifico",
-      "visitas": 11,
+      "visitas": 10,
       "consultas": 0
     },
     "30709599409": {
       "tipo": "frigorifico",
       "visitas": 8,
-      "consultas": 0
-    },
-    "33714110689": {
-      "tipo": "frigorifico",
-      "visitas": 9,
       "consultas": 0
     },
     "fraccarolli-y-ronconi": {
