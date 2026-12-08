@@ -1896,9 +1896,9 @@
     }
   },
   "corn": {
-    "current": 220.25,
+    "current": 222,
     "prev": 220.25,
-    "change": 0,
+    "change": 0.8,
     "unit": "USD/tn",
     "source": "MAGYP FOB API"
   },
@@ -1916,7 +1916,7 @@
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/oficial"
   },
-  "lastUpdate": "2026-12-07",
+  "lastUpdate": "2026-12-08",
   "provinceEntry": {
     "date": "2026-12-05",
     "totalCabezas": 6015,
@@ -2393,17 +2393,17 @@
   "arrendamientoOficial": {
     "date": "2026-12-04",
     "index": 3919.093,
-    "periodStart": "2026-11-27",
+    "periodStart": "2026-12-01",
     "periodEnd": "2026-12-04",
-    "periodIndex": 3981.746,
+    "periodIndex": 3948.105,
     "source": "Mercado Agroganadero — haciinfo000013 (índice sugerido para arrendamientos rurales)"
   },
   "soy": {
-    "current": 475.5,
+    "current": 472,
     "prev": 475.5,
-    "change": 0,
+    "change": -0.7,
     "unit": "USD/tn",
     "source": "MAGYP FOB API",
-    "date": "2026-12-04"
+    "date": "2026-12-07"
   }
 }
