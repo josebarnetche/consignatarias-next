@@ -66,8 +66,11 @@ const FAQ = [
 ]
 
 export const metadata: Metadata = {
-  title: `Precio Hacienda en Pie Hoy — Novillo $${fmt(novillo.price)}/kg | Argentina ${lastUpdate}`,
-  description: `Precios hacienda en pie en Argentina: novillo $${fmt(novillo.price)}, ternero $${fmt(ternero.price)}, vaquillona $${fmt(rows.find((r) => r.slug === 'vaquillonas')!.price)}, vaca $${fmt(rows.find((r) => r.slug === 'vacas')!.price)} ($/kg vivo). INMAG ${inmagChangeStr}. Actualizado ${lastUpdate}.`,
+  // CTR 8/12/2026 (GSC 08/11–05/12: 4.408 impr., CTR 0,66 %, pos. 6,4): «novillo» y «en pie»
+  // adelante, «el kilo» como se busca, sin fecha ISO ni Title Case. La description deja
+  // afuera al ternero (otra fuente y otra fecha). H1 sin cambios. Medir 29/12 y 5/1.
+  title: `Precio del novillo y la hacienda en pie hoy: $${fmt(novillo.price)} el kilo`,
+  description: `Novillo $${fmt(novillo.price)}, novillito $${fmt(rows.find((r) => r.slug === 'novillitos')!.price)}, vaquillona $${fmt(rows.find((r) => r.slug === 'vaquillonas')!.price)}, vaca $${fmt(rows.find((r) => r.slug === 'vacas')!.price)} y toro $${fmt(rows.find((r) => r.slug === 'toros')!.price)} el kilo vivo, con valor por cabeza. Referencia del Mercado Agroganadero.`,
   keywords: [
     'hacienda en pie',
     'precio hacienda en pie',

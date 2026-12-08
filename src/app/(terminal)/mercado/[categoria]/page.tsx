@@ -7,7 +7,7 @@ import Breadcrumb from '@/components/ui/Breadcrumb'
 import VentaLeadCapture from '@/components/leads/VentaLeadCapture'
 import { CategoryPriceHistory } from '@/components/market/CategoryPriceHistory'
 import LoginGate from '@/components/LoginGate'
-import { PriceRangeTable } from '@/components/market/PriceRangeTable'
+import { PriceRangeTable, getDetailedRowsForCategory } from '@/components/market/PriceRangeTable'
 import { PriceCTA } from '@/components/PriceCTA'
 import { OfrecerInforme } from '@/components/productos/OfrecerInforme'
 import { Stat, Delta } from '@/components/ui'
@@ -218,8 +218,10 @@ const fmtTitulo = (n: number) => n.toLocaleString('es-AR')
 function tituloMercado(categoria: string, config: CategoryConfig, price: number) {
   if (categoria === 'toros') {
     return {
-      title: `Precio del toro hoy: $${fmtTitulo(price)}/kg vivo y cuánto vale uno`,
-      description: `Cuánto vale un toro hoy: $${fmtTitulo(price)} por kilo vivo en el Mercado Agroganadero; uno de 600 kg ronda los $${fmtTitulo(price * 600)}. Qué mueve el precio y cómo vino el año.`,
+      // CTR 8/12/2026 (GSC 08/11–05/12: 2.204 impr., CTR 1,13 %, pos. 4,0): la gente busca
+      // «cuánto vale un toro», no «precio». H1 sin cambios. Medir 29/12 y 5/1.
+      title: `Cuánto vale un toro hoy en Argentina: $${fmtTitulo(price)} el kilo vivo`,
+      description: `Toro a $${fmtTitulo(price)} el kilo vivo en el Mercado Agroganadero; uno de 600 kg ronda los $${fmtTitulo(price * 600)}.${getDetailedRowsForCategory('toros').length > 0 ? ' Precios por subcategoría de la última rueda.' : ' Qué mueve el precio y cómo vino el año.'}`,
       h1: `Precio del toro hoy: $${fmtTitulo(price)}/kg vivo`,
     }
   }
