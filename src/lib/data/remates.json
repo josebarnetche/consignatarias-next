@@ -24530,25 +24530,6 @@
     "status": "scheduled"
   },
   {
-    "title": "Pedigree para los Amigos Cabañas LA GUAGUA - SANTA ROSA - LA ESENCIA",
-    "consignatariaName": "ALFREDO SEBASTIÁN MONDINO",
-    "consignatariaSlug": "alfredo-sebastian-mondino",
-    "date": "2026-12-09",
-    "time": "14:00",
-    "location": "CAÑUELAS, BUENOS AIRES",
-    "province": "BUENOS AIRES",
-    "type": "reproductores",
-    "mainCategory": "mixto",
-    "estimatedHeads": 280,
-    "description": "30 Vientres PP \r\n250 Vientres PP y PC\r\n",
-    "youtubeUrl": null,
-    "catalogUrl": "https://remates.elrural.com/remate/6810-alfredo-s-mondino-especial-pedigree-para-amigos",
-    "source": "web",
-    "sourceUrl": "alfredosmondino.com",
-    "id": 1295,
-    "status": "scheduled"
-  },
-  {
     "title": "Consumo y Conserva - 14.00hs.",
     "consignatariaName": "Colombo y Magliano S.A.",
     "consignatariaSlug": "colombo-y-magliano-s-a",
@@ -24564,6 +24545,25 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
+    "id": 1295,
+    "status": "scheduled"
+  },
+  {
+    "title": "Pedigree para los Amigos Cabañas LA GUAGUA - SANTA ROSA - LA ESENCIA",
+    "consignatariaName": "ALFREDO SEBASTIÁN MONDINO",
+    "consignatariaSlug": "alfredo-sebastian-mondino",
+    "date": "2026-12-09",
+    "time": "14:00",
+    "location": "CAÑUELAS, BUENOS AIRES",
+    "province": "BUENOS AIRES",
+    "type": "reproductores",
+    "mainCategory": "mixto",
+    "estimatedHeads": 280,
+    "description": "30 Vientres PP \r\n250 Vientres PP y PC\r\n",
+    "youtubeUrl": null,
+    "catalogUrl": "https://remates.elrural.com/remate/6810-alfredo-s-mondino-especial-pedigree-para-amigos",
+    "source": "web",
+    "sourceUrl": "alfredosmondino.com",
     "id": 1296,
     "status": "scheduled"
   },
@@ -24625,6 +24625,25 @@
     "status": "scheduled"
   },
   {
+    "title": "Invernada, Cria y Consumo",
+    "consignatariaName": "Colombo y Magliano S.A.",
+    "consignatariaSlug": "colombo-y-magliano-s-a",
+    "date": "2026-12-10",
+    "time": null,
+    "location": "Vieytes, Buenos Aires",
+    "province": "BUENOS AIRES",
+    "type": "invernada",
+    "mainCategory": "mixto",
+    "estimatedHeads": null,
+    "description": "Vieytes Invernada, Cria y Consumo",
+    "youtubeUrl": null,
+    "catalogUrl": null,
+    "source": "web",
+    "sourceUrl": "https://www.entresurcosycorrales.com",
+    "id": 1300,
+    "status": "scheduled"
+  },
+  {
     "title": "Remate de Invernada",
     "consignatariaName": "U.M.C. S.A.",
     "consignatariaSlug": "u-m-c-s-a",
@@ -24640,7 +24659,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.umcsa.net/",
-    "id": 1300,
+    "id": 1301,
     "status": "scheduled"
   },
   {
@@ -24659,7 +24678,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.vicar.com.ar",
-    "id": 1301,
+    "id": 1302,
     "status": "scheduled"
   },
   {
@@ -24674,25 +24693,6 @@
     "mainCategory": "mixto",
     "estimatedHeads": null,
     "description": "Lezama Invernada, Cria y Consumo",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1302,
-    "status": "scheduled"
-  },
-  {
-    "title": "Invernada, Cria y Consumo",
-    "consignatariaName": "Colombo y Magliano S.A.",
-    "consignatariaSlug": "colombo-y-magliano-s-a",
-    "date": "2026-12-10",
-    "time": null,
-    "location": "Vieytes, Buenos Aires",
-    "province": "BUENOS AIRES",
-    "type": "invernada",
-    "mainCategory": "mixto",
-    "estimatedHeads": null,
-    "description": "Vieytes Invernada, Cria y Consumo",
     "youtubeUrl": null,
     "catalogUrl": null,
     "source": "web",
@@ -25955,25 +25955,6 @@
     "status": "scheduled"
   },
   {
-    "title": "GORDO, INVERNADA Y CRÍA",
-    "consignatariaName": "FERIAS RAUCH S.A.",
-    "consignatariaSlug": "ferias-rauch-s-a",
-    "date": "2026-12-15",
-    "time": "11:30",
-    "location": "RAUCH, BUENOS AIRES",
-    "province": "BUENOS AIRES",
-    "type": "invernada",
-    "mainCategory": "vaca_gorda",
-    "estimatedHeads": null,
-    "description": "GORDO, INVERNADA Y CRÍA",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "www.feriasrauch.com",
-    "id": 1370,
-    "status": "scheduled"
-  },
-  {
     "title": "Faena, Invernada y Cria - 11.30hs.",
     "consignatariaName": "F Rauch",
     "consignatariaSlug": "f-rauch",
@@ -25989,6 +25970,25 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
+    "id": 1370,
+    "status": "scheduled"
+  },
+  {
+    "title": "GORDO, INVERNADA Y CRÍA",
+    "consignatariaName": "FERIAS RAUCH S.A.",
+    "consignatariaSlug": "ferias-rauch-s-a",
+    "date": "2026-12-15",
+    "time": "11:30",
+    "location": "RAUCH, BUENOS AIRES",
+    "province": "BUENOS AIRES",
+    "type": "invernada",
+    "mainCategory": "vaca_gorda",
+    "estimatedHeads": null,
+    "description": "GORDO, INVERNADA Y CRÍA",
+    "youtubeUrl": null,
+    "catalogUrl": null,
+    "source": "web",
+    "sourceUrl": "www.feriasrauch.com",
     "id": 1371,
     "status": "scheduled"
   },
@@ -26031,6 +26031,25 @@
     "status": "scheduled"
   },
   {
+    "title": "Consumo y Conserva - 14.00hs.",
+    "consignatariaName": "Colombo y Magliano S.A.",
+    "consignatariaSlug": "colombo-y-magliano-s-a",
+    "date": "2026-12-15",
+    "time": "14:00",
+    "location": "Brandsen, Buenos Aires",
+    "province": "BUENOS AIRES",
+    "type": "general",
+    "mainCategory": "mixto",
+    "estimatedHeads": null,
+    "description": "Brandsen Consumo y Conserva - 14.00hs.",
+    "youtubeUrl": null,
+    "catalogUrl": null,
+    "source": "web",
+    "sourceUrl": "https://www.entresurcosycorrales.com",
+    "id": 1374,
+    "status": "scheduled"
+  },
+  {
     "title": "Gordo, invernada y cría",
     "consignatariaName": "DANIEL BLANCO Y CÍA. S.A.",
     "consignatariaSlug": "daniel-blanco-y-cia-s-a",
@@ -26046,7 +26065,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.danielblancosa.com.ar",
-    "id": 1374,
+    "id": 1375,
     "status": "scheduled"
   },
   {
@@ -26065,7 +26084,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "www.pedronoelireysrl.com.ar",
-    "id": 1375,
+    "id": 1376,
     "status": "scheduled"
   },
   {
@@ -26084,7 +26103,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "pkf.com.ar/",
-    "id": 1376,
+    "id": 1377,
     "status": "scheduled"
   },
   {
@@ -26103,7 +26122,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "facebook.com/siveroycia/?loc",
-    "id": 1377,
+    "id": 1378,
     "status": "scheduled"
   },
   {
@@ -26122,25 +26141,6 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.ivanofarrell.com.ar/remates",
-    "id": 1378,
-    "status": "scheduled"
-  },
-  {
-    "title": "Consumo y Conserva - 14.00hs.",
-    "consignatariaName": "Colombo y Magliano S.A.",
-    "consignatariaSlug": "colombo-y-magliano-s-a",
-    "date": "2026-12-15",
-    "time": "14:00",
-    "location": "Brandsen, Buenos Aires",
-    "province": "BUENOS AIRES",
-    "type": "general",
-    "mainCategory": "mixto",
-    "estimatedHeads": null,
-    "description": "Brandsen Consumo y Conserva - 14.00hs.",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "https://www.entresurcosycorrales.com",
     "id": 1379,
     "status": "scheduled"
   },
@@ -26487,6 +26487,25 @@
     "status": "scheduled"
   },
   {
+    "title": "Especial de Invernada y Cria - 14.00hs.",
+    "consignatariaName": "Colombo y Magliano S.A.",
+    "consignatariaSlug": "colombo-y-magliano-s-a",
+    "date": "2026-12-16",
+    "time": "14:00",
+    "location": "Brandsen, Buenos Aires",
+    "province": "BUENOS AIRES",
+    "type": "invernada",
+    "mainCategory": "mixto",
+    "estimatedHeads": null,
+    "description": "Brandsen Especial de Invernada y Cria - 14.00hs.",
+    "youtubeUrl": null,
+    "catalogUrl": null,
+    "source": "web",
+    "sourceUrl": "https://www.entresurcosycorrales.com",
+    "id": 1398,
+    "status": "scheduled"
+  },
+  {
     "title": "Habitual GORDOS, CONSERVA e INVERNADA",
     "consignatariaName": "PEPA, KNUBEL Y FERRERO S.R.L.",
     "consignatariaSlug": "pepa-knubel-y-ferrero-s-r-l",
@@ -26502,7 +26521,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "pkf.com.ar/",
-    "id": 1398,
+    "id": 1399,
     "status": "scheduled"
   },
   {
@@ -26521,25 +26540,6 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.ivanofarrell.com.ar/remates",
-    "id": 1399,
-    "status": "scheduled"
-  },
-  {
-    "title": "Especial de Invernada y Cria - 14.00hs.",
-    "consignatariaName": "Colombo y Magliano S.A.",
-    "consignatariaSlug": "colombo-y-magliano-s-a",
-    "date": "2026-12-16",
-    "time": "14:00",
-    "location": "Brandsen, Buenos Aires",
-    "province": "BUENOS AIRES",
-    "type": "invernada",
-    "mainCategory": "mixto",
-    "estimatedHeads": null,
-    "description": "Brandsen Especial de Invernada y Cria - 14.00hs.",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "https://www.entresurcosycorrales.com",
     "id": 1400,
     "status": "scheduled"
   },
