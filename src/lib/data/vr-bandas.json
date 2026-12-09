@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-05T03:54:15.719Z",
+  "generado": "2026-12-09T07:12:00.794Z",
   "ventana_dias": 30,
   "ventana_origen_dias": 90,
   "rango_peso_kg": 50,
@@ -384,137 +384,137 @@
       {
         "provincia": "BUE",
         "factor": 1,
-        "lotes": 931
+        "lotes": 872
       },
       {
         "provincia": "LPA",
         "factor": 1,
-        "lotes": 101
+        "lotes": 94
       },
       {
         "provincia": "SFE",
-        "factor": 1.0476,
-        "lotes": 85
+        "factor": 1.0238,
+        "lotes": 71
       },
       {
         "provincia": "ERI",
         "factor": 1.0238,
-        "lotes": 53
+        "lotes": 50
       },
       {
         "provincia": "CBA",
         "factor": 1.0714,
-        "lotes": 45
+        "lotes": 44
       }
     ],
     "NOVILLITO": [
       {
         "provincia": "BUE",
-        "factor": 0.9783,
-        "lotes": 1156
+        "factor": 0.989,
+        "lotes": 1082
       },
       {
         "provincia": "SFE",
-        "factor": 1.0217,
-        "lotes": 242
+        "factor": 1.0154,
+        "lotes": 207
       },
       {
         "provincia": "CBA",
-        "factor": 1.0217,
-        "lotes": 134
+        "factor": 1.0341,
+        "lotes": 130
       },
       {
         "provincia": "ERI",
-        "factor": 1,
-        "lotes": 98
+        "factor": 1.011,
+        "lotes": 90
       },
       {
         "provincia": "LPA",
-        "factor": 0.9511,
-        "lotes": 82
+        "factor": 0.956,
+        "lotes": 81
       }
     ],
     "VAQUILLONA": [
       {
         "provincia": "BUE",
-        "factor": 0.9767,
-        "lotes": 1755
+        "factor": 0.9882,
+        "lotes": 1645
       },
       {
         "provincia": "SFE",
-        "factor": 1.0465,
-        "lotes": 325
+        "factor": 1.0588,
+        "lotes": 286
       },
       {
         "provincia": "LPA",
-        "factor": 0.9767,
-        "lotes": 128
+        "factor": 0.9882,
+        "lotes": 121
       },
       {
         "provincia": "CBA",
-        "factor": 1.0233,
-        "lotes": 117
+        "factor": 1.0353,
+        "lotes": 110
       },
       {
         "provincia": "ERI",
-        "factor": 1.0465,
-        "lotes": 94
+        "factor": 1.0588,
+        "lotes": 85
       }
     ],
     "MEJ": [
       {
         "provincia": "BUE",
         "factor": 1,
-        "lotes": 269
+        "lotes": 252
       },
       {
         "provincia": "SFE",
         "factor": 1.05,
-        "lotes": 52
+        "lotes": 49
       }
     ],
     "VACA": [
       {
         "provincia": "BUE",
-        "factor": 0.993,
-        "lotes": 4803
+        "factor": 1,
+        "lotes": 4486
       },
       {
         "provincia": "SFE",
-        "factor": 1.0453,
-        "lotes": 309
+        "factor": 1.0526,
+        "lotes": 265
       },
       {
         "provincia": "LPA",
-        "factor": 0.9756,
-        "lotes": 216
+        "factor": 0.9649,
+        "lotes": 198
       },
       {
         "provincia": "CBA",
-        "factor": 1.0453,
-        "lotes": 124
+        "factor": 1.0877,
+        "lotes": 118
       },
       {
         "provincia": "ERI",
-        "factor": 1,
-        "lotes": 80
+        "factor": 1.0123,
+        "lotes": 72
       }
     ],
     "TORO": [
       {
         "provincia": "BUE",
         "factor": 1,
-        "lotes": 1335
-      },
-      {
-        "provincia": "SFE",
-        "factor": 1,
-        "lotes": 84
+        "lotes": 1236
       },
       {
         "provincia": "LPA",
         "factor": 0.9412,
-        "lotes": 74
+        "lotes": 73
+      },
+      {
+        "provincia": "SFE",
+        "factor": 1,
+        "lotes": 69
       }
     ]
   },
