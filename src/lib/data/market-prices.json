@@ -1919,55 +1919,55 @@
   "lastUpdate": "2026-12-09",
   "provinceEntry": {
     "date": "2026-12-09",
-    "totalCabezas": 9486,
+    "totalCabezas": 10892,
     "provinces": [
       {
         "province": "BUENOS AIRES",
-        "enPie": 7899,
-        "total": 7907,
-        "percentage": 83.35
+        "enPie": 8886,
+        "total": 8897,
+        "percentage": 81.68
       },
       {
         "province": "LA PAMPA",
-        "enPie": 525,
-        "total": 525,
-        "percentage": 5.53
+        "enPie": 595,
+        "total": 595,
+        "percentage": 5.46
       },
       {
         "province": "CORDOBA",
-        "enPie": 417,
-        "total": 417,
-        "percentage": 4.4
+        "enPie": 585,
+        "total": 585,
+        "percentage": 5.37
       },
       {
         "province": "ENTRE RIOS",
-        "enPie": 261,
-        "total": 261,
-        "percentage": 2.75
+        "enPie": 317,
+        "total": 317,
+        "percentage": 2.91
       },
       {
         "province": "SANTA FE",
-        "enPie": 193,
-        "total": 193,
-        "percentage": 2.03
+        "enPie": 315,
+        "total": 315,
+        "percentage": 2.89
       },
       {
         "province": "SANTIAGO DEL ESTERO",
         "enPie": 110,
         "total": 110,
-        "percentage": 1.16
+        "percentage": 1.01
       },
       {
         "province": "CORRIENTES",
         "enPie": 64,
         "total": 64,
-        "percentage": 0.67
+        "percentage": 0.59
       },
       {
         "province": "CHUBUT",
         "enPie": 9,
         "total": 9,
-        "percentage": 0.09
+        "percentage": 0.08
       }
     ]
   },
@@ -2114,7 +2114,7 @@
     "consignatarias": {
       "colombo-y-magliano": {
         "magId": "165",
-        "totalCabezas": 1005,
+        "totalCabezas": 1096,
         "entries": [
           {
             "remitente": "AGRO-MARTIGNONE S.A.",
@@ -2253,6 +2253,30 @@
             "localidad": "PIEDRITAS",
             "provincia": "BUE",
             "cabezas": 47
+          },
+          {
+            "remitente": "LOVIZIO S.A.",
+            "localidad": "AYACUCHO           B",
+            "provincia": "BUE",
+            "cabezas": 19
+          },
+          {
+            "remitente": "LOVIZIO S.A.",
+            "localidad": "AYACUCHO           B",
+            "provincia": "BUE",
+            "cabezas": 15
+          },
+          {
+            "remitente": "LOVIZIO S.A.",
+            "localidad": "AYACUCHO           B",
+            "provincia": "BUE",
+            "cabezas": 5
+          },
+          {
+            "remitente": "OESTE AGRO S.A.",
+            "localidad": "CARLOS TEJEDOR",
+            "provincia": "BUE",
+            "cabezas": 52
           },
           {
             "remitente": "OLANO ANTONIO E H. ARTETA A.",
