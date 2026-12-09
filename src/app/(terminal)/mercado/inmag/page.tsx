@@ -38,6 +38,7 @@ const inmagSnapshotDate = series[series.length - 1]?.date ?? marketData.lastUpda
 const inmagDatoFecha = fechaDatoCorta(inmagSnapshotDate, true) ?? inmagSnapshotDate
 // '4/12' para metadata y FAQ (corto); la variación, una sola vez y en formato es-AR: «+1,7 %».
 const inmagDatoDia = fechaDatoCorta(inmagSnapshotDate) ?? inmagSnapshotDate
+// En el H1 el «%» va con espacio duro para que no quede solo en otra línea en el celular.
 const INMAG_VAR = `${inmag.change >= 0 ? '+' : ''}${inmag.change.toFixed(1).replace('.', ',')} %`
 const rematesUpcomingSnapshot = rematesData
   .filter((r) => r.date >= TODAY && r.status === 'scheduled')
@@ -323,7 +324,7 @@ export default function InmagPage() {
                 insignia query "inmag" / "inmag hoy" is answered in the heading itself. */}
             <h1 className="text-4xl lg:text-5xl font-bold text-ink tracking-tight mb-3">
               <span className="block text-accent">
-                INMAG hoy: ${fmt(inmag.current)}/kg vivo ({INMAG_VAR})
+                INMAG hoy: ${fmt(inmag.current)}/kg vivo ({INMAG_VAR.replace(' %', '\u00A0%')})
               </span>
               Índice Novillo del Mercado Agroganadero
             </h1>
