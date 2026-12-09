@@ -253,16 +253,31 @@ const VENUE_FIX = {
   "LA RURAL": { location: "La Rural, Palermo", province: "CAPITAL FEDERAL" },
 };
 
+// Sedes que llegan con la dirección completa en vez del nombre corto. Caso real
+// (id 1269, 03-12-2026): Campos y Ganados publicó su televisado como «Canal Rural -
+// Honduras 5952 Palermo» con provincia Catamarca → quedaba «…Palermo, CATAMARCA».
+// Los estudios de Canal Rural están en Honduras 5952, Palermo (CABA).
+const VENUE_PATTERNS = [
+  { re: /\bCANAL RURAL\b|\bHONDURAS 5952\b/, location: "Canal Rural, Palermo", province: "CAPITAL FEDERAL" },
+  { re: /\bPREDIO FERIAL DE PALERMO\b|\bLA RURAL\b.*\bPALERMO\b/, location: "La Rural, Palermo", province: "CAPITAL FEDERAL" },
+];
+
+/** Sede conocida a partir del texto de localidad ya normalizado (mayúsculas, sin acentos). */
+export function venueFixOf(city) {
+  if (VENUE_FIX[city]) return VENUE_FIX[city];
+  return VENUE_PATTERNS.find((v) => v.re.test(city)) || null;
+}
+
 /**
  * Correct province based on city name.
  * Overrides bad API or curated province assignments.
  */
-function correctProvince(auction) {
+export function correctProvince(auction) {
   const rawCity = (auction.location || "").split(",")[0].trim();
   const city = rawCity.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
   // Venue override (La Rural / Palermo): el nombre es una sede, no una localidad.
-  const venue = VENUE_FIX[city];
+  const venue = venueFixOf(city);
   if (venue) {
     if (auction.province !== venue.province || auction.location !== venue.location) {
       console.log(`  [VENUE] ${rawCity}: ${auction.province} → ${venue.location} (${venue.province})`);

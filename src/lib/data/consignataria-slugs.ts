@@ -85,7 +85,7 @@ const PROFILES: ConsignatariaProfile[] = [
   { canonicalSlug: 'trade-food', displayName: 'Trade Food SA', allSlugs: ['trade-food-s-a'] },
   { canonicalSlug: 'tradicion-ganadera', displayName: 'Tradición Ganadera SA', allSlugs: ['tradicion-ganadera', 'tradicion-ganadera-sa-porro-srl'] },
   { canonicalSlug: 'travaglia', displayName: 'Eduardo A. Travaglia y Cia. SA', allSlugs: ['travaglia', 'eduardo-a-travaglia-y-cia-s-a', 'eduardo-a-travaglia-y-cia-sa'] },
-  { canonicalSlug: 'umc-villaguay', displayName: 'UMC SA - Haciendas Villaguay SRL', allSlugs: ['umc-villaguay', 'umc-haciendas-villaguay', 'u-m-c-s-a', 'haciendas-villaguay-s-r-l'] },
+  { canonicalSlug: 'umc-villaguay', displayName: 'Urioste Canessa SRL', allSlugs: ['umc-villaguay', 'umc-haciendas-villaguay', 'u-m-c-s-a', 'haciendas-villaguay-s-r-l', 'urioste-canessa-s-r-l', 'urioste-canessa'] },
   { canonicalSlug: 'vicar-ganadera', displayName: 'Vicar Ganadera SA', allSlugs: ['vicar-ganadera', 'vicar-ganadera-s-a'] },
   { canonicalSlug: 'wallace-hnos', displayName: 'Wallace Hnos. SA', allSlugs: ['wallace-hnos-s-a', 'wallace-sa'] },
 
