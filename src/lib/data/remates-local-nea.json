@@ -135,7 +135,7 @@
     "province": "BUENOS AIRES",
     "type": "invernada",
     "mainCategory": "mixto",
-    "estimatedHeads": 800,
+    "estimatedHeads": 900,
     "description": "Bolivar Remate Fín de Año - 13.00hs. - Faena, Invernada y Cria",
     "youtubeUrl": null,
     "catalogUrl": null,
@@ -711,7 +711,7 @@
     "province": "CORDOBA",
     "type": "general",
     "mainCategory": "mixto",
-    "estimatedHeads": 15000,
+    "estimatedHeads": 20000,
     "description": "Río Cuarto Remate Televisado - Fín de Año",
     "youtubeUrl": null,
     "catalogUrl": null,
@@ -1242,6 +1242,24 @@
     "liveLink": null
   },
   {
+    "title": "Faena, Invernada y Cria",
+    "consignatariaName": "Martín G. Lalor",
+    "consignatariaSlug": "martin-g-lalor",
+    "date": "2027-01-05",
+    "time": null,
+    "location": "Venado Tuerto, Santa Fe",
+    "province": "SANTA FE",
+    "type": "invernada",
+    "mainCategory": "mixto",
+    "estimatedHeads": null,
+    "description": "Venado Tuerto Faena, Invernada y Cria",
+    "youtubeUrl": null,
+    "catalogUrl": null,
+    "source": "web",
+    "sourceUrl": "https://www.entresurcosycorrales.com",
+    "liveLink": null
+  },
+  {
     "title": "Faena - 10.30hs.",
     "consignatariaName": "Martin Y Alonso",
     "consignatariaSlug": "martin-y-alonso",
@@ -1296,24 +1314,6 @@
     "liveLink": null
   },
   {
-    "title": "Ganados Remates SA | Marcangus",
-    "consignatariaName": "Ganados Remates",
-    "consignatariaSlug": "ganados-remates",
-    "date": "2026-12-08",
-    "time": "14:00",
-    "location": "",
-    "province": null,
-    "type": "general",
-    "mainCategory": "mixto",
-    "estimatedHeads": null,
-    "description": "Ganados Remates SA | Marcangus",
-    "youtubeUrl": null,
-    "catalogUrl": "https://remates.elrural.com/remate/6825-ganados-remates-sa-marcangus",
-    "source": "tv",
-    "sourceUrl": "https://remates.elrural.com/",
-    "status": "live"
-  },
-  {
     "title": "Alfredo S. Mondino | Especial Pedigree para amigos.",
     "consignatariaName": "Alfredo S. Mondino",
     "consignatariaSlug": "alfredo-s-mondino",
@@ -1329,7 +1329,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6810-alfredo-s-mondino-especial-pedigree-para-amigos",
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
-    "status": "scheduled"
+    "status": "live"
   },
   {
     "title": "AFA | Marcos Juárez | Gordos y conserva",
@@ -1476,22 +1476,22 @@
     "status": "scheduled"
   },
   {
-    "title": "Ganados Remates SA | Marcangus",
-    "consignatariaName": "Ganados Remates",
-    "consignatariaSlug": "ganados-remates",
-    "date": "2026-12-08",
-    "time": "14:00",
+    "title": "AFA | Totoras | Especial Inv y cría",
+    "consignatariaName": "AFA",
+    "consignatariaSlug": "afa",
+    "date": "2026-12-12",
+    "time": "10:00",
     "location": "",
     "province": null,
-    "type": "general",
+    "type": "cria",
     "mainCategory": "mixto",
     "estimatedHeads": null,
-    "description": "Ganados Remates SA | Marcangus",
+    "description": "AFA | Totoras | Especial Inv y cría",
     "youtubeUrl": null,
-    "catalogUrl": "https://remates.elrural.com/remate/6825-ganados-remates-sa-marcangus",
+    "catalogUrl": "https://remates.elrural.com/remate/6795-afa-totoras-especial-inv-y-cria",
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
-    "status": "live"
+    "status": "scheduled"
   },
   {
     "title": "Alfredo S. Mondino | Especial Pedigree para amigos.",
@@ -1509,7 +1509,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6810-alfredo-s-mondino-especial-pedigree-para-amigos",
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
-    "status": "scheduled"
+    "status": "live"
   },
   {
     "title": "AFA | Marcos Juárez | Gordos y conserva",
@@ -1651,6 +1651,24 @@
     "description": "HK Agro | Invernada, gordo y cría | Especial Fin de Año",
     "youtubeUrl": null,
     "catalogUrl": "https://remates.elrural.com/remate/6804-hk-agro-invernada-gordo-y-cria-especial-fin-de-ano",
+    "source": "tv",
+    "sourceUrl": "https://remates.elrural.com/",
+    "status": "scheduled"
+  },
+  {
+    "title": "AFA | Totoras | Especial Inv y cría",
+    "consignatariaName": "AFA",
+    "consignatariaSlug": "afa",
+    "date": "2026-12-12",
+    "time": "10:00",
+    "location": "",
+    "province": null,
+    "type": "cria",
+    "mainCategory": "mixto",
+    "estimatedHeads": null,
+    "description": "AFA | Totoras | Especial Inv y cría",
+    "youtubeUrl": null,
+    "catalogUrl": "https://remates.elrural.com/remate/6795-afa-totoras-especial-inv-y-cria",
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "scheduled"
