@@ -36,6 +36,9 @@ const inmagSnapshotDate = series[series.length - 1]?.date ?? marketData.lastUpda
 // Fecha del último dato de la serie (no marketData.lastUpdate, que es la fecha UTC
 // de la corrida del scraper y puede ser posterior al dato).
 const inmagDatoFecha = fechaDatoCorta(inmagSnapshotDate, true) ?? inmagSnapshotDate
+// '4/12' para metadata y FAQ (corto); la variación, una sola vez y en formato es-AR: «+1,7 %».
+const inmagDatoDia = fechaDatoCorta(inmagSnapshotDate) ?? inmagSnapshotDate
+const INMAG_VAR = `${inmag.change >= 0 ? '+' : ''}${inmag.change.toFixed(1).replace('.', ',')} %`
 const rematesUpcomingSnapshot = rematesData
   .filter((r) => r.date >= TODAY && r.status === 'scheduled')
   .map((r) => ({ date: r.date }))
@@ -50,9 +53,12 @@ export const metadata: Metadata = {
   // el terminal le pasaba autoridad (ya corregido). Acá: title absoluto y con el nombre
   // completo del índice, que es como lo busca el que no conoce la sigla.
   title: {
-    absolute: `INMAG hoy: $${inmag.current.toLocaleString('es-AR')}/kg vivo (${inmag.change >= 0 ? '+' : ''}${inmag.change.toFixed(1).replace('.', ',')} %) · Índice Novillo`,
+    absolute: `INMAG hoy: $${inmag.current.toLocaleString('es-AR')}/kg vivo (${INMAG_VAR}) · Índice Novillo`,
   },
-  description: `INMAG hoy: $${inmag.current.toLocaleString('es-AR')} ARS/kg vivo (${inmag.change >= 0 ? '+' : ''}${inmag.change.toFixed(2)}% vs. anterior). Índice Novillo del Mercado Agroganadero de Cañuelas. Histórico desde 2015, en pesos y dólares.`,
+  // Dic-2026 (corrida 420): la consulta corta «inmag» se reparte entre /mercado/inmag, /mercado e
+  // /indices (pos. 7-9, 0 clics en 28 d). La description contesta las dos intenciones —qué es y
+  // cuánto vale, con la fecha del dato— y la variación va en formato es-AR, igual que el title.
+  description: `INMAG hoy: $${inmag.current.toLocaleString('es-AR')}/kg vivo (${INMAG_VAR}), dato del ${inmagDatoDia}. Qué es el Índice Novillo del Mercado Agroganadero, cómo se calcula y la serie desde 2015.`,
   keywords: [
     'INMAG', 'inmag precio', 'inmag hoy', 'inmag actual',
     'índice novillo', 'indice novillo', 'indice mercado agroganadero',
@@ -62,7 +68,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: `INMAG Hoy: $${inmag.current.toLocaleString('es-AR')}/kg vivo · Índice Novillo Argentina`,
-    description: `Índice Novillo del Mercado Agroganadero (INMAG): ${inmag.current.toLocaleString('es-AR')} ARS/kg, ${inmag.change >= 0 ? '+' : ''}${inmag.change.toFixed(1)}% vs. anterior. Referencia diaria del mercado de hacienda argentino.`,
+    description: `Índice Novillo del Mercado Agroganadero (INMAG): $${inmag.current.toLocaleString('es-AR')}/kg vivo, ${INMAG_VAR} contra la rueda anterior (dato del ${inmagDatoDia}). Referencia diaria del mercado de hacienda argentino.`,
     url: 'https://www.consignatarias.com.ar/mercado/inmag',
     type: 'website',
   },
@@ -78,7 +84,7 @@ const INMAG_FAQS = [
   },
   {
     question: '¿Cuánto vale el INMAG hoy?',
-    answer: `Al último cierre, el INMAG es de $${inmag.current.toLocaleString('es-AR')} por kilo vivo, con una variación de ${inmag.change >= 0 ? '+' : ''}${inmag.change.toFixed(2)}% respecto del día anterior. El valor actualiza diariamente con el cierre del Mercado Agroganadero.`,
+    answer: `Al último cierre, el INMAG es de $${inmag.current.toLocaleString('es-AR')} por kilo vivo, con una variación de ${INMAG_VAR} respecto de la rueda anterior (dato del ${inmagDatoDia}). El valor actualiza diariamente con el cierre del Mercado Agroganadero.`,
   },
   {
     question: '¿Cómo se calcula el INMAG?',
@@ -317,7 +323,7 @@ export default function InmagPage() {
                 insignia query "inmag" / "inmag hoy" is answered in the heading itself. */}
             <h1 className="text-4xl lg:text-5xl font-bold text-ink tracking-tight mb-3">
               <span className="block text-accent">
-                INMAG hoy: ${fmt(inmag.current)}/kg vivo ({inmag.change >= 0 ? '+' : ''}{inmag.change.toFixed(1)}%)
+                INMAG hoy: ${fmt(inmag.current)}/kg vivo ({INMAG_VAR})
               </span>
               Índice Novillo del Mercado Agroganadero
             </h1>
