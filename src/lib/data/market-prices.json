@@ -1838,8 +1838,8 @@
   "categories": {
     "novillos": {
       "current": 3806.14,
-      "prev": 3836.55,
-      "change": -0.8,
+      "prev": 3806.14,
+      "change": 0,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
       "latestVolume": 1749,
@@ -1848,8 +1848,8 @@
     },
     "novillitos": {
       "current": 4195.91,
-      "prev": 4225.36,
-      "change": -0.7,
+      "prev": 4195.91,
+      "change": 0,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
       "latestVolume": 2524,
@@ -1858,8 +1858,8 @@
     },
     "vaquillonas": {
       "current": 4013.07,
-      "prev": 3833,
-      "change": 4.7,
+      "prev": 4013.07,
+      "change": 0,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
       "latestVolume": 3117,
@@ -1868,8 +1868,8 @@
     },
     "vacas": {
       "current": 2645.91,
-      "prev": 2654.42,
-      "change": -0.3,
+      "prev": 2645.91,
+      "change": 0,
       "source": "mercadoagroganadero.com.ar (observed)",
       "latestVolume": 3335,
       "observedDate": "09/12/2026",
@@ -1877,8 +1877,8 @@
     },
     "toros": {
       "current": 3040.08,
-      "prev": 3141.12,
-      "change": -3.2,
+      "prev": 3040.08,
+      "change": 0,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
       "latestVolume": 286,
@@ -1897,22 +1897,22 @@
   },
   "corn": {
     "current": 219.67,
-    "prev": 221.5,
-    "change": -0.8,
+    "prev": 219.67,
+    "change": 0,
     "unit": "USD/tn",
     "source": "MAGYP FOB API"
   },
   "usdBlue": {
     "current": 1675,
-    "prev": 1660,
-    "change": 0.9,
+    "prev": 1675,
+    "change": 0,
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/blue"
   },
   "usdOficial": {
     "current": 1650,
-    "prev": 1645,
-    "change": 0.3,
+    "prev": 1650,
+    "change": 0,
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/oficial"
   },
@@ -2382,8 +2382,8 @@
   },
   "soy": {
     "current": 478,
-    "prev": 473.5,
-    "change": 1,
+    "prev": 478,
+    "change": 0,
     "unit": "USD/tn",
     "source": "MAGYP FOB API",
     "date": "2026-12-09"
