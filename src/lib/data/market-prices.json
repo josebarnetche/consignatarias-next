@@ -1,16 +1,11 @@
 {
   "inmag": {
-    "current": 3837.45,
-    "prev": 3773.61,
-    "change": 1.7,
+    "current": 3806.14,
+    "prev": 3837.45,
+    "change": -0.8,
     "unit": "$/kg vivo",
     "source": "mercadoagroganadero.com.ar",
     "series": [
-      {
-        "date": "2024-05-31",
-        "value": 1772.64,
-        "volume": 7107
-      },
       {
         "date": "2024-06-04",
         "value": 1786.36,
@@ -1830,59 +1825,64 @@
         "date": "2026-12-04",
         "value": 3837.45,
         "volume": 6015
+      },
+      {
+        "date": "2026-12-09",
+        "value": 3806.14,
+        "volume": 11294
       }
     ],
-    "latestVolume": 6015,
-    "periodVolume": 140669
+    "latestVolume": 11294,
+    "periodVolume": 151963
   },
   "categories": {
     "novillos": {
-      "current": 3836.55,
+      "current": 3806.14,
       "prev": 3836.55,
-      "change": 0,
+      "change": -0.8,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
-      "latestVolume": 609,
-      "observedDate": "04/12/2026",
+      "latestVolume": 1749,
+      "observedDate": "09/12/2026",
       "observado": true
     },
     "novillitos": {
-      "current": 4225.36,
+      "current": 4195.91,
       "prev": 4225.36,
-      "change": 0,
+      "change": -0.7,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
-      "latestVolume": 1268,
-      "observedDate": "04/12/2026",
+      "latestVolume": 2524,
+      "observedDate": "09/12/2026",
       "observado": true
     },
     "vaquillonas": {
-      "current": 3833,
+      "current": 4013.07,
       "prev": 3833,
-      "change": 0,
+      "change": 4.7,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
-      "latestVolume": 1700,
-      "observedDate": "04/12/2026",
+      "latestVolume": 3117,
+      "observedDate": "09/12/2026",
       "observado": true
     },
     "vacas": {
-      "current": 2654.42,
+      "current": 2645.91,
       "prev": 2654.42,
-      "change": 0,
+      "change": -0.3,
       "source": "mercadoagroganadero.com.ar (observed)",
-      "latestVolume": 2079,
-      "observedDate": "04/12/2026",
+      "latestVolume": 3335,
+      "observedDate": "09/12/2026",
       "observado": true
     },
     "toros": {
-      "current": 3141.12,
+      "current": 3040.08,
       "prev": 3141.12,
-      "change": 0,
+      "change": -3.2,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
-      "latestVolume": 207,
-      "observedDate": "04/12/2026",
+      "latestVolume": 286,
+      "observedDate": "09/12/2026",
       "observado": true
     },
     "terneros": {
@@ -1896,78 +1896,54 @@
     }
   },
   "corn": {
-    "current": 221.5,
+    "current": 219.67,
     "prev": 221.5,
-    "change": 0,
+    "change": -0.8,
     "unit": "USD/tn",
     "source": "MAGYP FOB API"
   },
   "usdBlue": {
-    "current": 1660,
+    "current": 1675,
     "prev": 1660,
-    "change": 0,
+    "change": 0.9,
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/blue"
   },
   "usdOficial": {
-    "current": 1645,
+    "current": 1650,
     "prev": 1645,
-    "change": 0,
+    "change": 0.3,
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/oficial"
   },
-  "lastUpdate": "2026-12-09",
+  "lastUpdate": "2026-12-10",
   "provinceEntry": {
-    "date": "2026-12-09",
-    "totalCabezas": 10892,
+    "date": "2026-12-10",
+    "totalCabezas": 3312,
     "provinces": [
       {
         "province": "BUENOS AIRES",
-        "enPie": 8886,
-        "total": 8897,
-        "percentage": 81.68
+        "enPie": 2420,
+        "total": 2426,
+        "percentage": 73.25
       },
       {
         "province": "LA PAMPA",
-        "enPie": 595,
-        "total": 595,
-        "percentage": 5.46
-      },
-      {
-        "province": "CORDOBA",
-        "enPie": 585,
-        "total": 585,
-        "percentage": 5.37
-      },
-      {
-        "province": "ENTRE RIOS",
-        "enPie": 317,
-        "total": 317,
-        "percentage": 2.91
+        "enPie": 717,
+        "total": 717,
+        "percentage": 21.65
       },
       {
         "province": "SANTA FE",
-        "enPie": 315,
-        "total": 315,
-        "percentage": 2.89
+        "enPie": 94,
+        "total": 94,
+        "percentage": 2.84
       },
       {
-        "province": "SANTIAGO DEL ESTERO",
-        "enPie": 110,
-        "total": 110,
-        "percentage": 1.01
-      },
-      {
-        "province": "CORRIENTES",
-        "enPie": 64,
-        "total": 64,
-        "percentage": 0.59
-      },
-      {
-        "province": "CHUBUT",
-        "enPie": 9,
-        "total": 9,
-        "percentage": 0.08
+        "province": "CORDOBA",
+        "enPie": 75,
+        "total": 75,
+        "percentage": 2.26
       }
     ]
   },
@@ -2110,218 +2086,104 @@
     ]
   },
   "auctionDayEntries": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "consignatarias": {
-      "colombo-y-magliano": {
-        "magId": "165",
-        "totalCabezas": 1096,
+      "umc-haciendas-villaguay": {
+        "magId": "48",
+        "totalCabezas": 143,
         "entries": [
           {
-            "remitente": "AGRO-MARTIGNONE S.A.",
-            "localidad": "SALTO",
-            "provincia": "BUE",
-            "cabezas": 30
-          },
-          {
-            "remitente": "ALONSO JOSE MARIA",
-            "localidad": "AYACUCHO           B",
-            "provincia": "BUE",
-            "cabezas": 11
-          },
-          {
-            "remitente": "AVESTRUZ S.A.S.",
-            "localidad": "OLAVARRIA",
-            "provincia": "BUE",
-            "cabezas": 18
-          },
-          {
-            "remitente": "BALLESTER PAULO CESAR",
-            "localidad": "SAN PEDRO",
-            "provincia": "BUE",
-            "cabezas": 30
-          },
-          {
-            "remitente": "BERTERO GUSTAVO",
-            "localidad": "CASEROS",
-            "provincia": "SFE",
-            "cabezas": 14
-          },
-          {
-            "remitente": "BERTERO HECTOR MIGUEL",
-            "localidad": "CASEROS",
-            "provincia": "SFE",
-            "cabezas": 11
-          },
-          {
-            "remitente": "CAMPOMAR LUCRECIA E.DE E HIJOS",
-            "localidad": "GRAL. ALVARADO",
-            "provincia": "BUE",
-            "cabezas": 41
-          },
-          {
-            "remitente": "CASSANITI JUAN JOSE",
-            "localidad": "CARLOS CASARES",
-            "provincia": "BUE",
-            "cabezas": 32
-          },
-          {
-            "remitente": "COLOM Y MAGLIANO SA AGRICO",
-            "localidad": "CURUZU CUATIA",
-            "provincia": "COR",
-            "cabezas": 64
-          },
-          {
-            "remitente": "COLOM Y MAGLIANO SA AGRICO",
-            "localidad": "MORENO     (SGO. DEL",
-            "provincia": "SDE",
-            "cabezas": 110
-          },
-          {
-            "remitente": "COLOM Y MAGLIANO SA AGRICO",
-            "localidad": "GRAL. SAN MARTIN   (",
-            "provincia": "CBA",
-            "cabezas": 75
-          },
-          {
-            "remitente": "COLOM Y MAGLIANO SA AGRICO",
-            "localidad": "GRAL. SAN MARTIN   (",
-            "provincia": "CBA",
-            "cabezas": 52
-          },
-          {
-            "remitente": "COLOMBO Y MAGLIANO S.A.",
-            "localidad": "TRENQUE LAUQUEN",
-            "provincia": "BUE",
-            "cabezas": 2
-          },
-          {
-            "remitente": "DA NES SRL",
-            "localidad": "SAN A. DE ARECO",
-            "provincia": "BUE",
-            "cabezas": 62
-          },
-          {
-            "remitente": "DANES SRL",
-            "localidad": "SAN A. DE ARECO",
-            "provincia": "BUE",
-            "cabezas": 69
-          },
-          {
-            "remitente": "EL PALOMO",
-            "localidad": "OLAVARRIA",
-            "provincia": "BUE",
-            "cabezas": 9
-          },
-          {
-            "remitente": "ESTANCIA HUELEN S.A.",
-            "localidad": "OLAVARRIA",
-            "provincia": "BUE",
-            "cabezas": 8
-          },
-          {
-            "remitente": "LA ALAMBRADA S.A.S",
-            "localidad": "VENADO TUERTO",
-            "provincia": "SFE",
-            "cabezas": 8
-          },
-          {
-            "remitente": "LA ALAMBRADA S.A.S",
-            "localidad": "VENADO TUERTO",
-            "provincia": "SFE",
-            "cabezas": 34
-          },
-          {
-            "remitente": "LA AREQUIPE�A S.R.L.",
-            "localidad": "25 DE MAYO",
-            "provincia": "BUE",
-            "cabezas": 41
-          },
-          {
-            "remitente": "LA PASTORA DEL MONTE S.A.",
-            "localidad": "PILA",
+            "remitente": "ANAYAK S.A.",
+            "localidad": "BRAGADO",
             "provincia": "BUE",
             "cabezas": 35
           },
           {
-            "remitente": "LA PRETENCIOSA S.A.",
-            "localidad": "PIEDRITAS",
+            "remitente": "CASALES ANTONIO PERFERCTO",
+            "localidad": "GRAL. MADARIAGA",
             "provincia": "BUE",
-            "cabezas": 50
+            "cabezas": 10
           },
           {
-            "remitente": "LA PRETENCIOSA S.A.",
-            "localidad": "PIEDRITAS",
-            "provincia": "BUE",
-            "cabezas": 47
-          },
-          {
-            "remitente": "LOVIZIO S.A.",
-            "localidad": "AYACUCHO           B",
-            "provincia": "BUE",
-            "cabezas": 19
-          },
-          {
-            "remitente": "LOVIZIO S.A.",
-            "localidad": "AYACUCHO           B",
-            "provincia": "BUE",
-            "cabezas": 15
-          },
-          {
-            "remitente": "LOVIZIO S.A.",
-            "localidad": "AYACUCHO           B",
+            "remitente": "CASALES MIGUEL",
+            "localidad": "GRAL. MADARIAGA",
             "provincia": "BUE",
             "cabezas": 5
           },
           {
-            "remitente": "OESTE AGRO S.A.",
-            "localidad": "CARLOS TEJEDOR",
+            "remitente": "CEMAR S.A.",
+            "localidad": "RAUCH",
             "provincia": "BUE",
-            "cabezas": 52
+            "cabezas": 11
           },
           {
-            "remitente": "OLANO ANTONIO E H. ARTETA A.",
-            "localidad": "MAGDALENA",
+            "remitente": "DELMAS PEDRO LUIS",
+            "localidad": "AZUL",
+            "provincia": "BUE",
+            "cabezas": 19
+          },
+          {
+            "remitente": "EST. SANTA INES S.A.",
+            "localidad": "GRAL. LOPEZ",
+            "provincia": "SFE",
+            "cabezas": 17
+          },
+          {
+            "remitente": "FILENI ANDREA FABIANA",
+            "localidad": "GRAL. LAVALLE   B",
             "provincia": "BUE",
             "cabezas": 1
           },
           {
-            "remitente": "OLANO ANTONIO, CRISTIAN Y ALI",
-            "localidad": "MAGDALENA",
+            "remitente": "GANORAL S.A",
+            "localidad": "RAUCH",
             "provincia": "BUE",
-            "cabezas": 22
+            "cabezas": 11
           },
           {
-            "remitente": "PAMIO LEANDRO",
-            "localidad": "CARLOS CASARES",
+            "remitente": "HOBAICA MAXIMILIANO",
+            "localidad": "GRAL. LAVALLE   B",
             "provincia": "BUE",
-            "cabezas": 10
+            "cabezas": 2
           },
           {
-            "remitente": "PAONNA GRACIELA ROSA",
-            "localidad": "OLAVARRIA",
+            "remitente": "ITURRALDE MAXIMO O.",
+            "localidad": "GRAL. MADARIAGA",
             "provincia": "BUE",
-            "cabezas": 15
+            "cabezas": 4
           },
           {
-            "remitente": "SAIFICA S.A.INMOBILIARIA",
-            "localidad": "HUGHES",
+            "remitente": "JORGE IZETA HACIENDAS S.A.",
+            "localidad": "LAS FLORES",
+            "provincia": "BUE",
+            "cabezas": 13
+          },
+          {
+            "remitente": "KHUYUY SRL",
+            "localidad": "FIRMAT",
             "provincia": "SFE",
-            "cabezas": 10
+            "cabezas": 6
           },
           {
-            "remitente": "TRAPALCO S.A.",
-            "localidad": "TRENQUE LAUQUEN",
-            "provincia": "BUE",
-            "cabezas": 61
+            "remitente": "LOS FRANKITOS S.A.",
+            "localidad": "VILLA CA�AS        S",
+            "provincia": "SFE",
+            "cabezas": 2
           },
           {
-            "remitente": "URCOLA FERNANDO G",
-            "localidad": "PILA",
+            "remitente": "MIGUEL ALFREDO VALLO",
+            "localidad": "GRAL. MADARIAGA",
             "provincia": "BUE",
-            "cabezas": 33
+            "cabezas": 4
+          },
+          {
+            "remitente": "SEGUNDA AGROPECUARIA S.A",
+            "localidad": "GRAL. LOPEZ",
+            "provincia": "SFE",
+            "cabezas": 3
           }
         ],
-        "period": "09/11/2026 - 09/12/2026"
+        "period": "10/11/2026 - 10/12/2026"
       }
     }
   },
@@ -2511,19 +2373,19 @@
     ]
   },
   "arrendamientoOficial": {
-    "date": "2026-12-04",
-    "index": 3919.093,
+    "date": "2026-12-09",
+    "index": 3891.205,
     "periodStart": "2026-12-01",
-    "periodEnd": "2026-12-04",
-    "periodIndex": 3948.105,
+    "periodEnd": "2026-12-09",
+    "periodIndex": 3924.88,
     "source": "Mercado Agroganadero — haciinfo000013 (índice sugerido para arrendamientos rurales)"
   },
   "soy": {
-    "current": 473.5,
+    "current": 478,
     "prev": 473.5,
-    "change": 0,
+    "change": 1,
     "unit": "USD/tn",
     "source": "MAGYP FOB API",
-    "date": "2026-12-08"
+    "date": "2026-12-09"
   }
 }
