@@ -142,7 +142,7 @@ const FAQ = [
 ]
 
 export const metadata: Metadata = {
-  title: 'Qué es la aparcería rural y cómo se diferencia del arriendo',
+  title: 'Aparcería: qué es y cómo se reparte lo producido',
   description:
     'En la aparcería uno pone el campo o la hacienda y el otro el trabajo, y se reparten lo producido. Diferencias con el arrendamiento y la capitalización, y quién corre el riesgo.',
   keywords: [
