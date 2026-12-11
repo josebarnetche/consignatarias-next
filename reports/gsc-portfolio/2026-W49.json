@@ -1,0 +1,1359 @@
+{
+  "range": {
+    "start": "2026-11-29",
+    "end": "2026-12-05",
+    "pstart": "2026-11-22",
+    "pend": "2026-11-28",
+    "m28": "2026-11-08"
+  },
+  "total": {
+    "clicks": 1544,
+    "impressions": 100076
+  },
+  "prevTotal": {
+    "clicks": 1158,
+    "impressions": 76983
+  },
+  "alerts": [
+    {
+      "nivel": "neg",
+      "txt": "thisandmate.com: home \"Duplicate without user-selected canonical\" (rastreada 2026-11-23)"
+    },
+    {
+      "nivel": "warn",
+      "txt": "joyitas.ar: propiedad sin verificar — verificar por DNS o con la meta etiqueta desde el panel del sitio"
+    },
+    {
+      "nivel": "warn",
+      "txt": "trazabilidadsimple.com.ar: propiedad sin verificar — verificar por DNS o con la meta etiqueta desde el panel del sitio"
+    },
+    {
+      "nivel": "warn",
+      "txt": "trazabilidadsimple.com.ar: propiedad sin verificar — verificar por DNS o con la meta etiqueta desde el panel del sitio"
+    }
+  ],
+  "props": [
+    {
+      "site": "sc-domain:consignatarias.com.ar",
+      "label": "consignatarias.com.ar",
+      "cur": {
+        "clicks": 1173,
+        "impressions": 85052,
+        "ctr": 0.013791562808634717,
+        "position": 6.432053332079199
+      },
+      "prev": {
+        "clicks": 843,
+        "impressions": 63398,
+        "ctr": 0.013296949430581406,
+        "position": 6.14893214296981
+      },
+      "m28": {
+        "clicks": 3764,
+        "impressions": 262059,
+        "ctr": 0.014363177757680522,
+        "position": 6.200733422626202
+      },
+      "queries": [
+        {
+          "keys": [
+            "precio novillo para arrendamiento hoy"
+          ],
+          "clicks": 14,
+          "impressions": 911,
+          "ctr": 0.015367727771679473,
+          "position": 6.738748627881449
+        },
+        {
+          "keys": [
+            "indice novillo arrendamiento"
+          ],
+          "clicks": 11,
+          "impressions": 1480,
+          "ctr": 0.007432432432432433,
+          "position": 7.033108108108108
+        },
+        {
+          "keys": [
+            "precio novillo arrendamiento mercado de cañuelas"
+          ],
+          "clicks": 9,
+          "impressions": 618,
+          "ctr": 0.014563106796116505,
+          "position": 7.674757281553398
+        }
+      ],
+      "rozando": [
+        {
+          "q": "indice novillo arrendamiento",
+          "impr": 3873,
+          "clicks": 25,
+          "pos": 7.373870384714691
+        },
+        {
+          "q": "precio novillo para arrendamiento hoy",
+          "impr": 2793,
+          "clicks": 37,
+          "pos": 6.736126029359112
+        },
+        {
+          "q": "precio novillo arrendamiento",
+          "impr": 1936,
+          "clicks": 17,
+          "pos": 7.2453512396694215
+        },
+        {
+          "q": "indice novillo arrendamiento mensual",
+          "impr": 1813,
+          "clicks": 9,
+          "pos": 8.083287369001654
+        },
+        {
+          "q": "precio novillo arrendamiento mensual",
+          "impr": 1723,
+          "clicks": 17,
+          "pos": 6.600696459663378
+        }
+      ],
+      "pagesConImpr": 3068,
+      "pagesConClic": 968,
+      "home": {
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-12-08"
+      },
+      "sitemaps": [
+        {
+          "path": "https://www.consignatarias.com.ar/sitemap.xml",
+          "errors": 0,
+          "warnings": 0,
+          "lastDownloaded": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "site": "https://ethics.ar/",
+      "label": "ethics.ar",
+      "cur": {
+        "clicks": 113,
+        "impressions": 1015,
+        "ctr": 0.11133004926108374,
+        "position": 6.858128078817734
+      },
+      "prev": {
+        "clicks": 95,
+        "impressions": 586,
+        "ctr": 0.1621160409556314,
+        "position": 7.6058020477815695
+      },
+      "m28": {
+        "clicks": 657,
+        "impressions": 2518,
+        "ctr": 0.26092136616362194,
+        "position": 7.05361397934869
+      },
+      "queries": [
+        {
+          "keys": [
+            "ethics"
+          ],
+          "clicks": 60,
+          "impressions": 101,
+          "ctr": 0.594059405940594,
+          "position": 2.693069306930693
+        },
+        {
+          "keys": [
+            "ethics ropa"
+          ],
+          "clicks": 24,
+          "impressions": 37,
+          "ctr": 0.6486486486486487,
+          "position": 1.972972972972973
+        },
+        {
+          "keys": [
+            "ethics ar"
+          ],
+          "clicks": 6,
+          "impressions": 6,
+          "ctr": 1,
+          "position": 1
+        }
+      ],
+      "rozando": [
+        {
+          "q": "ethic",
+          "impr": 84,
+          "clicks": 0,
+          "pos": 13.321428571428571
+        },
+        {
+          "q": "ure",
+          "impr": 44,
+          "clicks": 0,
+          "pos": 6.681818181818182
+        }
+      ],
+      "pagesConImpr": 32,
+      "pagesConClic": 7,
+      "home": {
+        "verdict": "NEUTRAL",
+        "coverage": "Page with redirect",
+        "lastCrawl": "2026-12-04"
+      },
+      "sitemaps": []
+    },
+    {
+      "site": "https://platerialossada.com.ar/",
+      "label": "platerialossada.com.ar",
+      "cur": {
+        "clicks": 93,
+        "impressions": 833,
+        "ctr": 0.11164465786314526,
+        "position": 7.012004801920768
+      },
+      "prev": {
+        "clicks": 77,
+        "impressions": 680,
+        "ctr": 0.11323529411764706,
+        "position": 5.616176470588235
+      },
+      "m28": {
+        "clicks": 345,
+        "impressions": 2926,
+        "ctr": 0.11790840738209159,
+        "position": 5.921394395078606
+      },
+      "queries": [
+        {
+          "keys": [
+            "plateria lossada"
+          ],
+          "clicks": 27,
+          "impressions": 35,
+          "ctr": 0.7714285714285715,
+          "position": 1.1428571428571428
+        },
+        {
+          "keys": [
+            "lossada"
+          ],
+          "clicks": 10,
+          "impressions": 19,
+          "ctr": 0.5263157894736842,
+          "position": 3
+        },
+        {
+          "keys": [
+            "lossada plateria"
+          ],
+          "clicks": 9,
+          "impressions": 11,
+          "ctr": 0.8181818181818182,
+          "position": 1.0909090909090908
+        }
+      ],
+      "rozando": [
+        {
+          "q": "bombilla personalizada",
+          "impr": 99,
+          "clicks": 0,
+          "pos": 7.656565656565657
+        },
+        {
+          "q": "mate personalizado",
+          "impr": 77,
+          "clicks": 0,
+          "pos": 8.597402597402597
+        },
+        {
+          "q": "mates con iniciales",
+          "impr": 36,
+          "clicks": 0,
+          "pos": 4.111111111111111
+        }
+      ],
+      "pagesConImpr": 165,
+      "pagesConClic": 24,
+      "home": {
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-12-02"
+      },
+      "sitemaps": [
+        {
+          "path": "https://platerialossada.com.ar/sitemap_blog.xml",
+          "errors": 0,
+          "warnings": 0,
+          "lastDownloaded": "2026-12-02"
+        },
+        {
+          "path": "https://platerialossada.com.ar/sitemap.xml",
+          "errors": 0,
+          "warnings": 0,
+          "lastDownloaded": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "site": "sc-domain:siagro.com.ar",
+      "label": "siagro.com.ar",
+      "cur": {
+        "clicks": 55,
+        "impressions": 5263,
+        "ctr": 0.010450313509405283,
+        "position": 8.444613338400153
+      },
+      "prev": {
+        "clicks": 38,
+        "impressions": 5191,
+        "ctr": 0.007320362165286072,
+        "position": 7.518011943748796
+      },
+      "m28": {
+        "clicks": 240,
+        "impressions": 21281,
+        "ctr": 0.01127766552323669,
+        "position": 7.563178422066632
+      },
+      "queries": [
+        {
+          "keys": [
+            "cletodim 48 marbete"
+          ],
+          "clicks": 2,
+          "impressions": 22,
+          "ctr": 0.09090909090909091,
+          "position": 7.090909090909091
+        },
+        {
+          "keys": [
+            "siagro"
+          ],
+          "clicks": 2,
+          "impressions": 24,
+          "ctr": 0.08333333333333333,
+          "position": 8.708333333333332
+        },
+        {
+          "keys": [
+            "bolsa de maiz de 50 kg precio"
+          ],
+          "clicks": 1,
+          "impressions": 4,
+          "ctr": 0.25,
+          "position": 3.25
+        }
+      ],
+      "rozando": [
+        {
+          "q": "levamisol gotas",
+          "impr": 203,
+          "clicks": 0,
+          "pos": 9.566502463054187
+        },
+        {
+          "q": "bolsa de maiz",
+          "impr": 185,
+          "clicks": 0,
+          "pos": 5.691891891891892
+        },
+        {
+          "q": "bolsa de maiz precio",
+          "impr": 159,
+          "clicks": 0,
+          "pos": 6.19496855345912
+        },
+        {
+          "q": "bolsa maiz",
+          "impr": 150,
+          "clicks": 0,
+          "pos": 6.753333333333333
+        },
+        {
+          "q": "comida seca para perros",
+          "impr": 139,
+          "clicks": 0,
+          "pos": 10.086330935251798
+        }
+      ],
+      "pagesConImpr": 172,
+      "pagesConClic": 67,
+      "home": {
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-12-03"
+      },
+      "sitemaps": [
+        {
+          "path": "https://siagro.com.ar/sitemap_index.xml",
+          "errors": 0,
+          "warnings": 0,
+          "lastDownloaded": "2026-11-28"
+        }
+      ]
+    },
+    {
+      "site": "https://golfstats.com.ar/",
+      "label": "golfstats.com.ar",
+      "cur": {
+        "clicks": 45,
+        "impressions": 4102,
+        "ctr": 0.010970258410531447,
+        "position": 10.03388590931253
+      },
+      "prev": {
+        "clicks": 52,
+        "impressions": 4089,
+        "ctr": 0.012717045732452923,
+        "position": 9.884079236977255
+      },
+      "m28": {
+        "clicks": 156,
+        "impressions": 10952,
+        "ctr": 0.014243973703433162,
+        "position": 10.89362673484295
+      },
+      "queries": [
+        {
+          "keys": [
+            "area 60 golf club"
+          ],
+          "clicks": 1,
+          "impressions": 8,
+          "ctr": 0.125,
+          "position": 9.75
+        },
+        {
+          "keys": [
+            "areco golf"
+          ],
+          "clicks": 1,
+          "impressions": 24,
+          "ctr": 0.041666666666666664,
+          "position": 5.625
+        },
+        {
+          "keys": [
+            "ascochinga golf club"
+          ],
+          "clicks": 1,
+          "impressions": 27,
+          "ctr": 0.037037037037037035,
+          "position": 10.296296296296296
+        }
+      ],
+      "rozando": [
+        {
+          "q": "acantilados golf",
+          "impr": 132,
+          "clicks": 0,
+          "pos": 9.113636363636363
+        },
+        {
+          "q": "tandil golf club",
+          "impr": 127,
+          "clicks": 0,
+          "pos": 7.984251968503937
+        },
+        {
+          "q": "boulogne golf club",
+          "impr": 115,
+          "clicks": 0,
+          "pos": 7.913043478260869
+        },
+        {
+          "q": "golf club",
+          "impr": 103,
+          "clicks": 0,
+          "pos": 10.922330097087379
+        },
+        {
+          "q": "san sebastian golf",
+          "impr": 88,
+          "clicks": 0,
+          "pos": 7.693181818181818
+        }
+      ],
+      "pagesConImpr": 330,
+      "pagesConClic": 102,
+      "home": {
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-11-28"
+      },
+      "sitemaps": [
+        {
+          "path": "https://golfstats.com.ar/sitemap.xml",
+          "errors": 0,
+          "warnings": 0,
+          "lastDownloaded": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "site": "https://proactiverecovery.com.ar/",
+      "label": "proactiverecovery.com.ar",
+      "cur": {
+        "clicks": 39,
+        "impressions": 1364,
+        "ctr": 0.028592375366568914,
+        "position": 10.542521994134898
+      },
+      "prev": {
+        "clicks": 47,
+        "impressions": 1344,
+        "ctr": 0.034970238095238096,
+        "position": 7.704613095238095
+      },
+      "m28": {
+        "clicks": 169,
+        "impressions": 5238,
+        "ctr": 0.03226422298587247,
+        "position": 8.053455517373044
+      },
+      "queries": [
+        {
+          "keys": [
+            "pro active recovery"
+          ],
+          "clicks": 14,
+          "impressions": 18,
+          "ctr": 0.7777777777777778,
+          "position": 1
+        },
+        {
+          "keys": [
+            "proactive recovery"
+          ],
+          "clicks": 3,
+          "impressions": 6,
+          "ctr": 0.5,
+          "position": 2.5
+        },
+        {
+          "keys": [
+            "pileta crioterapia"
+          ],
+          "clicks": 1,
+          "impressions": 28,
+          "ctr": 0.03571428571428571,
+          "position": 7.214285714285714
+        }
+      ],
+      "rozando": [
+        {
+          "q": "proactive",
+          "impr": 102,
+          "clicks": 13,
+          "pos": 6.117647058823529
+        },
+        {
+          "q": "pileta crioterapia",
+          "impr": 88,
+          "clicks": 2,
+          "pos": 7.704545454545454
+        },
+        {
+          "q": "sauna portatil",
+          "impr": 72,
+          "clicks": 1,
+          "pos": 8.125
+        },
+        {
+          "q": "botas recovery",
+          "impr": 68,
+          "clicks": 0,
+          "pos": 8.794117647058822
+        },
+        {
+          "q": "pileta de crioterapia",
+          "impr": 64,
+          "clicks": 0,
+          "pos": 8.03125
+        }
+      ],
+      "pagesConImpr": 63,
+      "pagesConClic": 32,
+      "home": {
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-12-07"
+      },
+      "sitemaps": [
+        {
+          "path": "https://proactiverecovery.com.ar/sitemap.xml",
+          "errors": 0,
+          "warnings": 0,
+          "lastDownloaded": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "site": "https://memola.com.ar/",
+      "label": "memola.com.ar",
+      "cur": {
+        "clicks": 16,
+        "impressions": 906,
+        "ctr": 0.017660044150110375,
+        "position": 10.7317880794702
+      },
+      "prev": {
+        "clicks": 4,
+        "impressions": 770,
+        "ctr": 0.005194805194805195,
+        "position": 10.557142857142857
+      },
+      "m28": {
+        "clicks": 57,
+        "impressions": 3270,
+        "ctr": 0.01743119266055046,
+        "position": 9.917431192660551
+      },
+      "queries": [
+        {
+          "keys": [
+            "memola"
+          ],
+          "clicks": 2,
+          "impressions": 15,
+          "ctr": 0.13333333333333333,
+          "position": 2.333333333333333
+        },
+        {
+          "keys": [
+            "acerca de nuestra empresa"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 31.666666666666668
+        },
+        {
+          "keys": [
+            "advertising posadas"
+          ],
+          "clicks": 0,
+          "impressions": 6,
+          "ctr": 0,
+          "position": 9.666666666666666
+        }
+      ],
+      "rozando": [
+        {
+          "q": "inmag",
+          "impr": 259,
+          "clicks": 0,
+          "pos": 9.243243243243244
+        },
+        {
+          "q": "inml",
+          "impr": 76,
+          "clicks": 0,
+          "pos": 5.157894736842105
+        },
+        {
+          "q": "plateria lossada",
+          "impr": 57,
+          "clicks": 0,
+          "pos": 7.859649122807017
+        },
+        {
+          "q": "pasto nilo",
+          "impr": 43,
+          "clicks": 1,
+          "pos": 8.651162790697676
+        }
+      ],
+      "pagesConImpr": 52,
+      "pagesConClic": 16,
+      "home": {
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-12-07"
+      },
+      "sitemaps": [
+        {
+          "path": "https://memola.com.ar/sitemap-index.xml",
+          "errors": 0,
+          "warnings": 0,
+          "lastDownloaded": "2026-12-07"
+        },
+        {
+          "path": "https://memola.com.ar/video-sitemap.xml",
+          "errors": 0,
+          "warnings": 0,
+          "lastDownloaded": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "site": "sc-domain:rincondeurunday.com.ar",
+      "label": "rincondeurunday.com.ar",
+      "cur": {
+        "clicks": 3,
+        "impressions": 1248,
+        "ctr": 0.002403846153846154,
+        "position": 7.261217948717949
+      },
+      "prev": {
+        "clicks": 0,
+        "impressions": 743,
+        "ctr": 0,
+        "position": 7.010767160161508
+      },
+      "m28": {
+        "clicks": 5,
+        "impressions": 2711,
+        "ctr": 0.0018443378827001106,
+        "position": 7.354481741054961
+      },
+      "queries": [
+        {
+          "keys": [
+            "1 kg de vacio para cuantas personas alcanza"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 6.5
+        },
+        {
+          "keys": [
+            "1 kilo de bondiola para cuántas personas alcanza"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 8
+        },
+        {
+          "keys": [
+            "1 kilo de vacio para cuantas personas"
+          ],
+          "clicks": 0,
+          "impressions": 9,
+          "ctr": 0,
+          "position": 5.111111111111111
+        }
+      ],
+      "rozando": [],
+      "pagesConImpr": 4,
+      "pagesConClic": 3,
+      "home": {
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-12-01"
+      },
+      "sitemaps": [
+        {
+          "path": "https://rincondeurunday.com.ar/sitemap.xml",
+          "errors": 0,
+          "warnings": 0,
+          "lastDownloaded": "2026-11-28"
+        }
+      ]
+    },
+    {
+      "site": "https://estudiozaracho.com.ar/",
+      "label": "estudiozaracho.com.ar",
+      "cur": {
+        "clicks": 3,
+        "impressions": 68,
+        "ctr": 0.04411764705882353,
+        "position": 5.323529411764706
+      },
+      "prev": {
+        "clicks": 1,
+        "impressions": 59,
+        "ctr": 0.01694915254237288,
+        "position": 6.322033898305085
+      },
+      "m28": {
+        "clicks": 5,
+        "impressions": 254,
+        "ctr": 0.01968503937007874,
+        "position": 6.035433070866142
+      },
+      "queries": [
+        {
+          "keys": [
+            "accountant near me"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 7.5
+        },
+        {
+          "keys": [
+            "estudio contable"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 7
+        },
+        {
+          "keys": [
+            "estudios contables"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 4
+        }
+      ],
+      "rozando": [],
+      "pagesConImpr": 2,
+      "pagesConClic": 1,
+      "home": {
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-12-02"
+      },
+      "sitemaps": [
+        {
+          "path": "https://estudiozaracho.com.ar/sitemap-index.xml",
+          "errors": 0,
+          "warnings": 0,
+          "lastDownloaded": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "site": "https://kyl.com.ar/",
+      "label": "kyl.com.ar",
+      "cur": {
+        "clicks": 3,
+        "impressions": 48,
+        "ctr": 0.0625,
+        "position": 5.375
+      },
+      "prev": {
+        "clicks": 0,
+        "impressions": 46,
+        "ctr": 0,
+        "position": 5.978260869565218
+      },
+      "m28": {
+        "clicks": 8,
+        "impressions": 153,
+        "ctr": 0.05228758169934641,
+        "position": 4.934640522875817
+      },
+      "queries": [
+        {
+          "keys": [
+            "k y l"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 3.5
+        },
+        {
+          "keys": [
+            "kyl"
+          ],
+          "clicks": 0,
+          "impressions": 8,
+          "ctr": 0,
+          "position": 3.375
+        },
+        {
+          "keys": [
+            "kyl.com"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 2
+        }
+      ],
+      "rozando": [
+        {
+          "q": "kyl",
+          "impr": 39,
+          "clicks": 0,
+          "pos": 5.589743589743589
+        }
+      ],
+      "pagesConImpr": 1,
+      "pagesConClic": 1,
+      "home": {
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-12-07"
+      },
+      "sitemaps": [
+        {
+          "path": "https://kyl.com.ar/sitemap.xml",
+          "errors": 0,
+          "warnings": 0,
+          "lastDownloaded": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "site": "sc-domain:semen.com.ar",
+      "label": "semen.com.ar",
+      "cur": {
+        "clicks": 1,
+        "impressions": 18,
+        "ctr": 0.05555555555555555,
+        "position": 12.166666666666666
+      },
+      "prev": {
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 1.5
+      },
+      "m28": {
+        "clicks": 1,
+        "impressions": 24,
+        "ctr": 0.041666666666666664,
+        "position": 9.416666666666666
+      },
+      "queries": [],
+      "rozando": [],
+      "pagesConImpr": 1,
+      "pagesConClic": 1,
+      "home": {
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-11-24"
+      },
+      "sitemaps": [
+        {
+          "path": "https://semen.com.ar/sitemap.xml",
+          "errors": 0,
+          "warnings": 0,
+          "lastDownloaded": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "site": "sc-domain:bovinos.com.ar",
+      "label": "bovinos.com.ar",
+      "cur": {
+        "clicks": 0,
+        "impressions": 82,
+        "ctr": 0,
+        "position": 14.414634146341463
+      },
+      "prev": {
+        "clicks": 0,
+        "impressions": 32,
+        "ctr": 0,
+        "position": 25.71875
+      },
+      "m28": {
+        "clicks": 1,
+        "impressions": 159,
+        "ctr": 0.006289308176100629,
+        "position": 19.232704402515722
+      },
+      "queries": [
+        {
+          "keys": [
+            "bobinos"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 10
+        },
+        {
+          "keys": [
+            "bovarien"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 17.5
+        },
+        {
+          "keys": [
+            "bovino"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 74
+        }
+      ],
+      "rozando": [
+        {
+          "q": "braford",
+          "impr": 76,
+          "clicks": 0,
+          "pos": 16.710526315789473
+        }
+      ],
+      "pagesConImpr": 3,
+      "pagesConClic": 1,
+      "home": {
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-11-21"
+      },
+      "sitemaps": [
+        {
+          "path": "https://bovinos.com.ar/sitemap.xml",
+          "errors": 0,
+          "warnings": 0,
+          "lastDownloaded": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "site": "https://energiasrl.com.ar/",
+      "label": "energiasrl.com.ar",
+      "cur": {
+        "clicks": 0,
+        "impressions": 34,
+        "ctr": 0,
+        "position": 10.705882352941176
+      },
+      "prev": {
+        "clicks": 1,
+        "impressions": 23,
+        "ctr": 0.043478260869565216,
+        "position": 13.08695652173913
+      },
+      "m28": {
+        "clicks": 3,
+        "impressions": 96,
+        "ctr": 0.03125,
+        "position": 11.208333333333334
+      },
+      "queries": [
+        {
+          "keys": [
+            "aen energia srl"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 41
+        },
+        {
+          "keys": [
+            "ener srl"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 9.5
+        },
+        {
+          "keys": [
+            "energi"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 13
+        }
+      ],
+      "rozando": [],
+      "pagesConImpr": 1,
+      "pagesConClic": 1,
+      "home": {
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-12-06"
+      },
+      "sitemaps": []
+    },
+    {
+      "site": "https://sociedadrural.com.ar/",
+      "label": "sociedadrural.com.ar",
+      "cur": {
+        "clicks": 0,
+        "impressions": 32,
+        "ctr": 0,
+        "position": 43.09375
+      },
+      "prev": {
+        "clicks": 0,
+        "impressions": 18,
+        "ctr": 0,
+        "position": 50
+      },
+      "m28": {
+        "clicks": 0,
+        "impressions": 71,
+        "ctr": 0,
+        "position": 46.76056338028169
+      },
+      "queries": [
+        {
+          "keys": [
+            "cuenta rural"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 54.666666666666664
+        },
+        {
+          "keys": [
+            "el rural clasificados"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 36
+        },
+        {
+          "keys": [
+            "la rural jujuy"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 58
+        }
+      ],
+      "rozando": [],
+      "pagesConImpr": 4,
+      "pagesConClic": 0,
+      "home": {
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-11-22"
+      },
+      "sitemaps": []
+    },
+    {
+      "site": "sc-domain:ganado.com.ar",
+      "label": "ganado.com.ar",
+      "cur": {
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 25
+      },
+      "prev": {
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 86
+      },
+      "m28": {
+        "clicks": 0,
+        "impressions": 9,
+        "ctr": 0,
+        "position": 27.444444444444443
+      },
+      "queries": [
+        {
+          "keys": [
+            "mag cañuelas precios"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 64
+        },
+        {
+          "keys": [
+            "precio de novillo"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 77
+        }
+      ],
+      "rozando": [],
+      "pagesConImpr": 1,
+      "pagesConClic": 0,
+      "home": {
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-12-05"
+      },
+      "sitemaps": [
+        {
+          "path": "https://ganado.com.ar/sitemap.xml",
+          "errors": 0,
+          "warnings": 0,
+          "lastDownloaded": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "site": "sc-domain:la.com.ar",
+      "label": "la.com.ar",
+      "cur": {
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 31.666666666666668
+      },
+      "prev": {
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 10
+      },
+      "m28": {
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0,
+        "position": 21.142857142857142
+      },
+      "queries": [
+        {
+          "keys": [
+            "boi gordo empresa"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 12
+        },
+        {
+          "keys": [
+            "carnes validadas"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 82
+        }
+      ],
+      "rozando": [],
+      "pagesConImpr": 11,
+      "pagesConClic": 0,
+      "home": {
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-12-05"
+      },
+      "sitemaps": [
+        {
+          "path": "https://la.com.ar/sitemap.xml",
+          "errors": 0,
+          "warnings": 0,
+          "lastDownloaded": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "site": "https://thisandmate.com/",
+      "label": "thisandmate.com",
+      "cur": {
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 2
+      },
+      "prev": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      "m28": {
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 2
+      },
+      "queries": [],
+      "rozando": [],
+      "pagesConImpr": 2,
+      "pagesConClic": 0,
+      "home": {
+        "verdict": "NEUTRAL",
+        "coverage": "Duplicate without user-selected canonical",
+        "lastCrawl": "2026-11-23"
+      },
+      "sitemaps": [
+        {
+          "path": "https://thisandmate.com/sitemap.xml",
+          "errors": 0,
+          "warnings": 0,
+          "lastDownloaded": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "site": "https://platerialossada.com/",
+      "label": "platerialossada.com",
+      "cur": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      "prev": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      "m28": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      "queries": [],
+      "rozando": [],
+      "pagesConImpr": 0,
+      "pagesConClic": 0,
+      "home": {
+        "verdict": "NEUTRAL",
+        "coverage": "Page with redirect",
+        "lastCrawl": "2026-11-30"
+      },
+      "sitemaps": []
+    },
+    {
+      "site": "https://www.platerialossada.com.ar/",
+      "label": "www.platerialossada.com.ar",
+      "cur": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      "prev": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      "m28": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0
+      },
+      "queries": [],
+      "rozando": [],
+      "pagesConImpr": 0,
+      "pagesConClic": 0,
+      "home": {
+        "verdict": "NEUTRAL",
+        "coverage": "Alternate page with proper canonical tag",
+        "lastCrawl": "2026-12-03"
+      },
+      "sitemaps": []
+    }
+  ],
+  "sinVerificar": [
+    "sc-domain:joyitas.ar",
+    "sc-domain:proactiverecovery.com.ar",
+    "sc-domain:trazabilidadsimple.com.ar",
+    "https://trazabilidadsimple.com.ar/"
+  ],
+  "generated": "2026-12-08T02:56:13.930Z"
+}

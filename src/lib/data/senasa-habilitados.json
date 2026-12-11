@@ -1,12 +1,12 @@
 {
-  "scrapedAt": "2026-11-30T20:21:24.522Z",
+  "scrapedAt": "2026-12-07T20:51:57.868Z",
   "source": "https://aps2.senasa.gov.ar/registros/faces/publico/establecimientos/tc_frigorificospublico.jsp",
   "ciclos": [
     "CICLO I - MAT.FRIG.",
     "CICLO II - ELABORADOR",
     "CICLO III - DADOR DE FRIO"
   ],
-  "totalRowsScraped": 1008,
+  "totalRowsScraped": 1009,
   "distinctCuits": 870,
   "unparsableCuits": 0,
   "byCuit": {
@@ -31,22 +31,6 @@
         "I C - 1. CABEZA DE CABRA ADULTA FAENADA",
         "XII - 7. DESPOSTADA OVINA",
         "XII - 8. DESPOSTADA CAPRINA"
-      ],
-      "ciclos": [
-        "CICLO I - MAT.FRIG."
-      ]
-    },
-    "33714166099": {
-      "cuit": "33714166099",
-      "tipo": "CICLO I - MAT.FRIG.",
-      "propietario": "AGROINDUSTRIA CATAMARCA SOCIEDAD DEL ESTADO (A.I.CAT. S.E.)",
-      "nombre": "AGROINDUSTRIA CATAMARCA SOCIEDAD DEL ESTADO (A.I.CAT. S.E.)",
-      "provincia": "CATAMARCA",
-      "partido": "BELEN",
-      "localidad": "VILLA VIL",
-      "nroOficial": "5721",
-      "actividades": [
-        "XXVIII - 4. BARRACA P/LANAS"
       ],
       "ciclos": [
         "CICLO I - MAT.FRIG."
@@ -2567,27 +2551,6 @@
         "CICLO I - MAT.FRIG."
       ]
     },
-    "30710697236": {
-      "cuit": "30710697236",
-      "tipo": "CICLO I - MAT.FRIG.",
-      "propietario": "GUILLERMO HUARTE S.A.",
-      "nombre": "GUILLERMO HUARTE S.A.",
-      "provincia": "ENTRE RIOS",
-      "partido": "VICTORIA",
-      "localidad": "VICTORIA",
-      "nroOficial": "4775",
-      "actividades": [
-        "I A - CABEZA DE BOVINO FAENADO",
-        "I B - CABEZA DE PORCINO FAENADO",
-        "LI A - MATADERO Y FRIGORIFICO C/FAENA, C/PROCESAMIENTO P/CORTES ESPECIALES",
-        "I A - 1. SOLO BUBALINOS",
-        "XXVIII - 3. DEPÓSITO/BARRACA DE CUERO/SALADERO",
-        "LI D - 3. ELABORACIÓN DE CHACINADOS FRESCOS Y HAMBURGUESAS"
-      ],
-      "ciclos": [
-        "CICLO I - MAT.FRIG."
-      ]
-    },
     "27310700644": {
       "cuit": "27310700644",
       "tipo": "CICLO I - MAT.FRIG.",
@@ -3949,7 +3912,7 @@
     "33500529909": {
       "cuit": "33500529909",
       "tipo": "CICLO I - MAT.FRIG.",
-      "propietario": "RAFAELA ALIMENTOS  S. A.",
+      "propietario": "RAFAELA ALIMENTOS S. A.",
       "nombre": "RAFAELA ALIMENTOS  S. A.",
       "provincia": "ENTRE RIOS",
       "partido": "PARANA",
@@ -5050,11 +5013,13 @@
       "nroOficial": "5678",
       "actividades": [
         "XXXIII - CAMARA FRIGORIFICA PARA DEPOSITO DE CARNES , MENUDENCIAS, ETC.",
+        "XXXV - CAMARA P/DEPOSITO DE AVES, HUEVOS, ETC.",
         "XLVI - ESTABLECIMIENTO P/FILETEAR, CONGELAR, ENFRIAR O CONSERVAR PESCADO",
         "LII - ESTABLECIMIENTO COMIDAS SEMIELABORADAS Y PREPARADAS",
         "XXXIII - 3. DEPÓSITO DE PRODUCTOS ALIMENTICIOS C/CÁMARA FRIGORÍFICA PARA MERCADERÍA PROPIA Y DE TERCEROS",
         "XLVI - 3. PROCESAMIENTO DE PESCADOS Y MARISCOS",
-        "LII - 4. ELABORACION COMIDAS SEMIELABORADAS Y PREPARADOS A BASE DE PESCADO"
+        "LII - 4. ELABORACION COMIDAS SEMIELABORADAS Y PREPARADOS A BASE DE PESCADO",
+        "LII - 7. ELABORACION COMIDAS ELABORADAS Y SEMIELABORADAS A BASE CARNES AVIAR"
       ],
       "ciclos": [
         "CICLO II - ELABORADOR"
@@ -7752,30 +7717,6 @@
         "XII - CARNES EN TROZOS O CORTES",
         "XXXIII - CAMARA FRIGORIFICA PARA DEPOSITO DE CARNES , MENUDENCIAS, ETC.",
         "LXIV - IMPORTACION DE CARNE PORCINA"
-      ],
-      "ciclos": [
-        "CICLO II - ELABORADOR"
-      ]
-    },
-    "30711050503": {
-      "cuit": "30711050503",
-      "tipo": "CICLO II - ELABORADOR",
-      "propietario": "FRIGORIFICO LA PEQUEÑA SRL",
-      "nombre": "FRIGORIFICO LA PEQUEÑA S.R.L.",
-      "provincia": "CORDOBA",
-      "partido": "GENERAL SAN MARTIN",
-      "localidad": "VILLA MARIA",
-      "nroOficial": "5410",
-      "actividades": [
-        "II - FABRICA DE CHACINADOS Y AFINES",
-        "IX - CARNES SALADAS Y/O CURADAS",
-        "XXXIII - 2. SÓLO CÁMARA P/DEPÓSITO DE CHACINADOS",
-        "II - 11. ELABORACIÓN DE CHACINADOS CRUDOS, SECOS, COCIDOS Y HAMBURGUESAS",
-        "XII - 3. DESPOSTADA PORCINA",
-        "XII - 6. DESPOSTADA DE AVES",
-        "II - 13. ELABORACIÓN DE CHACINADOS FRESCOS Y HAMBURGUESAS",
-        "II - 16. ELABORACIÓN DE CHACINADOS NO EMBUTIDOS",
-        "II - 21. ELABORACION DE EMBUTIDOS FRESCOS, SECOS Y COCIDOS"
       ],
       "ciclos": [
         "CICLO II - ELABORADOR"
@@ -12949,6 +12890,22 @@
         "CICLO III - DADOR DE FRIO"
       ]
     },
+    "33714166099": {
+      "cuit": "33714166099",
+      "tipo": "CICLO III - DADOR DE FRIO",
+      "propietario": "AGROINDUSTRIA CATAMARCA SOCIEDAD DEL ESTADO (A.I.CAT. S.E.)",
+      "nombre": "AGROINDUSTRIA CATAMARCA SOCIEDAD DEL ESTADO (A.I.CAT. S.E.)",
+      "provincia": "CATAMARCA",
+      "partido": "BELEN",
+      "localidad": "VILLA VIL",
+      "nroOficial": "5721",
+      "actividades": [
+        "XXVIII - 4. BARRACA P/LANAS"
+      ],
+      "ciclos": [
+        "CICLO III - DADOR DE FRIO"
+      ]
+    },
     "30511647408": {
       "cuit": "30511647408",
       "tipo": "CICLO III - DADOR DE FRIO",
@@ -13049,18 +13006,16 @@
       "propietario": "AMERICOLD LOGISTICS ARGENTINA SA",
       "nombre": "AMERICOLD LOGISTICS ARGENTINA SA",
       "provincia": "BUENOS AIRES",
-      "partido": "LA MATANZA",
-      "localidad": "TAPIALES",
-      "nroOficial": "3386",
+      "partido": "PILAR",
+      "localidad": "PILAR",
+      "nroOficial": "152",
       "actividades": [
+        "XXI - DEPOSITO, ACOPIO O DISTRIBUCION DE CABRITOS, LECHONES, ETC.",
+        "XXX - DEPOSITO PRODUCTOS CARNEOS",
         "XXXIII - CAMARA FRIGORIFICA PARA DEPOSITO DE CARNES , MENUDENCIAS, ETC.",
         "XXXV - CAMARA P/DEPOSITO DE AVES, HUEVOS, ETC.",
-        "L - LOCAL HABILITADO P/DEPOSITO CONSERVA DE PESCADO",
         "LXII - IMPORTACION DE POLLOS",
-        "LXIII - IMPORTACION PRODUCTOS DE LA PESCA EN CONSERVAS",
         "LXIV - IMPORTACION DE CARNE PORCINA",
-        "XXXIII - 1. SÓLO CÁMARA P/DEPÓSITO DE PESCADOS",
-        "XXX -  DEPOSITO PRODUCTOS CARNEOS",
         "LXVII - IMPORTACION DE CARNE BOVINA"
       ],
       "ciclos": [
@@ -14395,6 +14350,23 @@
         "CICLO III - DADOR DE FRIO"
       ]
     },
+    "30716461536": {
+      "cuit": "30716461536",
+      "tipo": "CICLO III - DADOR DE FRIO",
+      "propietario": "EP SUPERMERCADOS S.A.S.",
+      "nombre": "EP SUPERMERCADOS S.A.S.",
+      "provincia": "CHACO",
+      "partido": "SAN FERNANDO",
+      "localidad": "RESISTENCIA",
+      "nroOficial": "5736",
+      "actividades": [
+        "XXXIII - CAMARA FRIGORIFICA PARA DEPOSITO DE CARNES , MENUDENCIAS, ETC.",
+        "XXXV - CAMARA P/DEPOSITO DE AVES, HUEVOS, ETC."
+      ],
+      "ciclos": [
+        "CICLO III - DADOR DE FRIO"
+      ]
+    },
     "33707822819": {
       "cuit": "33707822819",
       "tipo": "CICLO III - DADOR DE FRIO",
@@ -15240,6 +15212,23 @@
       "nroOficial": "5635",
       "actividades": [
         "XXXIII - CAMARA FRIGORIFICA PARA DEPOSITO DE CARNES , MENUDENCIAS, ETC."
+      ],
+      "ciclos": [
+        "CICLO III - DADOR DE FRIO"
+      ]
+    },
+    "20350475827": {
+      "cuit": "20350475827",
+      "tipo": "CICLO III - DADOR DE FRIO",
+      "propietario": "RETAMOZO ARNALDO EZEQUIE",
+      "nombre": "LA TOMASA de ARNALDO EZEQUIEL RETAMOZO",
+      "provincia": "CHACO",
+      "partido": "SAN FERNANDO",
+      "localidad": "RESISTENCIA",
+      "nroOficial": "5737",
+      "actividades": [
+        "XXXIII - CAMARA FRIGORIFICA PARA DEPOSITO DE CARNES , MENUDENCIAS, ETC.",
+        "XXXV - CAMARA P/DEPOSITO DE AVES, HUEVOS, ETC."
       ],
       "ciclos": [
         "CICLO III - DADOR DE FRIO"

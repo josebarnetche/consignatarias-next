@@ -11,6 +11,7 @@ import { signedTone } from '@/lib/ui/tokens'
 import ArrendamientoLiquidacionSignup from '@/components/ArrendamientoLiquidacionSignup'
 import { OfrecerInforme } from '@/components/productos/OfrecerInforme'
 import { MemolaBridge } from '@/components/MemolaBridge'
+import { fechaAR } from '@/lib/formato-ar'
 
 // SSG con rebuild diario: los cierres mensuales cambian una vez por mes (cron monthly-close),
 // el período vigente lo actualiza el scraper 14:00 ART → git commit → Vercel.
@@ -31,7 +32,7 @@ const URL = 'https://www.consignatarias.com.ar/mercado/arrendamiento/mensual'
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 
 const arr = marketPrices.arrendamientoOficial
-const lastUpdate = marketPrices.lastUpdate
+const lastUpdate = fechaAR(marketPrices.lastUpdate)
 const fmt = (n: number) => n.toLocaleString('es-AR', { maximumFractionDigits: 0 })
 const fmt3 = (n: number) => n.toLocaleString('es-AR', { minimumFractionDigits: 3, maximumFractionDigits: 3 })
 const fmtFecha = (iso: string) => {
@@ -269,11 +270,16 @@ export default async function ArrendamientoMensualPage() {
             <div className="text-xs text-zinc-500 mt-1 capitalize">{last?.label ?? 'sin dato'}</div>
           </div>
           <div className="bg-zinc-900/40 border border-zinc-800/60 rounded-2xl p-6">
-            <div className="text-xs text-zinc-500 uppercase tracking-wider mb-1">Período vigente (sugerido)</div>
+            {/* P4 (corrida 379): no es el mismo número que /canuelas y /liniers. Allá se muestra el
+                valor del día del índice sugerido (haciinfo000013); acá, la fila «Totales» del mismo
+                cuadro del MAG: el promedio de los días que trae la consulta. Se rotula, no se cambia. */}
+            <div className="text-xs text-zinc-500 uppercase tracking-wider mb-1">Índice sugerido · promedio del período</div>
             <div className="text-3xl font-bold text-ink tabular-nums">
               ${fmt(arr.periodIndex)}<span className="text-lg text-zinc-500">/kg</span>
             </div>
-            <div className="text-xs text-zinc-500 mt-1">{arr.periodStart} al {arr.periodEnd}</div>
+            <div className="text-xs text-zinc-500 mt-1">
+              del {fechaAR(arr.periodStart)} al {fechaAR(arr.periodEnd)} · valor del {fechaAR(arr.date)}: ${fmt(arr.index)}/kg
+            </div>
           </div>
           <div className="bg-zinc-900/40 border border-zinc-800/60 rounded-2xl p-6">
             <div className="text-xs text-zinc-500 uppercase tracking-wider mb-1">Promedio últimos 12 meses</div>

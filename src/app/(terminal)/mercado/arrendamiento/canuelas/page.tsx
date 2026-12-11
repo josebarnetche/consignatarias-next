@@ -11,6 +11,7 @@ import {
   type DefinedTermItem,
 } from '@/components/seo/JsonLd'
 import { MemolaBridge } from '@/components/MemolaBridge'
+import { fechaAR, pctAR } from '@/lib/formato-ar'
 
 // Rebuild diario: el scraper reescribe market-prices.json (14:00 ART → commit →
 // Vercel rebuild). SSG con revalidate para no servir un número viejo si el build
@@ -29,12 +30,14 @@ const arrendamientoOficial = marketPrices.arrendamientoOficial as {
   periodIndex: number
   source: string
 }
-const lastUpdate = marketPrices.lastUpdate
+const lastUpdate = fechaAR(marketPrices.lastUpdate)
+// Fechas en formato argentino para title, description y cuerpo (el JSON-LD sigue en ISO).
+const arrFecha = fechaAR(arrendamientoOficial.date)
 
 const fmt = (n: number): string => n.toLocaleString('es-AR', { maximumFractionDigits: 0 })
 const fmt3 = (n: number): string =>
   n.toLocaleString('es-AR', { minimumFractionDigits: 3, maximumFractionDigits: 3 })
-const inmagChangeStr = `${inmag.change >= 0 ? '+' : ''}${inmag.change}%`
+const inmagChangeStr = pctAR(inmag.change)
 
 // Ejemplo canónico de canon MENSUAL (campo tipo, 4 kg/ha/mes, 500 ha) al índice del período.
 const EXAMPLE_HA = 500
@@ -46,7 +49,7 @@ const FAQ: { question: string; answer: string }[] = [
   {
     // Head-query: "indice novillo arrendamiento mercado de cañuelas".
     question: '¿Cuál es el índice novillo arrendamiento del Mercado de Cañuelas hoy?',
-    answer: `El índice novillo arrendamiento del Mercado Agroganadero de Cañuelas es de $${fmt(arrendamientoOficial.index)} por kilo vivo, al ${arrendamientoOficial.date}. Surge del INMAG —el índice del propio Mercado de Cañuelas—, que hoy cotiza a $${fmt(inmag.current)}/kg (${inmagChangeStr} respecto de la jornada previa). Para liquidar contratos suele usarse el promedio del período, no el valor de un solo día. Actualizado el ${lastUpdate}.`,
+    answer: `El índice novillo arrendamiento del Mercado Agroganadero de Cañuelas es de $${fmt(arrendamientoOficial.index)} por kilo vivo, al ${arrFecha}. Surge del INMAG —el índice del propio Mercado de Cañuelas—, que hoy cotiza a $${fmt(inmag.current)}/kg (${inmagChangeStr} respecto de la jornada previa). Para liquidar contratos suele usarse el promedio del período, no el valor de un solo día. Actualizado el ${lastUpdate}.`,
   },
   {
     question: '¿Qué relación hay entre el INMAG y el índice de arrendamiento de Cañuelas?',
@@ -67,7 +70,7 @@ const FAQ: { question: string; answer: string }[] = [
 const TERMS: DefinedTermItem[] = [
   {
     name: 'Índice novillo arrendamiento (Cañuelas)',
-    description: `Precio del novillo en el Mercado Agroganadero de Cañuelas, en pesos por kilo vivo, usado como referencia para calcular y ajustar el canon de los contratos de arrendamiento rural. Al ${arrendamientoOficial.date} es de $${fmt(arrendamientoOficial.index)}/kg. Se pacta en kilos de novillo por hectárea por mes y se liquida al promedio del período (canon anual = canon mensual × 12).`,
+    description: `Precio del novillo en el Mercado Agroganadero de Cañuelas, en pesos por kilo vivo, usado como referencia para calcular y ajustar el canon de los contratos de arrendamiento rural. Al ${arrFecha} es de $${fmt(arrendamientoOficial.index)}/kg. Se pacta en kilos de novillo por hectárea por mes y se liquida al promedio del período (canon anual = canon mensual × 12).`,
     url: PAGE_URL,
   },
   {
@@ -138,7 +141,7 @@ function ArrendamientoCanuelasDataset() {
 
 export const metadata: Metadata = {
   title: `Arrendamiento en Cañuelas: cómo se forma el índice — $${fmt(arrendamientoOficial.index)}/kg`,
-  description: `Índice novillo arrendamiento del Mercado Agroganadero de Cañuelas: $${fmt(arrendamientoOficial.index)}/kg vivo al ${arrendamientoOficial.date}. Se basa en el INMAG ($${fmt(inmag.current)}/kg, ${inmagChangeStr}). Cómo calcular el canon en kg/ha/mes.`,
+  description: `Índice novillo arrendamiento del Mercado Agroganadero de Cañuelas: $${fmt(arrendamientoOficial.index)}/kg vivo al ${arrFecha}. Se basa en el INMAG ($${fmt(inmag.current)}/kg, ${inmagChangeStr}). Cómo calcular el canon en kg/ha/mes.`,
   keywords: [
     'indice novillo arrendamiento mercado de cañuelas',
     'índice novillo arrendamiento cañuelas',
@@ -151,7 +154,7 @@ export const metadata: Metadata = {
   openGraph: {
     images: [{ url: '/og-mercado.png', width: 1200, height: 630 }],
     title: `Arrendamiento en Cañuelas: cómo se forma el índice — $${fmt(arrendamientoOficial.index)}/kg`,
-    description: `Índice de arrendamiento del Mercado Agroganadero de Cañuelas al ${arrendamientoOficial.date}. Basado en el INMAG. Cálculo del canon en kg/ha/mes.`,
+    description: `Índice de arrendamiento del Mercado Agroganadero de Cañuelas al ${arrFecha}. Basado en el INMAG. Cálculo del canon en kg/ha/mes.`,
     url: PAGE_URL,
     type: 'website',
   },
@@ -193,7 +196,8 @@ export default function ArrendamientoCanuelasPage() {
         </div>
 
         <h1 className="text-3xl lg:text-4xl font-bold text-ink tracking-tight mb-5">
-          Índice Novillo Arrendamiento
+          {/* El espacio evita que el texto del H1 quede «ArrendamientoMercado» (corrida 379). */}
+          Índice Novillo Arrendamiento{' '}
           <span className="block text-accent">Mercado de Cañuelas</span>
         </h1>
 
@@ -201,7 +205,7 @@ export default function ArrendamientoCanuelasPage() {
         <p className="speakable-content text-lg text-zinc-300 leading-relaxed max-w-2xl">
           El índice novillo arrendamiento del Mercado Agroganadero de Cañuelas es de{' '}
           <strong className="text-ink">${fmt(arrendamientoOficial.index)}/kg vivo</strong> al{' '}
-          {arrendamientoOficial.date}; se basa en el{' '}
+          {arrFecha}; se basa en el{' '}
           <Link href="/mercado/inmag" className="text-accent hover:underline">INMAG</Link>{' '}
           (${fmt(inmag.current)}/kg, {inmagChangeStr}).
         </p>
@@ -219,9 +223,13 @@ export default function ArrendamientoCanuelasPage() {
           <div className="bg-gradient-to-br from-sky-500/5 to-transparent border border-sky-500/10 rounded-2xl p-6">
             <div className="text-xs text-zinc-500 uppercase tracking-wider mb-2">Índice arrendamiento — Cañuelas</div>
             <div className="text-3xl font-terminal tabular-nums text-sky-300">${fmt3(arrendamientoOficial.index)}</div>
-            <div className="text-sm text-zinc-500 mt-1">/kg vivo · al {arrendamientoOficial.date}</div>
+            <div className="text-sm text-zinc-500 mt-1">/kg vivo · al {arrFecha}</div>
             <div className="text-xxs text-zinc-600 mt-2">
-              Período {arrendamientoOficial.periodStart} a {arrendamientoOficial.periodEnd}
+              {/* P4 (corrida 379): este número es el valor del día del índice sugerido (haciinfo000013);
+                  el promedio del período es otra cifra del mismo cuadro del MAG (fila Totales) y se
+                  rotula aparte para que no se lean como el mismo dato. */}
+              Valor del {arrFecha}. Promedio del {fechaAR(arrendamientoOficial.periodStart)} al{' '}
+              {fechaAR(arrendamientoOficial.periodEnd)}: ${fmt(arrendamientoOficial.periodIndex)}/kg
             </div>
           </div>
           <div className="bg-zinc-900/30 border border-zinc-800/50 rounded-2xl p-6">

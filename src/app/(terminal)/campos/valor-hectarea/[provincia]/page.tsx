@@ -22,6 +22,7 @@ export const revalidate = 3600
 export const dynamicParams = false
 
 const BASE_URL = 'https://www.consignatarias.com.ar'
+const PILOTO_SNIPPET_ZONAS = new Set(['buenos-aires'])
 
 export function generateStaticParams() {
   return PROVINCIAS_CON_DATO.map((p) => ({ provincia: p.slug }))
@@ -50,10 +51,20 @@ export async function generateMetadata({
   if (!t) return { title: 'Provincia no encontrada' }
   // El año es el del dato (Córdoba sigue con el relevamiento 2024), no el del calendario.
   const anio = anioDelDato(t.fecha)
-  const titulo = `¿Cuánto vale la hectárea en ${t.provincia}${anio ? ` en ${anio}` : ''}? ${fmtUsd(t.usd_ha)}/ha`
+  let titulo = `¿Cuánto vale la hectárea en ${t.provincia}${anio ? ` en ${anio}` : ''}? ${fmtUsd(t.usd_ha)}/ha`
+  let descripcion = `Valor de la hectárea de campo en ${t.provincia}: ${fmtUsd(t.usd_ha)} de referencia, con rango de ${fmtUsd(t.p25)} a ${fmtUsd(t.p75)}. Relevamiento propio por zona, con la fuente y la fecha de cada dato.`
+  // Piloto SEO (registro r427/r428, 10/12/2026): snippet por rango de zonas solo en Buenos Aires.
+  // No extender a otras provincias hasta medir a 21 y 28 días.
+  const zonasMeta = zonasDeProvincia(t.provincia)
+  if (PILOTO_SNIPPET_ZONAS.has(provincia) && zonasMeta.length > 1) {
+    const cara = zonasMeta[0]
+    const barata = zonasMeta[zonasMeta.length - 1]
+    titulo = `Hectárea en ${t.provincia}${anio ? ` ${anio}` : ''}: de ${fmtUsd(barata.usd_ha)} a ${fmtUsd(cara.usd_ha)} según la zona`
+    descripcion = `${cara.zona} ${fmtUsd(cara.usd_ha)}/ha y ${barata.zona} ${fmtUsd(barata.usd_ha)}/ha: valor por zona con fuente y fecha, y cuánto sale un campo de 100 a 5.000 hectáreas en ${t.provincia}.`
+  }
   return {
     title: titulo,
-    description: `Valor de la hectárea de campo en ${t.provincia}: ${fmtUsd(t.usd_ha)} de referencia, con rango de ${fmtUsd(t.p25)} a ${fmtUsd(t.p75)}. Relevamiento propio por zona, con la fuente y la fecha de cada dato.`,
+    description: descripcion,
     keywords: [
       `cuanto vale la hectarea en ${t.provincia}`,
       `valor hectarea ${t.provincia}`,
