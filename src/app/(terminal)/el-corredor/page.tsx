@@ -11,6 +11,7 @@ import { SectionBreadcrumbSchema, TechArticleSchema } from '@/components/seo/Jso
 import { getEdiciones } from '@/lib/el-corredor-archivo'
 import { fechaLarga } from '@/lib/el-corredor-ediciones'
 import { fechaDatoCorta } from '@/lib/fecha-dato'
+import { slugCoedicion } from '@/lib/el-corredor-coedicion'
 
 // El stat de cabezas por consignatario lee la DB en vivo; sin esto, el Data Cache
 // de Next sirve el query de Supabase con lag (se veía 7.5k vs 35.6k reales).
@@ -152,7 +153,14 @@ async function getMonthlyConsignatarioStats() {
   }
 }
 
-export default async function ElCorredorLanding() {
+export default async function ElCorredorLanding({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
+  // Enlace de alta de una co-editora (/el-corredor?co=<slug>): el slug viaja al alta y
+  // queda como source 'el-corredor-co-<slug>'. Uno inválido se ignora acá y en la API.
+  const co = slugCoedicion((await searchParams).co)
   const { user } = await getCurrentSession()
   const userEmail = user?.email ?? null
   const consigStats = await getMonthlyConsignatarioStats()
@@ -230,7 +238,7 @@ export default async function ElCorredorLanding() {
 
               </div>
 
-              <SubscribeForm source="hero" userEmail={userEmail} />
+              <SubscribeForm source="hero" userEmail={userEmail} co={co} />
 
               <p className="text-xs font-mono text-zinc-600 mt-4">
                 Sin tarjeta. Sin trial. Próxima edición en {NEXT_SALE}. Te podés desuscribir en cualquier momento.
@@ -476,7 +484,7 @@ export default async function ElCorredorLanding() {
             datos oficiales, metodología abierta. Gratis, en tu inbox.
           </p>
           <div className="max-w-md mx-auto">
-            <SubscribeForm source="footer-cta" userEmail={userEmail} />
+            <SubscribeForm source="footer-cta" userEmail={userEmail} co={co} />
           </div>
           <p className="text-xs font-mono text-zinc-600 mt-4">
             Próxima edición: cierre de {NEXT_CIERRE} · primer día hábil de {NEXT_SALE}

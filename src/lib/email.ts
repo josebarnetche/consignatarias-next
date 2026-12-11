@@ -2382,12 +2382,21 @@ export async function sendSubscriptionInvite(
 // Antes decía «Mercado Decision Infrastructure», en inglés, a un lector argentino.
 const EYEBROW_EL_CORREDOR = 'Mesa de hacienda &middot; cierre mensual'
 
-export async function sendElCorredorDelivery(email: string, edition: string, pdfUrl: string) {
+/**
+ * `coeditora`: el nombre de la firma que co-edita la edición (coeditoraDeEdicion en
+ * el-corredor-coedicion.ts). Agrega UNA línea discreta debajo de la edición; sin
+ * co-editora el mail sale igual que antes, letra por letra (lo prueba
+ * email-el-corredor.test.ts contra __fixtures__/el-corredor-entrega-sin-coeditora.json).
+ */
+export async function sendElCorredorDelivery(email: string, edition: string, pdfUrl: string, coeditora?: string | null) {
   const resend = await getResend()
   if (!resend) return { success: false, error: 'RESEND_API_KEY no configurado' }
 
   const safeEdition = escapeHtml(edition)
   const safeUrl = escapeHtml(pdfUrl)
+  const lineaCoedicion = coeditora
+    ? `<div style="font-size: 12px; color: #a1a1aa; letter-spacing: 0.02em; margin: -16px 0 24px 0;">Co-edición con ${escapeHtml(coeditora)}</div>`
+    : ''
 
   try {
     await enviarOFallar(resend, {
@@ -2400,7 +2409,7 @@ export async function sendElCorredorDelivery(email: string, edition: string, pdf
           </div>
 
           <h1 style="font-size: 36px; font-weight: 700; letter-spacing: -0.02em; color: #fafafa; margin: 0 0 4px 0;">El Corredor</h1>
-          <div style="font-size: 14px; color: #38bdf8; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 24px;">${safeEdition}</div>
+          <div style="font-size: 14px; color: #38bdf8; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 24px;">${safeEdition}</div>${lineaCoedicion}
 
           <p style="font-size: 14px; line-height: 1.6; color: #d4d4d8; margin: 0 0 20px 0;">
             Acá va tu copia del cierre mensual del mercado de hacienda: el Índice Novillo en

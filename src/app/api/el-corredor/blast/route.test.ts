@@ -2,13 +2,14 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 
 // El envío del Corredor registra a quién le llegó cada edición y manda solo a quien
 // falta: el tope diario deja el resto para `continuar`, y re-disparar no duplica.
-const { db, enviados } = vi.hoisted(() => ({
+const { db, enviados, coeditoras } = vi.hoisted(() => ({
   db: {
     subs: [] as { email: string; source: string; status: string; el_corredor: boolean }[],
     envios: [] as { ym: string; tipo: string; email: string }[],
     falla: new Set<string>(),
   },
   enviados: [] as string[],
+  coeditoras: [] as (string | null | undefined)[],
 }))
 
 type Fila = Record<string, unknown>
@@ -23,7 +24,10 @@ vi.mock('@/lib/supabase', () => ({
       q.eq = (c: string, v: unknown) => { filtros.push((f) => f[c] === v); return q }
       q.or = (expr: string) => {
         const fuentes = expr.match(/source\.in\.\(([^)]*)\)/)![1].split(',')
-        filtros.push((f) => fuentes.includes(f.source as string) || f.el_corredor === true)
+        // `source.like.<prefijo>*` de PostgREST: las altas de una co-editora.
+        const prefijos = [...expr.matchAll(/source\.like\.([^,*]*)\*/g)].map((m) => m[1])
+        filtros.push((f) => fuentes.includes(f.source as string) || prefijos.some((p) => (f.source as string).startsWith(p))
+          || f.el_corredor === true)
         return q
       }
       q.upsert = async (fila: { ym: string; tipo: string; email: string }) => {
@@ -36,9 +40,10 @@ vi.mock('@/lib/supabase', () => ({
   }),
 }))
 vi.mock('@/lib/email', () => {
-  const enviar = async (email: string) => {
+  const enviar = async (email: string, _ed?: string, _url?: string, coeditora?: string | null) => {
     if (db.falla.has(email)) return { success: false, error: 'rechazado' }
     enviados.push(email)
+    coeditoras.push(coeditora)
     return { success: true }
   }
   return { sendElCorredorDelivery: enviar, sendElCorredorCorreccion: enviar }
@@ -70,6 +75,9 @@ beforeEach(() => {
   db.envios = []
   db.falla = new Set()
   enviados.length = 0
+  coeditoras.length = 0
+  delete process.env.EL_CORREDOR_COEDITORA_NOMBRE
+  delete process.env.EL_CORREDOR_COEDITORA_EDICIONES
 })
 
 describe('POST /api/el-corredor/blast', () => {
@@ -116,5 +124,31 @@ describe('POST /api/el-corredor/blast', () => {
     const res = await POST(req({ expected_ym: '2026-11' }))
     expect(res.status).toBe(409)
     expect(enviados).toHaveLength(0)
+  })
+})
+
+describe('El Corredor con co-editora', () => {
+  beforeEach(() => {
+    db.subs = [sub('co@x.com', 'el-corredor-co-hacienda-ejemplo'), sub('otro@x.com', 'el-corredor-cosas')]
+  })
+
+  it('las altas por el enlace de la firma son audiencia (el filtro va por prefijo, no por source exacto)', async () => {
+    const r = await (await POST(req({ expected_ym: '2026-10' }))).json()
+    expect(r).toMatchObject({ recipients_total: 1, sent: 1 })
+    expect(enviados).toEqual(['co@x.com'])
+  })
+
+  it('sin co-editora configurada el envío no lleva la línea; con ella, solo en sus ediciones', async () => {
+    await POST(req({ expected_ym: '2026-10' }))
+    expect(coeditoras).toEqual([null])
+    db.envios = []
+    process.env.EL_CORREDOR_COEDITORA_NOMBRE = 'Hacienda Ejemplo SA'
+    process.env.EL_CORREDOR_COEDITORA_EDICIONES = '2026-12,2027-01'
+    await POST(req({ expected_ym: '2026-10' }))
+    expect(coeditoras.at(-1)).toBeNull()
+    db.envios = []
+    process.env.EL_CORREDOR_COEDITORA_EDICIONES = '2026-10'
+    await POST(req({ expected_ym: '2026-10' }))
+    expect(coeditoras.at(-1)).toBe('Hacienda Ejemplo SA')
   })
 })

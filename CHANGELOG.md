@@ -7,6 +7,16 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.264.19] — 2026-12-11
+
+### Agregado
+- **El Corredor: co-edición.** Una consignataria puede co-editar la edición del mes. Sin configuración, el informe y el mail salen igual que antes (lo prueban un fixture de la tapa y uno del mail).
+  - **Tapa:** «Co-edición con» más el logo y el nombre de la firma (`scripts/monthly-report/coedicion.py`, `informe_v2.coedicion_tapa`).
+  - **Página «Espacio de [firma]»:** su posición por categoría en el MAG, su precio promedio contra el de las demás firmas (umbrales y 2 errores estándar de `benchmark.ts`) y dónde cayeron sus lotes dentro de la Banda de cada rueda. La página dice la cobertura con números: ruedas del MAG sin lotes o con carga parcial.
+  - **Mail de entrega:** una línea «Co-edición con …» solo en las ediciones de la firma (`EL_CORREDOR_COEDITORA_NOMBRE` y `EL_CORREDOR_COEDITORA_EDICIONES`).
+  - **Alta con source propio:** `/el-corredor?co=<slug>` registra `el-corredor-co-<slug>`. El slug se valida y se puede limitar con `EL_CORREDOR_CO_SLUGS`. El envío incluye esas altas por prefijo y la invitación no las vuelve a invitar.
+- La configuración real (`scripts/monthly-report/coeditora.json` y `coeditora/`) está en el gitignore: el repo es público. El ejemplo commiteado y los tests usan una firma ficticia.
+
 ## [1.264.11] — 2026-12-03
 
 ### Corregido

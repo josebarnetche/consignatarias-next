@@ -1,0 +1,7 @@
+{
+  "slug": "hacienda-ejemplo",
+  "nombre": "Hacienda Ejemplo SA",
+  "mag_id": null,
+  "logo": "coeditora.example-logo.svg",
+  "ediciones": ["2026-12", "2027-01", "2027-02"]
+}

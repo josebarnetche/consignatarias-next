@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireServiceClient } from '@/lib/supabase'
 import { sendElCorredorInvitacion } from '@/lib/email'
-import { EL_CORREDOR_AUDIENCE } from '@/lib/newsletter-segments'
+import { EL_CORREDOR_AUDIENCE, EL_CORREDOR_CO_PREFIJO } from '@/lib/newsletter-segments'
 import { capForFreePlan } from '@/lib/email-limits'
 import { trackCron } from '@/lib/ops'
 import { authorizeCron } from '@/lib/cron-auth'
@@ -47,6 +47,8 @@ export async function POST(req: NextRequest) {
       .select('email, source')
       .eq('status', 'active')
       .not('source', 'in', `(${EL_CORREDOR_AUDIENCE.join(',')})`)
+      // Las altas de una co-editora ya son audiencia: tampoco se invitan.
+      .not('source', 'like', `${EL_CORREDOR_CO_PREFIJO}*`)
       // Quien ya pidió el Corredor desde otra suscripción no se invita.
       .eq('el_corredor', false)
 

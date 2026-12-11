@@ -4,12 +4,16 @@ import { sendElCorredorDelivery } from '@/lib/email'
 import { enforceRateLimit, clientIp, rateLimitedResponse } from '@/lib/rate-limit-db'
 import { z } from 'zod'
 import { loadCorredorManifest } from '@/lib/el-corredor-manifest'
+import { coeditoraDeEdicion, sourceAltaCorredor } from '@/lib/el-corredor-coedicion'
 
 export const dynamic = 'force-dynamic'
 
 const subscribeSchema = z.object({
   email: z.string().email('Email inválido'),
   source: z.string().max(60).optional(),
+  // Slug de la co-editora (/el-corredor?co=<slug>). Se valida en sourceAltaCorredor:
+  // uno inválido no rompe el alta, entra como 'el-corredor' común.
+  co: z.string().max(60).optional(),
 })
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://www.consignatarias.com.ar'
@@ -32,7 +36,8 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    const { email } = parsed.data
+    const { email, co } = parsed.data
+    const sourceAlta = sourceAltaCorredor(co)
     const normalizedEmail = email.trim().toLowerCase()
 
     // Durable rate limit — sends the lead-magnet PDF to the submitted address.
@@ -62,8 +67,9 @@ export async function POST(req: NextRequest) {
         ? await supabase.from('newsletter_subscribers').insert({
             email: normalizedEmail,
             // 'el-corredor' es el source del segmento corredor (newsletter-segments.ts):
-            // recibe el envío mensual, no solo el envío inmediato de abajo.
-            source: 'el-corredor',
+            // recibe el envío mensual, no solo el envío inmediato de abajo. Por el enlace
+            // de una co-editora es 'el-corredor-co-<slug>', que el envío también incluye.
+            source: sourceAlta,
             status: 'active',
             subscribed_at: ahora,
           })
@@ -76,7 +82,7 @@ export async function POST(req: NextRequest) {
             await supabase
               .from('newsletter_subscribers')
               .update({
-                source: 'el-corredor',
+                source: sourceAlta,
                 el_corredor: true,
                 status: 'active',
                 unsubscribed_at: null,
@@ -95,7 +101,8 @@ export async function POST(req: NextRequest) {
     const delivery = await sendElCorredorDelivery(
       normalizedEmail,
       manifest.current.edition_label,
-      pdfUrl
+      pdfUrl,
+      coeditoraDeEdicion(manifest.current.ym)
     )
 
     if (!delivery.success) {

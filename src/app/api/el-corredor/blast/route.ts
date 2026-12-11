@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireServiceClient } from '@/lib/supabase'
 import { sendElCorredorDelivery, sendElCorredorCorreccion } from '@/lib/email'
-import { EL_CORREDOR_AUDIENCE } from '@/lib/newsletter-segments'
+import { filtroAudienciaCorredor } from '@/lib/newsletter-segments'
+import { coeditoraDeEdicion } from '@/lib/el-corredor-coedicion'
 import { capForFreePlan } from '@/lib/email-limits'
 import { trackCron } from '@/lib/ops'
 import { authorizeCron } from '@/lib/cron-auth'
@@ -101,7 +102,8 @@ export async function POST(req: NextRequest) {
       .from('newsletter_subscribers')
       .select('email')
       .eq('status', 'active')
-      .or(`source.in.(${EL_CORREDOR_AUDIENCE.join(',')}),el_corredor.eq.true`)
+      // Incluye las altas de una co-editora (source el-corredor-co-<slug>), por prefijo.
+      .or(filtroAudienciaCorredor())
       .order('subscribed_at', { ascending: true })
 
     if (error) {
@@ -117,6 +119,8 @@ export async function POST(req: NextRequest) {
     const pendientes = allRecipients.filter((e) => !enviados.has(e))
     const { toSend: recipients, skipped } = capForFreePlan(pendientes)
     const pdfUrl = `${APP_URL}${manifest.current.pdf_path}`
+    // La línea «Co-edición con» solo si la edición tiene co-editora (env, ver el-corredor-coedicion.ts).
+    const coeditora = coeditoraDeEdicion(manifest.current.ym)
 
     let sent = 0
     let failed = 0
@@ -126,7 +130,7 @@ export async function POST(req: NextRequest) {
     for (const email of recipients) {
       const result = modoCorreccion
         ? await sendElCorredorCorreccion(email, manifest.current.edition_label, pdfUrl)
-        : await sendElCorredorDelivery(email, manifest.current.edition_label, pdfUrl)
+        : await sendElCorredorDelivery(email, manifest.current.edition_label, pdfUrl, coeditora)
       if (result.success) {
         sent++
         // Si no queda registrado, mañana se le vuelve a mandar: se cuenta para verlo.

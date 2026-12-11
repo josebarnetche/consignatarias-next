@@ -41,7 +41,8 @@ vi.mock('@/lib/el-corredor-manifest', () => ({
 
 import { POST } from './route'
 
-const req = (email: string) => ({ json: async () => ({ email }), headers: new Headers() }) as unknown as import('next/server').NextRequest
+const req = (email: string, extra: Record<string, unknown> = {}) =>
+  ({ json: async () => ({ email, ...extra }), headers: new Headers() }) as unknown as import('next/server').NextRequest
 const fila = (email: string) => db.subs.find((f) => f.email === email)!
 
 beforeEach(() => {
@@ -65,5 +66,29 @@ describe('POST /api/el-corredor/subscribe', () => {
   it('dado de baja → vuelve activo por el Corredor', async () => {
     await POST(req('baja@x.com'))
     expect(fila('baja@x.com')).toMatchObject({ source: 'el-corredor', status: 'active', el_corredor: true, unsubscribed_at: null })
+  })
+
+  // El enlace de una co-editora (/el-corredor?co=<slug>) mide las altas que trae la firma.
+  it('alta por el enlace de una co-editora → source el-corredor-co-<slug>', async () => {
+    await POST(req('nuevo@x.com', { source: 'hero', co: 'hacienda-ejemplo' }))
+    expect(fila('nuevo@x.com')).toMatchObject({ source: 'el-corredor-co-hacienda-ejemplo', status: 'active' })
+  })
+
+  it('un co inválido no inventa un source: entra como el-corredor', async () => {
+    for (const [i, co] of ['Hacienda', '../x', 'a,b', 'x*', `${'a'.repeat(41)}`, 'a-'].entries()) {
+      const res = await POST(req(`malo${i}@x.com`, { co }))
+      expect(res.status).toBe(200)
+      expect(fila(`malo${i}@x.com`).source).toBe('el-corredor')
+    }
+  })
+
+  it('suscripto por otro lado que llega por la firma → conserva su source', async () => {
+    await POST(req('canon@x.com', { co: 'hacienda-ejemplo' }))
+    expect(fila('canon@x.com')).toMatchObject({ source: 'arrendamiento-liquidacion', el_corredor: true })
+  })
+
+  it('dado de baja que vuelve por la firma → source de la firma', async () => {
+    await POST(req('baja@x.com', { co: 'hacienda-ejemplo' }))
+    expect(fila('baja@x.com')).toMatchObject({ source: 'el-corredor-co-hacienda-ejemplo', status: 'active' })
   })
 })

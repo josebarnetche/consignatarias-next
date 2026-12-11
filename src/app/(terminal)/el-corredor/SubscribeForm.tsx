@@ -9,9 +9,11 @@ interface Props {
   source?: string
   /** If user is already logged in, we know their email server-side. */
   userEmail?: string | null
+  /** Slug de la co-editora si se llegó por su enlace (/el-corredor?co=<slug>); la API lo valida. */
+  co?: string | null
 }
 
-export function SubscribeForm({ source = 'el-corredor-landing', userEmail }: Props) {
+export function SubscribeForm({ source = 'el-corredor-landing', userEmail, co = null }: Props) {
   const [email, setEmail] = useState('')
   const [state, setState] = useState<State>('idle')
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
@@ -24,7 +26,7 @@ export function SubscribeForm({ source = 'el-corredor-landing', userEmail }: Pro
       const res = await fetch('/api/el-corredor/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: emailToSend, source }),
+        body: JSON.stringify({ email: emailToSend, source, ...(co ? { co } : {}) }),
       })
       if (!res.ok) {
         const data = await res.json().catch(() => ({}))
@@ -89,7 +91,8 @@ export function SubscribeForm({ source = 'el-corredor-landing', userEmail }: Pro
     setState('submitting')
     setErrorMsg(null)
     const supabase = createClient()
-    const next = `/el-corredor?subscribed=1&source=${encodeURIComponent(source)}`
+    // El co viaja en la vuelta de Google: la página lo vuelve a leer y el alta lo registra.
+    const next = `/el-corredor?subscribed=1&source=${encodeURIComponent(source)}${co ? `&co=${encodeURIComponent(co)}` : ''}`
     const callbackUrl = `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
@@ -111,7 +114,7 @@ export function SubscribeForm({ source = 'el-corredor-landing', userEmail }: Pro
       const res = await fetch('/api/el-corredor/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.trim(), source }),
+        body: JSON.stringify({ email: email.trim(), source, ...(co ? { co } : {}) }),
       })
       if (!res.ok) {
         const data = await res.json().catch(() => ({}))

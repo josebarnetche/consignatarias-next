@@ -73,6 +73,27 @@ export const EL_CORREDOR_AUDIENCE: readonly string[] = [
 // Además de estos sources, quien lo pidió estando suscripto por otro lado
 // (newsletter_subscribers.el_corredor = true): lo suman el envío y la invitación.
 
+/**
+ * Las altas que trae una co-editora (`/el-corredor?co=<slug>`, ver
+ * el-corredor-coedicion.ts) entran con source `el-corredor-co-<slug>`. Son audiencia
+ * de El Corredor igual que 'el-corredor': el envío las toma por PREFIJO, porque los
+ * slugs no se conocen de antemano y un `source.in.(…)` exacto las dejaba afuera.
+ * En el weekly caen por el fail-safe (source sin mapear → weekly), que es lo mismo
+ * que recibe 'el-corredor' (TAMBIEN_SEMANAL).
+ */
+export const EL_CORREDOR_CO_PREFIJO = 'el-corredor-co-'
+
+/** El filtro `.or()` de PostgREST para la audiencia de El Corredor. */
+export function filtroAudienciaCorredor(): string {
+  return `source.in.(${EL_CORREDOR_AUDIENCE.join(',')}),source.like.${EL_CORREDOR_CO_PREFIJO}*,el_corredor.eq.true`
+}
+
+/** ¿Este source es audiencia de El Corredor? (sin contar el flag el_corredor). */
+export function esSourceCorredor(source: string | null | undefined): boolean {
+  const s = (source ?? '').trim().toLowerCase()
+  return EL_CORREDOR_AUDIENCE.includes(s) || s.startsWith(EL_CORREDOR_CO_PREFIJO)
+}
+
 export type Segment = keyof typeof SEGMENT_SOURCES
 
 /** Sources that asked only for product-update notices — never get market emails. */

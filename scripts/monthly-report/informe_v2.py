@@ -36,6 +36,7 @@ import datos as D
 import datos_v2 as D2
 import graficos as G
 import graficos_v2 as G2
+import coedicion as C
 import informe as I
 
 AQUI = Path(__file__).resolve().parent
@@ -311,7 +312,7 @@ def p_tapa(p: D.Paquete, x: D2.Extra) -> str:
     spark = G.sparkline([q["valor"] for q in p.mensual("usd_blue")[-24:]], ancho_mm=80, alto_mm=14)
     return (
         f'<p class="rotulo" style="margin-top:12mm">Informe mensual del mercado ganadero argentino</p>'
-        f'<h1 class="titulo-tapa">El Corredor</h1>'
+        f'<h1 class="titulo-tapa">El Corredor</h1>{coedicion_tapa(x)}'
         f'<p class="bajada">{p.mes.etiqueta.capitalize()} · {ruedas_texto(p, x)} · '
         f'edición del {G.fecha_larga_es(date.today().isoformat())}</p>'
         f'<div class="tapa-hero"><div><p class="rotulo">Índice Novillo al cierre del mes</p>'
@@ -325,6 +326,21 @@ def p_tapa(p: D.Paquete, x: D2.Extra) -> str:
         f'<p class="nota" style="position:absolute;bottom:16mm;left:15mm;right:15mm">Memola Medios SAS · '
         f'Cada número de este informe va con su fuente y su fecha. Lo que no tiene base suficiente, no se publica.</p>'
     )
+
+
+def coedicion_tapa(x: D2.Extra) -> str:
+    """
+    La marca de la co-editora debajo del título. Sin co-editora devuelve "" y la tapa
+    queda igual que antes, letra por letra. Estilos en línea: la plantilla no se toca.
+    """
+    co = getattr(x, "coeditora", None)
+    if not co:
+        return ""
+    logo = (f'<img src="{co.logo}" alt="" style="height:12mm;max-width:48mm;object-fit:contain">'
+            if co.logo else "")
+    return (f'<div class="coedicion" style="display:flex;align-items:center;gap:4mm;margin:1mm 0 6mm">'
+            f'<span class="rotulo" style="margin:0">Co-edición con</span>{logo}'
+            f'<span style="font-size:13pt;font-weight:600;color:#18181b">{I.esc(co.nombre)}</span></div>')
 
 
 def mes_en_numeros(p: D.Paquete, x: D2.Extra) -> str:
@@ -1182,6 +1198,135 @@ def p_clima(p: D.Paquete, x: D2.Extra) -> str:
 
 # ─── armado ────────────────────────────────────────────────────────────────────
 
+# ─── la página de la co-editora ────────────────────────────────────────────────
+
+TRAMO_NOMBRE = {"debajo": "Debajo del P10", "baja": "Del P10 a la mediana", "alta": "De la mediana al P90",
+                "arriba": "Arriba del P90"}
+#: Grises del más claro al más oscuro: el tramo se lee por posición, no por color de alarma.
+TRAMO_COLOR = {"debajo": "#d4d4d8", "baja": "#a1a1aa", "alta": "#52525b", "arriba": "#18181b",
+               "sin_banda": "#ffffff"}
+
+
+def _barra_tramos(f: dict) -> str:
+    """Una barra apilada con la parte de los lotes de la firma en cada tramo de la Banda."""
+    n = f["lotes"] or 1
+    partes = "".join(
+        f'<span style="display:inline-block;height:3.2mm;width:{100 * f[t] / n:.2f}%;background:{TRAMO_COLOR[t]};'
+        f'{"border:0.2mm solid #a1a1aa;box-sizing:border-box;" if t == "sin_banda" else ""}"></span>'
+        for t in (*C.TRAMOS, "sin_banda") if f[t]
+    )
+    return f'<div style="display:flex;width:100%;line-height:0">{partes}</div>'
+
+
+def _cobertura_firma(p: D.Paquete, f: dict) -> str:
+    sin, par = f["ruedas_sin_lotes"], f["ruedas_parciales"]
+    partes = []
+    if sin or par:
+        n = len(f["ruedas_mes"])
+        txt = f'De las {n} ruedas que el MAG informó en {p.mes.nombre} hasta el {fecha_ar(f["ruedas_mes"][-1])}'
+        if sin:
+            txt += (f', <strong>{len(sin)} {"no tiene" if len(sin) == 1 else "no tienen"} lotes cargados en la base</strong> '
+                    f'({", ".join(fecha_ar(d)[:5] for d in sin)})')
+        if par:
+            txt += (f'{" y" if sin else ","} {len(par)} {"tiene" if len(par) == 1 else "tienen"} carga parcial ('
+                    + "; ".join(f'{fecha_ar(q["fecha"])[:5]}: {_miles(q["cabezas_base"])} '
+                                f'{"cabeza" if q["cabezas_base"] == 1 else "cabezas"} en la base contra '
+                                f'{_miles(q["cabezas_mag"])} informadas por el MAG' for q in par) + ')')
+        partes.append(txt + f'. Las cifras de esta página salen de los lotes cargados y cubren de lleno las {n - len(sin) - len(par)} ruedas restantes, '
+                            f'para la firma y para las demás. Ruedas y cabezas informadas: MAG (Índice Novillo, mag_inmag_history).')
+    if f["lotes"] < C.MIN_LOTES_FIRMA:
+        partes.append(f'La firma tiene {f["lotes"]} {"lote" if f["lotes"] == 1 else "lotes"} en la base en el período: '
+                      f'con menos de {C.MIN_LOTES_FIRMA} '
+                      f'lotes en una categoría, su precio promedio no se compara.')
+    return f'<div class="aviso"><strong>Cobertura.</strong> {" ".join(partes)}</div>' if partes else ""
+
+
+def p_firma(p: D.Paquete, x: D2.Extra) -> str:
+    """
+    El «Espacio de [firma]»: la página de la co-editora. La misma metodología que el
+    resto del informe y que el panel de las firmas (benchmark.ts): comparación solo
+    dentro de la categoría, promedio simple por lote, 15 lotes mínimos de la firma y
+    50 de las demás, y la diferencia marcada solo si supera dos errores estándar.
+    La firma no interviene en los números ni en el ranking.
+    """
+    co, f = getattr(x, "coeditora", None), getattr(x, "firma", None) or {}
+    if not co or not f:
+        return ""
+    hasta = max([*f["ruedas_mes"], f["ultimo_lote_mercado"] or p.mes.desde])
+    periodo = f"del {fecha_ar(p.mes.desde)} al {fecha_ar(hasta)}"
+    fuente = "MAG, operaciones de lote por firma (Cañuelas)"
+    if not f["lotes"]:
+        titulo = f"{I.esc(co.nombre)} no tiene lotes en la base del MAG {periodo}"
+    else:
+        titulo = (f"{I.esc(co.nombre)} operó {_miles(f['cabezas'])} cabezas en {_miles(f['lotes'])} lotes del MAG "
+                  f"{periodo}")
+    pos = "".join(
+        f'<tr><td>{G2.nombre_cat(q["categoria"])}</td><td class="num">{_miles(q["cabezas"])}</td>'
+        f'<td class="num">{_miles(q["lotes"])}</td><td class="num fuerte">{q["puesto"]}.º de {q["firmas"]}</td>'
+        f'<td class="num">{_d(q["share"])}%</td></tr>' for q in f["posicion"])
+
+    def lectura(q: dict) -> str:
+        if not q["comparable"]:
+            return (f'no se compara: {q["lotes"]} lotes de la firma' if q["lotes"] < C.MIN_LOTES_FIRMA
+                    else f'no se compara: {q["lotes_otras"]} lotes de las demás')
+        return ("la diferencia supera dos errores estándar" if q["significativa"]
+                else "la diferencia entra en la dispersión entre lotes")
+
+    pre = "".join(
+        f'<tr><td>{G2.nombre_cat(q["categoria"])}</td><td class="num">{G.ars(q["precio"])}</td>'
+        f'<td class="num">{G.ars(q["precio_otras"]) if q["precio_otras"] else "—"}</td>'
+        f'<td class="num fuerte">{_signo(q["diff"]) if q["diff"] is not None else "—"}</td>'
+        f'<td class="num">{_miles(q["lotes"])} / {_miles(q["lotes_otras"])}</td><td>{lectura(q)}</td></tr>'
+        for q in f["precio"])
+    ban = "".join(
+        f'<tr><td>{G2.nombre_cat(q["categoria"])}</td>'
+        + "".join(f'<td class="num">{q[t]}</td>' for t in C.TRAMOS)
+        + f'<td class="num">{q["sin_banda"]}</td><td style="width:38mm">{_barra_tramos(q)}</td></tr>'
+        for q in f["banda"])
+    t = f["banda_total"]
+    con_banda = t["lotes"] - t["sin_banda"]
+    resumen_banda = ""
+    if con_banda:
+        dentro = t["baja"] + t["alta"]
+        resumen_banda = (f'<p class="nota" style="margin:0 0 1.5mm">De los {con_banda} lotes de la firma con Banda de su rueda, {dentro} '
+                         f'({_d(100 * dentro / con_banda)}%) cayeron entre el P10 y el P90, {t["arriba"]} arriba del P90 '
+                         f'y {t["debajo"]} debajo del P10.'
+                         + (f' {t["sin_banda"]} lotes no tienen Banda a menos de {C.TOLERANCIA_BANDA_DIAS} días de su '
+                            f'rueda y no se ubican.' if t["sin_banda"] else "") + '</p>')
+    leyenda = " ".join(
+        f'<span style="display:inline-block;width:3mm;height:3mm;background:{TRAMO_COLOR[k]};vertical-align:middle;'
+        f'{"border:0.2mm solid #a1a1aa;" if k == "sin_banda" else ""}"></span> {nombre}'
+        for k, nombre in (*TRAMO_NOMBRE.items(), ("sin_banda", "Sin Banda de la fecha")))
+    return (
+        f'<p class="rotulo">Espacio de {I.esc(co.nombre)} · co-editora de esta edición</p>'
+        f'<h2>{titulo}</h2>'
+        f'<p class="nota" style="margin:0 0 3mm">Espacio de la firma co-editora, armado con los mismos lotes y la misma '
+        f'metodología que el resto del informe: la firma no interviene en los números ni en el ranking. Entran las seis '
+        f'categorías de la {BANDA}.</p>'
+        f'{_cobertura_firma(p, f)}'
+        + (f'<h3>Su posición por categoría, por cabezas operadas</h3>'
+           f'<table class="chica apretada"><thead><tr><th>Categoría</th><th>Cabezas</th><th>Lotes</th><th>Puesto</th><th>Participación</th>'
+           f'</tr></thead><tbody>{pos}</tbody></table>'
+           f'<p class="nota">Puesto entre las firmas con al menos un lote de la categoría en el período; participación '
+           f'sobre las cabezas de esa categoría. Período: {periodo}. '
+           f'Fuente: {fuente}; cálculo propio · consignatarias.com.ar</p>'
+           f'<h3 style="margin-top:4mm">Su precio promedio contra el de las demás firmas</h3>'
+           f'<table class="chica apretada"><thead><tr><th>Categoría</th><th>La firma</th><th>Las demás</th><th>Diferencia</th>'
+           f'<th>Lotes (firma / demás)</th><th>Lectura</th></tr></thead><tbody>{pre}</tbody></table>'
+           f'<p class="nota">$ por kilo vivo, promedio simple por lote, pesos corrientes. Se compara solo dentro de la '
+           f'categoría, con {C.MIN_LOTES_FIRMA} lotes o más de la firma y {C.MIN_LOTES_OTRAS} o más de las demás. '
+           f'Mismo período y fuente.</p>'
+           f'<h3 style="margin-top:4mm">Dónde cayeron sus lotes dentro de la {BANDA}</h3>{resumen_banda}'
+           f'<table class="chica apretada"><thead><tr><th>Categoría</th><th>Debajo del P10</th><th>P10–mediana</th>'
+           f'<th>Mediana–P90</th><th>Arriba del P90</th><th>Sin Banda</th><th>Reparto</th></tr></thead>'
+           f'<tbody>{ban}</tbody></table>'
+           f'<p class="nota">{leyenda}</p>'
+           f'<figure style="margin:0">{pie("MAG, operaciones de lote por firma; " + BANDA + " (Valor de Referencia VR v1.0)", fecha=f["hasta"], nota=f"Cada lote se ubica en la {BANDA} de su rueda (P10, mediana y P90 de los lotes de los 30 días previos, todas las firmas). Lotes de la firma del {fecha_ar(f['desde'])} al {fecha_ar(f['hasta'])}.")}</figure>'
+           if f["lotes"] else
+           f'<p class="nota">Fuente: {fuente}; cálculo propio · consignatarias.com.ar</p>')
+    )
+
+
 #: El orden de la edición. La Banda, que es el número propio, va primero; después
 #: los gráficos largos en dólares, el precio real, la brecha contra el mundo y la
 #: exportación; el ciclo (Cañuelas y después el nacional, en páginas separadas) y el
@@ -1193,7 +1338,7 @@ PAGINAS = [
     (p_tapa, True), (p_resumen, False), (p_banda1, False), (p_banda2, False), (p_historia, False),
     (p_real, False), (p_estacional, False), (p_mundo, False), (p_exportacion, False), (p_relativos, False),
     (p_ciclo, False), (p_ciclo_nacional, False), (p_clima, False), (p_tierra, False),
-    (p_remates, False), (p_metodologia, False), (p_anexo, False),
+    (p_remates, False), (p_firma, False), (p_metodologia, False), (p_anexo, False),
 ]
 
 NOMBRE_PAGINA = {
@@ -1203,6 +1348,7 @@ NOMBRE_PAGINA = {
     "p_anexo": "anexo de subcategorías",
     "p_real": "precio real (IPC)", "p_exportacion": "exportación", "p_ciclo_nacional": "faena y stock nacional",
     "p_clima": "clima",
+    "p_firma": "espacio de la co-editora",
 }
 
 
@@ -1213,18 +1359,24 @@ def construir(p: D.Paquete, x: D2.Extra) -> tuple[str, list[str]]:
     la página se anota en la línea de ausencias (págs. 2 y 13). Una página que
     rompe por un error de datos tampoco corta la edición: se omite y se anota.
     """
+    # Con co-editora, su página es parte de lo vendido: si rompe, rompe la edición. Sin
+    # co-editora la página no existe (ni se anota como ausente): el informe sale igual.
+    con_firma = bool(getattr(x, "coeditora", None))
+    criticas = (p_tapa, p_resumen, p_metodologia) + ((p_firma,) if con_firma else ())
+
     def armar(fn) -> str:
         try:
             return fn(p, x)
         except Exception as e:  # noqa: BLE001 — una página accesoria no tira la edición
-            if fn in (p_tapa, p_resumen, p_metodologia):
+            if fn in criticas:
                 raise
             print(f"  ⚠ {fn.__name__} se omite: {e}")
             return ""
 
     ventana = (f"{fecha_ar(p.mes.desde)} → {fecha_ar(p.mes.hasta)} · {n_ruedas(p, x)} ruedas"
                + (f" ({len(p.ruedas_mes)} con índice)" if n_ruedas(p, x) != len(p.ruedas_mes) else ""))
-    hechas = {fn: armar(fn) for fn, _ in PAGINAS if fn not in (p_resumen, p_metodologia)}
+    hechas = {fn: armar(fn) for fn, _ in PAGINAS
+              if fn not in (p_resumen, p_metodologia) and (fn is not p_firma or con_firma)}
     sin_dato = [fn.__name__ for fn, html in hechas.items() if not html]
     for n in sin_dato:
         etiqueta = f"página de {NOMBRE_PAGINA.get(n, n)}: sin dato"

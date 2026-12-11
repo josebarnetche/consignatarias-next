@@ -142,3 +142,8 @@ scripts/notas/salida/
 
 # Capturas del panel de una firma para su propuesta PRO: llevan sus datos.
 private/capturas-firmas/
+
+# El Corredor · co-edición: la firma real (nombre, mag_id, logo) no va al repo público.
+# El formato está en scripts/monthly-report/coedicion.py; el ejemplo commiteado es ficticio.
+scripts/monthly-report/coeditora.json
+scripts/monthly-report/coeditora/

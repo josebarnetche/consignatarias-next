@@ -30,6 +30,7 @@ from dataclasses import dataclass, field
 from datetime import date, timedelta
 from statistics import median
 
+import coedicion as C
 import datos as D
 
 #: Años que entran en el "promedio de 5 años" EN DÓLARES: los de cambio unificado.
@@ -682,6 +683,9 @@ class Extra:
     real: dict = field(default_factory=dict)
     expo: dict = field(default_factory=dict)
     clima: dict = field(default_factory=dict)
+    # La co-edición (coedicion.py): None y {} sin co-editora, y el informe sale igual que antes.
+    coeditora: object | None = None
+    firma: dict = field(default_factory=dict)
 
 
 def control_ruedas(p: D.Paquete) -> dict:
@@ -866,8 +870,15 @@ def cargar(ym: str) -> tuple[D.Paquete, Extra]:
     # No hay serie oficial descargable de existencias en feedlot desde 07/2022: va
     # siempre a la línea de ausencias hasta que la haya.
     faltan.append("existencias en feedlot (sin serie oficial descargable desde 07/2022)")
+    # La co-editora del mes, si la hay. Un archivo mal armado rompe acá (no se atrapa):
+    # una co-edición vendida no sale sin la marca. Los lotes de su página se leen
+    # después del corte de la Banda, así cada lote se ubica en la Banda de su rueda.
+    coed = C.cargar_coeditora(p.mes.ym)
+    firma = C.resumen_firma(C.lotes_mes(p.mes), coed.mag_id, bh.puntos,
+                                                  C.ruedas_mag(p.mes)) if coed and coed.mag_id else {}
     return p, Extra(novillito=nov, bandas_hist=bh, estacional=est, relativos=rel, internacional=intl, tierra=tie,
                     remates_mes=rm, semaforo=seguro("semáforo", lambda: semaforo(p, nov, fae), []), ruedas=ru,
                     nacional=seguro("faena nacional", nacional_hembras, {}), maiz_vigente=mv,
                     composicion=seguro("composición del mes", lambda: composicion(p), []), avisos=avisos,
-                    faltantes=faltan, faena=fae, stock=sto, real=rea, expo=exp, clima=cli)
+                    faltantes=faltan, faena=fae, stock=sto, real=rea, expo=exp, clima=cli,
+                    coeditora=coed, firma=firma)
