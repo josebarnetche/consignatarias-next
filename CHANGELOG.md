@@ -7,6 +7,15 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.264.15] — 2026-12-04
+
+### Corregido
+- **Pagos sin otorgar.** El webhook de Rebill no valida ningún pago, y la reconciliación salteaba el PRO de usuario, Enterprise y las suscripciones a informes: quien pagaba eso no recibía nada. Ahora otorga los tres. Si un informe quedó pagado y el mail no salió, reintenta la entrega.
+- **El workflow falla si queda un pago cobrado sin otorgar.** La ruta respondía 200 igual y daba verde.
+
+### Seguridad
+- **Mail de compradores en un log público.** La reconciliación devolvía el mail y el workflow lo imprimía (pasó una vez, el 27-10). Se sacó de la respuesta, y las casillas internas, del log del digest de leads.
+
 ## [1.264.11] — 2026-12-03
 
 ### Corregido
