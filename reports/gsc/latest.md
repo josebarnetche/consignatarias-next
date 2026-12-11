@@ -1,56 +1,56 @@
-# Reporte SEO/Tráfico — 2026-W48
+# Reporte SEO/Tráfico — 2026-W49
 
-GSC: 2026-11-22 → 2026-11-28. Generado 2026-12-01.
+GSC: 2026-11-29 → 2026-12-05. Generado 2026-12-08.
 
 ## Search Console
-- Clicks: 843 (-15.6%)
-- Impresiones: 63.398 (-4.3%)
-- CTR: 1.33% · Posición: 6.1
+- Clicks: 1.173 (39.1%)
+- Impresiones: 85.052 (34.2%)
+- CTR: 1.38% · Posición: 6.4
 
 ### Top queries
-- precio novillo para arrendamiento hoy — 10 clicks, pos 6.3
-- precio novillo arrendamiento — 5 clicks, pos 6.9
-- agroindustrias quilmes — 4 clicks, pos 1.8
-- precio novillo arrendamiento mercado de cañuelas — 4 clicks, pos 8.0
-- cuanto cuesta una vaca en argentina 2026 — 3 clicks, pos 1.6
-- industria carnica del oeste — 3 clicks, pos 3.0
-- precio novillo para arrendamiento hoy canal rural — 3 clicks, pos 5.2
-- rosgan catálogo — 3 clicks, pos 3.2
-- consignatarias de hacienda — 2 clicks, pos 1.3
-- frigochaco resistencia chaco — 2 clicks, pos 2.3
-- frigorifico tolosa — 2 clicks, pos 2.9
-- indice arrendamiento — 2 clicks, pos 8.3
+- precio novillo para arrendamiento hoy — 14 clicks, pos 6.7
+- indice novillo arrendamiento — 11 clicks, pos 7.0
+- precio novillo arrendamiento mercado de cañuelas — 9 clicks, pos 7.7
+- precio novillo arrendamiento mensual — 8 clicks, pos 7.0
+- precio novillo arrendamiento mercado de liniers — 8 clicks, pos 7.0
+- precio novillo para arrendamiento hoy canal rural — 7 clicks, pos 5.2
+- precio novillo arrendamiento — 6 clicks, pos 7.2
+- inmag arrendamiento — 5 clicks, pos 7.2
+- indice novillo arrendamiento mensual — 4 clicks, pos 7.6
+- índice arrendamiento — 4 clicks, pos 12.3
+- índice novillo arrendamiento mensual — 4 clicks, pos 7.7
+- indice arrendamiento mercado de cañuelas — 3 clicks, pos 8.4
 
 ### Top páginas
-- /mercado/arrendamiento — 82 clicks
-- /cuanto-vale-una-vaca — 21 clicks
-- /mercado/arrendamiento/liniers — 20 clicks
+- /mercado/arrendamiento — 180 clicks
+- /mercado/arrendamiento/liniers — 49 clicks
+- /mercado/arrendamiento/mensual — 39 clicks
+- /mercado/arrendamiento/canuelas — 33 clicks
+- /frigorificos — 17 clicks
 - /cuanto-cuesta-el-flete-de-hacienda — 16 clicks
-- /frigorificos — 13 clicks
-- /mercado/canuelas — 11 clicks
-- /cuanto-pesa-una-media-res — 10 clicks
-- /novillo-vs-vaquillona — 9 clicks
-- /precios/terneros/entre-rios — 9 clicks
-- /frigorificos/33718958119 — 8 clicks
+- /como-se-calcula-el-canon-de-arrendamiento — 14 clicks
+- /campos/valuar — 12 clicks
+- /novillo-vs-vaquillona — 12 clicks
+- /remates/corrientes — 10 clicks
 
 ## Tráfico (últimos 7 días)
-- Visitantes: 1.350 · Desde IA: 40 · Vistas de perfil: 178
+- Visitantes: 1.604 · Desde IA: 24 · Vistas de perfil: 227
 
 ### Motores de IA
-- chatgpt: 38
-- gemini: 2
+- chatgpt: 21
+- gemini: 3
 
 ### Perfiles más visitados
-- lartirigoyen — 77
-- rosgan — 8
-- reggi — 7
-- umc-villaguay — 7
-- colombo-y-magliano — 6
-- daniel-blanco — 6
-- lanusse-santillan — 6
-- s-l-ledesma — 6
-- fraccarolli-y-ronconi — 4
-- lanser — 4
-- ganaderos-de-ceres — 3
+- lartirigoyen — 133
+- reggi — 15
+- umc-villaguay — 9
+- etchevehere-rural — 8
+- cooperativa-guillermo-lehmann — 5
+- ferias-rodeo-huinca — 5
+- rosgan — 5
+- mondino — 4
+- pastore — 4
+- travaglia — 4
 - ganaderos-de-formosa — 3
+- ildarraz-hnos — 3
 

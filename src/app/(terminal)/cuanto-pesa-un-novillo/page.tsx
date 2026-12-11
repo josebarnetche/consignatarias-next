@@ -92,8 +92,11 @@ const NOVILLO_TERMS = [
 
 export const metadata: Metadata = {
   // Gana el cluster "cuánto pesa un novillo / cada categoría de hacienda en kilos".
-  title: `Cuánto Pesa un Novillo: 400–500 kg (y cada categoría de hacienda)`,
-  description: `Un novillo terminado pesa entre 400 y 500 kg en pie. A la referencia del INMAG (${INMAG_DATE}) de $${fmt(novillo)}/kg vivo equivale a ~$${fmt(novillo450)} por cabeza de 450 kg. Tabla de peso por categoría: ternero, novillito, vaquillona, vaca y toro.`,
+  // CTR 8/12/2026 (GSC 08/11–05/12: 2.380 impr., CTR 0,42 %, pos. 4,7). El title ya daba la
+  // respuesta; suma el valor por cabeza como motivo de clic, en mayúscula de oración. H1 sin
+  // cambios. Medir 29/12 y 5/1.
+  title: `Cuánto pesa un novillo: 400 a 500 kg y cuánto vale hoy`,
+  description: `Un novillo terminado pesa de 400 a 500 kg en pie. A $${fmt(novillo)} el kilo vivo (INMAG), uno de 450 kg vale unos $${fmt(novillo450)}. Tabla del ternero al toro.`,
   keywords: [
     'cuanto pesa un novillo',
     'cuanto pesa un novillo gordo',

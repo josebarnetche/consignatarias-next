@@ -29,8 +29,11 @@ const FECHAS = TIERRA.map((t) => t.fecha).filter((f): f is string => !!f).sort()
 const fechaRelevamiento = FECHAS[FECHAS.length - 1]
 
 export const metadata: Metadata = {
-  title: `¿Cuánto vale una hectárea en Argentina? ${fmtUsd(provMasBarata.usd_ha)}–${fmtUsd(provMasCara.usd_ha)} por provincia`,
-  description: `Valor de la hectárea en Argentina: de ${fmtUsd(provMasBarata.usd_ha)} (${provMasBarata.provincia}) a ${fmtUsd(provMasCara.usd_ha)} (${provMasCara.provincia}), hasta ${fmtUsd(zonaMasCara.usd_ha)} en ${zonaMasCara.zona}. Por provincia y zona, con fuente y tasador.`,
+  // CTR 8/12/2026 (GSC 08/11–05/12: 7.391 impr., CTR 0,35 %, pos. 5,6). Suma «de campo» y usa el
+  // rango completo del relevamiento (provincia más barata → zona más cara), no el techo
+  // provincial. Valores calculados de tierra-por-kilo.json. H1 sin cambios. Medir 29/12 y 5/1.
+  title: `Cuánto vale la hectárea de campo en Argentina: ${fmtUsd(provMasBarata.usd_ha)} a ${fmtUsd(zonaMasCara.usd_ha)}`,
+  description: `La hectárea de campo en ${TIERRA_PROVINCIAS.length} provincias y ${ZONAS_ORDENADAS.length} zonas, con fuente y fecha de cada dato: de ${fmtUsd(provMasBarata.usd_ha)} (${provMasBarata.provincia}) a ${fmtUsd(zonaMasCara.usd_ha)} (${zonaMasCara.zona}). Tasá tu campo.`,
   keywords: [
     'cuanto vale una hectarea en argentina',
     'cuanto vale una hectarea',

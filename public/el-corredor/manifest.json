@@ -9,12 +9,12 @@
     "og_path": "/el-corredor/og-noviembre-2026.png",
     "published_at": "2026-12-02T14:13:54.414020Z",
     "hechos": [
-      "El Índice Novillo cerró el 27/11/2026 en $4.061 por kilo vivo; el promedio de noviembre ($4.110) bajó 0,4% contra octubre y subió 6,3% en doce meses.",
+      "El Índice Novillo cerró el 27/11/2026 en $4.061 por kilo vivo; el INMAG mensual de noviembre fue $4.103,24 (dato oficial del MAG), 0,5 % menos que octubre.",
       "En dólares, noviembre promedió USD 2,56 al blue: bajó 4,7% en doce meses.",
       "La Banda Consignatarias del novillo (amplitud = P90/P10 − 1, cuánto se abre el precio de la misma categoría) midió 32,4%, contra 27,5% cuatro semanas antes.",
       "La vaca pasó de 0,56 a 0,65 del precio del novillo desde el 19/6 (mediana de cada categoría).",
       "Las hembras fueron el 61,3% de las cabezas operadas en Cañuelas; la mediana de los 7 meses medidos es 61,8%.",
-      "El kilo vivo vale USD 4,89 en Estados Unidos y USD 2,38 en Argentina (cierre): 2,06 veces."
+      "El kilo vivo vale USD 4,89 en Estados Unidos y USD 2,38 en Argentina (cierre del 27/11, al dólar blue): 2,06 veces."
     ],
     "faltantes": [
       "SIO Carnes (lo que se pagó por el novillo fuera de Cañuelas, por zona): sin dato del mes",
@@ -25,8 +25,8 @@
       {
         "tipo": "ig",
         "ruta": "/el-corredor/ig-noviembre-2026-1.png",
-        "titulo": "Noviembre promedió USD 2,56 el kilo vivo, 3,1% menos que octubre",
-        "texto": "Índice Novillo, cierre del 27/11/2026: $4.061 por kilo vivo (USD 2,38). Los cuatro números del mes"
+        "titulo": "Noviembre promedió USD 2,56 el kilo vivo (dólar blue), 3,1% menos que octubre",
+        "texto": "Índice Novillo, cierre del 27/11/2026: $4.061 por kilo vivo (USD 2,38 al dólar blue). Los cuatro números del mes"
       },
       {
         "tipo": "ig",
@@ -50,7 +50,7 @@
         "tipo": "ig",
         "ruta": "/el-corredor/ig-noviembre-2026-5.png",
         "titulo": "El kilo vivo de novillo: USD 2,38 en Argentina, USD 4,89 en Estados Unidos",
-        "texto": "Novillo en pie, dólares por kilo vivo. Argentina: cierre del mes"
+        "texto": "Novillo en pie, dólares por kilo vivo. Argentina: cierre del mes, al dólar blue"
       },
       {
         "tipo": "ig",
@@ -67,8 +67,8 @@
       {
         "tipo": "estado",
         "ruta": "/el-corredor/estado-noviembre-2026-1.png",
-        "titulo": "Noviembre promedió USD 2,56 el kilo vivo, 3,1% menos que octubre",
-        "texto": "Índice Novillo, cierre del 27/11/2026: $4.061 por kilo vivo (USD 2,38). Los cuatro números del mes"
+        "titulo": "Noviembre promedió USD 2,56 el kilo vivo (dólar blue), 3,1% menos que octubre",
+        "texto": "Índice Novillo, cierre del 27/11/2026: $4.061 por kilo vivo (USD 2,38 al dólar blue). Los cuatro números del mes"
       },
       {
         "tipo": "estado",
@@ -86,7 +86,7 @@
         "tipo": "estado",
         "ruta": "/el-corredor/estado-noviembre-2026-4.png",
         "titulo": "El kilo vivo de novillo: USD 2,38 en Argentina, USD 4,89 en Estados Unidos",
-        "texto": "Novillo en pie, dólares por kilo vivo. Argentina: cierre del mes"
+        "texto": "Novillo en pie, dólares por kilo vivo. Argentina: cierre del mes, al dólar blue"
       }
     ]
   },
@@ -97,12 +97,12 @@
       "pdf_path": "/el-corredor/noviembre-2026.pdf",
       "published_at": "2026-12-02T14:13:54.414020Z",
       "hechos": [
-        "El Índice Novillo cerró el 27/11/2026 en $4.061 por kilo vivo; el promedio de noviembre ($4.110) bajó 0,4% contra octubre y subió 6,3% en doce meses.",
+        "El Índice Novillo cerró el 27/11/2026 en $4.061 por kilo vivo; el INMAG mensual de noviembre fue $4.103,24 (dato oficial del MAG), 0,5 % menos que octubre.",
         "En dólares, noviembre promedió USD 2,56 al blue: bajó 4,7% en doce meses.",
         "La Banda Consignatarias del novillo (amplitud = P90/P10 − 1, cuánto se abre el precio de la misma categoría) midió 32,4%, contra 27,5% cuatro semanas antes.",
         "La vaca pasó de 0,56 a 0,65 del precio del novillo desde el 19/6 (mediana de cada categoría).",
         "Las hembras fueron el 61,3% de las cabezas operadas en Cañuelas; la mediana de los 7 meses medidos es 61,8%.",
-        "El kilo vivo vale USD 4,89 en Estados Unidos y USD 2,38 en Argentina (cierre): 2,06 veces."
+        "El kilo vivo vale USD 4,89 en Estados Unidos y USD 2,38 en Argentina (cierre del 27/11, al dólar blue): 2,06 veces."
       ],
       "faltantes": [
         "SIO Carnes (lo que se pagó por el novillo fuera de Cañuelas, por zona): sin dato del mes",
@@ -113,8 +113,8 @@
         {
           "tipo": "ig",
           "ruta": "/el-corredor/ig-noviembre-2026-1.png",
-          "titulo": "Noviembre promedió USD 2,56 el kilo vivo, 3,1% menos que octubre",
-          "texto": "Índice Novillo, cierre del 27/11/2026: $4.061 por kilo vivo (USD 2,38). Los cuatro números del mes"
+          "titulo": "Noviembre promedió USD 2,56 el kilo vivo (dólar blue), 3,1% menos que octubre",
+          "texto": "Índice Novillo, cierre del 27/11/2026: $4.061 por kilo vivo (USD 2,38 al dólar blue). Los cuatro números del mes"
         },
         {
           "tipo": "ig",
@@ -138,7 +138,7 @@
           "tipo": "ig",
           "ruta": "/el-corredor/ig-noviembre-2026-5.png",
           "titulo": "El kilo vivo de novillo: USD 2,38 en Argentina, USD 4,89 en Estados Unidos",
-          "texto": "Novillo en pie, dólares por kilo vivo. Argentina: cierre del mes"
+          "texto": "Novillo en pie, dólares por kilo vivo. Argentina: cierre del mes, al dólar blue"
         },
         {
           "tipo": "ig",
@@ -155,8 +155,8 @@
         {
           "tipo": "estado",
           "ruta": "/el-corredor/estado-noviembre-2026-1.png",
-          "titulo": "Noviembre promedió USD 2,56 el kilo vivo, 3,1% menos que octubre",
-          "texto": "Índice Novillo, cierre del 27/11/2026: $4.061 por kilo vivo (USD 2,38). Los cuatro números del mes"
+          "titulo": "Noviembre promedió USD 2,56 el kilo vivo (dólar blue), 3,1% menos que octubre",
+          "texto": "Índice Novillo, cierre del 27/11/2026: $4.061 por kilo vivo (USD 2,38 al dólar blue). Los cuatro números del mes"
         },
         {
           "tipo": "estado",
@@ -174,7 +174,7 @@
           "tipo": "estado",
           "ruta": "/el-corredor/estado-noviembre-2026-4.png",
           "titulo": "El kilo vivo de novillo: USD 2,38 en Argentina, USD 4,89 en Estados Unidos",
-          "texto": "Novillo en pie, dólares por kilo vivo. Argentina: cierre del mes"
+          "texto": "Novillo en pie, dólares por kilo vivo. Argentina: cierre del mes, al dólar blue"
         }
       ]
     },
