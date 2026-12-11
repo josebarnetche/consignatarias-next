@@ -194,7 +194,10 @@ export async function generateMetadata({
         banda
         ? `Precio de la vaca hoy: $${fmt(price)}/kg vivo, lotes de $${fmt(banda.p10)} a $${fmt(banda.p90)}`
         : `Precio de la vaca hoy: $${fmt(price)} el kilo vivo y lo que se pagó`
-      : `Precio del ${c.singular} hoy: $${fmt(price)}/kg vivo · ${c.promedioKg} kg ≈ $${fmt(price * c.promedioKg)}`
+      : categoria === 'vaquillonas'
+        ? // Corrida 439: concordancia. La plantilla genérica arma «Precio del vaquillona».
+          `Precio de la ${c.singular} hoy: $${fmt(price)}/kg vivo · ${c.promedioKg} kg ≈ $${fmt(price * c.promedioKg)}`
+        : `Precio del ${c.singular} hoy: $${fmt(price)}/kg vivo · ${c.promedioKg} kg ≈ $${fmt(price * c.promedioKg)}`
   const description = categoria === 'terneros'
     ? T.observado
       ? // Dic-2026 (corrida 393, T1/P1): arranca con el número y el peso que se busca, no con
