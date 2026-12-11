@@ -183,8 +183,8 @@ async function fetchConsignatariaVideos(slug: string): Promise<ConsignatariaVide
     const consigQuery = service
       .from('consignatarias')
       .select('id')
-      .eq('slug', slug)
-      .single()
+      .eq('canonical_slug', slug)
+      .maybeSingle()
     const { data: consignataria } = await withTimeout(
       consigQuery as unknown as Promise<{ data: { id: number } | null }>,
       4000,

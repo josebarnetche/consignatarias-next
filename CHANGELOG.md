@@ -7,6 +7,15 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.264.14] — 2026-12-04
+
+### Seguridad
+- Dependencias con alerta abierta, vía `overrides`: `ws` 8.23.1, `dompurify` 3.5.1, `cross-spawn` 7.1.2, `glob` 14.0.7 y `minimatch` 11.0.10 (también en el adaptador de `vendor/`). Las alertas de `next` se cierran con la PR #143.
+
+### Corregido
+- **Fichas de firmas: 644 errores de Postgres por día.** La galería de videos filtraba `consignatarias` por `slug`, una columna que no existe; ahora usa `canonical_slug`.
+- **El fetch local del NEA respeta `AGENT_STOP`.** La guarda vivía solo en la copia de la PC y se perdía al alinearla con GitHub.
+
 ## [1.264.11] — 2026-12-03
 
 ### Corregido
