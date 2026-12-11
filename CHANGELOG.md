@@ -7,7 +7,7 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
-## [1.264.17] — 2026-12-08
+## [1.264.18] — 2026-12-11
 
 ### Corregido
 - **El mismo remate de UMC / Urioste Canessa salía dos o tres veces en el calendario.** Haciendas Villaguay SRL pasó a llamarse Urioste Canessa SRL (aviso del 04-12-2026, mismo CUIT 30-58511655-2), y `uriostecanessa.com` publica los mismos remates que `umcsa.net` y `umchv.ar`. El slug `urioste-canessa-s-r-l` no estaba entre las variantes del perfil `umc-villaguay`, así que el colapso del calendario y de la ficha no lo juntaba. Se agregan `urioste-canessa-s-r-l` y `urioste-canessa` al perfil y su razón social canónica pasa a «Urioste Canessa SRL».
