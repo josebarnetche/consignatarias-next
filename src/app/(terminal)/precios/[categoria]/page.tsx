@@ -189,7 +189,11 @@ export async function generateMetadata({
       ? `Precio del ternero: $${fmt(price)}/kg vivo ${terneroCalificador(T)} y remates de invernada`
       : 'Precio del ternero hoy: estimación y remates de invernada'
     : categoria === 'vacas'
-      ? `Precio de la vaca hoy: $${fmt(price)} el kilo vivo y lo que se pagó`
+      ? // Dic-2026 (corrida 438): «cuánto vale/sale una vaca» (por cabeza) ya lo gana /cuanto-vale-una-vaca;
+        // acá el title va a precio por kilo hoy + rango de lotes, para no canibalizar.
+        banda
+        ? `Precio de la vaca hoy: $${fmt(price)}/kg vivo, lotes de $${fmt(banda.p10)} a $${fmt(banda.p90)}`
+        : `Precio de la vaca hoy: $${fmt(price)} el kilo vivo y lo que se pagó`
       : `Precio del ${c.singular} hoy: $${fmt(price)}/kg vivo · ${c.promedioKg} kg ≈ $${fmt(price * c.promedioKg)}`
   const description = categoria === 'terneros'
     ? T.observado
