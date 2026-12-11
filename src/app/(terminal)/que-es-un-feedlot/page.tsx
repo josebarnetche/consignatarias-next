@@ -100,9 +100,9 @@ const FAQ = [
 ]
 
 export const metadata: Metadata = {
-  title: 'Qué es un feedlot: cómo funciona y cuánto cuesta engordar',
+  title: 'Feedlot: qué es y cómo funciona el engorde a corral (90 a 150 días)',
   description:
-    `El feedlot engorda a corral con maíz: 1 a 1,5 kg por día hasta el peso de faena. Cómo funciona, cuánto maíz come y cuánto cuesta, con el maíz a US$${fmt(cornUsd)}/tn.`,
+    'Un feedlot engorda ganado a corral con una ración de maíz: gana 1 a 1,5 kg por día y llega a faena en 90 a 150 días. Qué come, cuánto maíz usa y cuánto cuesta.',
   keywords: [
     'qué es un feedlot',
     'que es un feedlot y como funciona',

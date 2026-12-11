@@ -107,9 +107,11 @@ const TERMINOS = [
 export const metadata: Metadata = {
   // Gana el cluster "cuánto pesa una media res (de novillo / vaca / ternero)".
   // Cruce consumidor + carnicero + trade; puente hacia rinde al gancho y precio por kg.
-  title: 'Cuánto pesa una media res de novillo, vaca y ternero',
-  description:
-    'Una media res de novillo pesa de 100 a 130 kg: el 56–58 % de un animal de 450 kg vivo. Tabla por categoría, cuánta carne sale y a cuánto sale la media res hoy.',
+  // CTR 8/12/2026 (GSC 08/11–05/12: 10.889 impr., CTR 0,31 %, pos. 4,5). Google ya muestra el
+  // peso en el resultado; el title promete además el valor de hoy, que la página calcula del
+  // kilo vivo del novillo. H1 sin cambios. Medir 29/12 y 5/1.
+  title: 'Cuánto pesa una media res: 100 a 130 kg y cuánto vale hoy',
+  description: `Media res de novillo: 100 a 130 kg; de vaca, ~${mediaRes(FILAS.find((f) => f.categoria === 'Vaca')!)} kg. Hoy ronda los $${fmt(valorMediaResNovillo)} con el novillo a $${fmt(novillo)} el kilo vivo. Tabla por categoría y rinde.`,
   keywords: [
     'cuanto pesa una media res',
     'cuanto pesa una media res de novillo',

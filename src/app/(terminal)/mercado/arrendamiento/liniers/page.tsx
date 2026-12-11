@@ -11,6 +11,7 @@ import {
 } from '@/components/seo/JsonLd'
 import { FUENTE_MAG } from '@/lib/seo/schemas'
 import { MemolaBridge } from '@/components/MemolaBridge'
+import { fechaAR, pctAR } from '@/lib/formato-ar'
 
 // SSG con rebuild diario — el JSON estático lo actualiza el scraper 14:00 ART → git commit → Vercel.
 export const revalidate = 86400
@@ -18,7 +19,10 @@ export const revalidate = 86400
 // --- Números vivos (desestructurados a nivel de módulo para interpolar en metadata y JSX) ---
 const arrendamiento = marketPrices.arrendamientoOficial
 const inmag = marketPrices.inmag
-const lastUpdate = marketPrices.lastUpdate
+const lastUpdate = fechaAR(marketPrices.lastUpdate)
+// Fechas en formato argentino para title, description y cuerpo (el JSON-LD sigue en ISO).
+const arrFecha = fechaAR(arrendamiento.date)
+const inmagChangeStr = pctAR(inmag.change)
 
 const fmt = (n: number) => n.toLocaleString('es-AR', { maximumFractionDigits: 0 })
 const fmt2 = (n: number) => n.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
@@ -31,17 +35,17 @@ const FAQ = [
     // La query "¿Existe todavía el índice de Liniers?" es la duda literal del arrendador
     // que busca la vieja referencia. Respuesta con el número vivo del sucesor operativo.
     question: '¿Existe todavía el índice de Liniers?',
-    answer: `No como mercado físico: el Mercado de Liniers cerró y sus operaciones migraron al Mercado Agroganadero (MAG) de Cañuelas, que hoy es la referencia sucesora. El índice novillo para arrendamiento de referencia Liniers/MAG es de $${fmt(arrendamiento.index)}/kg al ${arrendamiento.date}. Cuando un contrato dice "índice novillo Liniers", en la práctica se liquida con el INMAG del Mercado Agroganadero, que hoy cotiza el kilo vivo de novillo a $${fmt(inmag.current)} (${inmag.change >= 0 ? '+' : ''}${inmag.change}% respecto de la jornada previa).`,
+    answer: `No como mercado físico: el Mercado de Liniers cerró y sus operaciones migraron al Mercado Agroganadero (MAG) de Cañuelas, que hoy es la referencia sucesora. El índice novillo para arrendamiento de referencia Liniers/MAG es de $${fmt(arrendamiento.index)}/kg al ${arrFecha}. Cuando un contrato dice "índice novillo Liniers", en la práctica se liquida con el INMAG del Mercado Agroganadero, que hoy cotiza el kilo vivo de novillo a $${fmt(inmag.current)} (${inmagChangeStr} respecto de la jornada previa).`,
   },
   {
     // 20-09-2026: esta pregunta era genérica ("¿Cuánto es el arrendamiento por kg hoy?") y hacía que
     // esta página compitiera con /mercado/arrendamiento por las búsquedas sin plaza. Ahora es de Liniers.
     question: '¿Con qué valor se liquida un contrato que dice "índice Liniers"?',
-    answer: `Con el índice sugerido para arrendamientos del Mercado Agroganadero, que es el sucesor operativo de Liniers: $${fmt(arrendamiento.index)}/kg al ${arrendamiento.date}, y para la factura el cierre mensual. El valor del día con su serie está en la página del índice novillo arrendamiento; el cierre que se liquida, en la del índice mensual.`,
+    answer: `Con el índice sugerido para arrendamientos del Mercado Agroganadero, que es el sucesor operativo de Liniers: $${fmt(arrendamiento.index)}/kg al ${arrFecha}, y para la factura el cierre mensual. El valor del día con su serie está en la página del índice novillo arrendamiento; el cierre que se liquida, en la del índice mensual.`,
   },
   {
     question: '¿Por qué el índice de Liniers hoy es el del Mercado Agroganadero?',
-    answer: `Tras el cierre del Mercado de Liniers, el remate en pie de la zona de Buenos Aires se concentró en el Mercado Agroganadero (Cañuelas). El índice INMAG que publica el MAG es el sucesor operativo de la referencia que antes daba Liniers, por lo que los contratos que citan "Liniers" se liquidan con este valor: $${fmt(arrendamiento.index)}/kg al ${arrendamiento.date}.`,
+    answer: `Tras el cierre del Mercado de Liniers, el remate en pie de la zona de Buenos Aires se concentró en el Mercado Agroganadero (Cañuelas). El índice INMAG que publica el MAG es el sucesor operativo de la referencia que antes daba Liniers, por lo que los contratos que citan "Liniers" se liquidan con este valor: $${fmt(arrendamiento.index)}/kg al ${arrFecha}.`,
   },
 ]
 
@@ -56,7 +60,7 @@ const TERMS = [
 
 export const metadata: Metadata = {
   title: `Índice Arrendamiento Liniers: dónde se publica hoy — $${fmt(arrendamiento.index)}/kg`,
-  description: `El índice novillo para arrendamiento de referencia Mercado de Liniers es de $${fmt(arrendamiento.index)}/kg al ${arrendamiento.date}. Tras el cierre de Liniers, la referencia migró al Mercado Agroganadero (Cañuelas): este INMAG es su sucesor operativo. Calculá el canon de tu campo.`,
+  description: `El índice novillo para arrendamiento de referencia Mercado de Liniers es de $${fmt(arrendamiento.index)}/kg al ${arrFecha}. Tras el cierre de Liniers, la referencia migró al Mercado Agroganadero (Cañuelas): este INMAG es su sucesor operativo. Calculá el canon de tu campo.`,
   keywords: [
     'precio novillo arrendamiento mercado de liniers',
     'indice novillo arrendamiento mensual liniers',
@@ -70,7 +74,7 @@ export const metadata: Metadata = {
   openGraph: {
     images: [{ url: '/og-mercado.png', width: 1200, height: 630 }],
     title: `Índice Arrendamiento Liniers: dónde se publica hoy — $${fmt(arrendamiento.index)}/kg`,
-    description: `Referencia Liniers/Mercado Agroganadero para arrendamientos rurales: $${fmt(arrendamiento.index)}/kg al ${arrendamiento.date}. El sucesor operativo del viejo índice de Liniers.`,
+    description: `Referencia Liniers/Mercado Agroganadero para arrendamientos rurales: $${fmt(arrendamiento.index)}/kg al ${arrFecha}. El sucesor operativo del viejo índice de Liniers.`,
     url: URL,
     type: 'website',
   },
@@ -78,14 +82,12 @@ export const metadata: Metadata = {
 }
 
 export default function ArrendamientoLiniersPage() {
-  const periodStr = `${arrendamiento.periodStart}/${arrendamiento.periodEnd}`
-
   return (
     <>
       <SectionBreadcrumbSchema section="mercado/arrendamiento" sectionName="Arrendamiento" pageName="Liniers" pagePath="/mercado/arrendamiento/liniers" />
       <DatasetSchema
         name="Índice Novillo Arrendamiento — Referencia Liniers / Mercado Agroganadero"
-        description={`Serie del índice del novillo usado como referencia para contratos de arrendamiento rural. Sucesor operativo del índice del Mercado de Liniers tras su cierre. Valor vigente: $${fmt(arrendamiento.index)}/kg al ${arrendamiento.date}.`}
+        description={`Serie del índice del novillo usado como referencia para contratos de arrendamiento rural. Sucesor operativo del índice del Mercado de Liniers tras su cierre. Valor vigente: $${fmt(arrendamiento.index)}/kg al ${arrFecha}.`}
         url={URL}
         keywords={[
           'índice arrendamiento liniers',
@@ -95,7 +97,7 @@ export default function ArrendamientoLiniersPage() {
           'canon en kg de novillo',
           'mercado agroganadero',
         ]}
-        dateModified={arrendamiento.date}
+        dateModified={arrFecha}
         variableMeasured={{
           name: 'Índice novillo para arrendamiento',
           unitText: 'ARS/kg vivo',
@@ -143,7 +145,7 @@ export default function ArrendamientoLiniersPage() {
         {/* Answer-first: primera oración citable con el número vivo */}
         <p className="speakable-content text-lg text-zinc-300 leading-relaxed mb-6">
           El índice novillo para arrendamiento de referencia Liniers/Mercado Agroganadero es de{' '}
-          <strong className="text-accent">${fmt2(arrendamiento.index)}/kg</strong> al {arrendamiento.date}.
+          <strong className="text-accent">${fmt2(arrendamiento.index)}/kg</strong> al {arrFecha}.
           Tras el cierre del histórico <strong className="text-ink">Mercado de Liniers</strong>, la
           referencia migró al <Link href="/mercado/liniers" className="text-accent hover:underline">Mercado
           Agroganadero</Link> (Cañuelas), y este índice —el <Link href="/mercado/inmag" className="text-accent hover:underline">INMAG</Link>— es
@@ -165,7 +167,7 @@ export default function ArrendamientoLiniersPage() {
           <div className="bg-gradient-to-br from-sky-500/10 to-transparent border border-sky-500/20 rounded-2xl p-6">
             <div className="text-xs text-zinc-500 uppercase tracking-wider mb-1">Índice arrendamiento</div>
             <div className="text-3xl font-bold text-ink tabular-nums">${fmt2(arrendamiento.index)}<span className="text-lg text-zinc-500">/kg</span></div>
-            <div className="text-xs text-zinc-500 mt-1">al {arrendamiento.date}</div>
+            <div className="text-xs text-zinc-500 mt-1">al {arrFecha}</div>
           </div>
           <div className="bg-zinc-900/40 border border-zinc-800/60 rounded-2xl p-6">
             <div className="text-xs text-zinc-500 uppercase tracking-wider mb-1">Kilo vivo novillo (INMAG)</div>
@@ -173,7 +175,7 @@ export default function ArrendamientoLiniersPage() {
               ${fmt(inmag.current)}<span className="text-lg text-zinc-500">/kg</span>
             </div>
             <div className={`text-xs mt-1 ${inmag.change >= 0 ? 'text-positive' : 'text-negative'}`}>
-              {inmag.change >= 0 ? '+' : ''}{inmag.change}% vs. jornada previa
+              {inmagChangeStr} vs. jornada previa
             </div>
           </div>
         </div>
@@ -195,8 +197,8 @@ export default function ArrendamientoLiniersPage() {
               <Link href="/mercado/inmag" className="text-accent hover:underline">INMAG</Link> del Mercado
               Agroganadero: es el <strong className="text-ink">sucesor operativo</strong> del viejo índice de
               Liniers. El valor sugerido para arrendamientos rurales es de{' '}
-              <strong className="text-ink">${fmt2(arrendamiento.index)}/kg</strong> al {arrendamiento.date}
-              {' '}(promedio del período {arrendamiento.periodStart} al {arrendamiento.periodEnd}:{' '}
+              <strong className="text-ink">${fmt2(arrendamiento.index)}/kg</strong> al {arrFecha}
+              {' '}(promedio del período {fechaAR(arrendamiento.periodStart)} al {fechaAR(arrendamiento.periodEnd)}:{' '}
               ${fmt2(arrendamiento.periodIndex)}/kg).
             </p>
           </div>
@@ -271,7 +273,7 @@ export default function ArrendamientoLiniersPage() {
         </section>
 
         <p className="text-xs text-zinc-600 text-center">
-          Fuente: {arrendamiento.source}. Serie del período {periodStr}. Actualizado el {lastUpdate}.
+          Fuente: {arrendamiento.source}. Serie del período {fechaAR(arrendamiento.periodStart)} al {fechaAR(arrendamiento.periodEnd)}. Actualizado el {lastUpdate}.
         </p>
       </div>
     </>

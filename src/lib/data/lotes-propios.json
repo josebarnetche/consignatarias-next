@@ -1,5 +1,12 @@
 [
   {
+    "id": 81,
+    "categoria": "novillitos",
+    "cabezas": 10,
+    "provincia": "Córdoba",
+    "desde": "2026-12-03"
+  },
+  {
     "id": 80,
     "categoria": "vacas",
     "cabezas": 10,
