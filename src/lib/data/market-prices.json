@@ -1838,8 +1838,8 @@
   "categories": {
     "novillos": {
       "current": 4063.5,
-      "prev": 3806.14,
-      "change": 6.8,
+      "prev": 4063.5,
+      "change": 0,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
       "latestVolume": 794,
@@ -1848,8 +1848,8 @@
     },
     "novillitos": {
       "current": 4501.95,
-      "prev": 4195.91,
-      "change": 7.3,
+      "prev": 4501.95,
+      "change": 0,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
       "latestVolume": 795,
@@ -1858,8 +1858,8 @@
     },
     "vaquillonas": {
       "current": 4344.27,
-      "prev": 4013.07,
-      "change": 8.3,
+      "prev": 4344.27,
+      "change": 0,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
       "latestVolume": 858,
@@ -1868,8 +1868,8 @@
     },
     "vacas": {
       "current": 3014.91,
-      "prev": 2645.91,
-      "change": 13.9,
+      "prev": 3014.91,
+      "change": 0,
       "source": "mercadoagroganadero.com.ar (observed)",
       "latestVolume": 881,
       "observedDate": "10/12/2026",
@@ -1877,8 +1877,8 @@
     },
     "toros": {
       "current": 3437.37,
-      "prev": 3040.08,
-      "change": 13.1,
+      "prev": 3437.37,
+      "change": 0,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
       "latestVolume": 82,
@@ -1897,71 +1897,71 @@
   },
   "corn": {
     "current": 216.3,
-    "prev": 219.67,
-    "change": -1.5,
+    "prev": 216.3,
+    "change": 0,
     "unit": "USD/tn",
     "source": "MAGYP FOB API"
   },
   "usdBlue": {
     "current": 1670,
-    "prev": 1675,
-    "change": -0.3,
+    "prev": 1670,
+    "change": 0,
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/blue"
   },
   "usdOficial": {
     "current": 1655,
-    "prev": 1650,
-    "change": 0.3,
+    "prev": 1655,
+    "change": 0,
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/oficial"
   },
   "lastUpdate": "2026-12-11",
   "provinceEntry": {
     "date": "2026-12-11",
-    "totalCabezas": 4463,
+    "totalCabezas": 4505,
     "provinces": [
       {
         "province": "BUENOS AIRES",
-        "enPie": 3591,
-        "total": 3596,
-        "percentage": 80.57
+        "enPie": 3633,
+        "total": 3638,
+        "percentage": 80.75
       },
       {
         "province": "SANTA FE",
         "enPie": 264,
         "total": 265,
-        "percentage": 5.94
+        "percentage": 5.88
       },
       {
         "province": "ENTRE RIOS",
         "enPie": 212,
         "total": 212,
-        "percentage": 4.75
+        "percentage": 4.71
       },
       {
         "province": "LA PAMPA",
         "enPie": 116,
         "total": 116,
-        "percentage": 2.6
+        "percentage": 2.57
       },
       {
         "province": "SANTIAGO DEL ESTERO",
         "enPie": 110,
         "total": 110,
-        "percentage": 2.46
+        "percentage": 2.44
       },
       {
         "province": "CORDOBA",
         "enPie": 97,
         "total": 100,
-        "percentage": 2.24
+        "percentage": 2.22
       },
       {
         "province": "CORRIENTES",
         "enPie": 64,
         "total": 64,
-        "percentage": 1.43
+        "percentage": 1.42
       }
     ]
   },
@@ -2401,8 +2401,8 @@
   },
   "soy": {
     "current": 477,
-    "prev": 478,
-    "change": -0.2,
+    "prev": 477,
+    "change": 0,
     "unit": "USD/tn",
     "source": "MAGYP FOB API",
     "date": "2026-12-10"
