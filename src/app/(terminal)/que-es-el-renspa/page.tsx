@@ -112,9 +112,9 @@ const FAQ = [
 ]
 
 export const metadata: Metadata = {
-  title: 'Qué es el RENSPA y cómo sacarlo gratis en SENASA, paso a paso',
+  title: 'RENSPA: qué es, número de 17 dígitos y cómo sacarlo',
   description:
-    'El RENSPA es el código de SENASA que une al productor con su campo: sin él no podés mover ni vender hacienda. Se saca gratis. Cómo darte de alta, paso a paso.',
+    'El RENSPA es el código de 17 dígitos de SENASA que vincula al productor con su campo. Qué es, para qué sirve, cómo darse de alta gratis paso a paso y en qué se diferencia del CUIG.',
   keywords: [
     'qué es el renspa',
     'qué es el renspa y cómo sacarlo',
