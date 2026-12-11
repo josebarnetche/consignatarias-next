@@ -1,16 +1,11 @@
 {
   "inmag": {
-    "current": 3806.14,
-    "prev": 3837.45,
-    "change": -0.8,
+    "current": 4063.5,
+    "prev": 3806.14,
+    "change": 6.8,
     "unit": "$/kg vivo",
     "source": "mercadoagroganadero.com.ar",
     "series": [
-      {
-        "date": "2024-06-04",
-        "value": 1786.36,
-        "volume": 13631
-      },
       {
         "date": "2024-06-05",
         "value": 1671.81,
@@ -1830,59 +1825,64 @@
         "date": "2026-12-09",
         "value": 3806.14,
         "volume": 11294
+      },
+      {
+        "date": "2026-12-10",
+        "value": 4063.5,
+        "volume": 3373
       }
     ],
-    "latestVolume": 11294,
-    "periodVolume": 151963
+    "latestVolume": 3373,
+    "periodVolume": 155336
   },
   "categories": {
     "novillos": {
-      "current": 3806.14,
+      "current": 4063.5,
       "prev": 3806.14,
-      "change": 0,
+      "change": 6.8,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
-      "latestVolume": 1749,
-      "observedDate": "09/12/2026",
+      "latestVolume": 794,
+      "observedDate": "10/12/2026",
       "observado": true
     },
     "novillitos": {
-      "current": 4195.91,
+      "current": 4501.95,
       "prev": 4195.91,
-      "change": 0,
+      "change": 7.3,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
-      "latestVolume": 2524,
-      "observedDate": "09/12/2026",
+      "latestVolume": 795,
+      "observedDate": "10/12/2026",
       "observado": true
     },
     "vaquillonas": {
-      "current": 4013.07,
+      "current": 4344.27,
       "prev": 4013.07,
-      "change": 0,
+      "change": 8.3,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
-      "latestVolume": 3117,
-      "observedDate": "09/12/2026",
+      "latestVolume": 858,
+      "observedDate": "10/12/2026",
       "observado": true
     },
     "vacas": {
-      "current": 2645.91,
+      "current": 3014.91,
       "prev": 2645.91,
-      "change": 0,
+      "change": 13.9,
       "source": "mercadoagroganadero.com.ar (observed)",
-      "latestVolume": 3335,
-      "observedDate": "09/12/2026",
+      "latestVolume": 881,
+      "observedDate": "10/12/2026",
       "observado": true
     },
     "toros": {
-      "current": 3040.08,
+      "current": 3437.37,
       "prev": 3040.08,
-      "change": 0,
+      "change": 13.1,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
-      "latestVolume": 286,
-      "observedDate": "09/12/2026",
+      "latestVolume": 82,
+      "observedDate": "10/12/2026",
       "observado": true
     },
     "terneros": {
@@ -1896,54 +1896,72 @@
     }
   },
   "corn": {
-    "current": 219.67,
+    "current": 216.3,
     "prev": 219.67,
-    "change": 0,
+    "change": -1.5,
     "unit": "USD/tn",
     "source": "MAGYP FOB API"
   },
   "usdBlue": {
-    "current": 1675,
+    "current": 1670,
     "prev": 1675,
-    "change": 0,
+    "change": -0.3,
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/blue"
   },
   "usdOficial": {
-    "current": 1650,
+    "current": 1655,
     "prev": 1650,
-    "change": 0,
+    "change": 0.3,
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/oficial"
   },
-  "lastUpdate": "2026-12-10",
+  "lastUpdate": "2026-12-11",
   "provinceEntry": {
-    "date": "2026-12-10",
-    "totalCabezas": 3312,
+    "date": "2026-12-11",
+    "totalCabezas": 4463,
     "provinces": [
       {
         "province": "BUENOS AIRES",
-        "enPie": 2420,
-        "total": 2426,
-        "percentage": 73.25
-      },
-      {
-        "province": "LA PAMPA",
-        "enPie": 717,
-        "total": 717,
-        "percentage": 21.65
+        "enPie": 3591,
+        "total": 3596,
+        "percentage": 80.57
       },
       {
         "province": "SANTA FE",
-        "enPie": 94,
-        "total": 94,
-        "percentage": 2.84
+        "enPie": 264,
+        "total": 265,
+        "percentage": 5.94
+      },
+      {
+        "province": "ENTRE RIOS",
+        "enPie": 212,
+        "total": 212,
+        "percentage": 4.75
+      },
+      {
+        "province": "LA PAMPA",
+        "enPie": 116,
+        "total": 116,
+        "percentage": 2.6
+      },
+      {
+        "province": "SANTIAGO DEL ESTERO",
+        "enPie": 110,
+        "total": 110,
+        "percentage": 2.46
       },
       {
         "province": "CORDOBA",
-        "enPie": 75,
-        "total": 75,
-        "percentage": 2.26
+        "enPie": 97,
+        "total": 100,
+        "percentage": 2.24
+      },
+      {
+        "province": "CORRIENTES",
+        "enPie": 64,
+        "total": 64,
+        "percentage": 1.43
       }
     ]
   },
@@ -2086,104 +2104,105 @@
     ]
   },
   "auctionDayEntries": {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "consignatarias": {
-      "umc-haciendas-villaguay": {
-        "magId": "48",
-        "totalCabezas": 143,
+      "colombo-y-magliano": {
+        "magId": "165",
+        "totalCabezas": 624,
         "entries": [
           {
-            "remitente": "ANAYAK S.A.",
-            "localidad": "BRAGADO",
+            "remitente": "AGROP. JUAN C.DAVICO E HS. S.R",
+            "localidad": "ALBERTI",
             "provincia": "BUE",
-            "cabezas": 35
+            "cabezas": 42
           },
           {
-            "remitente": "CASALES ANTONIO PERFERCTO",
-            "localidad": "GRAL. MADARIAGA",
+            "remitente": "ALEJANDRO Y ENZO BRAVO SA",
+            "localidad": "RIVADAVIA         B",
             "provincia": "BUE",
-            "cabezas": 10
+            "cabezas": 78
           },
           {
-            "remitente": "CASALES MIGUEL",
-            "localidad": "GRAL. MADARIAGA",
+            "remitente": "BESPA S.A.",
+            "localidad": "CNEL. SUAREZ",
             "provincia": "BUE",
-            "cabezas": 5
+            "cabezas": 70
           },
           {
-            "remitente": "CEMAR S.A.",
-            "localidad": "RAUCH",
+            "remitente": "BESPA S.A.",
+            "localidad": "CNEL. SUAREZ",
             "provincia": "BUE",
-            "cabezas": 11
+            "cabezas": 50
           },
           {
-            "remitente": "DELMAS PEDRO LUIS",
-            "localidad": "AZUL",
-            "provincia": "BUE",
-            "cabezas": 19
+            "remitente": "COLOMBO Y MAGLIANO SA AGRICOLA",
+            "localidad": "CURUZU CUATIA",
+            "provincia": "COR",
+            "cabezas": 64
           },
           {
-            "remitente": "EST. SANTA INES S.A.",
-            "localidad": "GRAL. LOPEZ",
+            "remitente": "COLOMBO Y MAGLIANO SA AGRICOLA",
+            "localidad": "IRIONDO",
             "provincia": "SFE",
-            "cabezas": 17
+            "cabezas": 65
           },
           {
-            "remitente": "FILENI ANDREA FABIANA",
-            "localidad": "GRAL. LAVALLE   B",
+            "remitente": "COLOMBO Y MAGLIANO SA AGRICOLA",
+            "localidad": "OTUMPA",
+            "provincia": "SDE",
+            "cabezas": 110
+          },
+          {
+            "remitente": "DA-NES S.R.L.",
+            "localidad": "SALADILLO",
             "provincia": "BUE",
-            "cabezas": 1
+            "cabezas": 62
           },
           {
-            "remitente": "GANORAL S.A",
-            "localidad": "RAUCH",
+            "remitente": "DANES SRL",
+            "localidad": "SAN A. DE ARECO",
             "provincia": "BUE",
-            "cabezas": 11
+            "cabezas": 65
           },
           {
-            "remitente": "HOBAICA MAXIMILIANO",
-            "localidad": "GRAL. LAVALLE   B",
+            "remitente": "GRANJA Y EST. DO�A SARA S.A.",
+            "localidad": "ZARATE",
             "provincia": "BUE",
-            "cabezas": 2
+            "cabezas": 18
+          }
+        ],
+        "period": "11/11/2026 - 11/12/2026"
+      },
+      "gananor-pujol": {
+        "magId": "520",
+        "totalCabezas": 116,
+        "entries": [
+          {
+            "remitente": "C.O.P.I.C.A.  S.A.",
+            "localidad": "GUALEGUAY",
+            "provincia": "ERI",
+            "cabezas": 47
           },
           {
-            "remitente": "ITURRALDE MAXIMO O.",
-            "localidad": "GRAL. MADARIAGA",
+            "remitente": "NIVEN FEDERICO JUAN",
+            "localidad": "CARLOS CASARES",
             "provincia": "BUE",
-            "cabezas": 4
+            "cabezas": 25
           },
           {
-            "remitente": "JORGE IZETA HACIENDAS S.A.",
-            "localidad": "LAS FLORES",
+            "remitente": "TRENQUE S.A.",
+            "localidad": "TRENQUE LAUQUEN",
             "provincia": "BUE",
-            "cabezas": 13
-          },
-          {
-            "remitente": "KHUYUY SRL",
-            "localidad": "FIRMAT",
-            "provincia": "SFE",
             "cabezas": 6
           },
           {
-            "remitente": "LOS FRANKITOS S.A.",
-            "localidad": "VILLA CA�AS        S",
-            "provincia": "SFE",
-            "cabezas": 2
-          },
-          {
-            "remitente": "MIGUEL ALFREDO VALLO",
-            "localidad": "GRAL. MADARIAGA",
+            "remitente": "TRENQUE S.A.",
+            "localidad": "TRENQUE LAUQUEN",
             "provincia": "BUE",
-            "cabezas": 4
-          },
-          {
-            "remitente": "SEGUNDA AGROPECUARIA S.A",
-            "localidad": "GRAL. LOPEZ",
-            "provincia": "SFE",
-            "cabezas": 3
+            "cabezas": 38
           }
         ],
-        "period": "10/11/2026 - 10/12/2026"
+        "period": "11/11/2026 - 11/12/2026"
       }
     }
   },
@@ -2373,19 +2392,19 @@
     ]
   },
   "arrendamientoOficial": {
-    "date": "2026-12-09",
-    "index": 3891.205,
+    "date": "2026-12-10",
+    "index": 4134.367,
     "periodStart": "2026-12-01",
-    "periodEnd": "2026-12-09",
-    "periodIndex": 3924.88,
+    "periodEnd": "2026-12-10",
+    "periodIndex": 3954.352,
     "source": "Mercado Agroganadero — haciinfo000013 (índice sugerido para arrendamientos rurales)"
   },
   "soy": {
-    "current": 478,
+    "current": 477,
     "prev": 478,
-    "change": 0,
+    "change": -0.2,
     "unit": "USD/tn",
     "source": "MAGYP FOB API",
-    "date": "2026-12-09"
+    "date": "2026-12-10"
   }
 }
