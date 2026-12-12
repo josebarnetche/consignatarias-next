@@ -54,6 +54,7 @@ import {
   debeEscalar,
   enDias,
   esAutomatica,
+  avisaCambioDeFirma,
   esRemitenteSistema,
   faltantes,
   filtraContacto,
@@ -340,7 +341,7 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
       })
     }
 
-    if (esAutomatica(m.asunto, m.texto, m.headers)) {
+    if (esAutomatica(m.asunto, m.texto, m.headers) && !avisaCambioDeFirma(`${m.asunto}\n${m.texto}`)) {
       await registrar({ tipo: 'automatica' })
       return
     }

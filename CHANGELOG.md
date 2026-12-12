@@ -7,6 +7,16 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.264.18] — 2026-12-11
+
+### Corregido
+- **El mismo remate de UMC / Urioste Canessa salía dos o tres veces en el calendario.** Haciendas Villaguay SRL pasó a llamarse Urioste Canessa SRL (aviso del 04-12-2026, mismo CUIT 30-58511655-2), y `uriostecanessa.com` publica los mismos remates que `umcsa.net` y `umchv.ar`. El slug `urioste-canessa-s-r-l` no estaba entre las variantes del perfil `umc-villaguay`, así que el colapso del calendario y de la ficha no lo juntaba. Se agregan `urioste-canessa-s-r-l` y `urioste-canessa` al perfil y su razón social canónica pasa a «Urioste Canessa SRL».
+- Efecto medido sobre `remates.json` del 08-12 (sin red): Mercedes 10-12 (1301/1321/1323), Durazno 11-12 (1332/1350) y Villaguay 18-12 (1429/1430/1433) quedan una vez cada uno. Comandante Fontana y Durazno del 11-12 siguen siendo dos remates distintos (test).
+- **«Canal Rural - Honduras 5952 Palermo, CATAMARCA».** El televisado de Campos y Ganados del 03-12 (id 1269) llegó con la dirección completa de los estudios y provincia Catamarca, y `VENUE_FIX` solo reconocía «PALERMO» a secas. Nuevo `venueFixOf` con patrones de sede: Canal Rural / Honduras 5952 → «Canal Rural, Palermo», CAPITAL FEDERAL. (El «Durazno» del 11-12 ya figura en Entre Ríos en la fuente.)
+- **El agente cerrador no escalaba un aviso de cambio de razón social.** El 04-12 Haciendas Villaguay avisó que pasa a Urioste Canessa SRL con correos nuevos; el modelo lo leyó como «automatica» con `escalar=false` y quedó en la base sin que nadie lo viera. Nueva regla determinística `avisaCambioDeFirma` (razón social, CUIT, correos, domicilio, CBU o cuenta bancaria): `debeEscalar` la respeta aunque el modelo diga automática, el filtro de autorespuestas por encabezado no la descarta, y el prompt lo aclara. Sobre los 15 correos entrantes guardados, marca solo ese.
+
+---
+
 ## [1.264.11] — 2026-12-03
 
 ### Corregido

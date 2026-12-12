@@ -167,7 +167,25 @@ export function debeEscalar(i: Intencion, texto: string): boolean {
   const t = texto.toLowerCase()
   if (/abogad|denuncia|carta documento|estafa|fraude|demanda judicial/.test(t)) return true
   if (i.tipo === 'pregunta' && /(comisi[oó]n|el 1 ?%|uno por ciento)/.test(t)) return true
+  if (avisaCambioDeFirma(texto)) return true
   return false
+}
+
+/**
+ * Aviso de que la firma cambió de razón social, CUIT, correos, domicilio o cuenta
+ * bancaria. Parece un envío masivo y el modelo lo leía como «automatica» sin escalar,
+ * pero es un dato que hay que pasar al directorio (y un cambio de cuenta bancaria es
+ * además el patrón típico de fraude). Caso real: 04-12-2026, Haciendas Villaguay SRL →
+ * Urioste Canessa SRL con correos nuevos; quedó en la base y nadie lo vio.
+ */
+export function avisaCambioDeFirma(texto: string): boolean {
+  const t = texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ')
+  return [
+    /\b(cambi\w*|modific\w*|nueva|actualiz\w*)\b.{0,30}\brazon social\b/,
+    /\brazon social\b.{0,40}\b(cambi\w*|modific\w*|nueva|ahora es|pasa a ser|paso a ser)\b/,
+    /\bnuev[oa]s? (vias de comunicacion|direcciones de (correo|mail)|direccion de (correo|mail)|correos?( electronicos?)?|mails?|casillas?|cuit|domicilio|cbu|alias|cuenta bancaria|datos bancarios)\b/,
+    /\bcambio de (domicilio|cuit|correo|mail|cbu|alias|cuenta bancaria|datos bancarios)\b/,
+  ].some((re) => re.test(t))
 }
 
 /**
