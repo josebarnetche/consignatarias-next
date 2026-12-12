@@ -1838,8 +1838,8 @@
   "categories": {
     "novillos": {
       "current": 3882.41,
-      "prev": 4063.5,
-      "change": -4.5,
+      "prev": 3882.41,
+      "change": 0,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
       "latestVolume": 406,
@@ -1848,8 +1848,8 @@
     },
     "novillitos": {
       "current": 4288.09,
-      "prev": 4501.95,
-      "change": -4.8,
+      "prev": 4288.09,
+      "change": 0,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
       "latestVolume": 949,
@@ -1858,8 +1858,8 @@
     },
     "vaquillonas": {
       "current": 3984.4,
-      "prev": 4344.27,
-      "change": -8.3,
+      "prev": 3984.4,
+      "change": 0,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
       "latestVolume": 1441,
@@ -1868,8 +1868,8 @@
     },
     "vacas": {
       "current": 2649.62,
-      "prev": 3014.91,
-      "change": -12.1,
+      "prev": 2649.62,
+      "change": 0,
       "source": "mercadoagroganadero.com.ar (observed)",
       "latestVolume": 1420,
       "observedDate": "11/12/2026",
@@ -1877,8 +1877,8 @@
     },
     "toros": {
       "current": 3006.31,
-      "prev": 3437.37,
-      "change": -12.5,
+      "prev": 3006.31,
+      "change": 0,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
       "latestVolume": 103,
@@ -1897,15 +1897,15 @@
   },
   "corn": {
     "current": 216.1,
-    "prev": 216.3,
-    "change": -0.1,
+    "prev": 216.1,
+    "change": 0,
     "unit": "USD/tn",
     "source": "MAGYP FOB API"
   },
   "usdBlue": {
     "current": 1680,
-    "prev": 1670,
-    "change": 0.6,
+    "prev": 1680,
+    "change": 0,
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/blue"
   },
@@ -2401,8 +2401,8 @@
   },
   "soy": {
     "current": 472.5,
-    "prev": 477,
-    "change": -0.9,
+    "prev": 472.5,
+    "change": 0,
     "unit": "USD/tn",
     "source": "MAGYP FOB API",
     "date": "2026-12-11"
