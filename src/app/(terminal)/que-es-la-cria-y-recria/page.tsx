@@ -83,7 +83,7 @@ const FAQ = [
 ]
 
 export const metadata: Metadata = {
-  title: 'Qué es la cría y la recría en ganadería: definición y diferencia',
+  title: 'Cría de la vaca y recría: qué son y en qué se diferencian',
   description:
     'La cría es la primera etapa del ciclo ganadero —la vaca madre gesta y amamanta un ternero hasta el destete— y la recría es la etapa siguiente, donde ese ternero destetado se desarrolla hasta quedar listo para la invernada. Definición, índice de destete, diferencia entre ambas y dónde encajan en el ciclo.',
   keywords: [
