@@ -7,6 +7,17 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.264.16] — 2026-12-07
+
+### Agregado
+- **Scraper de remates, CACG: predio y web de la firma.** `mapCacgRow` (pura, exportada) agrega `venue` (el predio, `building_name`) y `firmWebsite` (web normalizada a `https://`, `null` si no es válida). Son campos opcionales y aditivos en `Auction`, y `deduplicateAuctions` los completa si faltan, como ya hacía con hora y cabezas. Habilita el pin del mapa a nivel predio. Test unitario sin red.
+
+### Corregido
+- **Filas viejas de feeds.** Las filas guardadas de Entre Surcos y Canal Rural nunca se reemplazaban, porque `scrapableSlugs` es por firma. Ahora `dropSupersededFeedRows` hace que el feed mande en su ventana (fechas futuras, desde su mínima) cuando trae ≥10 filas. Medido el 07/12 sobre `remates.json` (sin red): 66 filas reemplazadas por la fila fresca del feed y 7 que el feed ya no trae.
+- **Identidad de firma antes del primer dedup.** `normalizeFirmIdentity` corre antes; se suma el alias `cyg-n-hacienda` → `campos-y-ganados`. Medido el 07/12: 14 filas cambian de firma canónica, y el dedup colapsa 21.
+- **Provincias homónimas.** Washington pasa a Córdoba; San Roque y Esquina, a Corrientes. Además, `parseColomboHtml` ya no inventa «Buenos Aires» cuando falta el lugar.
+- `scripts/remates-efecto-fixes.mjs`: medición del efecto, sin red ni escritura.
+
 ## [1.264.11] — 2026-12-03
 
 ### Corregido
