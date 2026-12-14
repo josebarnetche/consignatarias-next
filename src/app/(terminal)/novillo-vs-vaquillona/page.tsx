@@ -183,7 +183,7 @@ const FAQ = [
 ]
 
 export const metadata: Metadata = {
-  title: `Novillo, novillito, vaquillona, ternero y vaca: diferencias y precios ${lastUpdate.slice(0, 4)}`,
+  title: 'Novillo, novillito, vaquillona, ternero y vaca: diferencias y peso',
   description: `Sexo, edad y peso definen cada categoría de hacienda. Novillo (macho castrado +2 años, 400–500 kg) $${fmt(novillo)}/kg, novillito (1–2 años) $${fmt(novillito)}/kg, vaquillona (hembra sin parir) $${fmt(vaquillona)}/kg, ternero $${fmt(ternero)}/kg ${terneroCalificador(T)} y vaca $${fmt(vaca)}/kg vivo, con precio de referencia del INMAG (${INMAG_DATE}).`,
   keywords: [
     'diferencia entre novillo novillito vaquillona ternero y vaca',

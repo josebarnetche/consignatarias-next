@@ -89,7 +89,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const closes = await getMonthlyCloses()
   const last = closes[0]
   const cierreStr = last ? `$${fmt(last.inmag)}/kg (${last.label})` : `$${fmt(arr.periodIndex)}/kg`
-  const title = `Índice Novillo Arrendamiento Mensual: ${cierreStr} — histórico mes a mes`
+  const title = `Índice y precio novillo arrendamiento mensual: ${cierreStr}`
   const description = last
     ? `Índice novillo arrendamiento mensual: el cierre oficial de ${last.label} fue $${fmt(last.inmag)}/kg (promedio ponderado del Mercado Agroganadero, el valor que se liquida). Período vigente: $${fmt(arr.periodIndex)}/kg. Tabla histórica mes a mes con variación mensual e interanual.`
     : `Índice novillo arrendamiento mensual: promedio del período vigente $${fmt(arr.periodIndex)}/kg. Tabla histórica mes a mes con variación mensual e interanual, del Mercado Agroganadero.`
@@ -108,7 +108,7 @@ export async function generateMetadata(): Promise<Metadata> {
     ],
     openGraph: {
       images: [{ url: '/og-mercado.png', width: 1200, height: 630 }],
-      title: `Índice Novillo Arrendamiento Mensual: ${cierreStr}`,
+      title: `Índice y precio novillo arrendamiento mensual: ${cierreStr}`,
       description,
       url: URL,
       type: 'website',
