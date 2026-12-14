@@ -1,6 +1,9 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { matchConsignatarias, normalizeGeo, estimateOperation, whatsappLink } from './routing'
+
+// Reggi es la única con suscripción vigente en estos casos.
+vi.mock('@/lib/featured', () => ({ getFeaturedSlugs: async () => new Set(['reggi']) }))
 
 /**
  * Casos congelados del ruteo real de agosto 2026. Cada uno corresponde a un bug
@@ -71,7 +74,7 @@ describe('matchConsignatarias', () => {
   })
 
   it('no deja que un partner de otra provincia se cuele por un remate suelto', async () => {
-    // Reggi es featured (+100) y de Corrientes. Un solo remate en Buenos Aires no
+    // Reggi es partner (+100) y de Corrientes. Un solo remate en Buenos Aires no
     // alcanza para considerarla candidata bonaerense.
     const m = await matchConsignatarias(fakeDb(FIRMAS), {
       province: 'Buenos Aires',
@@ -93,6 +96,13 @@ describe('matchConsignatarias', () => {
     })
     expect(m[0].slug).toBe('reggi')
     expect(m[0].porQue).toContain('partner PRO')
+  })
+
+  it('el destaque manual de la base no da prioridad: cuenta la suscripción', async () => {
+    const conDestaque: Row[] = FIRMAS.map((f) => (f.canonical_slug === 'lalor' ? { ...f, featured: true } : f))
+    const m = await matchConsignatarias(fakeDb(conDestaque), { province: 'Buenos Aires', zona: '25 de Mayo', limit: 5 })
+    expect(m.find((f) => f.slug === 'lalor')?.featured).toBe(false)
+    expect(m.flatMap((f) => f.porQue)).not.toContain('partner PRO')
   })
 
   it('el orden es reproducible cuando hay empate', async () => {

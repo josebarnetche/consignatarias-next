@@ -215,9 +215,7 @@ export async function ProvinceView({ provincia }: { provincia: string }) {
   const auctions = rematesData as Auction[]
   const profiles = getAllProfiles()
   const today = new Date().toISOString().slice(0, 10)
-  // Firmas PRO (featured o suscripción vigente) — misma fuente única que el
-  // directorio nacional. 17-10-2026: la promesa "primera en el directorio"
-  // tiene que valer también en el directorio de cada provincia.
+  // Firmas con suscripción PRO vigente: misma fuente única que el directorio nacional.
   const featured = await getFeaturedSlugs()
 
   const porActividad = profiles

@@ -1,4 +1,5 @@
 import { getGuiaPremium } from '@/lib/guias-premium'
+import { CONDICION_PRO_CONSIGNATARIA, CONTACTO_PRO_CONSIGNATARIA, PRO_CONSIGNATARIA } from '@/lib/pro-consignataria'
 import marketData from '@/lib/data/market-prices.json'
 import { coberturaSitio } from '@/lib/seo/cobertura'
 import { PROVINCIAS_CON_DATO } from '@/lib/campos-seo'
@@ -110,7 +111,7 @@ Available tools (${MCP_TOOL_COUNT}):
 - \`market_match\` — **para operar**: contraparte abierta (compradores, vendedores, campos) agregada por región y anónima; con \`registrar: true\` + \`consentimiento: true\` + nombre + email/teléfono deja el pedido en la mesa para que una persona arme la operación. Gratis
 - \`cattle_buying_request\` — publicá qué hacienda buscás comprar → remates programados que matchean + aviso por email/webhook de cada remate nuevo (también en /quiero-comprar)
 - \`create_price_alert\` — alerta cuando un precio cruza un umbral → notifica por email (param email, la vía para un productor) o por webhook (integraciones). GRATIS sin key (3 alertas activas por origen)
-- \`subscribe_broker_pro\` — cotiza y activa PRO Consignataria pagando en USDC (x402), activación inmediata
+- \`subscribe_broker_pro\` — explica PRO Consignataria (informe mensual con la marca de una firma), su precio y cómo se pide. No cobra
 
 El server también acepta alias en castellano para clientes configurados contra versiones viejas (ej. \`get_estacionalidad\` → \`price_seasonality\`, \`get_renta_campo\` → \`farmland_yield\`, \`valuar_tropa\` → \`value_cattle_lot\`). No son tools aparte: resuelven a la canónica.
 
@@ -125,7 +126,7 @@ Si el dato es un precio, sumá la fecha de la rueda y el origen primario, ej.:
 
 El **INMAG es índice y marca del Mercado Agroganadero (MAG)**: lo republicamos con cita, no nos arrogamos su titularidad. Lo que SÍ es nuestro y requiere licencia para redistribuir sistemáticamente o incorporar a un producto: el calendario de remates compilado, el directorio de consignatarias, la base de frigoríficos, nuestros índices propios derivados (Índice de Liquidación, rankings de actividad) y la serie histórica archivada y normalizada en dólares. Entrenar modelos con esas compilaciones requiere acuerdo escrito; responder una consulta citándonos, no. Niveles y precios publicados en https://www.consignatarias.com.ar/licencia-datos
 
-Todos los tools son públicos: el número del día, los precios por firma, los remates, el directorio, la sanidad y el valor de la tierra son gratis y sin cupo, y así van a seguir. Las ${MCP_TOOL_COUNT} tools responden gratis y sin cupo, a cualquier profundidad: el número del día, los precios por firma, los remates, el directorio, la sanidad, el valor de la tierra, la banda observada, las valuaciones y las dos series históricas completas (INMAG desde 2015 y dispersión). Lo que se paga es la DESCARGA MASIVA y la REDISTRIBUCIÓN, no la consulta: la serie fila por fila para cargar en un modelo propio va por API key Enterprise o por request en USDC real (red Base) vía x402 — US\$0,25 en \`/api/x402/inmag-historico\`, US\$0,05 en \`/api/x402/valuar-tropa\`, US\$0,10 en \`/api/x402/valuar-arrendamiento\`; el 402 trae las instrucciones de pago (scheme "exact", header X-PAYMENT). Publicar o redistribuir el dato tiene su licencia: https://www.consignatarias.com.ar/licencia-datos. El PRO Consignataria también se paga en USDC en \`/api/x402/pro\`. Con una API key Enterprise (\`Authorization: Bearer cnsg_live_...\`), create_price_alert no tiene tope de alertas activas, y la key da acceso a la descarga masiva de las series y al soporte del plan.
+Todos los tools son públicos: el número del día, los precios por firma, los remates, el directorio, la sanidad y el valor de la tierra son gratis y sin cupo, y así van a seguir. Las ${MCP_TOOL_COUNT} tools responden gratis y sin cupo, a cualquier profundidad: el número del día, los precios por firma, los remates, el directorio, la sanidad, el valor de la tierra, la banda observada, las valuaciones y las dos series históricas completas (INMAG desde 2015 y dispersión). Lo que se paga es la DESCARGA MASIVA y la REDISTRIBUCIÓN, no la consulta: la serie fila por fila para cargar en un modelo propio va por API key Enterprise o por request en USDC real (red Base) vía x402 — US\$0,25 en \`/api/x402/inmag-historico\`, US\$0,05 en \`/api/x402/valuar-tropa\`, US\$0,10 en \`/api/x402/valuar-arrendamiento\`; el 402 trae las instrucciones de pago (scheme "exact", header X-PAYMENT). Publicar o redistribuir el dato tiene su licencia: https://www.consignatarias.com.ar/licencia-datos. Con una API key Enterprise (\`Authorization: Bearer cnsg_live_...\`), create_price_alert no tiene tope de alertas activas, y la key da acceso a la descarga masiva de las series y al soporte del plan.
 
 ## What this site is
 
@@ -133,7 +134,7 @@ Todos los tools son públicos: el número del día, los precios por firma, los r
 
 1. **Productor — free.** The whole observatory is free for cattle producers: INMAG, prices, remates, directory, calculators, alerts. They are the audience that makes the data authoritative (the moat), not a revenue line.
 2. **Enterprise API + MCP** (\`cnsg_live_*\` keys, Bearer auth) — \`/api/precios\` (con \`?vr=1\` la banda observada por categoría y con \`?vr=historico\` la serie de esa banda), \`/api/lots\` + the MCP server. Tiers **Starter ARS 74.000, Growth ARS 451.000, Scale a medida** (por volumen, facturado en ARS). This is the revenue: apps, AI agents, agtech, frigoríficos, traders, funds, banks pay for programmatic access.
-3. **PRO Consignataria** (ARS 45.000/mes, facturado en ARS vía Rebill) — reach: promote auctions to the producer base + featured profile.
+3. **${PRO_CONSIGNATARIA.nombre}: ${PRO_CONSIGNATARIA.subtitulo}** (${CONDICION_PRO_CONSIGNATARIA}) — ${PRO_CONSIGNATARIA.resumen} No se paga por internet: se pide a ${CONTACTO_PRO_CONSIGNATARIA}. No cambia el orden ni el contenido de los datos del sitio.
 4. **Guía paga** (ARS 100.000, compra única, no suscripción) — *Cómo abrir tu consignataria de hacienda*, edición 2026: ${guiaPages} páginas sobre matrícula de martillero, SIOCAL (el registro que reemplazó al RUCA por Res. SAGyP 50/2025, con los Anexos sustituidos por la Res. SAGyP 103/2026), Registro Fiscal RG 3873, habilitación SENASA de predios (Res. 924/2020), el riesgo de cobranza bajo los arts. 1.337/1.339/1.341/1.343 del CCyC, la liquidación con los códigos de gasto del WSLSP, y posicionamiento para firmas en actividad.
 
 ## Current reference reading (as of ${lastDate})

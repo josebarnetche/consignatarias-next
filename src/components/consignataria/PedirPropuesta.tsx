@@ -3,9 +3,8 @@
 import { useState } from 'react'
 
 /**
- * "Recibí la propuesta por mail" — al lado del checkout (17-10-2026). La firma que
- * todavía no decide, o que tiene que consultarlo con su socio, se lleva la propuesta
- * con la marca y sus números, sin hablar con nadie. A nosotros nos llega en copia.
+ * "Recibí la propuesta por mail": la firma que tiene que consultarlo con su socio se
+ * lleva la propuesta en PDF, sin hablar con nadie. A nosotros nos llega en copia.
  */
 export default function PedirPropuesta({ slug, displayName }: { slug: string; displayName: string }) {
   const [email, setEmail] = useState('')
@@ -47,12 +46,12 @@ export default function PedirPropuesta({ slug, displayName }: { slug: string; di
   return (
     <form onSubmit={pedir} className="terminal-panel mt-4">
       <div className="terminal-panel-header">
-        <span className="text-zinc-200 text-label tracking-widest">¿PRIMERO QUERÉS VER LA PROPUESTA?</span>
+        <span className="text-zinc-200 text-label tracking-widest">¿LA QUERÉS POR MAIL?</span>
       </div>
       <div className="px-panel py-4 space-y-3">
         <p className="text-xs text-zinc-400">
-          Te mandamos por mail la propuesta PRO para {displayName}: qué incluye, sus números en el sitio y una
-          versión para imprimir o reenviar.
+          Te mandamos la propuesta para {displayName}: qué trae, quién hace cada cosa y el precio, en PDF para imprimir o
+          reenviar.
         </p>
         <input
           type="email"

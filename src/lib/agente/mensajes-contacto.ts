@@ -35,8 +35,8 @@ const FIRMA = ['', 'Saludos,', 'Equipo de consignatarias.com', 'www.consignatari
 export type ModoCobro = 'exito' | 'tarifa'
 export const MODO_COBRO_HACIENDA: ModoCobro = (process.env.AGENTE_COBRO_HACIENDA ?? '').toLowerCase() === 'tarifa' ? 'tarifa' : 'exito'
 /**
- * Tarifa por contacto, + IVA. ESTIMADO: anclado al abono PRO Consignataria
- * (ARS 45.000/mes) — un contacto calificado vale para la firma lo que un mes de leads.
+ * Tarifa por contacto, + IVA. ESTIMADO: anclado en octubre de 2026 al abono de la PRO Consignataria
+ * de entonces (ARS 45.000/mes, ya no se vende) — un contacto calificado vale para la firma lo que un mes de leads.
  * Se puede pisar con `AGENTE_TARIFA_CONTACTO_ARS`.
  */
 export const TARIFA_CONTACTO_ARS = Number(process.env.AGENTE_TARIFA_CONTACTO_ARS) > 0 ? Math.round(Number(process.env.AGENTE_TARIFA_CONTACTO_ARS)) : 45_000

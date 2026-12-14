@@ -1,5 +1,6 @@
 import marketData from '@/lib/data/market-prices.json'
 import { coberturaSitio } from '@/lib/seo/cobertura'
+import { CONDICION_PRO_CONSIGNATARIA } from '@/lib/pro-consignataria'
 // La server card declara exactamente las tools del route (scripts/check-mcp-manifests.mjs):
 // la lista sale de ahí para que no vuelva a quedar a medias, como quedó con 15 de 28.
 import serverCard from '../../../public/.well-known/mcp/server-card.json'
@@ -94,7 +95,7 @@ Todas gratis y sin cupo.
 - market_match — PARA OPERAR: contraparte abierta (compradores, vendedores, campos) agregada por región y anónima; con consentimiento deja el pedido en la mesa para que una persona arme la operación.
 - cattle_buying_request — pedido de compra de hacienda: remates que coinciden y aviso de cada remate nuevo.
 - create_price_alert — alerta cuando un precio cruza un umbral, por email o webhook.
-- subscribe_broker_pro — cotiza y activa PRO Consignataria pagando en USDC (x402).
+- subscribe_broker_pro — explica PRO Consignataria, su precio y cómo se pide. No cobra.
 
 El server también acepta alias en castellano para clientes viejos (get_estacionalidad,
 get_renta_campo, valuar_tropa, buscar_consignataria, etc.). No son tools aparte: cada
@@ -123,8 +124,8 @@ Modelo de negocio: **el productor no paga nada** — todas las herramientas del
 productor (¿vendo ahora?, neto en mano, comparador, canon de arrendamiento, histórico
 INMAG del último año) son gratis. Se monetiza por (1) el **Enterprise API + servidor MCP**
 (data-as-a-service para instituciones: bancos, frigoríficos exportadores, fintech,
-software agropecuario), (2) **PRO Consignataria** (alcance y perfil destacado para
-las casas de remate) y (3) una **guía profesional paga** de compra única sobre cómo
+software agropecuario), (2) **PRO Consignataria** (dos hojas por mes del mercado con la
+marca de la firma, para que se las mande a sus clientes; ${CONDICION_PRO_CONSIGNATARIA}) y (3) una **guía profesional paga** de compra única sobre cómo
 abrir y dirigir una consignataria de hacienda, con la normativa vigente citada por
 artículo. Propietario: Memola Medios SAS (agro@memola.com.ar).
 

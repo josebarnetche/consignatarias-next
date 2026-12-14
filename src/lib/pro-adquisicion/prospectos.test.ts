@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { CONTACTO_PRO_CONSIGNATARIA } from '@/lib/pro-consignataria'
 import { envioHabilitado, informeTexto, ordenar, puntuar, redactarInforme, type ContextoZona, type MetricasFirma } from './prospectos'
 
 const base: MetricasFirma = {
@@ -82,9 +83,9 @@ describe('redactarInforme', () => {
     expect(t).toContain('20 visitas a la ficha de Firma X SA, en 10 días distintos')
     expect(t).toContain('1.234 veces que la ficha apareció en Google')
     expect(t).toContain('2 remates próximos')
-    expect(t).toContain('compra de 60 terneros en Entre Ríos')
-    expect(t).toContain('ARS 45.000')
-    expect(t).toContain('https://www.consignatarias.com.ar/consignatarias/firma-x/activar')
+    expect(t).toContain('ARS 150.000 + IVA por mes')
+    // Decisión del 14-12-2026: ni pago online, ni operaciones o contactos como gancho.
+    expect(t).not.toMatch(/45\.000|\/activar|terneros|nombre y contacto/)
   })
 
   it('una métrica que no se pudo medir no aparece (nunca un cero inventado)', () => {
@@ -98,6 +99,6 @@ describe('redactarInforme', () => {
   it('no lleva datos personales: sólo agregados de la demanda', () => {
     const ctx: ContextoZona = { ...vacio, casosVivos: [{ provincia: 'Entre Ríos', lado: 'vende', categoria: 'novillos', cabezas: 80 }] }
     const t = informeTexto(redactarInforme(puntuar(base, ctx), ctxInforme))
-    expect(t).not.toContain('@')
+    expect(t.replaceAll(CONTACTO_PRO_CONSIGNATARIA, '')).not.toContain('@')
   })
 })

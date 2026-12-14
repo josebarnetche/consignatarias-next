@@ -8,7 +8,7 @@ desde 2015, en pesos y en dólares, panel de categorías, arrendamiento, spread 
 de 107 consignatarias en 12 provincias y 1.127 frigoríficos cruzados contra SENASA (habilitación por
 rubro del registro APS2), el **calendario** de remates, la vidriera de **lotes de hacienda**, una **API pública** y un **servidor MCP** para agentes IA (registry oficial:
 `ar.com.consignatarias/cattle-market`). Datos abiertos y citables; **gratis para el productor**;
-PRO Consignataria para operadores y Enterprise API/MCP para integradores.
+PRO Consignataria (el informe mensual del mercado con la marca de la firma) y Enterprise API/MCP para integradores.
 Live: **[www.consignatarias.com.ar](https://www.consignatarias.com.ar)**.
 
 **La promesa, en una frase:** *cuánto vale tu hacienda hoy, medido en lo que realmente se vendió.*
@@ -84,7 +84,9 @@ Lo que desbloqueás reclamando el perfil:
 - Métricas mensuales por email: el 1° de cada mes te llega un resumen de las visitas a tu perfil
 - Badge **"Verificado"** en el listing del directorio
 - Foto del referente + bio editable (la persona detrás del nombre)
-- Editás la grilla de medios de pago, plazos, condiciones (contenido PRO Consignataria)
+- Editás la grilla de medios de pago, plazos, condiciones
+- Página propia con código QR (`/go/<tu-slug>`) y cartel con tus próximos remates para pegar en tu web
+- Estadísticas de tu ficha: visitas mes contra mes, desde dónde llegaron y qué buscan en Google sobre tu firma
 - Datos persona detrás del consignatario (los podés autoeditar)
 
 **Costo:** $0. La presencia es gratis para siempre.
@@ -108,19 +110,24 @@ utilidad: **Inicio** (qué hacer hoy, tu alcance, próximos remates, últimas co
 - **Resultados** en tres pasos (remate, una línea por categoría, listo), con los totales calculados.
 - Solo dato real: una cuenta nueva arranca en cero.
 
-### PRO Consignataria
+### PRO Consignataria: El Corredor con tu marca
 
-La versión paga (**ARS 45.000/mes**, vigente en [`/planes`](https://www.consignatarias.com.ar/planes)):
+Dos hojas por mes del mercado ganadero con el logo, los colores y el contacto de la firma, listas
+para mandar por WhatsApp a sus propios clientes. **ARS 150.000 + IVA por mes, sin permanencia.**
 
-- **Badge PRO** y tratamiento destacado en cada remate listado y en el directorio
-- **Contacto completo de cada consulta** (sin PRO se ve la consulta con el contacto enmascarado)
-- **Primero en el mail semanal**: tus remates encabezan el envío de los lunes, y el más completo de
-  la semana sale como **"Destacado"**
-- **Estadísticas**: visitas mes contra mes, de dónde vienen, qué buscan en Google sobre tu firma
-  (Search Console por ficha) y tu precio contra la banda del mercado
-- **Reporte mensual en PDF** y landing propia (`/go/<tu-slug>`)
+- Precios por categoría y peso, cómo viene el precio para la época del año, tres números del mes y
+  solo los remates de esa firma
+- El Corredor completo como respaldo, con la fuente y la fecha de cada dato
+- La lista de clientes sigue siendo de la firma: el envío lo hace ella
 
-Activación en [`/planes`](https://www.consignatarias.com.ar/planes). Pago en pesos vía Rebill. Sin contrato anual.
+No se paga por internet: se pide una muestra por correo. Nombre, precio, qué incluye y qué no salen
+de un solo archivo, `src/lib/pro-consignataria.ts`; mientras `VENTA_ONLINE_PRO_CONSIGNATARIA` sea
+`false`, las rutas de alta responden 410 (webhooks, conciliación y cancelaciones siguen iguales).
+
+El **sello ★ PRO** y el orden preferente dependen solo de una suscripción vigente
+(`src/lib/featured.ts`). La columna `consignatarias.featured` no da sello, orden ni funciones.
+
+No es el PRO abierto de ARS 9.900 (`/pro`): ese es personal y da series completas, CSV y alertas.
 
 ---
 

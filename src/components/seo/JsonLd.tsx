@@ -466,6 +466,7 @@ interface PricingPlan {
   billingPeriod?: string;
   features: string[];
   custom?: boolean; // plan "a medida": price es piso (desde), no precio fijo
+  sinIva?: boolean; // el precio no incluye IVA: se declara en priceSpecification
 }
 
 export function SaaSPricingSchema({ plans }: { plans: PricingPlan[] }) {
@@ -496,7 +497,9 @@ export function SaaSPricingSchema({ plans }: { plans: PricingPlan[] }) {
             seller: ORG_REF,
             ...(plan.custom
               ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: plan.price, priceCurrency: plan.currency || 'ARS' } }
-              : { price: plan.price, priceValidUntil: finDelAnioSiguiente() }), // fin del año siguiente: nunca vence solo
+              : plan.sinIva
+                ? { priceValidUntil: finDelAnioSiguiente(), priceSpecification: { '@type': 'UnitPriceSpecification', price: plan.price, priceCurrency: plan.currency || 'ARS', valueAddedTaxIncluded: false, unitText: 'mes' } }
+                : { price: plan.price, priceValidUntil: finDelAnioSiguiente() }), // fin del año siguiente: nunca vence solo
           },
         },
       })),

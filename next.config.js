@@ -66,11 +66,11 @@ const nextConfig = {
     // ahí serían descargables sin comprar). Sin este include el Lambda no las
     // trae y la descarga responde 503 file_unavailable.
     '/api/guias-premium/**': ['./private/guias/**'],
-    // La presentación PRO en PDF (lib/pdf/propuesta): Inter y las capturas del panel.
+    // La presentación PRO en PDF (lib/pdf/propuesta): Inter y la portada.
     // El card de Outreach del admin mira si el workflow está en .github/workflows/
     // o en disabled/. Sin esto el Lambda no trae .github/ y el badge decía "s/d".
     '/admin/dashboard': ['./.github/workflows/*.yml', './.github/workflows/disabled/*.yml'],
-    '/api/propuesta/**': ['./src/fonts/Inter-*.woff', './src/lib/pdf/propuesta/capturas/*.png', './src/lib/pdf/propuesta/portada.jpg'],
+    '/api/propuesta/**': ['./src/fonts/Inter-*.woff', './src/lib/pdf/propuesta/portada.jpg'],
   },
 
   // Security headers (redirects + cache headers handled by vercel.json)

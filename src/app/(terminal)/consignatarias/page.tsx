@@ -116,7 +116,7 @@ export default async function ConsignatariasDirectoryPage() {
   const auctions = rematesData as Auction[]
   const today = new Date().toISOString().slice(0, 10)
 
-  // PRO firms (featured=true OR active subscription) — single source of truth.
+  // Firmas con suscripción PRO vigente (lib/featured). `featured` a mano no cuenta.
   const featured = await getFeaturedSlugs()
 
   const entries = profiles.map(p => {

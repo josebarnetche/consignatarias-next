@@ -905,27 +905,24 @@
     },
     {
       "name": "subscribe_broker_pro",
-      "title": "PRO Consignataria: cotizar y activar en USDC",
-      "description": "Cotiza PRO Consignataria, el plan pago del SITIO WEB consignatarias.com.ar para una consignataria del directorio, y explica cómo activarlo. NO cobra: devuelve el precio en ARS (el mismo de /planes) y su equivalente en USDC al dólar blue, la lista de lo que incluye, el endpoint x402 para pagar en USDC cuando ese pago está habilitado y el link para pagar en pesos con tarjeta o débito. Lo que incluye vale en el sitio y el newsletter, no en este servidor. Las respuestas de este servidor MCP no cambian con el plan: find_livestock_broker y las demás tools no ordenan ni marcan por pago. Es una tool de facturación, no de datos de mercado. [EN] Quote the website PRO plan for a livestock broker, payable in USDC via x402.",
+      "title": "PRO Consignataria: qué es y cómo se pide",
+      "description": "Explica PRO Consignataria, el plan del SITIO WEB consignatarias.com.ar para una consignataria de hacienda: dos hojas por mes del mercado con la marca, los colores y el contacto de la firma, para que las mande a sus propios clientes. Devuelve el precio en ARS (el mismo de /planes), lo que incluye, lo que no y cómo pedir una muestra por correo. NO cobra ni contrata: el plan no se paga por internet. Las respuestas de este servidor MCP no cambian con el plan: find_livestock_broker y las demás tools no ordenan ni marcan por pago. Es una tool de información comercial, no de datos de mercado. [EN] Explain the website PRO plan for a livestock broker (monthly co-branded market report). No online payment.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "slug": {
             "type": "string",
-            "description": "Slug de la consignataria en el directorio (el de su perfil, /consignatarias/<slug>). Si no lo sabés, buscala con find_livestock_broker."
+            "description": "Opcional. Slug de la consignataria en el directorio (el de su perfil, /consignatarias/<slug>), para nombrarla en la respuesta. Se busca con find_livestock_broker."
           },
           "meses": {
             "type": "number",
-            "description": "Meses a contratar: entero de 1 a 12 (default 1). El monto es el mensual por la cantidad de meses."
+            "description": "Opcional y sin efecto: el plan es mensual y sin permanencia. Se acepta por compatibilidad con clientes viejos."
           }
         },
-        "required": [
-          "slug"
-        ],
         "additionalProperties": false
       },
       "annotations": {
-        "title": "PRO Consignataria: cotizar y activar en USDC",
+        "title": "PRO Consignataria: qué es y cómo se pide",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,

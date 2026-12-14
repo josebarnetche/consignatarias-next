@@ -1,7 +1,8 @@
 import { Metadata } from 'next'
 import { notFound, permanentRedirect } from 'next/navigation'
 import { getAllCanonicalSlugs, getCanonicalSlug, getProfile } from '@/lib/data/consignataria-slugs'
-import ActivarProForm from '@/components/consignataria/ActivarProForm'
+import { BotonMuestra } from '@/components/pro/CorredorConMarca'
+import { CONDICION_PRO_CONSIGNATARIA, PRO_CONSIGNATARIA } from '@/lib/pro-consignataria'
 import PedirPropuesta from '@/components/consignataria/PedirPropuesta'
 
 /* ------------------------------------------------------------------ */
@@ -29,8 +30,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!profile) return { robots: { index: false, follow: false } }
 
   return {
-    title: `Activar PRO — ${profile.displayName}`,
-    description: `Activá el perfil PRO de ${profile.displayName} en Consignatarias.com.ar: primera en el directorio con el sello ★ PRO, consultas con nombre y contacto y el panel de quién te mira.`,
+    title: `${PRO_CONSIGNATARIA.nombre} — ${profile.displayName}`,
+    description: PRO_CONSIGNATARIA.resumen,
     robots: {
       index: false,
       follow: false,
@@ -59,7 +60,20 @@ export default async function ActivarPage({ params }: Props) {
 
   return (
     <div className="max-w-lg mx-auto px-2 sm:px-4 py-6">
-      <ActivarProForm slug={canonical} displayName={profile.displayName} />
+      {/* Hasta el 14-12-2026 acá estaba el pago. La URL sigue viva porque salió en mails. */}
+      <div className="terminal-panel px-panel py-6 font-sans">
+        <p className="text-sm font-medium text-accent">{PRO_CONSIGNATARIA.nombre} para {profile.displayName}</p>
+        <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink">{PRO_CONSIGNATARIA.subtitulo}</h1>
+        <p className="mt-3 text-base leading-relaxed text-zinc-400">{PRO_CONSIGNATARIA.resumen}</p>
+        <ul className="mt-5 divide-y divide-terminal-border border-y border-terminal-border text-sm text-zinc-300">
+          {PRO_CONSIGNATARIA.incluye.map((i) => (
+            <li key={i} className="py-2.5">{i}</li>
+          ))}
+        </ul>
+        <p className="mt-5 text-base font-semibold text-ink">{CONDICION_PRO_CONSIGNATARIA}.</p>
+        <p className="mt-1 text-sm text-zinc-500">No se paga por internet: te mostramos una edición y lo conversamos.</p>
+        <BotonMuestra firma={profile.displayName} className="mt-5 w-full" />
+      </div>
       <PedirPropuesta slug={canonical} displayName={profile.displayName} />
     </div>
   )

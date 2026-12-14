@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireAuth } from '@/lib/admin-auth'
 import { createPaymentLink } from '@/lib/rebill'
+import { ERROR_SIN_VENTA_ONLINE, VENTA_ONLINE_PRO_CONSIGNATARIA } from '@/lib/pro-consignataria'
 
 export async function POST(request: NextRequest) {
   const auth = await requireAuth()
@@ -21,6 +22,12 @@ export async function POST(request: NextRequest) {
         { error: 'entityType debe ser "consignataria" o "frigorifico"' },
         { status: 400 }
       )
+    }
+
+    // El plan no se vende por internet (ver lib/pro-consignataria.ts): se corta antes de
+    // tocar al cobrador. El código de abajo queda para cuando se habilite.
+    if (entityType === 'consignataria' && !VENTA_ONLINE_PRO_CONSIGNATARIA) {
+      return NextResponse.json(ERROR_SIN_VENTA_ONLINE, { status: 410 })
     }
 
     const checkout = await createPaymentLink(planId, auth.email!, entitySlug, entityType)

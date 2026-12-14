@@ -75,9 +75,13 @@ neto en mano, comparador, spread, seasonality, INMAG history) are free. The prod
    Rebill factura en ARS), MCP server (`ar.com.consignatarias/cattle-market`). Institutions pay for
    **access + service** (maintained USD-normalized feed, bulk delivery, support, our derived
    indices) — *not* a license/redistribution of MAG's public series
-2. **PRO Consignataria** (sales-led B2B, **ARS 45.000/mes**) — featured listings, claimed profile,
-   leads, email reach. Producto DISTINTO del API (en /planes va en ámbar, el color de su badge;
-   el API va en cielo) — no mezclar precios ni copy entre ambos
+2. **PRO Consignataria: El Corredor con tu marca** (B2B, **ARS 150.000 + IVA/mes**, sin permanencia,
+   desde el 14-12-2026) — dos hojas por mes con la marca de la firma para sus propios clientes.
+   Fuente única: `src/lib/pro-consignataria.ts`. NO se paga online (`VENTA_ONLINE_PRO_CONSIGNATARIA`,
+   410 en las rutas de alta). No prometer consultas, clientes ni lugar en las IA; el contacto del
+   productor no es parte del plan. El sello ★ PRO y el orden salen SOLO de una suscripción vigente
+   (`src/lib/featured.ts`), nunca de `consignatarias.featured`. Distinto del API y del PRO abierto
+   de ARS 9.900 — no mezclar precios ni copy
 3. **Guías premium** (one-time, **ARS 100.000**) — *Cómo abrir tu consignataria de hacienda*,
    PDF de 53 páginas. NO es suscripción: el entitlement es una fila en `guia_purchases`
    anclada al EMAIL del comprador, el maestro vive en `private/guias/` (jamás en `/public`)
