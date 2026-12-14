@@ -613,22 +613,21 @@ def p_ciclo(p: D.Paquete, x: D2.Extra) -> str:
                       f'Cañuelas concentra venta de vientres y corre quince a veinte puntos por encima del país.</div>')
     filas = "".join(
         f'<tr><td>{ym_ar(q["ym"])}</td><td class="num">{_d(q["pct"])}%</td><td class="num">{_miles(q["cabezas"])}</td>'
-        f'<td class="num">{_miles(q["lotes"])}</td></tr>' for q in p.liquidacion.puntos[-6:]
+        f'<td class="num">{_miles(q["vacas"])}</td><td class="num">{_miles(q["vaquillonas"])}</td></tr>' for q in p.liquidacion.puntos[-6:]
     )
     liq = next((q for q in p.liquidacion.puntos if q["ym"] == p.mes.ym), None)
-    base_comp = (f'sobre el mismo total que la tabla ({_miles(liq["cabezas"])} cabezas de {p.mes.nombre}); "otras" junta '
-                 f'las categorías con menos de 10 lotes') if liq else "por categoría"
+    base_comp = (f'sobre el mismo total que la tabla ({_miles(liq["cabezas"])} cabezas de {p.mes.nombre})') if liq else "por categoría"
     hallazgo = (f'Hembras: {_d(u["pct"])}% de lo operado en {D.MESES[int(u["ym"][5:])]}, {_pp(u["pct"] - med)} '
                 f'contra la mediana de la serie')
     return (
         f'{encabezado("Participación de hembras en Cañuelas", hallazgo)}'
         f'<figure>{G2.hembras_franja(p.liquidacion.puntos, alto_mm=72)}'
-        f'{pie("MAG, cabezas operadas en Cañuelas por lote", fecha=p.liquidacion.fecha_dato, nota="Hembras = vacas y vaquillonas sobre todas las cabezas del mes. Meses con menos de 5.000 cabezas no se publican.")}</figure>'
+        f'{pie("MAG, informe mensual por categoría", fecha=p.liquidacion.fecha_dato, nota="Hembras = vacas y vaquillonas sobre todas las cabezas del mes. Meses con menos de 5.000 cabezas no se publican.")}</figure>'
         f'{bloque_nac}'
-        f'<div class="dos"><div><h3>Hembras por mes</h3><table><thead><tr><th>Mes</th><th>Hembras</th><th>Cabezas</th><th>Lotes</th></tr></thead>'
+        f'<div class="dos"><div><h3>Hembras por mes</h3><table><thead><tr><th>Mes</th><th>Hembras</th><th>Cabezas</th><th>Vacas</th><th>Vaq.</th></tr></thead>'
         f'<tbody>{filas}</tbody></table></div>'
         f'<div><h3>Composición de la oferta en {p.mes.nombre}</h3>{G2.barras_composicion(x.composicion)}'
-        f'<div class="nota">Cabezas operadas por categoría, {base_comp}. Fuente: MAG, lotes; cálculo propio.</div></div></div>'
+        f'<div class="nota">Cabezas operadas por categoría, {base_comp}. Fuente: MAG, informe mensual; cálculo propio.</div></div></div>'
     )
 
 
@@ -766,12 +765,12 @@ def p_mundo(p: D.Paquete, x: D2.Extra) -> str:
     return (
         f'{encabezado("Comparación internacional", mundo_titulo(x))}'
         f'<figure>{G2.barras_ordenadas(filas_g, ancho_mm=180, fila_h=26, L=120, R=150, destacar="Argentina", titulo="Novillo en pie, USD por kilo vivo")}'
-        f'{pie("USDA AMS, INAC y MLA; Argentina: Índice Novillo del MAG al dólar blue", fecha=p.cierre["fecha"], nota="Argentina: cierre del mes, la misma base en toda la página. Solo fuentes que publican peso vivo: no se estima rendimiento de carcasa en ningún país.")}</figure>'
+        f'{pie("USDA AMS e INAC; Argentina: Índice Novillo del MAG al dólar blue", fecha=p.cierre["fecha"], nota="Argentina: cierre del mes, la misma base en toda la página. Solo fuentes que publican peso vivo: no se estima rendimiento de carcasa en ningún país.")}</figure>'
         f'<h3>Novillo argentino y referencias externas</h3>'
         f'<figure>{G2.argentina_vs_niveles(p.mensual("usd_blue"), intl["paises"], p.cierre)}'
-        f'{pie("Índice Novillo del MAG al dólar blue (línea: promedio mensual; punto: cierre); USDA AMS, INAC y MLA", fecha=p.cierre["fecha"], nota="Valores nominales. Las líneas punteadas son el último dato de cada país, no su serie.")}</figure>'
+        f'{pie("Índice Novillo del MAG al dólar blue (línea: promedio mensual; punto: cierre); USDA AMS e INAC", fecha=p.cierre["fecha"], nota="Valores nominales. Las líneas punteadas son el último dato de cada país, no su serie.")}</figure>'
         f'<table class="chica"><thead><tr><th>País</th><th>USD/kg vivo</th><th class="izq">Dato original</th><th class="izq">Período</th><th class="izq">Fecha</th><th class="izq">Fuente</th></tr></thead><tbody>{tabla}</tbody></table>'
-        f'<div class="aviso">Brasil no figura porque la licencia de CEPEA prohíbe retransmitir sus series.</div>'
+        f'<div class="aviso">Brasil y Australia no figuran: los términos de CEPEA y de MLA no permiten redistribuir sus datos sin autorización.</div>'
         + (f'<p class="nota">{I.esc(" ".join(atrib))}</p>' if atrib else "")
     )
 
@@ -825,8 +824,8 @@ def p_metodologia(p: D.Paquete, x: D2.Extra) -> str:
         ("Novillito", "MAG, por rueda desde 2006", "Dólares y promedios mensuales"),
         (BANDA, "Lotes del MAG, 30 días", f"P10, mediana, P90; {DEF_BANDA}"),
         ("Estacionalidad", "Índice Novillo al dólar oficial", "Razón sobre media móvil de 12 meses"),
-        ("Hembras", "Lotes del MAG", "Hembras sobre el total del mes"),
-        ("Brecha internacional", "USDA AMS, INAC, MLA", "USD por kg vivo"),
+        ("Hembras", "MAG, informe mensual por categoría", "Vacas y vaquillonas sobre el total del mes"),
+        ("Brecha internacional", "USDA AMS e INAC", "USD por kg vivo"),
         ("Tierra", "Relevamiento propio y CAT", "Kg de novillo; renta solo con canon de la zona"),
         ("Remates", "Calendario propio", "Conteo por provincia y tipo"),
         ("Faena y stock", "MAGyP y SENASA, CC BY 4.0", "Interanuales; stock desde 2012"),
@@ -1191,8 +1190,7 @@ def p_clima(p: D.Paquete, x: D2.Extra) -> str:
             f'<p class="hallazgo">{abajo} de {len(filas)} estaciones por debajo de su normal en {ym_largo(mes)}.</p>'
             f'<figure>{G2.barras_lluvia(filas, fila_h=16)}'
             f'{pie("SMN vía mensajes CLIMAT de la OMM, publicados por el Deutscher Wetterdienst; normal 1991–2020 de cada estación", dato=ym_largo(mes), nota=f"Estaciones de norte a sur. % de la normal = lluvia del mes ÷ normal del mes. " + (f"«trim.»: {tri} sumados contra la suma de sus normales. " if tri else "") + "CC BY 4.0 (DWD). Datos sin el control de calidad completo del DWD: pueden corregirse.")}</figure>'
-            f'<div class="aviso">Las estaciones de Corrientes y Mercedes (Corrientes) no transmiten la serie completa y '
-            f'no figuran. Las referencias más cercanas son Reconquista, Ceres y Paraná.'
+            f'<div class="aviso">{I.esc(D2.lluvia_corrientes(p.mes.ym))}'
             + (f' Sin dato de {ym_largo(mes)}: {I.esc(", ".join(sin))}.' if sin else "") + '</div>'
         )
     return "".join(partes)

@@ -125,6 +125,11 @@ def main() -> None:
 
         print(f"\n→ [2/{total}] Refresh categorías mensuales")
         run(["python3", str(PARSERS / "categories_monthly.py"), "--month", target_ym])
+        # El total por categoría pasa al acumulado que usa la página de hembras.
+        sys.path.insert(0, str(HERE))
+        import datos
+        if not datos.sumar_mes_mag(target_ym):
+            print(f"  ⚠ el informe mensual del MAG de {target_ym} vino sin cabezas: la serie de hembras no suma ese mes")
     else:
         print(f"\n→ [1-2/{total}] Skipping data refresh (--skip-data-refresh)")
 

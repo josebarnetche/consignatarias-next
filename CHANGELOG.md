@@ -7,6 +7,15 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.264.26] — 2026-12-14
+
+### Corregido
+- **El Corredor: la proporción de hembras se calcula sobre todas las cabezas del mes.** La página decía «todas las cabezas» y usaba una muestra de lotes que cubre cerca del 41 % (31.928 de 78.318 en noviembre). Ahora sale del informe mensual oficial del Mercado Agroganadero, con la serie recalculada desde noviembre de 2025: noviembre de 2026 pasa de 61,3 % a 59,0 % y julio, de 62,9 % a 59,2 %. La composición por categoría usa el mismo total, que coincide con el anexo.
+- **El Corredor: lluvias en Corrientes.** El informe daba a entender que no había mediciones en Corrientes y Mercedes. El INTA mide en las dos: se aclara y se suma su último dato, con la cita. Vence solo a los tres meses.
+
+### Eliminado
+- **El Corredor ya no publica datos de Australia.** Los términos de MLA no permiten compartirlos ni usarlos comercialmente sin permiso escrito.
+
 ## [1.264.25] — 2026-12-14
 
 ### Cambiado

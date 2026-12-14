@@ -217,49 +217,84 @@ def amplitud_historica() -> Serie:
                  nota="Cada punto es una ventana móvil de 30 días: la serie está autocorrelacionada por construcción.")
 
 
-def liquidacion_canuelas(hasta: str) -> Serie:
+MAG_MENSUAL = CACHE / "externa-mag-cabezas-mensual.json"
+
+
+def cabezas_por_categoria(a: dict) -> dict[str, int]:
     """
-    % de hembras sobre las cabezas operadas en Cañuelas, por mes, desde NUESTROS lotes.
-
-    ⚠️ ACÁ ESTABA EL ERROR MÁS GRAVE DEL INFORME VIEJO. `render.py` tomaba UN
-    bucket de vacas y UNO de vaquillonas de las 8 categorías de hembras que opera
-    el MAG: publicaba 32 % cuando el real de septiembre era 58,8 %. Con los
-    umbrales de >50 liquidación / <40 retención, el informe dijo "retención
-    consolidada" TODOS los meses desde mayo y la regla impresa al productor fue
-    "retener vientres" en plena fase de liquidación.
-
-    Acá se suman todas las hembras contra el total operado, que es la única cuenta
-    que responde la pregunta.
-
-    ⚠️ Y no se compara con la faena nacional en el mismo eje: Cañuelas corre
-    estructuralmente más alto porque concentra venta de vientres (60-68 % propio
-    contra 46 % nacional). Los umbrales nacionales NO aplican a esta serie.
+    Cabezas por categoría desde el informe mensual del MAG (`categories-{ym}.json`).
+    Se agrupa por el nombre completo de la subcategoría y no por `group`: el parser
+    no reconoce "MEJ" como grupo y le deja el de la fila anterior.
     """
-    filas = sb("mag_consignataria_sales_lots", select="date,category,head_count",
-               date=f"lte.{hasta}", order="date.asc", limit="40000")
-    if not filas:
-        return Serie([], "lotes del MAG (Cañuelas)", None, propia=True)
-
-    HEMBRAS = {"VACA", "VAQUILLONA"}
-    por_mes: dict[str, dict[str, int]] = {}
-    for f in filas:
-        cab = f.get("head_count") or 0
+    GRUPOS = {"NOVILLITOS": "NOVILLITO", "NOVILLOS": "NOVILLO", "VAQUILLONAS": "VAQUILLONA",
+              "VACAS": "VACA", "TOROS": "TORO", "MEJ": "MEJ"}
+    out: dict[str, int] = {}
+    for b in a.get("buckets") or []:
+        cab = b.get("cabezas") or 0
         if not cab:
             continue
-        ym = str(f["date"])[:7]
-        b = por_mes.setdefault(ym, {"hembras": 0, "total": 0, "lotes": 0})
-        b["total"] += cab
-        b["lotes"] += 1
-        if str(f.get("category") or "").upper() in HEMBRAS:
-            b["hembras"] += cab
+        palabra = str(b.get("full") or "").split(" ")[0].upper()
+        k = GRUPOS.get(palabra, palabra or "OTRAS")
+        out[k] = out.get(k, 0) + int(cab)
+    return out
 
-    puntos = [
-        {"ym": ym, "pct": round(100 * v["hembras"] / v["total"], 1), "cabezas": v["total"], "lotes": v["lotes"]}
-        for ym, v in sorted(por_mes.items())
-        if v["total"] >= 5000  # un mes con pocas cabezas no se publica como % del mercado
-    ]
-    return Serie(puntos, "Cabezas operadas en el MAG (Cañuelas) · cálculo propio sobre lotes",
-                 filas[-1]["date"], propia=True,
+
+def mag_mensual() -> dict[str, dict[str, int]]:
+    """{"2026-11": {"VACA": 24266, ...}}: total oficial de cada mes, del cache commiteado."""
+    if not MAG_MENSUAL.exists():
+        return {}
+    return json.loads(MAG_MENSUAL.read_text(encoding="utf-8")).get("meses") or {}
+
+
+def sumar_mes_mag(ym: str) -> bool:
+    """
+    Pasa al acumulado el mes que acaba de bajar `categories_monthly.py`. Lo llama
+    publish.py. Un informe sin cabezas no pisa nada: "no pude leer" no es cero.
+    """
+    p = CACHE / f"categories-{ym}.json"
+    if not p.exists():
+        return False
+    cab = cabezas_por_categoria(json.loads(p.read_text(encoding="utf-8")))
+    if sum(cab.values()) < 5000:
+        return False
+    meses = {**mag_mensual(), ym: cab}
+    MAG_MENSUAL.write_text(json.dumps({
+        "fuente": "MAG, informe mensual de precios por categoría (haciinfo000502)",
+        "unidad": "cabezas operadas en el mes, por categoría",
+        "meses": dict(sorted(meses.items())),
+    }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return True
+
+
+def liquidacion_canuelas(hasta: str) -> Serie:
+    """
+    % de hembras sobre TODAS las cabezas operadas en Cañuelas, por mes, desde el
+    informe mensual por categoría del MAG.
+
+    ⚠️ Dos errores que ya pagamos, para no volver:
+      · `render.py` tomaba UN bucket de vacas y UNO de vaquillonas: publicaba 32 %
+        cuando el real de septiembre era 58,8 %. Acá se suman todas las hembras.
+      · Hasta la edición de noviembre de 2026 salía de `mag_consignataria_sales_lots`
+        y se rotulaba "todas las cabezas del mes". Esos lotes cubren cerca del 41 %
+        de lo operado (31.928 de 78.318 en noviembre): era una muestra, y corrida
+        (julio: 62,9 % contra 59,2 % real).
+
+    ⚠️ No se compara con la faena nacional en el mismo eje: Cañuelas corre
+    estructuralmente más alto porque concentra venta de vientres.
+    """
+    puntos = []
+    for ym, cab in sorted(mag_mensual().items()):
+        total = sum(cab.values())
+        if ym > hasta[:7] or total < 5000:
+            continue
+        vacas, vaquillonas = cab.get("VACA", 0), cab.get("VAQUILLONA", 0)
+        puntos.append({"ym": ym, "pct": round(100 * (vacas + vaquillonas) / total, 1), "cabezas": total,
+                       "vacas": vacas, "vaquillonas": vaquillonas})
+    if not puntos:
+        return Serie([], "informe mensual del MAG (Cañuelas)", None, propia=True)
+    a, mm = map(int, puntos[-1]["ym"].split("-"))
+    return Serie(puntos, "MAG, informe mensual por categoría (Cañuelas) · cálculo propio",
+                 f"{a:04d}-{mm:02d}-{monthrange(a, mm)[1]:02d}", propia=True,
                  nota="Cañuelas concentra venta de vientres: corre por encima de la faena nacional y no se compara 1:1.")
 
 
@@ -343,25 +378,14 @@ def corte_categorias(a: dict, m: Mes) -> str:
 
 
 def composicion_mes(m: Mes) -> Serie:
-    """Qué categoría trae el mercado, por lotes y cabezas. Propio, de los lotes."""
-    filas = sb("mag_consignataria_sales_lots", select="date,category,head_count",
-               date=f"gte.{m.desde}", order="date.asc", limit="20000")
-    filas = [f for f in filas if str(f["date"])[:10] <= m.hasta]
-    por_cat: dict[str, dict[str, int]] = {}
-    for f in filas:
-        cab = f.get("head_count") or 0
-        if not cab:
-            continue
-        c = str(f.get("category") or "").upper()
-        b = por_cat.setdefault(c, {"lotes": 0, "cabezas": 0})
-        b["lotes"] += 1
-        b["cabezas"] += cab
-    total = sum(v["cabezas"] for v in por_cat.values()) or 1
-    puntos = sorted(
-        ({"categoria": k, **v, "share": round(100 * v["cabezas"] / total, 1)} for k, v in por_cat.items() if v["lotes"] >= 10),
-        key=lambda x: x["cabezas"], reverse=True,
-    )
-    return Serie(puntos, "Lotes operados en el MAG · cálculo propio", m.hasta, propia=True)
+    """Qué categoría trae el mercado, en cabezas, sobre el total oficial del mes."""
+    cab = mag_mensual().get(m.ym) or {}
+    total = sum(cab.values())
+    if not total:
+        return Serie([], "informe mensual del MAG (Cañuelas)", None, propia=True, nota=f"sin informe de {m.ym}")
+    puntos = sorted(({"categoria": k, "cabezas": v, "share": round(100 * v / total, 1)} for k, v in cab.items()),
+                    key=lambda x: x["cabezas"], reverse=True)
+    return Serie(puntos, "MAG, informe mensual por categoría · cálculo propio", m.hasta, propia=True)
 
 
 def tierra() -> Serie:

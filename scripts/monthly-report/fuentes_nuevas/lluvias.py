@@ -43,6 +43,7 @@ ESTACIONES (número OMM, del listado CLIMAT del DWD)
     (87281: solo feb-2025, y sin normal publicada). El NEA queda cubierto por
     Reconquista, Ceres y Paraná; no hay serie mensual oficial usable para
     Corrientes por esta vía.
+    El INTA sí mide en las dos: ver `lluvia_corrientes()` en datos_v2.py.
 
 REZAGO
     El DWD actualiza los archivos ~4 semanas después del cierre del mes (el
