@@ -55,6 +55,7 @@ import {
   debeEscalar,
   enDias,
   esAutomatica,
+  avisaCambioDeFirma,
   esRemitenteSistema,
   faltantes,
   filtraContacto,
@@ -188,7 +189,9 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
 
   const bajas = new Set<string>()
   {
-    const { data } = await db.from('agente_bajas').select('email')
+    // Sin esta lista no se sabe a quién NO escribirle: la corrida se corta y no sale nada.
+    const { data, error } = await db.from('agente_bajas').select('email')
+    if (error) throw new Error(`no pude leer las bajas, no mando nada: ${error.message}`)
     for (const r of data ?? []) bajas.add(String(r.email).toLowerCase())
   }
 
@@ -343,7 +346,15 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
       })
     }
 
-    if (esAutomatica(m.asunto, m.texto, m.headers)) {
+    // Va antes de `registrar`: si no se guarda, el correo queda sin leer y sin registrar,
+    // y la próxima corrida lo procesa de nuevo. Al revés, la baja se perdía.
+    // A `bajas` se suma después de la confirmación: `mandar` no le escribe a quien está ahí.
+    const guardarBaja = async (caso: number) => {
+      const { error } = await db.from('agente_bajas').upsert({ email: m.de, motivo: `respondió BAJA (caso ${caso})` })
+      if (error) throw new Error(`no pude guardar la baja: ${error.message}`)
+    }
+
+    if (esAutomatica(m.asunto, m.texto, m.headers) && !avisaCambioDeFirma(`${m.asunto}\n${m.texto}`)) {
       await registrar({ tipo: 'automatica' })
       return
     }
@@ -384,8 +395,8 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
       const esFirma = !!ofCampo && ofCampo.lead_id === lead.id && ofCampo.email.toLowerCase() === m.de && lead.email?.toLowerCase() !== m.de
       const esDuenio = !!lead.email && lead.email.toLowerCase() === m.de
       if (esDuenio && pareceBaja(texto)) {
+        await guardarBaja(lead.id)
         await registrar({ tipo: 'baja' })
-        await db.from('agente_bajas').upsert({ email: m.de, motivo: `respondió BAJA (caso ${lead.id})` })
         await mandar({ leadId: lead.id, para: [m.de], correo: M.bajaConfirmada(), plantilla: 'baja', enRespuestaA: m.messageId })
         bajas.add(m.de)
         await guardarCaso(lead.id, { estado: 'retirado', motivo: 'el dueño pidió la baja' })
@@ -393,8 +404,8 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
         return
       }
       if (esFirma && ofCampo && pareceBaja(texto)) {
+        await guardarBaja(lead.id)
         await registrar({ tipo: 'baja' })
-        await db.from('agente_bajas').upsert({ email: m.de, motivo: `respondió BAJA (caso ${lead.id})` })
         await mandar({ leadId: lead.id, para: [m.de], correo: M.bajaConfirmada(), plantilla: 'baja', enRespuestaA: m.messageId })
         bajas.add(m.de)
         await guardarOferta(ofCampo.id, { estado: 'rechazo', respondida_at: new Date().toISOString() })
@@ -466,7 +477,6 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
 
     // La baja se respeta siempre, con o sin modelo.
     const darDeBaja = async () => {
-      await db.from('agente_bajas').upsert({ email: m.de, motivo: `respondió BAJA (caso ${lead.id})` })
       await mandar({ leadId: lead.id, para: [m.de], correo: M.bajaConfirmada(), plantilla: 'baja', enRespuestaA: m.messageId })
       bajas.add(m.de)
       if (quien === 'contraparte' && of) await guardarOferta(of.id, { estado: 'rechazo', respondida_at: new Date().toISOString() })
@@ -476,6 +486,7 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
       await bitacora(lead.id, `${m.de} pidió la baja`, 'no_interesa')
     }
     if (pareceBaja(texto)) {
+      await guardarBaja(lead.id)
       await registrar({ tipo: 'baja' })
       await darDeBaja()
       return
@@ -492,6 +503,7 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
     let intencion: Intencion
     if (leida) intencion = { tipo: leida.tipo, escalar: leida.escalar, motivo: leida.motivo }
     else intencion = pareceAceptacion(texto) && quien === 'contraparte' ? { tipo: 'acepta' } : { tipo: 'otro', motivo: 'sin modelo' }
+    if (intencion.tipo === 'baja') await guardarBaja(lead.id)
     await registrar({ ...intencion, quien, datos: leida?.datos ?? null, cierre: leida?.cierre ?? null, ...(quien === 'contraparte' && of && respondeContactoDirecto(intencion, texto) ? { pide_contacto: true } : {}) })
     // Cualquier respuesta de la contraparte pausa el recordatorio genérico de esa oferta
     // (tocaRecordatorioOferta): "les reenvío la consulta" no va a quien ya contestó.
@@ -532,7 +544,7 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
     }
 
     // El productor respondiendo a un traslado: su respuesta va a la contraparte.
-    if (quien === 'productor' && plantillaPrevia === 'traslado_productor' && of && !debeEscalar(intencion, texto) && intencion.tipo !== 'retira') {
+    if (quien === 'productor' && plantillaPrevia === 'traslado_productor' && of && !debeEscalar(intencion, texto, m.asunto) && intencion.tipo !== 'retira') {
       const bloqueo = filtraContacto(texto, lead)
       if (bloqueo) {
         await escalar(`Respuesta del productor #${lead.id} sin trasladar`, `No la trasladé a ${of.nombre} porque ${bloqueo}.\n\n${texto}`, m.de)
@@ -543,7 +555,7 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
       return
     }
 
-    if (debeEscalar(intencion, texto)) {
+    if (debeEscalar(intencion, texto, m.asunto)) {
       await escalar(
         `${quien === 'productor' ? 'El productor' : of?.nombre ?? m.de} escribió algo para vos · caso #${lead.id}`,
         `Caso #${lead.id}: ${M.resumenHacienda(caso.datos)} (${caso.estado}).\nLo leí como "${intencion.tipo}": ${intencion.motivo ?? ''}\n\nDe: ${m.de}\nAsunto: ${m.asunto}\n\n${texto}\n\nSi respondés este correo, le llega directo a ${m.de}.`,
