@@ -7,7 +7,7 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
-## [1.264.15] — 2026-12-04
+## [1.264.24] — 2026-12-14
 
 ### Corregido
 - **Pagos sin otorgar.** El webhook de Rebill no valida ningún pago, y la reconciliación salteaba el PRO de usuario, Enterprise y las suscripciones a informes: quien pagaba eso no recibía nada. Ahora otorga los tres. Si el acceso quedó dado y el mail no salió, reintenta solo el mail.
@@ -16,6 +16,34 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ### Seguridad
 - **Mail de compradores en un log público.** La reconciliación devolvía el mail y el workflow lo imprimía (pasó una vez, el 27-10). Se sacó de la respuesta, también de los mensajes de error (si fallaba la entrega de un informe, el error traía el mail), y las casillas internas, del log del digest de leads.
+
+## [1.264.14] — 2026-12-04
+
+### Seguridad
+- Dependencias con alerta abierta, vía `overrides`: `ws` 8.23.1, `dompurify` 3.5.1, `cross-spawn` 7.1.2, `glob` 14.0.7 y `minimatch` 11.0.10 (también en el adaptador de `vendor/`). Las alertas de `next` se cierran con la PR #143.
+
+### Corregido
+- **Fichas de firmas: 644 errores de Postgres por día.** La galería de videos filtraba `consignatarias` por `slug`, una columna que no existe; ahora usa `canonical_slug`.
+- **El fetch local del NEA respeta `AGENT_STOP`.** La guarda vivía solo en la copia de la PC y se perdía al alinearla con GitHub.
+## [1.264.13] — 2026-12-04
+
+### Corregido
+- **La variación por categoría ya no cae a 0 %.** El scraper corre varias veces por día y en la segunda corrida medía la rueda contra sí misma: el novillo bajó 4,2 % en la rueda del 02/12 y se publicaba 0 %. Ahora la variación se mide entre ruedas (`scripts/rueda-categoria.mjs`).
+- **Los precios por categoría salen el mismo día que el INMAG.** El scraper pedía solo la rueda de ayer, así que iban una rueda atrás hasta la madrugada, y una corrida salteada perdía esa rueda. Ahora pide la de hoy si ya pasó el cierre (14:00) y, si no hay datos, retrocede hasta 5 días. Una rueda más vieja nunca pisa a la publicada.
+- **Origen de la hacienda: un día sin rueda ya no borra las provincias.** El 03/12, jueves sin rueda, el sitio pasó de 3.821 cabezas a 30, todas de Buenos Aires, y `/mercado/origen/*` deja sin página a las provincias que faltan. Con menos de 1.000 cabezas se conserva la última rueda.
+- **Maíz, soja y dólar: la variación es contra el día anterior**, no contra la corrida anterior (se borraba en la segunda corrida del día).
+- **`/mercado`, comparativa por categoría:** decía «Precio actual» sobre un dato de diciembre de 2024. Ahora dice el mes.
+- **Respaldo para el atraso de los crons de GitHub.** Si el scraper no corrió desde las 14:00, lo lanza el agente de operaciones (`agente.yml`), que siempre está vivo. Entre el 29-11 y el 02-12 el cron llegó a salir 21 h tarde. También lanza cada 30 minutos la reconciliación de pagos, que está programada cada 10 y corría una vez por día.
+## [1.264.12] — 2026-12-03
+
+> Va después de los PRs #135 (1.260.0) y #137 (1.260.1), todavía sin mergear: se rebasea sobre ellos al entrar.
+
+### Cambiado
+- **Agente cerrador: un solo recordatorio a la contraparte, el día 7.** `CADENCIA_CONTRAPARTE_DIAS` (`src/lib/agente/reglas.ts`) pasa de `[0, 3, 7, 14]` a `[0, 7]`. Medido el 13-11-2026: de 171 correos salientes, 77 fueron `recordatorio_oferta` y ninguno trajo una respuesta positiva; el único ACEPTO llegó a la hora del primer correo y las dos respuestas a recordatorios fueron negativas (una terminó en baja definitiva). El único efecto es mandar menos: no cambia ninguna regla de envío (días hábiles 8–19, tope de 20 contactos nuevos por día, BAJA para siempre, contacto solo después de un ACEPTO por escrito, el agente nunca acuerda precio ni comisión). `DIAS_OFERTA_VIVA` sigue en 17. Para volver atrás alcanza con restaurar el arreglo.
+- **El recordatorio trae un dato nuevo en vez de «les reenvío la consulta».** Con precio observado de la categoría esta semana (`precioReferencia()`, nuevo en `src/lib/agente/precio-referencia.ts`, lee el mismo `market-prices.json` que la tool MCP `livestock_prices` y descarta los valores derivados por ratio, como terneros), dice ese precio como referencia de mercado y aclara que el precio lo acuerdan las partes. Sin precio, dice cuántos días lleva abierto el caso (el comprador buscando o la hacienda ofrecida). Mantiene ACEPTO, el cobro solo si se concreta y «con un "no" alcanza y no insistimos». El motor lee `created_at` del lead para ese conteo.
+
+### Tests
+- `cadencia.test.ts` y `mensajes-tipos.test.ts`: 0 y 1 recordatorios, nada después del día 7. `recordatorio.test.ts` (nuevo): `precioReferencia` con fuente inyectada y la plantilla con y sin precio.
 
 ## [1.264.11] — 2026-12-03
 
