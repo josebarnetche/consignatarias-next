@@ -1837,52 +1837,52 @@
   },
   "categories": {
     "novillos": {
-      "current": 3882.41,
+      "current": 4505.85,
       "prev": 3882.41,
-      "change": 0,
+      "change": 16.1,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
-      "latestVolume": 406,
-      "observedDate": "11/12/2026",
+      "latestVolume": 796,
+      "observedDate": "14/12/2026",
       "observado": true
     },
     "novillitos": {
-      "current": 4288.09,
+      "current": 4719.56,
       "prev": 4288.09,
-      "change": 0,
+      "change": 10.1,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
-      "latestVolume": 949,
-      "observedDate": "11/12/2026",
+      "latestVolume": 867,
+      "observedDate": "14/12/2026",
       "observado": true
     },
     "vaquillonas": {
-      "current": 3984.4,
+      "current": 4565.13,
       "prev": 3984.4,
-      "change": 0,
+      "change": 14.6,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
-      "latestVolume": 1441,
-      "observedDate": "11/12/2026",
+      "latestVolume": 931,
+      "observedDate": "14/12/2026",
       "observado": true
     },
     "vacas": {
-      "current": 2649.62,
+      "current": 3159.45,
       "prev": 2649.62,
-      "change": 0,
+      "change": 19.2,
       "source": "mercadoagroganadero.com.ar (observed)",
-      "latestVolume": 1420,
-      "observedDate": "11/12/2026",
+      "latestVolume": 262,
+      "observedDate": "14/12/2026",
       "observado": true
     },
     "toros": {
-      "current": 3006.31,
+      "current": 3489.66,
       "prev": 3006.31,
-      "change": 0,
+      "change": 16.1,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
-      "latestVolume": 103,
-      "observedDate": "11/12/2026",
+      "latestVolume": 70,
+      "observedDate": "14/12/2026",
       "observado": true
     },
     "terneros": {
@@ -1903,9 +1903,9 @@
     "source": "MAGYP FOB API"
   },
   "usdBlue": {
-    "current": 1680,
+    "current": 1690,
     "prev": 1680,
-    "change": 0,
+    "change": 0.6,
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/blue",
     "dia": "2026-12-14"
@@ -1921,13 +1921,13 @@
   "lastUpdate": "2026-12-14",
   "provinceEntry": {
     "date": "2026-12-14",
-    "totalCabezas": 3676,
+    "totalCabezas": 3675,
     "provinces": [
       {
         "province": "BUENOS AIRES",
         "enPie": 3224,
         "total": 3225,
-        "percentage": 87.73
+        "percentage": 87.76
       },
       {
         "province": "CORDOBA",
@@ -1943,9 +1943,9 @@
       },
       {
         "province": "ENTRE RIOS",
-        "enPie": 91,
-        "total": 91,
-        "percentage": 2.48
+        "enPie": 90,
+        "total": 90,
+        "percentage": 2.45
       },
       {
         "province": "LA PAMPA",
@@ -1956,140 +1956,105 @@
     ]
   },
   "detailedCategories": {
-    "date": "2026-12-05",
+    "date": "2026-12-14",
     "categories": [
       {
         "category": "NOVILLOS Esp.Joven + 430",
-        "minPrice": 3250,
-        "maxPrice": 4300,
-        "avgPrice": 4051.12,
-        "cabezas": 336
+        "minPrice": 4100,
+        "maxPrice": 4670,
+        "avgPrice": 4511.34,
+        "cabezas": 787
       },
       {
         "category": "NOVILLOS Regular h 430",
-        "minPrice": 3000,
-        "maxPrice": 3500,
-        "avgPrice": 3101.01,
-        "cabezas": 12
-      },
-      {
-        "category": "NOVILLOS Regular + 430",
-        "minPrice": 3200,
-        "maxPrice": 4300,
-        "avgPrice": 3603.34,
-        "cabezas": 261
+        "minPrice": 3850,
+        "maxPrice": 3850,
+        "avgPrice": 3850,
+        "cabezas": 9
       },
       {
         "category": "NOVILLITOS Esp. h 390",
-        "minPrice": 3000,
-        "maxPrice": 5000,
-        "avgPrice": 4381.76,
-        "cabezas": 626
+        "minPrice": 4600,
+        "maxPrice": 5270,
+        "avgPrice": 4807.21,
+        "cabezas": 356
       },
       {
         "category": "NOVILLITOS Esp. + 390",
-        "minPrice": 3200,
-        "maxPrice": 4640,
-        "avgPrice": 4196.9,
-        "cabezas": 546
+        "minPrice": 4450,
+        "maxPrice": 4870,
+        "avgPrice": 4667.97,
+        "cabezas": 510
       },
       {
         "category": "NOVILLITOS Regular",
-        "minPrice": 2200,
-        "maxPrice": 4000,
-        "avgPrice": 3489.58,
-        "cabezas": 96
+        "minPrice": 3000,
+        "maxPrice": 3000,
+        "avgPrice": 3000,
+        "cabezas": 1
       },
       {
         "category": "VAQUILLONAS Esp. h 390",
-        "minPrice": 3200,
-        "maxPrice": 4960,
-        "avgPrice": 4247.69,
-        "cabezas": 882
+        "minPrice": 3400,
+        "maxPrice": 5350,
+        "avgPrice": 4751.03,
+        "cabezas": 743
       },
       {
         "category": "VAQUILLONAS Esp. + 390",
-        "minPrice": 2800,
-        "maxPrice": 4200,
-        "avgPrice": 3685.96,
-        "cabezas": 336
-      },
-      {
-        "category": "VAQUILLONAS Regular",
-        "minPrice": 2000,
-        "maxPrice": 4200,
-        "avgPrice": 3253.68,
-        "cabezas": 482
+        "minPrice": 3700,
+        "maxPrice": 4450,
+        "avgPrice": 4041.8,
+        "cabezas": 188
       },
       {
         "category": "VACAS Esp.Joven h 430",
-        "minPrice": 2300,
-        "maxPrice": 3100,
-        "avgPrice": 2512.2,
-        "cabezas": 85
+        "minPrice": 3200,
+        "maxPrice": 3320,
+        "avgPrice": 3260.59,
+        "cabezas": 31
       },
       {
         "category": "VACAS Esp.Joven + 430",
-        "minPrice": 2300,
-        "maxPrice": 3150,
-        "avgPrice": 2880.07,
-        "cabezas": 384
+        "minPrice": 2500,
+        "maxPrice": 3600,
+        "avgPrice": 3166.39,
+        "cabezas": 203
       },
       {
         "category": "VACAS Regular",
-        "minPrice": 2000,
-        "maxPrice": 3500,
-        "avgPrice": 2642.11,
-        "cabezas": 1276
-      },
-      {
-        "category": "VACAS Conserva Buena",
-        "minPrice": 1900,
-        "maxPrice": 2700,
-        "avgPrice": 2483.75,
-        "cabezas": 205
-      },
-      {
-        "category": "VACAS Conserva Inferior",
-        "minPrice": 2000,
-        "maxPrice": 2700,
-        "avgPrice": 2338.3,
-        "cabezas": 129
+        "minPrice": 3000,
+        "maxPrice": 3100,
+        "avgPrice": 3016.66,
+        "cabezas": 28
       },
       {
         "category": "TOROS Esp.",
-        "minPrice": 3000,
-        "maxPrice": 3680,
-        "avgPrice": 3225.05,
-        "cabezas": 125
+        "minPrice": 3400,
+        "maxPrice": 3620,
+        "avgPrice": 3503.67,
+        "cabezas": 68
       },
       {
         "category": "TOROS Regular",
-        "minPrice": 2700,
-        "maxPrice": 3600,
-        "avgPrice": 3003.67,
-        "cabezas": 82
+        "minPrice": 3000,
+        "maxPrice": 3000,
+        "avgPrice": 3000,
+        "cabezas": 2
       },
       {
         "category": "MEJ Esp. h 430",
-        "minPrice": 3100,
-        "maxPrice": 4300,
-        "avgPrice": 3849.26,
-        "cabezas": 165
-      },
-      {
-        "category": "MEJ Regular",
-        "minPrice": 4000,
-        "maxPrice": 4000,
-        "avgPrice": 4000,
-        "cabezas": 2
+        "minPrice": 4100,
+        "maxPrice": 4500,
+        "avgPrice": 4177.86,
+        "cabezas": 32
       },
       {
         "category": "Totales",
         "minPrice": 0,
         "maxPrice": 0,
-        "avgPrice": 3426.85,
-        "cabezas": 6030
+        "avgPrice": 4390.95,
+        "cabezas": 2958
       }
     ]
   },
@@ -2386,7 +2351,7 @@
     "index": 4024.885,
     "periodStart": "2026-12-04",
     "periodEnd": "2026-12-11",
-    "periodIndex": 3962.562,
+    "periodIndex": 4061.334,
     "source": "Mercado Agroganadero — haciinfo000013 (índice sugerido para arrendamientos rurales)"
   },
   "soy": {
