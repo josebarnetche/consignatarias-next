@@ -111,7 +111,32 @@ describe('colapsarDuplicadosDelCalendario: el calendario completo, todas las fir
     const out = colapsarDuplicadosDelCalendario(filas)
     expect(out).toHaveLength(1)
     expect(out[0].id).toBe(1300)
-    expect(out[0].consignatariaName).toBe('UMC SA - Haciendas Villaguay SRL')
+    expect(out[0].consignatariaName).toBe('Urioste Canessa SRL')
+  })
+
+  it('colapsa el remate del 10-dic en Mercedes publicado por los tres sitios del grupo (1301/1321/1323)', () => {
+    // Haciendas Villaguay SRL pasó a llamarse Urioste Canessa SRL (aviso del 04-dic-2026,
+    // mismo CUIT 30-58511655-2) y uriostecanessa.com publica el mismo remate que
+    // umcsa.net y umchv.ar: salía tres veces en el calendario.
+    const mercedes = { date: '2026-12-10', title: 'Remate de Invernada' }
+    const filas = [
+      remate({ id: 1301, consignatariaSlug: 'u-m-c-s-a', consignatariaName: 'U.M.C. S.A.', time: null, location: 'MERCEDES, CORRIENTES', ...mercedes }),
+      remate({ id: 1321, consignatariaSlug: 'urioste-canessa-s-r-l', consignatariaName: 'URIOSTE CANESSA S.R.L.', time: '14:00', location: 'MERCEDES, CORRIENTES', ...mercedes }),
+      remate({ id: 1323, consignatariaSlug: 'umc-haciendas-villaguay', consignatariaName: 'UMC SA - Haciendas Villaguay SRL', time: '14:00', location: 'Mercedes, Corrientes', ...mercedes }),
+    ]
+    const out = colapsarDuplicadosDelCalendario(filas)
+    expect(out).toHaveLength(1)
+    expect(out[0].consignatariaName).toBe('Urioste Canessa SRL')
+    expect(getAuctionsForProfile(filas, 'umc-villaguay')).toHaveLength(1)
+  })
+
+  it('no junta remates del grupo en lugares distintos el mismo día', () => {
+    const filas = [
+      remate({ id: 1349, consignatariaSlug: 'urioste-canessa-s-r-l', date: '2026-12-11', time: '14:00', location: 'COMANDANTE FONTANA, FORMOSA' }),
+      remate({ id: 1350, consignatariaSlug: 'urioste-canessa-s-r-l', date: '2026-12-11', time: '14:00', location: 'DURAZNO, ENTRE RÍOS' }),
+      remate({ id: 1332, consignatariaSlug: 'u-m-c-s-a', date: '2026-12-11', time: null, location: 'DURAZNO, ENTRE RÍOS' }),
+    ]
+    expect(colapsarDuplicadosDelCalendario(filas).map(a => a.id)).toEqual([1349, 1350])
   })
 
   it('a la sobreviviente le pone el nombre del perfil sin mutar la fila original', () => {

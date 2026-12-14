@@ -55,6 +55,7 @@ import {
   debeEscalar,
   enDias,
   esAutomatica,
+  avisaCambioDeFirma,
   esRemitenteSistema,
   faltantes,
   filtraContacto,
@@ -353,7 +354,7 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
       if (error) throw new Error(`no pude guardar la baja: ${error.message}`)
     }
 
-    if (esAutomatica(m.asunto, m.texto, m.headers)) {
+    if (esAutomatica(m.asunto, m.texto, m.headers) && !avisaCambioDeFirma(`${m.asunto}\n${m.texto}`)) {
       await registrar({ tipo: 'automatica' })
       return
     }
@@ -543,7 +544,7 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
     }
 
     // El productor respondiendo a un traslado: su respuesta va a la contraparte.
-    if (quien === 'productor' && plantillaPrevia === 'traslado_productor' && of && !debeEscalar(intencion, texto) && intencion.tipo !== 'retira') {
+    if (quien === 'productor' && plantillaPrevia === 'traslado_productor' && of && !debeEscalar(intencion, texto, m.asunto) && intencion.tipo !== 'retira') {
       const bloqueo = filtraContacto(texto, lead)
       if (bloqueo) {
         await escalar(`Respuesta del productor #${lead.id} sin trasladar`, `No la trasladé a ${of.nombre} porque ${bloqueo}.\n\n${texto}`, m.de)
@@ -554,7 +555,7 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
       return
     }
 
-    if (debeEscalar(intencion, texto)) {
+    if (debeEscalar(intencion, texto, m.asunto)) {
       await escalar(
         `${quien === 'productor' ? 'El productor' : of?.nombre ?? m.de} escribió algo para vos · caso #${lead.id}`,
         `Caso #${lead.id}: ${M.resumenHacienda(caso.datos)} (${caso.estado}).\nLo leí como "${intencion.tipo}": ${intencion.motivo ?? ''}\n\nDe: ${m.de}\nAsunto: ${m.asunto}\n\n${texto}\n\nSi respondés este correo, le llega directo a ${m.de}.`,

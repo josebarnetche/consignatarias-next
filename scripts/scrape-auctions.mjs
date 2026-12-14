@@ -206,7 +206,6 @@ const CITY_PROVINCE_MAP = {
   "VEDIA": "BUENOS AIRES",
   "VIEYTES": "BUENOS AIRES",
   "25 DE MAYO": "BUENOS AIRES",
-  "WASHINGTON": "BUENOS AIRES",
   "CANUELAS": "BUENOS AIRES",
   // CORDOBA
   "RIO CUARTO": "CORDOBA",
@@ -214,6 +213,10 @@ const CITY_PROVINCE_MAP = {
   "SAN BASILIO": "CORDOBA",
   "MARCOS JUAREZ": "CORDOBA",
   "HUINCA RENANCO": "CORDOBA",
+  // Washington (dpto. Río Cuarto) es Córdoba: Darwash SA rematiza ahí. Estaba mal
+  // cargada como BUENOS AIRES y, como el mapa curado gana sobre georef, pisaba el
+  // cache (que ya decía CORDOBA).
+  "WASHINGTON": "CORDOBA",
   // CORRIENTES
   "MERCEDES": "CORRIENTES",
   "GOYA": "CORRIENTES",
@@ -222,6 +225,11 @@ const CITY_PROVINCE_MAP = {
   "RIACHUELO": "CORRIENTES",
   "CAA CATA": "CORRIENTES",
   "CHAVARRIA": "CORRIENTES",
+  // Homónimas que georef (max=1) resuelve fuera de Corrientes: San Roque → San Luis,
+  // Esquina → Córdoba. En ganadería son las de Corrientes (UMC SA; CACG manda
+  // state_id de Corrientes para Esquina). Sin esto el cache pisaba la provincia del feed.
+  "SAN ROQUE": "CORRIENTES",
+  "ESQUINA": "CORRIENTES",
   // SANTA FE
   "ROSARIO": "SANTA FE",
   "LEHMANN": "SANTA FE",
@@ -254,16 +262,31 @@ const VENUE_FIX = {
   "LA RURAL": { location: "La Rural, Palermo", province: "CAPITAL FEDERAL" },
 };
 
+// Sedes que llegan con la dirección completa en vez del nombre corto. Caso real
+// (id 1269, 03-12-2026): Campos y Ganados publicó su televisado como «Canal Rural -
+// Honduras 5952 Palermo» con provincia Catamarca → quedaba «…Palermo, CATAMARCA».
+// Los estudios de Canal Rural están en Honduras 5952, Palermo (CABA).
+const VENUE_PATTERNS = [
+  { re: /\bCANAL RURAL\b|\bHONDURAS 5952\b/, location: "Canal Rural, Palermo", province: "CAPITAL FEDERAL" },
+  { re: /\bPREDIO FERIAL DE PALERMO\b|\bLA RURAL\b.*\bPALERMO\b/, location: "La Rural, Palermo", province: "CAPITAL FEDERAL" },
+];
+
+/** Sede conocida a partir del texto de localidad ya normalizado (mayúsculas, sin acentos). */
+export function venueFixOf(city) {
+  if (VENUE_FIX[city]) return VENUE_FIX[city];
+  return VENUE_PATTERNS.find((v) => v.re.test(city)) || null;
+}
+
 /**
  * Correct province based on city name.
  * Overrides bad API or curated province assignments.
  */
-function correctProvince(auction) {
+export function correctProvince(auction) {
   const rawCity = (auction.location || "").split(",")[0].trim();
   const city = rawCity.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
   // Venue override (La Rural / Palermo): el nombre es una sede, no una localidad.
-  const venue = VENUE_FIX[city];
+  const venue = venueFixOf(city);
   if (venue) {
     if (auction.province !== venue.province || auction.location !== venue.location) {
       console.log(`  [VENUE] ${rawCity}: ${auction.province} → ${venue.location} (${venue.province})`);
@@ -331,11 +354,37 @@ function withProvinceSuffix(location, prov) {
   return `${parts.join(",").trim()}, ${nuevo}`;
 }
 
+/**
+ * Provincia por localidad, sin red: VENUE_FIX → CITY_PROVINCE_MAP → cache de georef.
+ * Muta y devuelve `a`. Es el paso sincrónico de enrichProvinces.
+ */
+export function applyLocalityProvince(a, { log = false } = {}) {
+  const city = normCity(a.location);
+  if (!city) return a;
+  const venue = venueFixOf(city);
+  if (venue) {
+    if (a.province !== venue.province) a.province = venue.province;
+    a.location = venue.location;
+    return a;
+  }
+  const explicit = explicitProvince(a.location);
+  let prov = CITY_PROVINCE_MAP[city] || LOCALITY_CACHE[city];
+  if (AMBIGUOUS_CITIES.has(city) && explicit) prov = explicit;
+  if (prov && prov !== a.province) {
+    if (log) console.log(`  [GEO] ${a.location}: ${a.province} → ${prov}`);
+    a.province = prov;
+  }
+  // El sufijo de la localidad lo armó la fuente con SU provincia: si georef/mapa la
+  // corrigió, el texto tiene que acompañar (evita "JUNIN, CORRIENTES" con BUENOS AIRES).
+  if (prov && explicit && explicit !== prov) a.location = withProvinceSuffix(a.location, prov);
+  return a;
+}
+
 async function enrichProvinces(auctions) {
   const unique = [...new Set(auctions.map((a) => normCity(a.location)).filter(Boolean))];
   let resolved = 0;
   for (const city of unique) {
-    if (VENUE_FIX[city] || CITY_PROVINCE_MAP[city] || LOCALITY_CACHE[city]) continue;
+    if (venueFixOf(city) || CITY_PROVINCE_MAP[city] || LOCALITY_CACHE[city]) continue;
     const prov = await georefProvince(city);
     if (prov) { LOCALITY_CACHE[city] = prov; resolved++; }
     await new Promise((z) => setTimeout(z, 60));
@@ -343,26 +392,7 @@ async function enrichProvinces(auctions) {
   if (resolved > 0) {
     try { writeFileSync(LOCALITY_CACHE_PATH, JSON.stringify(LOCALITY_CACHE, null, 2) + "\n"); } catch {}
   }
-  for (const a of auctions) {
-    const city = normCity(a.location);
-    if (!city) continue;
-    const venue = VENUE_FIX[city];
-    if (venue) {
-      if (a.province !== venue.province) a.province = venue.province;
-      a.location = venue.location;
-      continue;
-    }
-    const explicit = explicitProvince(a.location);
-    let prov = CITY_PROVINCE_MAP[city] || LOCALITY_CACHE[city];
-    if (AMBIGUOUS_CITIES.has(city) && explicit) prov = explicit;
-    if (prov && prov !== a.province) {
-      console.log(`  [GEO] ${a.location}: ${a.province} → ${prov}`);
-      a.province = prov;
-    }
-    // El sufijo de la localidad lo armó la fuente con SU provincia: si georef/mapa la
-    // corrigió, el texto tiene que acompañar (evita "JUNIN, CORRIENTES" con BUENOS AIRES).
-    if (prov && explicit && explicit !== prov) a.location = withProvinceSuffix(a.location, prov);
-  }
+  for (const a of auctions) applyLocalityProvince(a, { log: true });
   console.log(`  Georef: ${resolved} localidades nuevas resueltas (cache: ${Object.keys(LOCALITY_CACHE).length})`);
 }
 
@@ -498,6 +528,73 @@ function mapMainCategory(title) {
 // Source 1: CACG API
 // ---------------------------------------------------------------------------
 
+/** Nombre del predio de CACG (`building_name`): trim, y null si viene vacío. */
+export function normalizeVenue(raw) {
+  if (typeof raw !== "string") return null;
+  const v = raw.replace(/\s+/g, " ").trim();
+  return v || null;
+}
+
+/**
+ * Web de la firma de CACG (`www`, viene sin esquema: "www.afascl.com").
+ * Normaliza a https:// cuando se puede; null si no es una URL web válida.
+ */
+export function normalizeFirmWebsite(raw) {
+  if (typeof raw !== "string") return null;
+  let v = raw.trim();
+  if (!v || /\s/.test(v)) return null;
+  if (/^http:\/\//i.test(v)) v = v.replace(/^http:\/\//i, "https://");
+  else if (/^\/\//.test(v)) v = `https:${v}`;
+  else if (/^[a-z][a-z0-9+.-]*:/i.test(v) && !/^https:\/\//i.test(v)) return null; // mailto:, ftp:, etc.
+  else if (!/^https:\/\//i.test(v)) v = `https://${v}`;
+  let u;
+  try {
+    u = new URL(v);
+  } catch {
+    return null;
+  }
+  const host = u.hostname;
+  // Host con al menos un punto y TLD alfabético (descarta "localhost", "n/a", IPs sueltas).
+  if (!/^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(host)) return null;
+  return u.href;
+}
+
+/** Mapea una fila de `dataset.rows` de la API de CACG a un remate. Función pura. */
+export function mapCacgRow(r) {
+  const rawProvince =
+    PROVINCE_MAP[r.state_id] ||
+    (r.state_name || "").toUpperCase() ||
+    "BUENOS AIRES";
+  const city = r.city_name || r.building_name || "";
+  const cityNorm = city.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const province = CITY_PROVINCE_MAP[cityNorm] || rawProvince;
+  const location = city ? `${city}, ${province}` : province;
+
+  return {
+    title: cleanTitle(r.auction_title) || "Remate",
+    consignatariaName: r.company_name || "Sin consignataria",
+    consignatariaSlug: slugify(r.company_name || "sin-consignataria"),
+    date: r.auction_date,
+    time: r.auction_time && r.auction_time !== "00:00" ? r.auction_time.slice(0, 5) : null,
+    location,
+    province,
+    type: mapAuctionType(r.auction_mode, r.auction_title),
+    mainCategory: mapMainCategory(r.auction_title),
+    estimatedHeads: r.auction_heads ? parseInt(r.auction_heads, 10) || null : null,
+    description: [r.auction_notes, r.auction_breed, r.auction_destination]
+      .filter(Boolean)
+      .join(". ") || r.auction_title,
+    youtubeUrl: null,
+    catalogUrl: null,
+    source: "web",
+    sourceUrl: r.www || "https://cacg.org.ar/remates",
+    liveLink: r.live_link || null,
+    // Aditivos y opcionales: predio (pines de mapa a nivel predio) y web de la firma.
+    venue: normalizeVenue(r.building_name),
+    firmWebsite: normalizeFirmWebsite(r.www),
+  };
+}
+
 async function scrapeCACG() {
   console.log("[1/8] Scraping CACG API...");
   const data = await fetchJSON("https://cacg.org.ar/iapi/auctions");
@@ -505,37 +602,7 @@ async function scrapeCACG() {
 
   return data.dataset.rows
     .filter((r) => r.auction_is_disabled !== "1")
-    .map((r) => {
-      const rawProvince =
-        PROVINCE_MAP[r.state_id] ||
-        (r.state_name || "").toUpperCase() ||
-        "BUENOS AIRES";
-      const city = r.city_name || r.building_name || "";
-      const cityNorm = city.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-      const province = CITY_PROVINCE_MAP[cityNorm] || rawProvince;
-      const location = city ? `${city}, ${province}` : province;
-
-      return {
-        title: cleanTitle(r.auction_title) || "Remate",
-        consignatariaName: r.company_name || "Sin consignataria",
-        consignatariaSlug: slugify(r.company_name || "sin-consignataria"),
-        date: r.auction_date,
-        time: r.auction_time && r.auction_time !== "00:00" ? r.auction_time.slice(0, 5) : null,
-        location,
-        province,
-        type: mapAuctionType(r.auction_mode, r.auction_title),
-        mainCategory: mapMainCategory(r.auction_title),
-        estimatedHeads: r.auction_heads ? parseInt(r.auction_heads, 10) || null : null,
-        description: [r.auction_notes, r.auction_breed, r.auction_destination]
-          .filter(Boolean)
-          .join(". ") || r.auction_title,
-        youtubeUrl: null,
-        catalogUrl: null,
-        source: "web",
-        sourceUrl: r.www || "https://cacg.org.ar/remates",
-        liveLink: r.live_link || null,
-      };
-    });
+    .map(mapCacgRow);
 }
 
 // ---------------------------------------------------------------------------
@@ -546,15 +613,25 @@ async function scrapeColombo() {
   console.log("[2/8] Scraping Colombo y Colombo...");
   const html = await fetchHTML("https://www.colomboycolombo.com.ar/remates");
   if (!html) return [];
+  const auctions = parseColomboHtml(html);
+  console.log(`  Found ${auctions.length} CyC auctions`);
+  return auctions;
+}
 
+/**
+ * Parser puro del calendario de Colombo y Colombo. El título y el lugar se buscan
+ * dentro de cada evento (del día hasta el día siguiente): con listas paralelas, un
+ * lugar faltante corría a todos los demás. Cuando el evento no trae lugar NO se
+ * inventa "Buenos Aires": la localidad queda vacía y la provincia
+ * la completa después el fallback por domicilio de la firma. (id 1307: el
+ * remate en el Hotel Colón de Santa Fe quedaba como "Buenos Aires".)
+ */
+export function parseColomboHtml(html) {
   const auctions = [];
   // Extract dates from CSS classes: month_XX_ar, day, year
   const dayMatches = [...html.matchAll(/class="day">(\d+)/g)];
   const monthMatches = [...html.matchAll(/month_(\d{2})_ar/g)];
   const yearMatches = [...html.matchAll(/class="year">(\d{4})/g)];
-  const titleMatches = [...html.matchAll(/class="event-title[^"]*"[^>]*>([^<]+)/gi)];
-  const locationMatches = [...html.matchAll(/class="event-location[^"]*"[^>]*>([^<]+)/gi)];
-
   const count = Math.min(dayMatches.length, monthMatches.length, yearMatches.length);
 
   for (let i = 0; i < count; i++) {
@@ -562,15 +639,17 @@ async function scrapeColombo() {
     const month = monthMatches[i][1];
     const year = yearMatches[i][1];
     const date = `${year}-${month}-${day}`;
-    const title = titleMatches[i]?.[1]?.trim() || "Remate CyC";
-    const location = locationMatches[i]?.[1]?.trim() || "Buenos Aires";
+    const evento = html.slice(dayMatches[i].index, dayMatches[i + 1]?.index);
+    const title = evento.match(/class="event-title[^"]*"[^>]*>([^<]+)/i)?.[1]?.trim() || "Remate CyC";
+    const location = evento.match(/class="event-location[^"]*"[^>]*>([^<]+)/i)?.[1]?.trim() || "";
+    const lower = location.toLowerCase();
 
-    const province = location.toLowerCase().includes("santa fe")
+    const province = !location
+      ? null
+      : lower.includes("santa fe") || lower.includes("rosario")
       ? "SANTA FE"
-      : location.toLowerCase().includes("corrientes")
+      : lower.includes("corrientes")
       ? "CORRIENTES"
-      : location.toLowerCase().includes("rosario")
-      ? "SANTA FE"
       : "BUENOS AIRES";
 
     auctions.push({
@@ -591,8 +670,6 @@ async function scrapeColombo() {
       sourceUrl: "https://www.colomboycolombo.com.ar/remates",
     });
   }
-
-  console.log(`  Found ${auctions.length} CyC auctions`);
   return auctions;
 }
 
@@ -1048,7 +1125,7 @@ async function scrapeCategoryPrices() {
   }
   return null;
 }
-
+  
 async function scrapeCategoryPricesDe(dateStr) {
   const url = `https://www.mercadoagroganadero.com.ar/dll/hacienda1.dll/haciinfo000002?txtFECHAINI=${dateStr}&txtFECHAFIN=${dateStr}&CP=&LISTADO=SI`;
   const html = await fetchHTML(url);
@@ -1566,6 +1643,98 @@ const SLUG_DEDUP_MAP = {
   'reggi-y-cia-s-r-l': 'reggi',
 };
 
+// Corrección de aliases de consignataria mal scrapeados → canónico, para que
+// mergeen con la firma real (ej. "Colombo Y Maliagno2" es Colombo y Magliano SA).
+const CONSIG_SLUG_FIX = {
+  "colombo-y-maliagno2": { slug: "colombo-y-magliano", name: "Colombo y Magliano SA" },
+  "colombo-y-maliagno": { slug: "colombo-y-magliano", name: "Colombo y Magliano SA" },
+  // Typo del feed: "Alopnso" → "Alonso".
+  "pedro-y-raul-alopnso": { slug: "pedro-y-raul-alonso", name: "Pedro y Raul Alonso" },
+  // Entre Surcos cambió el logo de Campos y Ganados ("37_campos-y-ganados") por uno
+  // "cyg_n_hacienda2": mismo evento (fecha, lugar y título) bajo dos firmas
+  // (ids 1330/1331/1332; antes 899/900 en De la Garma el 01-10).
+  "cyg-n-hacienda": { slug: "campos-y-ganados", name: "Campos y Ganados" },
+};
+
+/**
+ * Identidad canónica de la firma de un remate, ANTES del dedup. Muta y devuelve `a`.
+ * 1. Alias conocido sobre el slug crudo (CONSIG_SLUG_FIX).
+ * 2. Sufijo-artefacto de dígito pegado al nombre, que viene del versionado de
+ *    filenames de logo ("fontana2.png" → "Fontana2" → "Fontana"). Solo un dígito
+ *    pegado DIRECTO a una letra; no toca "25 de Mayo". Reslugifica.
+ * 3. Alias sobre el slug ya limpio.
+ * Antes el paso 2 corría DESPUÉS del último dedup: "Fontana2" y "Fontana" salían
+ * como dos remates iguales (ids 1363/1366, 1331/1332).
+ */
+export function normalizeFirmIdentity(a) {
+  const fix0 = CONSIG_SLUG_FIX[a.consignatariaSlug];
+  if (fix0) {
+    a.consignatariaSlug = fix0.slug;
+    a.consignatariaName = fix0.name;
+    return a;
+  }
+  if (a.consignatariaName) {
+    const cleaned = a.consignatariaName.replace(/([A-Za-zÁÉÍÓÚÑáéíóúñ])\d+\b/g, "$1").replace(/\s+/g, " ").trim();
+    if (cleaned && cleaned !== a.consignatariaName) {
+      a.consignatariaName = cleaned;
+      a.consignatariaSlug = slugify(cleaned);
+    }
+  }
+  const fix1 = CONSIG_SLUG_FIX[a.consignatariaSlug];
+  if (fix1) {
+    a.consignatariaSlug = fix1.slug;
+    a.consignatariaName = fix1.name;
+  }
+  return a;
+}
+
+/** Host de la fuente de un remate ("https://www.x.com/a" → "www.x.com"). */
+export function feedHostOf(a) {
+  return String(a.sourceUrl || "").trim().toLowerCase().replace(/^[a-z]+:\/\//, "").split("/")[0];
+}
+
+/**
+ * Las filas ya guardadas que vienen de un FEED (cartelera de Entre Surcos, Canal
+ * Rural, etc.) no se reemplazaban nunca: `scrapableSlugs` es por firma, y las
+ * firmas de esos feeds no están en la lista ⇒ se conservaban como "curadas".
+ * Cuando el feed corría una fecha, quedaban la vieja y la nueva (1283, 1264, 1346,
+ * 1321, 1347, 1282, 1377).
+ *
+ * Regla: si en esta corrida un feed (mismo host de `sourceUrl`) trajo al menos
+ * `minRows` remates FUTUROS distintos, ese feed es la verdad para su ventana: se
+ * descartan las filas guardadas del mismo host POSTERIORES a hoy que caen entre la
+ * primera y la última fecha del feed. Más allá de su última fecha el feed no dice nada.
+ * Solo cuentan los futuros porque `remates-local-nea.json` puede ser de hace días: una
+ * cartelera ya pasada no borra lo que viene.
+ * Las de hoy y las pasadas quedan (historia, y el remate del día puede salir de la
+ * cartelera mientras ocurre); si el feed las trae, el dedup las une. Si el feed
+ * vino vacío o casi (fetch caído), no se toca nada.
+ */
+export function dropSupersededFeedRows(existing, fresh, { today, minRows = 10 } = {}) {
+  const byHost = new Map();
+  for (const a of fresh) {
+    const h = feedHostOf(a);
+    if (!h || !a.date) continue;
+    const cur = byHost.get(h) || { futuros: new Set(), min: a.date, max: a.date };
+    if (!today || a.date > today) cur.futuros.add(`${a.date}|${a.consignatariaSlug}|${a.location}|${a.time}`);
+    if (a.date < cur.min) cur.min = a.date;
+    if (a.date > cur.max) cur.max = a.date;
+    byHost.set(h, cur);
+  }
+  const ventanas = new Map();
+  for (const [h, { futuros, min, max }] of byHost) {
+    if (futuros.size >= minRows) ventanas.set(h, { min, max });
+  }
+  const kept = [];
+  const dropped = [];
+  for (const a of existing) {
+    const v = ventanas.get(feedHostOf(a));
+    if (v && a.date >= v.min && a.date <= v.max && !(today && a.date <= today)) dropped.push(a);
+    else kept.push(a);
+  }
+  return { kept, dropped };
+}
+
 export function deduplicateAuctions(auctions) {
   // normSlug: alias map, luego strip de sufijos societarios
   const normSlugOf = (a) => SLUG_DEDUP_MAP[a.consignatariaSlug] ||
@@ -1583,6 +1752,8 @@ export function deduplicateAuctions(auctions) {
     if (a.catalogUrl && !existing.catalogUrl) existing.catalogUrl = a.catalogUrl;
     if (a.youtubeUrl && !existing.youtubeUrl) existing.youtubeUrl = a.youtubeUrl;
     if (a.liveLink && !existing.liveLink) existing.liveLink = a.liveLink;
+    if (a.venue && !existing.venue) existing.venue = a.venue;
+    if (a.firmWebsite && !existing.firmWebsite) existing.firmWebsite = a.firmWebsite;
   };
 
   // Pass 1: ancla "con location" por firma+fecha. Permite colapsar las entradas
@@ -1810,8 +1981,17 @@ async function main() {
   // pueblos no mapeados caían a la provincia de la consignataria (feed).
   await enrichProvinces([...validCurated, ...validScraped, ...localNEA]);
 
+  // Filas guardadas de un feed que volvió a correr: el feed manda en su ventana.
+  const { kept: freshCurated, dropped: superseded } = dropSupersededFeedRows(
+    validCurated, [...validScraped, ...localNEA], { today: todayISO() },
+  );
+  if (superseded.length) console.log(`Feeds re-scrapeados: -${superseded.length} fila(s) guardada(s) que el feed ya no trae en su ventana.`);
+
+  // Identidad de firma ANTES del dedup (aliases + dígito-artefacto del logo).
+  for (const a of [...freshCurated, ...validScraped, ...localNEA]) normalizeFirmIdentity(a);
+
   // Merge curated + freshly scraped
-  let merged = deduplicateAuctions([...validCurated, ...validScraped, ...localNEA]);
+  let merged = deduplicateAuctions([...freshCurated, ...validScraped, ...localNEA]);
 
   // Sort by date, then time
   merged.sort(
@@ -1819,21 +1999,6 @@ async function main() {
       a.date.localeCompare(b.date) ||
       (a.time || "").localeCompare(b.time || "")
   );
-
-  // Corrección de aliases de consignataria mal scrapeados → canónico, para que
-  // mergeen con la firma real (ej. "Colombo Y Maliagno2" es Colombo y Magliano SA).
-  const CONSIG_SLUG_FIX = {
-    "colombo-y-maliagno2": { slug: "colombo-y-magliano", name: "Colombo y Magliano SA" },
-    // Typo del feed: "Alopnso" → "Alonso".
-    "pedro-y-raul-alopnso": { slug: "pedro-y-raul-alonso", name: "Pedro y Raul Alonso" },
-  };
-  for (const a of merged) {
-    const fix = CONSIG_SLUG_FIX[a.consignatariaSlug];
-    if (fix) {
-      a.consignatariaSlug = fix.slug;
-      a.consignatariaName = fix.name;
-    }
-  }
 
   // Fallback de provincia por DOMICILIO de la consignataria — SOLO para remates
   // que quedaron sin provincia (la localidad del evento no vino o no resolvió por
@@ -1851,29 +2016,12 @@ async function main() {
   }
   if (homeFilled) console.log(`Fallback domicilio: ${homeFilled} remate(s) con provincia inferida de la consignataria.`);
 
-  // Segundo pase de dedup: CONSIG_SLUG_FIX y los aliases remapean slugs DESPUÉS del
-  // primer dedup, lo que puede dejar dos filas del mismo evento (mismo canónico+fecha+
-  // localidad) que el primer pase no vio como iguales. Re-dedup es idempotente y
-  // colapsa esos residuos. (audit-data-integrity flaggeaba ~18 remates duplicados.)
+  // Segundo pase de dedup: la identidad de firma ya se normaliza antes del primero
+  // (normalizeFirmIdentity), así que este pase es una red de seguridad idempotente.
+  // (audit-data-integrity flaggeaba ~18 remates duplicados.)
   const beforeDedup2 = merged.length;
   merged = deduplicateAuctions(merged);
   if (merged.length < beforeDedup2) console.log(`Dedup 2° pase: -${beforeDedup2 - merged.length} remate(s) duplicado(s) colapsado(s).`);
-
-  // Limpiar sufijo-artefacto de dígito pegado al nombre (viene del versionado de
-  // filenames de logo: "bermejo_y_cia3.png" → "Bermejo Y Cia3"). Solo un dígito
-  // pegado DIRECTO a una letra ("Cia3"→"Cia", "Hacienda2"→"Hacienda"); no toca
-  // números separados ("25 de Mayo") ni con espacio previo. Reslugifica al limpiar.
-  let nameFixed = 0;
-  for (const a of merged) {
-    if (!a.consignatariaName) continue;
-    const cleaned = a.consignatariaName.replace(/([A-Za-zÁÉÍÓÚÑáéíóúñ])\d+\b/g, "$1").replace(/\s+/g, " ").trim();
-    if (cleaned && cleaned !== a.consignatariaName) {
-      a.consignatariaName = cleaned;
-      a.consignatariaSlug = slugify(cleaned);
-      nameFixed++;
-    }
-  }
-  if (nameFixed) console.log(`Nombres normalizados (dígito-artefacto): ${nameFixed}.`);
 
   // Filtrar "organizadores" que NO son consignatarias: la Sociedad Rural es el
   // PREDIO donde se rematiza (casi cada localidad tiene la suya), no la firma;
@@ -1992,7 +2140,7 @@ async function main() {
         continue;
       }
       let newVal, source;
-
+      
       if (useReal && realCategories[key]) {
         // Precio observado: la variación se mide entre ruedas, no entre corridas.
         market.categories[key] = entradaObservada(
