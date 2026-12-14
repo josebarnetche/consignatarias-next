@@ -8,6 +8,7 @@
  * Los números y los remates son los de la firma; el dibujo de las dos hojas no lleva
  * precios y lo dice, para que nadie lo lea como una edición real.
  */
+import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { Document, Page, View, Text, Image, Svg, Path, Rect, Link, Font, StyleSheet } from '@react-pdf/renderer'
 import { ISO_RING } from '@/lib/og/brand'
@@ -169,7 +170,7 @@ export function Presentacion(p: PresentacionProps) {
     <Document title={`Propuesta ${PRO_CONSIGNATARIA.nombre} — ${firma}`} author="Memola Medios SAS · consignatarias.com.ar" language="es-AR">
       {/* PORTADA */}
       <Page size={pag.size} orientation={pag.orientation} style={[s.page, { justifyContent: 'space-between', paddingRight: 340 }]}>
-        <Image src={path.join(process.cwd(), 'src/lib/pdf/propuesta/portada.jpg')} style={{ position: 'absolute', top: 0, right: 0, bottom: 0, width: 300, objectFit: 'cover' }} fixed />
+        <Image src={{ data: readFileSync(path.join(process.cwd(), 'src/lib/pdf/propuesta/portada.jpg')), format: 'jpg' }} style={{ position: 'absolute', top: 0, right: 0, bottom: 0, width: 300, objectFit: 'cover' }} fixed />
         <Marca />
         <View>
           <Text style={s.kicker}>Propuesta · {PRO_CONSIGNATARIA.nombre}</Text>

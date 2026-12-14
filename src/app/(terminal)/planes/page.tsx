@@ -124,7 +124,7 @@ export default function PlanesPage() {
             tu rodeo valuado en <Link href="/mi-ganado" className="text-accent hover:text-accent-bright">Mi Ganado</Link>,
             los remates y el directorio no cuestan nada y no van a costar nada. Se paga en dos casos: si sos una{' '}
             <strong className="font-medium text-sky-200">empresa</strong> que usa el dato en su sistema (por API o MCP),
-            o si sos una <strong className="font-medium text-amber-200">consignataria</strong> que quiere mandarles
+            o si sos una <strong className="font-medium text-amber-200 claro:text-accent">consignataria</strong> que quiere mandarles
             a sus clientes un informe mensual con su propia marca.
           </p>
 
@@ -139,7 +139,7 @@ export default function PlanesPage() {
             </div>
             <div className="rounded-xl border border-amber-500/30 bg-amber-500/[0.04] p-4">
               <p className="text-sm font-semibold text-zinc-100">Consignataria</p>
-              <p className="mt-0.5 text-xs font-medium text-amber-300">{PRECIO_PRO_CONSIGNATARIA_MES}</p>
+              <p className="mt-0.5 text-xs font-medium text-amber-300 claro:text-accent">{PRECIO_PRO_CONSIGNATARIA_MES}</p>
               <p className="mt-2 text-sm leading-snug text-zinc-400">
                 Dos hojas por mes del mercado con tu logo y tu contacto, listas para mandar por
                 WhatsApp a tus clientes.

@@ -150,7 +150,7 @@ export default async function LandingPage() {
       {/*  NAVBAR                                                       */}
       {/* ============================================================ */}
       <nav className="fixed top-0 w-full z-50 border-b border-ink/5 bg-zinc-950/80 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             {/* El isotipo es blanco sobre transparente: sobre el nav claro desaparecía.
                 Va sobre un chip negro fijo (bg-black no invierte) en los dos temas. */}
@@ -161,14 +161,14 @@ export default async function LandingPage() {
           </div>
 
           {/* El mismo menú que el resto del sitio (lib/nav): los mismos grupos. */}
-          <div className="hidden lg:flex items-center gap-0.5">
+          <div className="hidden xl:flex items-center gap-0.5 whitespace-nowrap">
             {NAV_GROUPS.map((g) => (
               <NavDropdown key={g.label} group={g} active={false} />
             ))}
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="lg:hidden">
+            <div className="xl:hidden">
               <MobileMenu groups={NAV_GROUPS} />
             </div>
             <ThemeToggle />
