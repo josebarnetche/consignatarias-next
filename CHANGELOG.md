@@ -7,6 +7,27 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.264.26] — 2026-12-14
+
+### Corregido
+- **El Corredor: la proporción de hembras se calcula sobre todas las cabezas del mes.** La página decía «todas las cabezas» y usaba una muestra de lotes que cubre cerca del 41 % (31.928 de 78.318 en noviembre). Ahora sale del informe mensual oficial del Mercado Agroganadero, con la serie recalculada desde noviembre de 2025: noviembre de 2026 pasa de 61,3 % a 59,0 % y julio, de 62,9 % a 59,2 %. La composición por categoría usa el mismo total, que coincide con el anexo.
+- **El Corredor: lluvias en Corrientes.** El informe daba a entender que no había mediciones en Corrientes y Mercedes. El INTA mide en las dos: se aclara y se suma su último dato, con la cita. Vence solo a los tres meses.
+
+### Eliminado
+- **El Corredor ya no publica datos de Australia.** Los términos de MLA no permiten compartirlos ni usarlos comercialmente sin permiso escrito.
+
+## [1.264.25] — 2026-12-14
+
+### Cambiado
+- **El Corredor: títulos de reporte corporativo.** Cada página lleva un título fijo que nombra la sección («Puntos principales», «Dispersión de precios por categoría», «Metodología y fuentes»), y el dato del mes va en una línea debajo. Antes el título le hablaba al lector («Si sólo leés una página, es ésta») o era el dato mismo. Sale de `encabezado()` en `informe_v2.py` y rige desde la edición de diciembre, que se publica el 1 de enero de 2027. Los números y la cantidad de páginas no cambian.
+- **Asunto del correo de El Corredor:** «Informe mensual del mercado ganadero» en lugar de «tu copia adentro».
+
+### Corregido
+- **El Corredor:** el rótulo del último mes ya no pisa los de referencia en el gráfico de hembras, y los encabezados de las columnas de texto quedan alineados con su columna.
+
+### Documentación
+- Changelog con formato parejo: mismas separaciones en todas las versiones y las 1.179 en su lugar. No se tocó el texto de ninguna entrada.
+
 ## [1.264.24] — 2026-12-14
 
 ### Corregido
@@ -57,6 +78,7 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 - **Identidad de firma antes del primer dedup.** `normalizeFirmIdentity` corre antes; se suma el alias `cyg-n-hacienda` → `campos-y-ganados`. Medido el 07/12: 14 filas cambian de firma canónica, y el dedup colapsa 21.
 - **Provincias homónimas.** Washington pasa a Córdoba; San Roque y Esquina, a Corrientes. Además, `parseColomboHtml` ya no inventa «Buenos Aires» cuando falta el lugar.
 - `scripts/remates-efecto-fixes.mjs`: medición del efecto, sin red ni escritura.
+
 ## [1.264.18] — 2026-12-11
 
 ### Corregido
@@ -65,7 +87,6 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 - **«Canal Rural - Honduras 5952 Palermo, CATAMARCA».** El televisado de Campos y Ganados del 03-12 (id 1269) llegó con la dirección completa de los estudios y provincia Catamarca, y `VENUE_FIX` solo reconocía «PALERMO» a secas. Nuevo `venueFixOf` con patrones de sede: Canal Rural / Honduras 5952 → «Canal Rural, Palermo», CAPITAL FEDERAL. La usa `applyLocalityProvince`, el paso que corre en producción. (El «Durazno» del 11-12 ya figura en Entre Ríos en la fuente.)
 - **El agente cerrador no escalaba un aviso de cambio de razón social.** El 04-12 Haciendas Villaguay avisó que pasa a Urioste Canessa SRL con correos nuevos; el modelo lo leyó como «automatica» con `escalar=false` y quedó en la base sin que nadie lo viera. Nueva regla determinística `avisaCambioDeFirma` (razón social, CUIT, correos, domicilio, CBU o cuenta bancaria): `debeEscalar` la respeta aunque el modelo diga automática, el filtro de autorespuestas por encabezado no la descarta, también si el aviso viene solo en el asunto, y el prompt lo aclara. Sobre los 15 correos entrantes guardados, marca solo ese.
 
----
 ## [1.264.14] — 2026-12-04
 
 ### Seguridad
@@ -515,8 +536,6 @@ José pidió el 22-10 "avanzá sin mí". Las tres decisiones abiertas de la inve
 - **Venta de campo.** `TIPOS.campo` lleva la propuesta de 2,4% + IVA al vendedor sobre el precio en USD, con un mínimo de USD 5.000 (ESTIMADO), y además **bloqueo legal**: esa comisión la cobra un corredor matriculado. No sale a contrapartes. En Decisiones, "comisión sin definir" pasa a "no sale a contrapartes".
 - **Decisiones:** la tarjeta de hacienda dice cómo pasar a tarifa fija. Con la tarifa prendida, solo queda pendiente el abogado.
 
----
-
 ## [1.252.0] — 2026-10-22
 
 ### Cierre de la integración de sesiones: README, ROADMAP y CLAUDE.md al día
@@ -561,8 +580,6 @@ Versión final de la integración del 21 y 22-10. Del 19 al 21-10, tres sesiones
 - La 1.250.0 falló en Vercel (`ERR_PNPM_LOCKFILE_CONFIG_MISMATCH`) y producción siguió en la 1.249.1 hasta la 1.250.1.
 - El cerrador genérico de la rama `closer-agentico` no se mergeó: quedó como tag local `archivo/closer-agentico-2026-10-21`.
 
----
-
 ## [1.251.0] — 2026-10-22
 
 ### Agente: el arrendamiento se valúa dentro de la escala legal
@@ -579,15 +596,11 @@ Hasta ahora el tablero valuaba el arrendamiento siempre en 0,8 meses de canon. L
 - **/admin/agente → Por tipo:** valúa con esta función. La decisión pendiente de arrendamiento queda en quién paga y con qué corredor matriculado.
 - **No cambia** ninguna oferta, ningún mail, ni `TIPOS` (0,8 meses sigue como referencia comercial), ni el bloqueo legal.
 
----
-
 ## [1.250.1] — 2026-10-22
 
 ### Arreglo: el package.json de la v1.249.1 vuelve completo
 
 El rebase de la v1.250.0 (#92) se quedó con un `package.json` anterior a la v1.249.1. Volvieron `xlsx` 0.18.5 y `vitest` 4.1.11, se cayeron los `overrides` de `follow-redirects` y `postcss-selector-parser` y desapareció `vite`. El lockfile ya no coincidía y Vercel no pudo desplegar la v1.250.0 (`ERR_PNPM_LOCKFILE_CONFIG_MISMATCH`); producción quedó en la v1.249.1. Se restaura el `package.json` de la v1.249.1, con la versión nueva. Sin cambios de código.
-
----
 
 ## [1.250.0] — 2026-10-22
 
@@ -601,8 +614,6 @@ Ronda 3 entre sesiones, frente del MCP. El puente (v1.248.0) aparece después de
 - El test de prompts acepta parámetros reales por nombre y verifica que existan en los tools.
 - Sin cambios en tools, parámetros ni manifiestos. El MCP sigue en 1.9.0.
 
----
-
 ## [1.249.1] — 2026-10-22
 
 ### Seguridad
@@ -611,9 +622,6 @@ Ronda 3 entre sesiones, frente del MCP. El puente (v1.248.0) aparece después de
   - `vite` 8.1.3 → 8.3.5 (5 alertas, vía vitest): queda como devDependency directa, porque un override no alcanza a un peer de vitest.
   - `follow-redirects` 1.16.1 (2 altas, vía axios de @coinbase/cdp-sdk), `uuid` 11.1.1 (vía svix de resend) y `postcss-selector-parser` 7.1.7 (vía tailwind/postcss-nested), por overrides. El CSS de Tailwind sale byte a byte igual que antes.
 - `pnpm audit` queda en 1 hallazgo: `braces` ≤3.0.3, sin versión arreglada publicada, solo en desarrollo (eslint-config-next → fast-glob). Se revisa cuando haya parche.
-
----
-
 
 ## [1.249.0] — 2026-10-22
 
@@ -632,8 +640,6 @@ Hasta ahora, un pedido del MCP o una demanda de compra sin verificar (`needs_rev
 - **Decisiones pendientes:** la tarjeta de verificar contactos cambia el texto según el interruptor esté prendido o apagado.
 - **Docs:** `docs/agente/decisiones-2026-10-22-siocal-arrendamiento-campos.md` junta la investigación de las 3 decisiones abiertas (SIOCAL, circuito y topes de arrendamiento, comisión por venta de campos). No cambia ningún valor de `tipos.ts`.
 
----
-
 ## [1.248.0] — 2026-10-22
 
 ### MCP: puente del dato a la operación
@@ -644,14 +650,10 @@ Medido el 22-10 (`docs/mcp-medicion-base.md`): ~1.500 `tools/call` por semana y 
 - **La integración anónima (Misiones) no lo recibe:** su texto queda igual (`puente.route.test.ts`).
 - Sin cambios en tools, parámetros ni manifiestos. La versión del MCP sigue en 1.9.0.
 
----
-
 ## [1.247.0] — 2026-10-22
 
 ### Agregado
 - **/admin/agente → "Del MCP a la operación"** (`src/components/admin/agente/EmbudoMcp.tsx`, cálculo en `src/lib/agente/embudo-mcp.ts` con tests): consultas reales del MCP en 7 días (sin escáneres) y orígenes distintos por IP, ambos contra la base del 22-10 (`docs/mcp-medicion-base.md`); consultas de la integración anónima (`esIntegracionAnonima`); llamadas al puente (`market_match`, `cattle_buying_request`); y desde la base, pedidos `mcp:*` o de demanda de origen mcp → verificados → en operación en el agente. Los pedidos van en rangos (0 · 1–2 · 3–9 · 10–49 · 50+), nunca en conteos exactos. Ronda 2 de la integración de sesiones: mide el puente de la 39 y la verificación de la 50.
-
----
 
 ## [1.246.0] — 2026-10-22
 
@@ -662,8 +664,6 @@ Hasta acá un lead `mcp:%` o `demanda_compra:%` en `needs_review` quedaba trabad
 - **`/admin/leads`:** en esos leads, el botón sugerido es **"Contacto verificado → al agente"**. Lo pasa a `new` y el agente lo toma en la próxima corrida. "Descartar" sigue igual.
 - **La API frena el resto** (`PATCH /api/admin/leads`, 409): un lead sin verificar no se rutea ni se marca contactado ni ganado. Solo se verifica, se descarta o se pierde. Regla pura en `verificacion.ts` → `pendienteVerificacion()`, `transicionBloqueada()`, con tests.
 - **`/admin/agente` → Decisiones:** "N pedidos esperan que verifiques el contacto", con el conteo real. Desaparece cuando no queda ninguno.
-
----
 
 ## [1.245.0] — 2026-10-22
 
@@ -685,8 +685,6 @@ José: «avanzá con todo» (22-10-2026), sobre las decisiones pendientes que li
 - **`/admin/agente` → "Por tipo de operación"** cuenta solo lo que se puede trabajar: saca los leads que el agente ya descartó, durmió, retiró o cerró. Así cuadra con "Potencial". Antes un lead descartado con muchas cabezas inflaba la tabla.
 - **Decisiones pendientes:** salen solas "precio pedido en la oferta" y "falta el pie comercial". "SIOCAL" pasa a "falta validarlo con un abogado".
 
----
-
 ## [1.244.3] — 2026-10-22
 
 ### CUIT obligatorio en el formulario corto; términos y privacidad al día
@@ -695,15 +693,11 @@ José: «avanzá con todo» (22-10-2026), sobre las decisiones pendientes que li
 - **Términos**: el punto 3 decía que el Sitio "no realiza intermediación", y desde octubre presta un servicio de contacto con 1% sobre el bruto. Nuevo punto 3 bis con cómo funciona (pedido sin datos de contacto, ACEPTO escrito, quién paga, lo que no hacemos, SIOCAL/RENSPA, BAJA, avisos de remates ≠ contacto para operar). El punto 11 ya no dice que el MCP es solo Enterprise. Conducta: prohibido cargar datos de otra persona, también vía IA o MCP.
 - **Privacidad**: los datos de los pedidos (CUIT, teléfono, correos y constancias), a quién se comunican y cuándo, el reenvío a la planta desde la ficha de un frigorífico, los pedidos que llegan por IA o MCP (se verifican antes), el tratamiento automatizado con IA, Anthropic y Hostinger como encargados, y conservación de pedidos (24 meses desde el último contacto).
 
----
-
 ## [1.244.2] — 2026-10-22
 
 ### De las plantillas con tráfico a la mesa de demanda
 
 - **`MesaDemandaLink`**: una línea "¿Hay compradores o vendedores de {categoría} ahora? Ver la mesa de demanda →" hacia `/mercado/demanda#hacienda`, para quien todavía no quiere dejar sus datos. Va dentro de `PuenteHacienda` (precios, cuánto vale una vaca/toro, arrendamiento, mercado), debajo del formulario corto en las fichas de remate y debajo del formulario de `/quiero-comprar`. Hasta acá la mesa solo se enlazaba desde `/mercado` y el sitemap.
-
----
 
 ## [1.244.1] — 2026-10-22
 
@@ -712,8 +706,6 @@ José: «avanzá con todo» (22-10-2026), sobre las decisiones pendientes que li
 - Las plantillas con tráfico van a enlazar a `/mercado/demanda#hacienda`. Por eso las anclas existen aunque la sección quede vacía: los grupos k-anónimos aparecen y desaparecen.
 - Se usan anclas y no `?categoria=` para no romper el ISR de 1 h.
 
----
-
 ## [1.244.0] — 2026-10-22
 
 ### Demandas de compra: el agente escribe solo a quien aceptó que lo contacten
@@ -721,8 +713,6 @@ José: «avanzá con todo» (22-10-2026), sobre las decisiones pendientes que li
 - **Consentimiento explícito para operar** (José, 22-10). Quien deja un pedido en `/quiero-comprar` o en `cattle_buying_request` aceptaba solo avisos de remates, y el agente igual le escribía para armar la operación. Ahora `demanda_compra.consiente_contacto` (migración `20261022_demanda_consentimiento.sql`, default `false`) decide: sin consentimiento la demanda sigue recibiendo avisos de remates pero no entra al agente.
 - **Formulario `/quiero-comprar`**: checkbox opcional "también quiero que me contacten para conseguir la hacienda". `/api/demanda` lo recibe como `contacto_para_operar`.
 - Las demandas web #2 y #3, que ya están en el agente, siguen como están. Las del MCP con consentimiento siguen entrando en `needs_review` (v1.242.1).
-
----
 
 ## [1.243.0] — 2026-10-22
 
@@ -745,15 +735,11 @@ José: «el MCP más avanzado, útil para la demanda actual, que traiga usuarios
 - **Superficies:** route, `/mcp`, `llms.txt`, `llms-full.txt`, los tres `server.json` y la server card (regenerada desde `tools/list` y `prompts/list`) en **1.9.0**, con 29 tools y 16 prompts. `docs/mcp-distribucion.md` publica ahora la 1.9.0.
 - Sin snapshots del texto del MCP: dependían de `remates.json` y de las bandas VR, que cambian todos los días.
 
----
-
 ## [1.242.1] — 2026-10-22
 
 ### Agente: las demandas que carga el MCP esperan verificación
 
 - **Una demanda de compra cargada por el MCP (`cattle_buying_request`, origen `mcp`) entra como lead en `needs_review`**, y `tomable()` (v1.242.0) la frena hasta que una persona la verifique y la pase a `new`. Desde la v1.237.0 entraba como `new` y el agente le escribía al mail cargado, que puede ser de otra persona. Las de la web no cambian.
-
----
 
 ## [1.242.0] — 2026-10-22
 
@@ -776,8 +762,6 @@ José: «redisená el cerrador para todo lo demás, no para este caso». El agen
   - **Por tipo de operación:** leads abiertos, bruto de referencia, comisión y qué la frena.
 - Investigación con fuentes en `docs/agente/` (comisionista de hacienda, inmobiliaria rural, cierre de operaciones).
 
----
-
 ## [1.241.0] — 2026-10-22
 
 ### MCP: la ficha lista para los directorios (sin publicar nada)
@@ -794,8 +778,6 @@ El uso del MCP viene casi todo de escáneres y la palanca es la distribución. A
 - **Test nuevo** `src/app/api/mcp/mcp-superficies.test.ts`: `/llms.txt` y `/mcp` tienen que nombrar cada tool del route, sin alias; cada tool tiene que tener título, y las que escriben no pueden declararse de solo lectura.
 - **`docs/mcp-distribucion.md`**: estado en cada directorio, verificado el 21-10, y el paso a paso de cada envío con el texto en inglés y en castellano. Nada se envió: cada paso espera el OK de José.
 
----
-
 ## [1.240.0] — 2026-10-21
 
 ### Prospectos PRO: a qué firma escribirle y qué decirle, con los números de la base
@@ -805,8 +787,6 @@ El uso del MCP viene casi todo de escáneres y la palanca es la distribución. A
 - **Informe redactado por firma**: sus visitas, sus apariciones en Google, la demanda de su zona, las operaciones abiertas que hoy se les ofrecen a las PRO —con la comisión del 1% sólo si se concreta— y el link a su propuesta y a activar. Toda cifra sale de una métrica medida; la que no se pudo medir no aparece. Se copia, se abre en el correo propio o se manda desde `hola@`.
 - **Nada sale solo.** El envío es un botón por firma, con confirmación, y además exige `PRO_PROSPECTOS_ENVIO=on` en Vercel (apagado). El endpoint (`/api/admin/prospectos/enviar`) recalcula los números en el servidor y se niega si la firma ya es PRO, no tiene mail, se dio de baja o ya recibió el informe en 30 días; cada envío queda en `outreach_log` (`pro_informe_ficha`) con List-Unsubscribe e identificación legal.
 - WhatsApp con el guion ya escrito para las firmas que no contestan mails.
-
----
 
 ## [1.239.0] — 2026-10-21
 
@@ -840,8 +820,6 @@ Search Console, 28 días del 19-09 al 16-10-2026 (`reports/gsc/consulta-pagina-2
   impr, pos 7-8, cero clics) caían en la página de Buenos Aires (1.931 impr, CTR 0,62 %).
 - Línea base para medir a los 28 días, en el cuerpo del PR. Releer por query, no por página.
 
----
-
 ## [1.238.0] — 2026-10-21
 
 ### Conversión: "vendo / busco hacienda" en las plantillas con tráfico y cero leads
@@ -853,8 +831,6 @@ Línea de base (30 días al 21-10, vistas = `value_events.time_on_page` por plan
 - **Precarga desde la página** (`src/lib/leads/contexto-pagina.ts`, con tests): provincia y localidad de la firma o del remate, provincia de la página de frigoríficos, categoría de `/precios`. La Capital Federal no se precarga (hay firmas con sede en CABA que rematan en Tornquist) y en los remates no se precarga la categoría (un remate mezcla lotes). La ficha de frigorífico ahora también precarga la provincia de la planta en su formulario.
 - **`source` por página**: `consignataria:<slug>`, `remate:<slug>`, `precios:<categoria>`, `frigorificos-provincia:<slug>`. `/admin/leads` los muestra con su grupo y enlace (`origenLead`).
 - Una sola lista de provincias para todos los formularios (`PROVINCIAS_FORM`, suma Tierra del Fuego).
-
----
 
 ## [1.237.2] — 2026-10-21
 
@@ -884,15 +860,11 @@ Línea de base (30 días al 21-10, vistas = `value_events.time_on_page` por plan
 - **Interruptor `AGENTE_FIRMAS=todas`** (apagado): con esa variable en Vercel el agente también ofrece a las firmas no PRO que tienen mail. Hoy, para las 200 vacas de Tradefood en Santa Fe no hay ninguna firma PRO cerca; hay 8 firmas con mail en Santa Fe y 13 en Entre Ríos y Córdoba.
 - **El workflow corre cada 10 minutos de verdad.** El cron `*/15` de GitHub corría cada ~3 horas. Ahora cada corrida queda viva casi 6 horas llamando cada 10 minutos y el cron la relanza cada 2 horas.
 
----
-
 ## [1.236.2] — 2026-10-20
 
 ### Agente: los casos escalados quedan en manos de José
 
 - Si un caso está `escalado` (lo lleva José a mano, como el #48 de faena kosher), el agente ya no clasifica ni contesta lo que entra: lo registra y se lo reenvía a José con responder-a quien escribió. Antes una respuesta de una planta podía leerse como ACEPTO y disparar una presentación.
-
----
 
 ## [1.236.1] — 2026-10-19
 
@@ -1049,8 +1021,6 @@ Probado en producción con la cuenta de Reggi y Cía. (usuario y contraseña) y 
 - Diapositiva nueva "Sus remates, cargados y corregidos por usted" (captura de ejemplo `capturas/remates.png`).
 - Capturas **reales** del panel de una firma: `scripts/propuesta-capturas-firma.mjs <base> <slug> <email> <clave>` las guarda en `private/capturas-firmas/<slug>/` (fuera de git: llevan sus datos) y la propuesta las usa en vez de las de ejemplo, sin el rótulo "datos de ejemplo", más una diapositiva "Su panel, hoy". En producción no existen y sale la versión de ejemplo.
 
----
-
 ## [1.228.0] — 2026-10-17
 
 ### PRO Consignataria: cada promesa, verificada contra el código
@@ -1101,8 +1071,6 @@ Auditoría de lo que vende PRO (landing, /planes, /para-consignatarias, /activar
 - /planes, /para-consignatarias, /para-empresas, /activar, `ActivarProForm`, JSON-LD de /planes, `/api/planes`, x402 PRO y mails (bienvenida PRO, outreach de visitas: "visitas", no "productores"): fuera "a toda la base", "No es una demo", "Pronto, tu CRM", "soporte prioritario", "hasta 50 remates/mes".
 - Pre-ofertas sale del menú (la página dice que no hay ninguna abierta).
 
----
-
 ## [1.227.0] — 2026-10-17
 
 ### Seguridad de reclamos y datos, mails que no se pierden y un solo menú
@@ -1149,8 +1117,6 @@ pedía una columna que no existía.
 vuelven a correr (`@playwright/test`); `/vender-ahora` redirige a `/mercado/vender-ahora`;
 `/frigorificos` dice "866 de 1.119" y "Ciclo" en todos lados; `/lotes` sin contradicción.
 
----
-
 ## [1.226.0] — 2026-10-17
 
 ### Landing nueva: PRO Consignataria como producto principal, en un lienzo estilo Figma
@@ -1180,8 +1146,6 @@ entra por arrendamiento, frigoríficos y guías. La home es vidriera para las fi
   adentro" y el CTA a /overview (todos quedan como frames del mapa del sitio).
 - El `title`/`description` de la home no cambian (SEO de "precio de la hacienda").
 
----
-
 ## [1.225.0] — 2026-10-17
 
 ### Landing: la Res. 201/2026 en el calendario sanitario y el tema claro legible
@@ -1206,8 +1170,6 @@ cambio 2027: desde el 1/1/2027 el productor elige el veterinario que vacuna (Res
 
 Todo con la variante `claro:` — el tema oscuro queda igual, sin hex nuevos.
 
----
-
 ## [1.224.0] — 2026-10-17
 
 ### /sanidad: la Res. SENASA 201/2026 y su reglamentación (Disp. DNSA 27/2026)
@@ -1225,8 +1187,6 @@ deroga la Res. 368/2011) y con la Disp. DNSA 27/2026 (B.O. 15/10/2026), que fija
 - Fichas de aftosa y brucelosis actualizadas; fuente nueva `aftosa_2027_reglamento`.
 - Dos preguntas frecuentes nuevas (van al FAQ visible y al JSON-LD).
 - El MCP (`animal_health_plan`) toma el texto nuevo de la ficha sin cambios de tool.
-
----
 
 ## [Sin versión] — 2026-10-04 → 2026-10-16
 
@@ -1311,8 +1271,6 @@ manifiestos) y `mcp-doctrina.test.ts` cambió de doctrina: seis tests fijan que 
 cupo, que la key inválida siga siendo error y que la frontera del bulk no desaparezca de la copia.
 
 Suite: 48 archivos, 513 tests en verde.
-
----
 
 ## [1.222.0] — 2026-10-03
 
@@ -1646,8 +1604,6 @@ Auditoría de CI/CD, crons y circuitos. Nada de esto se veía desde afuera.
   distinguir "nadie compró nunca" de "viene reintentando hace meses y lo rechazamos por
   firma". Ahora cada rechazo —y cada firma válida— escribe en `ops_events`.
 
----
-
 ## [1.215.0] — 2026-09-30
 
 ### Los números de la home no eran los del sitio
@@ -1672,8 +1628,6 @@ llamadas a `/api/*` con 4xx/5xx). Nada estaba caído: lo que estaba mal eran las
   El rótulo ahora sale del dato: si la serie no se actualiza, el atraso queda a la vista.
 - Tests nuevos: el resumen de frigoríficos tiene que ser un derivado al día de su fuente,
   y los remates del día no pueden quedar fuera de la cuenta de próximos.
-
----
 
 ## [1.214.0] — 2026-09-30
 
@@ -1701,8 +1655,6 @@ llamadas a `/api/*` con 4xx/5xx). Nada estaba caído: lo que estaba mal eran las
 - **Test que impide perder una métrica en silencio** (`src/lib/value-events.test.ts`): recorre
   el código y exige que todo `emitValueBeacon('x')` esté declarado en `VALUE_EVENTS`. Un nombre
   no declarado hoy lo rechaza `/api/track/event` sin avisar.
-
----
 
 ## [1.213.0] — 2026-09-21
 
@@ -1742,8 +1694,6 @@ Probado en Chromium real (escritorio 1440 y teléfono 390): 21 verificaciones, i
 simulación de un remate que arranca y otro que se corta, y que el refresco respete la repetición
 que eligió el usuario.
 
----
-
 ## [1.212.0] — 2026-09-21
 
 ### La home, al servicio de la promesa
@@ -1763,8 +1713,6 @@ Revisión de la landing en producción (capturas de escritorio y móvil) despué
   con relleno o fondo opaco (10 firmas). Nuevo flag `solidLogo` en `logo-map.ts` (gris invertido, que
   conserva el dibujo) para 9; Raúl Mendizábal va con `keepColor`.
 - Calendario sanitario baja después de la guía; menos aire muerto en *Cómo funciona*.
-
----
 
 ## [1.211.0] — 2026-09-21
 
@@ -1896,7 +1844,6 @@ con un POST al checkout de producción, y el embudo no tenía fuga: tenía dos p
 Sin cambios de precio, producto ni meta. Lo que no tenía cuenta de login antes sigue sin
 tenerla: la compra es email-first, como las guías.
 
-
 ## [1.207.0] — 2026-09-17
 
 ### Fichas de frigoríficos: responder a quien pegó un CUIT
@@ -1939,8 +1886,6 @@ teníamos la localidad escondida en el registro SENASA al pie y 4 de las 5 ficha
 - Línea base para medir: CTR por ficha y por query del 17-08 al 13-09 en
   `C:/Users/Usuario/proyectos/memola-tools/gsc-radar/auditorias/2026-09-16/gsc-audit-raw.json`. Releer a
   los 28 días con el modelo Zibecchi antes de afirmar nada.
-
----
 
 ## [1.206.0] — 2026-09-17
 
@@ -1987,8 +1932,6 @@ tráfico paga solo; la meta del informe de canon (ARS 400.000 al 24-oct) llega a
 corte antes que a su meta, y la mitad del rango alto es venta directa (PRO Consignataria a
 las 49 firmas con clics, Frigorífico Destacado) que el tráfico señala pero no cierra.
 
----
-
 ## [1.205.0] — 2026-09-17
 
 ### Los 604 términos "rozando la primera página", agrupados por intención — y las tres que caían en la página equivocada
@@ -2033,7 +1976,6 @@ los 90 términos de CUIT (7.553 impr) caen en fichas de frigoríficos y son bús
 contraparte (producto, no SEO); "feedlot"/"renspa" (3.221 impr, pos 8-10) ya tienen su página y lo que falta es
 autoridad, no contenido. Medición: releer el radar a los 28 días, por query, y pasar por Zibecchi antes de
 afirmar nada.
-
 
 ## [1.204.0] — 2026-09-16
 
@@ -2088,8 +2030,6 @@ la respuesta venía vacía, que con ventana ya no significa nada; ahora pregunta
 
 Las once ruedas faltantes se recuperaron desde el MAG y se verificaron contra la fuente:
 la tabla cierra en 2.289 filas, sin huecos, hasta el 4-sep. RC=0 no era valor.
-
----
 
 ## [1.202.0] — 2026-08-31
 
@@ -2146,8 +2086,6 @@ key `changa` lleva 2.464 llamadas en 77 días sin facturar. Y un dato incómodo:
 de contacto (58 por WhatsApp) contra 1 intento de compra. Análisis completo en
 `docs/strategy/POR-QUE-NO-MONETIZAMOS.md`.
 
----
-
 ## [1.201.0] — 2026-08-31
 
 ### Lo primero que el MCP cobra: la profundidad, no el acceso
@@ -2192,8 +2130,6 @@ todo el server: la profundidad es la excepción, no el comienzo de una tendencia
 De paso, `scripts/check-db-refs.mjs` tenía un shebang que node acepta y vite no: sus **9
 tests no corrían desde que existen**. Siempre se invoca con `node`, nunca como ejecutable.
 Suite completa en verde por primera vez: 28 archivos, 329 tests.
-
----
 
 ## [1.200.0] — 2026-08-31
 
@@ -2243,8 +2179,6 @@ La cuenta que ordenó la prioridad: cobrar la llamada son centavos (3.240 × US$
 respuestas no pierden la fuente, ninguna tool de lectura queda sin destino—: se rompen
 solas con un cambio bienintencionado y no se nota, porque el server sigue respondiendo
 200. Las cuatro superficies MCP quedan sincronizadas.
-
----
 
 ## [1.199.0] — 2026-08-30
 
@@ -2385,8 +2319,6 @@ también lo que **no** se puede afirmar con ese dato. De 52 guías a 56.
 
 De 3.700 a **4.193 páginas**. 287 tests.
 
----
-
 ## [1.198.0] — 2026-08-24
 
 ### El panel de la consignataria deja de estar vacío
@@ -2451,8 +2383,6 @@ El contacto de un lead y los bloques del Mercado son PRO. Una firma FREE ve la *
 de cada bloque con datos de ejemplo, no los suyos difuminados: el blur deja el dato real
 en el HTML, y acá son nombres de terceros.
 
----
-
 ## [1.197.0] — 2026-08-19
 
 ### La guía que se vende
@@ -2494,8 +2424,6 @@ El maestro se regenera con `pnpm guia:apertura` (Chrome del sistema vía Playwri
 tapa a sangre y cuerpo numerado pegados con pdf-lib). El contenido vive en
 `scripts/guia-apertura/`, y `docs/guia-apertura/README.md` documenta el circuito
 completo y cómo publicar una versión nueva.
-
----
 
 ## [1.196.0] — 2026-08-19
 
@@ -2552,8 +2480,6 @@ que `ops.logEvent` usa `waitUntil()` desde v1.14.0—. El tablero mostraba 33
 usuarios (la base importada) contra 34 en `auth.users`. Ahora el envío va dentro
 de `waitUntil()` y loguea el rechazo en vez de fallar en silencio.
 
----
-
 ## [1.195.2] — 2026-08-17
 
 ### El marcador público
@@ -2569,8 +2495,6 @@ proyecto**. Tres variables nuevas en Vercel: `HMU_SECRET_KEY`, `HMU_PUBLIC_KEY`
 y `NEXT_PUBLIC_HMU_PUBLIC_KEY`.
 
 *(El envío de eventos server-side nació roto y se corrigió en v1.196.0.)*
-
----
 
 ## [1.195.1] — 2026-08-10
 
@@ -2609,8 +2533,6 @@ viejo— y `/remates/en-vivo` pasó a resolver el video en vivo desde nuestra
 propia señal (`live_remate_session` con `last_seen` fresco de 20 min) antes de
 sondear el canal de YouTube.
 
----
-
 ## [1.195.0] — 2026-08-10
 
 ### La puja como ticker de mercado
@@ -2625,8 +2547,6 @@ la ficha, rotulado "canto reproducido · ~1 min detrás del vivo".
 
 Columna nueva `pujas jsonb` en `live_remate_transcript` (aplicada en prod).
 
----
-
 ## [1.194.0] — 2026-08-10
 
 ### El cantaleo, subtitulado
@@ -2637,8 +2557,6 @@ pública), el payload de `/api/live-remate` gana `transcript[]`, y tanto el
 ticker de `/remates/en-vivo` como el strip de la ficha muestran el cantaleo
 como subtítulo en vivo con cursor palpitante — rotulado "transcripción
 automática", junto a los precios preliminares.
-
----
 
 ## [1.193.0] — 2026-08-10
 
@@ -2662,8 +2580,6 @@ con consenso de banda) corre off-Vercel; las migraciones
 `20260810_live_remate_consignataria_slug` y `20260810_live_remate_lot_unidad`
 ya están aplicadas en prod. El precio sigue rotulado siempre como
 "lectura automática · preliminar".
-
----
 
 ## [1.192.0] — 2026-08-10
 
@@ -2760,8 +2676,6 @@ Los rendimientos que salen son coherentes con el mercado: zona núcleo 3,7% de r
 años de arrendamiento, Córdoba agrícola 4-5%, valles de San Luis 8-11%. **La tierra
 agrícola cotiza a menor renta que la ganadera** — se paga más caro por hectárea y rinde
 menos, porque es más líquida y más disputada.
-
----
 
 ## [1.191.0] — 2026-08-09
 
@@ -2939,8 +2853,6 @@ comprador→remate. 22 tools (antes 19).
   `LEAD_ALERT_TO` — complementa el motor de producer-leads de 1.187 del lado
   comprador de hacienda.
 
-
-
 ### Motor de lead-gen a performance + toda alerta al correo del founder
 
 Primera pieza de captura de demanda del lado producto, **a comisión (1% sobre la
@@ -3015,27 +2927,6 @@ Dos fugas de la marca vieja en las tarjetas de socials, detectadas al compartir 
 
 El `initialize` devolvía siempre la última versión soportada (2026-07-28) ante una versión desconocida. Un cliente que pide una intermedia (p.ej. 2026-03-26) no implementa la última y corta con "Server's protocol version is not supported" — le pasaba a Claude Code. Ahora `negotiateProtocolVersion()` baja a la más nueva soportada que no sea posterior a la pedida (fechas ISO comparan lexicográficamente); el header `MCP-Protocol-Version` usa la misma regla. Verificado en prod contra los 7 casos de negociación.
 
-## [1.179.2] — 2026-07-16
-
-### Viewship en el catálogo + "Cartelera" pasa a "Catálogo"
-
-- El conteo de vistas únicas (👁 N) ahora también aparece en cada card del catálogo de lotes, junto al interés. Sin actividad, la card muestra el corral.
-- La columna lateral de lotes se llama **Catálogo** (antes "Cartelera").
-
-## [1.179.1] — 2026-07-16
-
-### "N vieron este lote" — viewship como prueba social pública
-
-La ficha muestra, junto al interés, los **visitantes únicos** que abrieron ese lote ("N vieron este lote", con ícono de ojo). Sólo aparece cuando hay al menos una vista. El server cuenta únicos por lote desde `preoferta_views`; el interés y el viewship conviven en la misma línea de observabilidad.
-
-## [1.179.0] — 2026-07-16
-
-### Viewship: observabilidad de vistas por lote + 15 bases corregidas
-
-- **Chequeo integral de los 86 lotes:** todos con video reproducible (`playableInEmbed`, sin restricción) y datos completos. Se detectaron **15 lotes generales sin base** (corral 11A + 41–51) que caían al fallback de 7,5M (precio de pedigree) — corregidos a **6,5M**, el precio del tramo general al que pertenecen (inferido del propio catálogo; no estaban en el libro de elrural).
-- **Observabilidad de viewship:** nueva tabla `preoferta_views` + endpoint `POST /api/preoferta/view`. La ficha registra vista de página y vista por lote (deduplicadas por visitante vía `localStorage`, fire-and-forget).
-- **Panel en el admin** (`/admin/preoferta/[slug]`): visitantes únicos, vistas totales, y **funnel por lote** (vistas → únicos → interesados), ordenado por vistas. El remate, medido de punta a punta.
-
 ## [1.183.0] — 2026-07-18
 
 ### Auditoría técnica de SEO (ultracode) — 17 fixes de indexabilidad
@@ -3095,6 +2986,27 @@ Hasta ahora el spread maíz/novillo mostraba solo el valor del día. Se construy
 - Desktop: sidebar de catálogo sticky y prolija, con viewship por lote.
 
 **Pre-oferta como beneficio PRO Consignataria:** "Módulo de pre-oferta (lotes con video + captura de leads)" listado en `/planes` y en el pitch de upgrade del perfil.
+
+## [1.179.2] — 2026-07-16
+
+### Viewship en el catálogo + "Cartelera" pasa a "Catálogo"
+
+- El conteo de vistas únicas (👁 N) ahora también aparece en cada card del catálogo de lotes, junto al interés. Sin actividad, la card muestra el corral.
+- La columna lateral de lotes se llama **Catálogo** (antes "Cartelera").
+
+## [1.179.1] — 2026-07-16
+
+### "N vieron este lote" — viewship como prueba social pública
+
+La ficha muestra, junto al interés, los **visitantes únicos** que abrieron ese lote ("N vieron este lote", con ícono de ojo). Sólo aparece cuando hay al menos una vista. El server cuenta únicos por lote desde `preoferta_views`; el interés y el viewship conviven en la misma línea de observabilidad.
+
+## [1.179.0] — 2026-07-16
+
+### Viewship: observabilidad de vistas por lote + 15 bases corregidas
+
+- **Chequeo integral de los 86 lotes:** todos con video reproducible (`playableInEmbed`, sin restricción) y datos completos. Se detectaron **15 lotes generales sin base** (corral 11A + 41–51) que caían al fallback de 7,5M (precio de pedigree) — corregidos a **6,5M**, el precio del tramo general al que pertenecen (inferido del propio catálogo; no estaban en el libro de elrural).
+- **Observabilidad de viewship:** nueva tabla `preoferta_views` + endpoint `POST /api/preoferta/view`. La ficha registra vista de página y vista por lote (deduplicadas por visitante vía `localStorage`, fire-and-forget).
+- **Panel en el admin** (`/admin/preoferta/[slug]`): visitantes únicos, vistas totales, y **funnel por lote** (vistas → únicos → interesados), ordenado por vistas. El remate, medido de punta a punta.
 
 ## [1.178.3] — 2026-07-16
 
@@ -5108,8 +5020,6 @@ Rediseño de la home a pedido (feedback de usuarios: sobredosis de información)
 
 `tsc` 0, `pnpm build` limpio.
 
----
-
 ## [1.38.0] — 2026-06-20
 
 ### Correcciones de integridad del journey (P1s del debug): activación, billing y conversión
@@ -5138,8 +5048,6 @@ Tercera tanda del debug del customer journey — los P1 de integridad de datos y
 `tsc` 0, `pnpm build` limpio. NOTA: el webhook de Rebill (P0-2) sigue siendo el desbloqueo de
 ingresos pendiente — acción de ops.
 
----
-
 ## [1.37.0] — 2026-06-20
 
 ### Fix de activación + B2B: destrabar el wedge DT-e y el reclamo de perfil (Wave B del debug del journey)
@@ -5162,8 +5070,6 @@ y una consignataria reclama su perfil tenían dead-ends duros.
 
 `tsc` 0, `pnpm build` limpio. NOTA: el webhook de Rebill (P0-2) sigue siendo acción de ops — ningún
 pago activa PRO hasta verificar el secret/firma en prod.
-
----
 
 ## [1.36.0] — 2026-06-19
 
@@ -5192,8 +5098,6 @@ firma/secret de Rebill (para que el webhook llegue) es ops, aparte.
 
 `tsc` 0, `pnpm build` limpio.
 
----
-
 ## [1.35.0] — 2026-06-15
 
 ### "Owneá el INMAG": entidad + citabilidad sobre el término de mayor impresión
@@ -5210,8 +5114,6 @@ respuesta de IA aún sin estar #1 orgánico, y hace el valor diario citable con 
 - **Anclas internas:** refuerzo del ancla "INMAG" en links internos (p. ej. "Ver evolución del INMAG").
 
 `tsc` 0, `pnpm build` limpio.
-
----
 
 ## [1.34.0] — 2026-06-15
 
@@ -5235,8 +5137,6 @@ teníamos en páginas long-tail extractables, más un badge embebible para backl
 - **`sitemap.ts`:** suma los 15 comparadores + segmentos de calidad indexables + 6 páginas de origen.
 
 `tsc` 0, `pnpm build` limpio.
-
----
 
 ## [1.33.0] — 2026-06-15
 
@@ -5265,8 +5165,6 @@ con dato honesto siempre (observado o estimado etiquetado). Sin libs nuevas; bui
   uniforme; fechas futuras clampeadas a hoy (Google ignora lastmod futuro).
 
 `tsc` 0, `pnpm build` limpio.
-
----
 
 ## [1.32.0] — 2026-06-15
 
@@ -5298,8 +5196,6 @@ y de un audit de performance/accesibilidad móvil (Lighthouse). Mejoras quirúrg
   preview de WhatsApp/social/prensa (se refresca con el commit diario de datos).
 
 `tsc` 0, `pnpm build` limpio.
-
----
 
 ## [1.31.0] — 2026-06-13
 
@@ -5334,8 +5230,6 @@ Dos frentes nacidos de la auditoría de tráfico: una capa de datos nueva (preci
 
 `tsc` 0, render verificado en dev (sección + Dataset/FAQ schema presentes en el HTML servido).
 
----
-
 ## [1.30.16] — 2026-06-09
 
 ### Rediseño de la landing — "cinta viva en broadsheet"
@@ -5347,8 +5241,6 @@ La home dejó el reflejo de categoría (fondo oscuro + grilla + tira de 5 cards 
 - **`ScrollReveal`** — reveal-on-scroll en todas las `<section>` sin tocar su markup (IntersectionObserver, una sola vez). **SSR-safe** (sin JS, todo visible), saltea el hero y lo above-the-fold (sin flash).
 - **`Reveal` / `CountUp`** — primitivas reutilizables (fade-up in-view, conteo in-view) para el resto del sistema.
 - Movimiento **liviano**: sin libs nuevas (RAF propio + CSS), **respeta `prefers-reduced-motion`**, no anima layout. SSR/SEO intactos (componentes cliente render server-side; `<h1>` y data en el HTML). `pnpm build` limpio, `tsc` 0.
-
----
 
 ## [1.30.15] — 2026-06-09
 
@@ -5362,8 +5254,6 @@ Cuatro frentes bajo un brief de diseño común (terminal oscuro, accent sky = PR
 - **Bienvenida ultra-PRO** — saludo/estado premium en el dashboard con datos reales de sesión, módulo de bienvenida al activar PRO ("esto desbloqueaste" + próximos pasos), y `WelcomeChecklist`/`ProfileProgressTracker` pulidos para guiar.
 
 `/pro` agregada al sitemap. Sin datos inventados (regla #1). `pnpm build` limpio, `tsc` 0. Reporte: [`docs/REPORTE-ux-suite-2026-06-09.md`](docs/REPORTE-ux-suite-2026-06-09.md).
-
----
 
 ## [1.30.14] — 2026-06-09
 
@@ -5380,8 +5270,6 @@ Fuentes nuevas (self-test: **84 remates NEA, 13 de Corrientes** vs 4 previos):
 - Arzuaga: descartada por ahora (Wix JS-rendered, requiere headless).
 
 Gap "en vivo": sólo 1 stream capturado — las fuentes no exponen YouTube por-evento de forma confiable; queda como problema aparte. La data de `remates.json` se puebla en la próxima corrida del cron `scrape-auctions.yml` (o `gh workflow run`). `node --check` 0, self-test verde, sin mutar data en este commit. Reporte: [`docs/REPORTE-fuentes-nea-2026-06-09.md`](docs/REPORTE-fuentes-nea-2026-06-09.md).
-
----
 
 ## [1.30.13] — 2026-06-09
 
@@ -5408,8 +5296,6 @@ Por producto:
 Reporte: [`docs/REPORTE-suite-pro-2026-06-09.md`](docs/REPORTE-suite-pro-2026-06-09.md).
 `pnpm build` limpio, `tsc` 0.
 
----
-
 ## [1.30.12] — 2026-06-08
 
 ### Geo CTR sprint — titles/meta + FAQ schema en páginas-provincia
@@ -5423,8 +5309,6 @@ Diagnóstico GSC (28d): orgánico +93% clicks / +91% impresiones, pero **CTR cla
 - **`ProvinceCluster`** — link geo de precio (`/precios/novillos/{prov}`) solo en las 13 provincias donde `/precios` es estático (guard anti-404); cierra el loop precio↔remate↔frigorífico↔consignataria.
 
 Reporte completo + metas de KPI: [`docs/REPORTE-geo-organic-sprint-2026-06-08.md`](docs/REPORTE-geo-organic-sprint-2026-06-08.md). Roadmap geo (backlog): expandir `/precios` 13→22 provincias (requiere verificar existencias-bovinas + km), hubs geo. `pnpm build` limpio (2.717 páginas), `tsc` 0.
-
----
 
 ## [1.30.11] — 2026-06-08
 
@@ -5441,8 +5325,6 @@ Reporte completo + metas de KPI: [`docs/REPORTE-geo-organic-sprint-2026-06-08.md
 - `package.json` realineado (estaba en 1.30.7 por drift; el tag real era 1.30.10).
 
 Typecheck OK (`npx tsc --noEmit` → 0).
-
----
 
 ## [1.30.10] — 2026-06-05
 
@@ -5463,8 +5345,6 @@ in Formosa now sees ~$3.840/kg for the ternero (−14,4%) instead of the mislead
 
 Honors brand values #1 (no claim without source) + #5 (declare the method). `pnpm build` clean.
 
----
-
 ## [1.30.9] — 2026-06-05
 
 ### Honesty fix: geo×category pages no longer claim the price is provincial-flat
@@ -5480,8 +5360,6 @@ Minimal copy patch (no fabricated local number): the misleading sentence + the F
 AI Overview cites) now say the INMAG is the **national reference**, that the price realized in the province
 **differs** (freight, costs, distance — typically below in far provinces), and that the **local price forms
 at the remates en origen**. Makes the AI-cited answer accurate. `pnpm build` clean.
-
----
 
 ## [1.30.8] — 2026-06-05
 
@@ -5510,8 +5388,6 @@ could find, so we default to the conservative position.
 
 No data sold or licensed anywhere on the site. `pnpm build` clean.
 
----
-
 ## [1.30.7] — 2026-06-05
 
 ### Legal de-risk: data-licensing copy reframed to value-add + service (drop "redistribución")
@@ -5531,8 +5407,6 @@ it. Reframed to what is actually defensible:
 Lowers legal exposure immediately. Still pending (owner/legal): confirm MAG's terms of use + whether a
 data agreement is warranted before any redistribution claim. pnpm build clean.
 
----
-
 ## [1.30.6] — 2026-06-04
 
 ### AI-referral detection — first-class `ai_referral` GA4 event
@@ -5548,8 +5422,6 @@ measurable + attributable — the thesis metric (are we the source AI cites?).
 Note: the `ai_referral` event count is queryable immediately; to break it down by `ai_engine` in GA4,
 register `ai_engine` as a custom dimension. Referrer-stripping engines land as Direct (undetectable
 client-side) — an inherent limit. pnpm build clean.
-
----
 
 ## [1.30.5] — 2026-06-04
 
@@ -5568,8 +5440,6 @@ not a ratio. The page contradicted the site's own stance ("precios observados, n
 
 `pnpm build` clean.
 
----
-
 ## [1.30.4] — 2026-06-04
 
 ### Docs: ROADMAP rewritten around the positioning thesis (3 pillars × 3 horizons)
@@ -5582,8 +5452,6 @@ done-vs-next per pillar), a prioritized post-v1.30 next list (test payment E, sa
 conversion measurement, indicators, API), a Pillar-mapped backlog (carrying the still-relevant v1.16/
 1.17/1.18/1.19 items), and the historical journey/pivot preserved as record. CHANGELOG confirmed
 complete (1.28.0→1.30.4, no gaps).
-
----
 
 ## [1.30.3] — 2026-06-04
 
@@ -5600,8 +5468,6 @@ Fix: `"restos"` → `«restos»`. `pnpm build` now exits 0; the accumulated 1.29
 
 Process note: dev (`next dev`) does not run the production ESLint gate, so the error didn't surface in
 dev verification. Run `pnpm build` before pushing JSX changes.
-
----
 
 ## [1.30.2] — 2026-06-04
 
@@ -5622,8 +5488,6 @@ Reported: "/enterprise se stallea cargando y nunca te deja pagar." Two failures:
 Verified on dev: no "Cargando…" at first paint, 1 email field, "Contratar Starter · USD 99/mes →",
 0 pageerrors. Typecheck clean. (Higher tiers stay sales-led via mailto.)
 
----
-
 ## [1.30.1] — 2026-06-04
 
 ### Discovery for the institutional data-licensing offering
@@ -5636,8 +5500,6 @@ institutional surfaces:
 - **Footer (site-wide)** — "Licencia de datos" in the explore row, present on every terminal page.
 
 Verified all four surfaces serve the link/anchor. Typecheck clean.
-
----
 
 ## [1.30.0] — 2026-06-04
 
@@ -5659,8 +5521,6 @@ This is the surface where institutional demand lands — the first concrete buil
 that both the positioning thesis and the conversion swarm flag as the real money (vs. squeezing B2C).
 
 Typecheck clean; /enterprise serves 200 with the section.
-
----
 
 ## [1.29.14] — 2026-06-04
 
@@ -5685,8 +5545,6 @@ formal MAG channel ~12% of the national herd, ~71% trades off-screen). The numbe
 
 Typecheck clean. Verified both routes serve 200 with the corrected, live content.
 
----
-
 ## [1.29.13] — 2026-06-04
 
 ### Citability (positioning thesis, Pillar 1) — fresh + correct reference signals
@@ -5703,8 +5561,6 @@ is the #1 referrer) and Google cite the site:
   cite it as a live source — the core of "el precio de referencia del ganado argentino".
 
 Typecheck clean. Note: llms.txt is static and will drift again — a generated llms.txt is the durable fix.
-
----
 
 ## [1.29.12] — 2026-06-04
 
@@ -5780,8 +5636,6 @@ Upgraded it to a proper success panel:
 Note: a second checkout flow redirects to `/dashboard?upgraded=true` (`rebill.ts:26`), already handled
 by `DashboardClient`. Typecheck clean.
 
----
-
 ## [1.29.8] — 2026-06-04
 
 ### Lead-magnet audit — El Corredor CTA now converts inline (was link-only + stale)
@@ -5801,8 +5655,6 @@ the bottleneck:**
 The rewrite upgrades every existing placement (homepage, `/mercado/inmag`, planes, etc.) to inline
 capture + the current edition at once. Verified: card renders the email field + "Recibir Mayo →" +
 the Mayo cover; `/mercado` mobile `scrollWidth == 390` (no overflow). Typecheck clean.
-
----
 
 ## [1.29.7] — 2026-06-04
 
@@ -5824,8 +5676,6 @@ that drives the profile pages — variants live in `allSlugs`, not as separate e
 - The landing and `/consignatarias` already used `getAllProfiles().length`, so they were the right
   number all along. (`consignatarias` DB table still has 86 rows — a separate store; noted in TECHNICAL.)
 
----
-
 ## [1.29.6] — 2026-06-04
 
 ### El Corredor blast — audience broadened to market segments
@@ -5836,8 +5686,6 @@ even once fixed). Broadened the audience to all market-interested active subscri
 product-only `exportar-datos`). The monthly market close is exactly the content these subscribers
 asked for. As the corredor segment grows via the lead-magnet CTAs it becomes the core; this is the
 bridge so the edition reaches its natural audience now.
-
----
 
 ## [1.29.5] — 2026-06-04
 
@@ -5859,8 +5707,6 @@ ever went out. Three independent failures:
 blast currently reaches nobody — the lead-magnet CTAs aren't converting. Audience + CTA work tracked
 separately.
 
----
-
 ## [1.29.4] — 2026-06-04
 
 ### Fix: "/kg" overflow in the INMAG/arrendamiento hero price card (post-animation)
@@ -5877,8 +5723,6 @@ phones (360px Android) and would break with 5-digit prices** (Argentine inflatio
 Verified with device emulation **after the animation settles** (3.5s): `/kg` margin to the card edge
 is now **+52px @360px, +82px @390px** (was overflowing), and still fits at 320px. Typecheck clean,
 CSS-only.
-
----
 
 ## [1.29.3] — 2026-06-03
 
@@ -5900,8 +5744,6 @@ Verified: every market page (`/mercado`, `/mercado/inmag`, `/mercado/inmag-dolar
 `/mercado/arrendamiento`, `/mercado/spread`, category + year pages) now measures `scrollWidth == 390`
 on mobile — zero horizontal overflow. Typecheck clean. CSS-only, no API/behavior change.
 
----
-
 ## [1.29.2] — 2026-06-03
 
 ### Conversion & retention surfaces on the top traffic pages
@@ -5920,8 +5762,6 @@ Note: `/mercado/inmag` on-page SEO audited and confirmed already at top standard
 price, FAQ + Dataset + DefinedTerm schema, definition lede) — the remaining lever for the "inmag"
 query (pos ~6.7) is off-page authority, not code. No fake edits made there.
 
----
-
 ## [1.29.1] — 2026-05-31
 
 ### Full cron observability — data crons now report to /admin/ops
@@ -5933,8 +5773,6 @@ opens a `cron_runs` row on start and closes it (ok/error from `job.status`) on `
 Combined with the 4 self-logging email crons + scrape-auctions (done in 1.29.0), **every active
 cron now shows in `/admin/ops`.** Added the missing cadences to `EXPECTED_CRONS` (trial-nudges,
 monthly-close, faena-newsletter, scrape-senasa-habilitados). Observability-only — no behavior/API change.
-
----
 
 ## [1.29.0] — 2026-05-31
 
@@ -5962,8 +5800,6 @@ the first break of the API/data contract, per the new policy).
 - `docs/VERSIONING.md`: SemVer policy with the **Enterprise API contract as the MAJOR boundary**.
   Daily data updates and editorial content are not versioned. Git tagging starts at **v1.29.0**.
 
----
-
 ## [1.28.2] — 2026-05-31
 
 ### Fail-safe segmentation — no new subscriber gets silently dropped
@@ -5985,8 +5821,6 @@ Audited every signup `source` against the segment map and found orphans: `rebill
 
 Verified live: triggered weekly-newsletter → **HTTP 200, sent 4/4, 0 errors**, run logged to
 `cron_runs` (visible in /admin/ops). 4 test addresses cleaned to `unsubscribed` beforehand.
-
----
 
 ## [1.28.1] — 2026-05-31
 
@@ -6012,8 +5846,6 @@ ever reached subscribers — only welcome + outreach + manual tests.)
 
 After deploy, the email crons authenticate and send on schedule (or via workflow_dispatch).
 
----
-
 ## [1.28.0] — 2026-05-31
 
 ### Cron observability — email crons now self-log to /admin/ops
@@ -6036,8 +5868,6 @@ faena (frigorificos), El Corredor (el-corredor); `exportar-datos` opted into pro
 no one unserved. Conclusion: no subscriber is structurally missing what they requested — the gap was
 visibility, now fixed.
 
----
-
 ## [1.27.0] — 2026-05-31
 
 ### Botón de Arrepentimiento (Res. 424/2020) — functional
@@ -6053,8 +5883,6 @@ docs committed to.
   No account required, per the resolution.
 - Prominent **footer link** "Botón de Arrepentimiento" (amber) on the homepage, as the resolution
   requires it visible; linked from the Términos subscription clause and in the sitemap.
-
----
 
 ## [1.26.1] — 2026-05-31
 
@@ -6075,8 +5903,6 @@ framework and tightened the clauses that, as drafted, risked being read as abusi
 - **Privacy**: added the consent legal basis (arts. 5-6 Ley 25.326).
 
 Law set confirmed current (Ley 25.326, 24.240, 11.723, 27.275, CCCN, Res. 424/2020).
-
----
 
 ## [1.26.0] — 2026-05-31
 
@@ -6105,8 +5931,6 @@ legitimate use. No code/runtime changes beyond the three pages + footer links.
   three pages cross-link and are in the sitemap. `legales@memola.com.ar` is the single contact
   for removals and data-rights requests.
 
----
-
 ## [1.25.0] — 2026-05-31
 
 ### INMAG historical-by-year pages — peso-vs-USD overlay (the compounding moat)
@@ -6124,8 +5948,6 @@ to the sitemap.
 Closes this SEO/GEO build cycle: the citation audit's gaps + the top SEO opportunities
 (province mesh, geo×category, named index family, historical years) are all shipped. Site now
 generates **2.654 static pages** (was 2.552 at the start of the cycle).
-
----
 
 ## [1.24.0] — 2026-05-31
 
@@ -6149,8 +5971,6 @@ a price-reference moat). Linked from `llms-full.txt`; methodology + citation for
 
 The site now generates **2.642 static pages** (was 2.552).
 
----
-
 ## [1.23.0] — 2026-05-31
 
 ### SEO province internal mesh + positioning thesis
@@ -6173,8 +5993,6 @@ Bloomberg data-licensing). Core: own **"el precio de referencia del ganado argen
 price-discovery layer for the ~71% opaque market — via a named proprietary index family,
 data-licensing, and an online-auction data flywheel. Ties the SEO/GEO work into the 3-horizon play.
 Joins the existing `CITATION-AUDIT.md` and `SEO-OPPORTUNITIES.md`.
-
----
 
 ## [1.22.0] — 2026-05-31
 
@@ -6212,8 +6030,6 @@ HowTo + FAQ schema) that also funnels to the PRO comparador (medios de pago + d�
 **AI-ingestion + freshness:** added **`/llms-full.txt`** (extended, citable definitional dump:
 INMAG definition, market structure, categories, how-to, sources, citation format) linked from
 `llms.txt`; added visible "Actualizado [fecha]" stamps + `dateModified` on daily-refreshed pages.
-
----
 
 ## [1.21.0] — 2026-05-30
 
@@ -6271,8 +6087,6 @@ landing, and at each point of use. No Enterprise API contract changes; no migrat
 - Contextual upsells with the price anchor at each feature (calculadora, INMAG CSV, comparador,
   estacionalidad), all wired to the existing PRO-prompt analytics (`trackProPromptView/Click`).
 
----
-
 ## [1.20.0] — 2026-05-30
 
 ### Market data fix (was silently 5 years stale) + "INMAG en dólares" recent view + build hygiene
@@ -6299,8 +6113,6 @@ The page was all long-term (10y stats + 5y monthly + since-2015), every chart ze
 - `vercel.json`: removed the per-function `memory` keys (ignored on Active CPU billing) and the `opengraph-image`/`twitter-image` function globs (only set the ignored memory + a `maxDuration` Vercel couldn't map to the hashed image routes). `maxDuration` for API/cron/webhook functions retained.
 - Cleared all 17 ESLint warnings (unused vars/imports across 13 files; `useMemo` dependency fixes in `MiGanadoClient` and `InteractivePriceChart`). Production build is now warning- and error-free.
 
----
-
 ## [1.19.0] — 2026-05-29
 
 ### Detail-page enrichment + trial-end nudges + scraper accuracy
@@ -6326,8 +6138,6 @@ A SEO-depth + retention release driven by the v1.18.0 GSC pull (search lives in 
 
 - Added **HK Agro SRL** as a scraper source + logo (brand wall + auction coverage).
 - Fixed **Colombo y Colombo** remates mislabelled CHUBUT → Buenos Aires (locality-province map + scraper guard).
-
----
 
 ## [1.18.0] — 2026-05-20
 
@@ -6411,8 +6221,6 @@ Fixes a real data-quality bug a power user surfaced: the `/remates/[provincia]` 
 
 Mi Ganado is move #1 of three. Still to ship: #2 an INMAG header that leads with the % delta vs ayer/7d/30d (color-coded, the dólar pattern), and #3 the watchlist (`FollowButton`) placed on the `/frigorificos/[slug]`, `/consignatarias/[slug]` and `/remates/[slug]` profiles where returning users actually live, with a "nuevo desde tu última visita" badge.
 
----
-
 ## [1.17.0] — 2026-05-19
 
 ### Productor reviews + home repositioning + top-20 persona seed
@@ -6451,8 +6259,6 @@ User-facing rollout of the consignatario-as-protagonist arc. **No Enterprise API
 - `especialidad` + `region_operativa`: 21 / 86 rows each
 - `anos_oficio`: 11 / 86 rows
 - `foto_referente_url`: 9 / 86 rows
-
----
 
 ## [1.16.0] — 2026-05-19
 
@@ -6511,8 +6317,6 @@ Three threads in one release: positioning shift toward the consignatario as the 
 - Sitemap count corrected in `CLAUDE.md` (1554 → 1062). Shrink is by design — scraper archives old remates.
 - `xlsx@^0.18.5` added as devDependency (SENASA scraper).
 
----
-
 ## [1.15.0] — 2026-05-17
 
 ### SEO sprint — title fix + foundations + structured data + programmatic OG
@@ -6550,8 +6354,6 @@ closing gaps the prior sessions had not noticed.
   `docs/SEO-AUDIT-2026-05-17.md`. Internal-only PDF report produced via
   `scripts/seo-report/` (gitignored).
 
----
-
 ## [1.14.8] — 2026-05-15
 
 ### Repository hygiene — Batch 3 of consistency audit
@@ -6559,16 +6361,12 @@ closing gaps the prior sessions had not noticed.
 - Removed orphaned components after verifying zero references across the codebase.
 - Reconciled `reports.json` with the files actually shipped; one download surface, not four.
 
----
-
 ## [1.14.7] — 2026-05-15
 
 ### Repository hygiene — Batch 2 of consistency audit
 
 - Archived stale pre-pivot documentation, one-shot bootstrap scripts, and cost-disabled workflows under dedicated `archive/` and `disabled/` paths.
 - Fixed a 404 on a static asset that lived at the repo root instead of `public/`.
-
----
 
 ## [1.14.6] — 2026-05-14
 
@@ -6579,8 +6377,6 @@ closing gaps the prior sessions had not noticed.
 - Merged a divergent migrations folder into the canonical Supabase location.
 - Flagged superseded strategy docs and updated cross-references.
 
----
-
 ## [1.14.5] — 2026-05-14
 
 ### Observability — instrumentation reliability fix
@@ -6588,15 +6384,11 @@ closing gaps the prior sessions had not noticed.
 - API request events now persist reliably across serverless function teardown.
 - `/admin/ops` surfaces real data going forward on every authenticated request.
 
----
-
 ## [1.14.4] — 2026-05-13
 
 ### Security hardening — high-priority items
 
 - Closed multiple high-severity items from the platform's integral security audit. No customer data was at risk.
-
----
 
 ## [1.14.3] — 2026-05-13
 
@@ -6604,23 +6396,17 @@ closing gaps the prior sessions had not noticed.
 
 - Closed all critical items from the platform's integral security audit. No customer data was at risk.
 
----
-
 ## [1.14.2] — 2026-05-13
 
 ### Email sender configuration
 
 - Standardized the outbound sender domain across the codebase.
 
----
-
 ## [1.14.1] — 2026-05-13
 
 ### Outreach refinement
 
 - Rebuilt outreach templates and added per-recipient rate-limiting.
-
----
 
 ## [1.14.0] — 2026-05-13
 
@@ -6629,16 +6415,12 @@ closing gaps the prior sessions had not noticed.
 - New `ops_events` + `cron_runs` tables, plus a server-rendered `/admin/ops` dashboard for cron health, API activity, and recent errors.
 - Request-level instrumentation on the public API endpoints with `X-Request-Id` response headers.
 
----
-
 ## [1.13.3] — 2026-05-13
 
 ### Performance — eliminated unnecessary SSR invocations
 
 - Slug variants now redirect to canonical pages at the edge.
 - Past-auction URLs return 404 at the edge without invoking server functions.
-
----
 
 ## [1.13.2] — 2026-05-13
 
@@ -6647,15 +6429,11 @@ closing gaps the prior sessions had not noticed.
 - All public API endpoints now require an authenticated key.
 - Conservative compute resource floors per route family.
 
----
-
 ## [1.13.1] — 2026-05-13
 
 ### Routing fix
 
 - Resolved a Next.js dynamic-segment naming conflict that was preventing profile pages from rendering in production.
-
----
 
 ## [1.13.0] — 2026-05-13
 
@@ -6731,8 +6509,6 @@ Next debug steps:
 2. Strip the page to bare minimum (just `getProfile + display name`) and verify it serves fast. Then re-add features one by one to isolate.
 3. If supabase is the culprit, inspect the actual network call (Supabase logs, Vercel function logs with NODE_INSPECTOR).
 
----
-
 ## [1.12.0] — 2026-05-12
 
 ### Lote-level transactional pipeline + Self-serve Enterprise Starter via Rebill
@@ -6782,8 +6558,6 @@ Opcional override del precio: `REBILL_ENTERPRISE_STARTER_AMOUNT` (default 139900
 ARS 139.900 ≈ USD 99 al blue $1.413 (mediados may 2026). Si el blue se mueve mucho, ajustás la env. Para Growth y Scale, los pagos cross-border siguen vía transferencia/USDT/Stripe (sales-led, cero cambio en el flow).
 
 **Impact:** la primera línea Enterprise (Starter USD 99) es ahora completamente self-serve. Desde que un desarrollador entra al sitio hasta que tiene su primera API key generada y un curl funcionando, son 4-5 clicks y 3-5 minutos. Antes era 24-48h de email + setup manual. Acompañado por el pipeline lote-level que arranca a llenar la tabla con la data más granular publicada por MAG, este release nos pone al frente del mercado en transparencia + speed-to-value.
-
----
 
 ## [1.11.0] — 2026-05-12
 
@@ -6835,8 +6609,6 @@ Three sprints in one push. The thesis: MAG publishes the day, we publish the ser
 
 **Impact:** the platform now ships derivatives, not just the wrapper. INMAG en dólares es bait orgánico para Google. Heatmap + calculator son las dos features que justifican PRO Usuario $7.900 (antes el pitch era "medios de pago + descargas", débil). MEMOLA Index es la primera marca propia del data product Enterprise.
 
----
-
 ## [1.10.1] — 2026-05-12
 
 ### MAG Data Deepening — 16 sub-categories + 11 years of INMAG history
@@ -6887,8 +6659,6 @@ Six active workflows, no overlap with the new MAG layer:
 The old `scrape-auctions.yml` keeps writing `market-prices.json` (which drives SSG pages like `/mercado`, `/precios/*`). The new `mag-detailed-prices.yml` writes to DB only (which drives the API endpoints). Two distinct write paths, zero duplication.
 
 **Impact:** the API can now answer questions our old "6 generic ratios" couldn't: *"¿Cuánto vale el novillo Esp.Joven +430 hoy vs hace un año?"*, *"¿Qué peso promedio se está faenando este mes?"*, *"Dame el INMAG mes a mes desde 2018"*. Real differentiator vs any competitor that just republishes the headline number.
-
----
 
 ## [1.10.0] — 2026-05-12
 
@@ -6981,8 +6751,6 @@ Applied to remote in this release:
 
 **Impact:** the pricing page no longer presents a single confusing PRO to all visitors; SEO surfaces should start converting #1 rankings into clicks once Google recrawls (typically 1–2 weeks); Enterprise can be sold with a real product page, real API, real onboarding, and real billing — not just a contact form.
 
----
-
 ## [1.9.13] — 2026-05-08
 
 ### Fix: Daily Rebuild Guarantee + Scraper Hardening
@@ -7009,8 +6777,6 @@ The auction calendar and INMAG page silently went stale for ~28 days. Two root c
 - Deleted `scripts/fetch-inmag-{daily,complete}.mjs`. Both pointed at `haciinfo000013` with deprecated form params (`txtFechaDesde/Hasta` — MAG renamed to `txtFechaIni/Fin`) and the endpoint actually returns "Índice Arrendamiento", not the canonical INMAG. The production scraper (`scripts/scrape-auctions.mjs`) uses `haciinfo000011` correctly and was never affected
 
 **Impact:** date-sensitive static pages (`/remates/manana`, `/remates/hoy`, every `>= today` filter in directories, profile "upcoming" counts) refresh daily. The 26-Apr-style staleness cannot recur as long as the daily cron runs successfully.
-
----
 
 ## [1.9.12] — 2026-04-11
 
@@ -7041,8 +6807,6 @@ Major expansion of live streaming coverage with 9 new YouTube channels mapped an
 - **INMAG:** $4,247.31/kg (April 10 data)
 
 **Impact:** More live auctions will be automatically linked when consignatarias schedule YouTube streams. The `/remates/en-vivo` page now has broader coverage.
-
----
 
 ## [1.9.11] — 2026-04-10
 
@@ -7096,8 +6860,6 @@ Strong focus on live streaming auctions across the entire platform, plus strateg
 
 **Thesis:** The platform is transitioning from information provider to decision infrastructure — users don't just access information, they make decisions inside the platform.
 
----
-
 ## [1.9.10] — 2026-04-07
 
 ### Frigorífico Monetization (Movement 4)
@@ -7123,8 +6885,6 @@ The `/frigorificos` directory is the #1 traffic page (241 views Q1) but generate
 - Free: Claim profile, add contact info
 - Destacado ($30K/mes): Priority placement, newsletter, badge
 
----
-
 ## [1.9.9] — 2026-04-07
 
 ### Pricing Page Reframe (Movement 6)
@@ -7147,8 +6907,6 @@ Psychological pricing optimization to reduce sticker shock and improve conversio
 - Daily pricing reduces perceived commitment
 - Anchoring against expensive alternatives makes PRO feel like a bargain
 - Concrete ROI examples make value tangible
-
----
 
 ## [1.9.8] — 2026-04-07
 
@@ -7191,8 +6949,6 @@ The gamification system is now fully operational. Users can earn points by compl
 
 **SQL Migration:** `migrations/005_points_redemption.sql`
 
----
-
 ## [1.9.7] — 2026-04-07
 
 ### Conversion Optimization Sprint — Form Recovery & PRO Copy Rewrite
@@ -7230,8 +6986,6 @@ Based on Q1 analytics diagnostic showing 91% form abandonment and 1.1% PRO promp
 #### Build Fix
 - `/frigorificos/verificar` marked as `force-dynamic` to fix Next.js 15 static generation error with `useSearchParams()`
 
----
-
 ## [1.9.6] — 2026-04-04
 
 ### Middleware Scope Fix — Eliminate Unnecessary Function Invocations
@@ -7249,8 +7003,6 @@ Based on Q1 analytics diagnostic showing 91% form abandonment and 1.1% PRO promp
 - `/auth/*` — auth callbacks
 
 **Impact:** All public/static routes (`/remates/*`, `/consignatarias/*`, `/frigorificos`, `/`, `/overview`, `/mercado`, etc.) now serve directly from CDN edge cache with zero function invocations. ~200+ invocations/day eliminated.
-
----
 
 ## [1.9.5] — 2026-03-20
 
@@ -7363,8 +7115,6 @@ CREATE TABLE user_favorites (
 | Sitemap URLs | 1,103 | 1,116+ |
 | Client bundle (PDF) | 134KB | 6KB |
 
----
-
 ## [1.9.4] — 2026-03-20
 
 ### Navigation Unification (BATTLE #3 Day 5)
@@ -7378,8 +7128,6 @@ Improved navigation flow between dashboard and DT-e management.
 - **Bidirectional Flow**: Users can now navigate seamlessly between dashboard and guias
 
 This completes BATTLE #3 (Onboarding & Dashboard UX) at the frontend level. Only pending: database schema for points redemption.
-
----
 
 ## [1.9.3] — 2026-03-20
 
@@ -7418,8 +7166,6 @@ Unified empty state pattern across all listing pages:
 - WelcomeChecklist: Button now scrolls to edit section properly
 - Copy improvements throughout onboarding flow
 
----
-
 ## [1.9.2] — 2026-03-19
 
 ### DTE Period Comparison
@@ -7436,8 +7182,6 @@ Analytics feature allowing users to compare their DTE (livestock movement) activ
 #### Purpose
 Creates user investment in accumulated data — seeing historical trends encourages continued platform usage.
 
----
-
 ## [1.9.1] — 2026-03-19
 
 ### Internal Linking & Conversion Optimization
@@ -7451,8 +7195,6 @@ Creates user investment in accumulated data — seeing historical trends encoura
 - Dynamic founder spots scarcity counter
 - DTE data export (CSV)
 - WhatsApp share analytics tracking
-
----
 
 ## [1.9.0] — 2026-03-18
 
@@ -7473,8 +7215,6 @@ Creates user investment in accumulated data — seeing historical trends encoura
 - `/remates/manana` — Tomorrow's auctions
 - Full PRO conversion tracking funnel
 
----
-
 ## [1.7.2] — 2026-03-16
 
 ### Post-Remate Outreach System
@@ -7486,8 +7226,6 @@ Automated email outreach to consignatarias after their auctions to collect offic
 - Professional email requesting price averages and head counts
 - 83% email coverage (71 of 86 consignatarias)
 - Outreach log to prevent duplicate emails
-
----
 
 ## [1.7.1] — 2026-03-15
 
@@ -7504,8 +7242,6 @@ Automated email outreach to consignatarias after their auctions to collect offic
 #### External Resources
 - Curated links section on consignataria profiles
 - Links to official websites, social media, catalogs
-
----
 
 ## [1.7.0] — 2026-03-15
 
@@ -7525,8 +7261,6 @@ Automated YouTube integration linking auction livestreams to consignataria profi
 - VideoObject schema for SEO
 - Lazy loading for performance
 
----
-
 ## [1.5.0] — 2026-03-14
 
 ### Email Marketing Automation
@@ -7541,8 +7275,6 @@ Automated YouTube integration linking auction livestreams to consignataria profi
 - Terminal-style HTML templates
 - Pre-auction reminders (daily cron)
 
----
-
 ## [1.3.0] — 2026-03-14
 
 ### API Completion
@@ -7555,8 +7287,6 @@ Automated YouTube integration linking auction livestreams to consignataria profi
 #### B2B SEO
 - Dataset schema markup
 - API documentation page at `/api-docs`
-
----
 
 ## [1.2.0] — 2026-03-13
 
@@ -7572,8 +7302,6 @@ Automated YouTube integration linking auction livestreams to consignataria profi
 #### Glossary Expansion
 - 38 livestock industry terms
 - DefinedTermSet schema for AI search
-
----
 
 ## [1.1.0] — 2026-03-12
 
@@ -7591,8 +7319,6 @@ Public REST API for Argentina's cattle market.
 - Webhook registration
 - Persistent alert subscriptions
 - Rate limiting for free tier
-
----
 
 ## [1.0.0] — 2026-03-10
 
@@ -7618,8 +7344,6 @@ Full-featured cattle auction directory and market intelligence platform.
 - Daily scraper (9 sources via GitHub Actions)
 - Full JSON-LD schema coverage
 
----
-
 ## [0.9.x] — 2026-03-09 to 2026-03-10
 
 ### Pre-Launch Development
@@ -7632,16 +7356,12 @@ Full-featured cattle auction directory and market intelligence platform.
 - 0.9.1: FrigoConnect (claims + 126 enriched profiles)
 - 0.9.0: SEO overhaul (homepage, provinces, E-E-A-T)
 
----
-
 ## [0.8.x] — 2026-03-09
 
 ### Verification System
 
 - 0.8.3: Province accuracy fix (CITY_PROVINCE_MAP)
 - 0.8.1: Supabase integration, claims system, admin dashboard
-
----
 
 ## [0.7.0] — 2026-03-08
 
@@ -7652,8 +7372,6 @@ Full-featured cattle auction directory and market intelligence platform.
 - Open Graph and Twitter Card meta tags
 - 9th scraper source added
 
----
-
 ## [0.6.0] — 2026-03-07
 
 ### Terminal Redesign
@@ -7661,8 +7379,6 @@ Full-featured cattle auction directory and market intelligence platform.
 - New visual language with glass panels
 - Dark theme with accent colors
 - Consistent typography and spacing
-
----
 
 ## [0.5.0] — 2026-03-07
 
@@ -7672,16 +7388,12 @@ Full-featured cattle auction directory and market intelligence platform.
 - Calendar heatmap and type distribution charts
 - Google Analytics 4 integration
 
----
-
 ## [0.4.0] — 2026-03-06
 
 ### Monetization Foundation
 
 - PRO auction system with visual treatment
 - Amber/gold highlighting for featured listings
-
----
 
 ## [0.3.0] — 2026-02-26
 
@@ -7691,16 +7403,12 @@ Full-featured cattle auction directory and market intelligence platform.
 - Live market data integration
 - Platform identity established
 
----
-
 ## [0.2.0] — 2026-02-26
 
 ### Data Expansion
 
 - 277 auctions from 15+ sources
 - Multi-source data normalization
-
----
 
 ## [0.1.0] — 2026-02-26
 
@@ -7709,8 +7417,6 @@ Full-featured cattle auction directory and market intelligence platform.
 - Initial commit with 92 auctions
 - 364 frigoríficos from SENASA
 - Basic dashboard structure
-
----
 
 ## [0.0.0] — 2026-02-26
 

@@ -5,6 +5,7 @@ provincia graficaba «Sin dato 3» como si fuera una provincia.
 """
 
 import unittest
+from pathlib import Path
 
 import datos as D
 import informe_v2 as I2
@@ -51,9 +52,24 @@ class PeriodoAnexo(unittest.TestCase):
 
     def test_el_titulo_del_anexo_lleva_el_corte(self):
         html = I2.p_anexo(_paquete("2026-11-16"), None)
-        self.assertIn("noviembre al 13/11</h2>", html)
-        self.assertNotIn("completo</h2>", html)
+        self.assertIn("noviembre al 13/11.</p>", html)
+        self.assertNotIn("completo.</p>", html)
         self.assertIn("acumulado de noviembre al 13/11", html)
+
+
+class TitulosFijos(unittest.TestCase):
+    """El título nombra la sección, igual en todas las ediciones; el dato del mes va abajo (José, 14-12-2026)."""
+
+    def test_el_titulo_es_la_seccion_y_el_dato_va_abajo(self):
+        self.assertEqual(I2.encabezado("Puntos principales"), "<h2>Puntos principales</h2>")
+        self.assertEqual(I2.encabezado("Calendario de remates", "183 remates."),
+                         '<h2>Calendario de remates</h2><p class="hallazgo">183 remates.</p>')
+
+    def test_ningun_titulo_se_arma_con_datos(self):
+        fuente = (Path(I2.__file__)).read_text(encoding="utf-8")
+        self.assertEqual(fuente.count("<h2>"), 1, "los <h2> salen todos de encabezado()")
+        for frase in ("Si sólo leés", "Cómo se construye esto", "Cómo se lee", "Lo que hacemos", "El Corredor te"):
+            self.assertNotIn(frase, fuente)
 
 
 class ProvinciasRemates(unittest.TestCase):
@@ -72,7 +88,7 @@ class ProvinciasRemates(unittest.TestCase):
         html = I2.p_remates(p, x)
         self.assertNotIn(">Sin dato<", html)
         self.assertIn("3 sin dato de provincia: no se grafican.", html)
-        self.assertIn("; 114 en Buenos Aires</h2>", html)
+        self.assertIn("; 114 en Buenos Aires.</p>", html)
 
 
 if __name__ == "__main__":

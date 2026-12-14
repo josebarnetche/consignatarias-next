@@ -274,7 +274,7 @@ def hechos(p: D.Paquete, x: D2.Extra) -> list[str]:
                    f'{_verbo(vu12)} en doce meses.')
     act, prev, _ = D2.amplitud_contra(p, "NOVILLO")
     if act is not None and prev is not None:
-        out.append(f'La {BANDA} del novillo ({DEF_BANDA}, cuánto se abre el precio de la misma categoría) midió '
+        out.append(f'La {BANDA} del novillo ({DEF_BANDA}, dispersión dentro de la misma categoría) midió '
                    f'<span class="fuerte">{_d(act)}%</span>, contra {_d(prev)}% cuatro semanas antes.')
     vaca = next((s for s in x.relativos.puntos if s["categoria"] == "VACA"), None)
     if vaca:
@@ -299,6 +299,16 @@ def hechos_texto(p: D.Paquete, x: D2.Extra) -> list[str]:
 
 
 # ─── páginas ───────────────────────────────────────────────────────────────────
+
+def encabezado(titulo: str, hallazgo: str = "") -> str:
+    """
+    El título de una página: el tema, fijo en todas las ediciones, y abajo el dato
+    del mes en una línea. Registro de reporte corporativo (José, 14-12-2026): el
+    título nombra la sección, no le habla al lector.
+    """
+    linea = f'<p class="hallazgo">{hallazgo.rstrip(".")}.</p>' if hallazgo else ""
+    return f"<h2>{titulo}</h2>{linea}"
+
 
 def p_tapa(p: D.Paquete, x: D2.Extra) -> str:
     c = p.cierre
@@ -353,8 +363,7 @@ def p_resumen(p: D.Paquete, x: D2.Extra) -> str:
         for f in x.semaforo
     )
     faltan = ausencias(p, x)
-    aviso = (f'<div class="aviso">Lo que esta edición no midió: {I.esc("; ".join(faltan))}. '
-             f'Se declara antes que completarlo con una estimación.</div>') if faltan else ""
+    aviso = (f'<div class="aviso">Datos no disponibles en esta edición: {I.esc("; ".join(faltan))}.</div>') if faltan else ""
     base = _base5(p)
     eb = D2.etiqueta_base(base)
     alt = [f for f in x.semaforo if f.get("p5_oficial_5") is not None]
@@ -371,11 +380,11 @@ def p_resumen(p: D.Paquete, x: D2.Extra) -> str:
                       f"rezago; solo interanual.")
         fuente_faena = "; MAGyP (faena nacional)"
     return (
-        f'<h2>Si sólo leés una página, es ésta</h2>'
+        f'{encabezado("Puntos principales")}'
         f'<ol class="lista-num compacta">' + "".join(f"<li>{h}</li>" for h in hechos(p, x)) + "</ol>"
         + (f'<p class="nota" style="font-size:8.5pt;line-height:12pt;margin:-2mm 0 4mm">{I.esc(ctx)}</p>' if ctx else "")
         + f'{mes_en_numeros(p, x)}'
-        f'<h3 style="margin-top:2mm">Cuánto se movió cada precio</h3>'
+        f'<h3 style="margin-top:2mm">Variación de precios</h3>'
         f'<table class="semaforo"><thead><tr><th>Serie</th><th>Cierre {_dm(p.cierre["fecha"])}</th><th>1 semana</th><th>4 semanas</th>'
         f'<th>Interanual</th><th>vs prom. {eb}</th></tr></thead><tbody>{filas}</tbody></table>'
         f'<p class="nota">1 y 4 semanas: último dato del mes contra el último de 7 y 28 días antes. Interanual: promedio del '
@@ -406,14 +415,15 @@ def p_historia(p: D.Paquete, x: D2.Extra) -> str:
     if actual and len(con_b) > 24:
         rango = sorted(con_b, key=lambda m: m["usd_blue"], reverse=True).index(actual) + 1
         bloque_nov = (
-            f'<h3>Novillito: {p.mes.nombre} promedió {G.usd(actual["usd_blue"])}, el {rango}.º promedio mensual más alto de '
-            f'{len(con_b)} meses desde {con_b[0]["ym"][:4]}</h3>'
+            f'<h3>Novillito en dólares, desde {nov_mens[0]["ym"][:4]}</h3>'
+            f'<p class="hallazgo">{p.mes.nombre.capitalize()} promedió {G.usd(actual["usd_blue"])}, el {rango}.º promedio '
+            f'mensual más alto de {len(con_b)} meses desde {con_b[0]["ym"][:4]}.</p>'
             f'<figure>{G2.novillito_largo(nov_mens, alto_mm=56)}'
             f'{pie("MAG, serie de novillito por rueda; dólar oficial (desde 2006) y blue (desde 2011)", fecha=x.novillito.fecha_dato, nota="Valores nominales: dólares corrientes, sin ajuste por inflación de EE.UU.")}</figure>'
         )
     titulo = (f'El novillo promedió {G.usd(p.promedio_usd)} en {p.mes.nombre}, {_d(abs(vu12))}% '
               f'{"más" if vu12 >= 0 else "menos"} que un año atrás'
-              if vu12 is not None else "El novillo en dólares, desde 2015")
+              if vu12 is not None else "Índice Novillo desde 2015")
     anual: dict[str, list[float]] = {}
     for q in p.mensual("usd_blue"):
         anual.setdefault(q["ym"][:4], []).append(q["valor"])
@@ -422,14 +432,14 @@ def p_historia(p: D.Paquete, x: D2.Extra) -> str:
         for a, v in sorted(anual.items())[-8:]
     )
     t100 = (f'En doce meses el Índice Novillo {_verbo(v12)} en pesos y {_verbo(vu12)} en dólares'
-            if v12 is not None and vu12 is not None else "Pesos y dólares, base 100")
+            if v12 is not None and vu12 is not None else "")
     return (
-        f'<h2>{titulo}</h2>'
+        f'{encabezado("Evolución del novillo en dólares", titulo)}'
         f'<figure>{G.linea_dolares(p.inmag.puntos, alto_mm=58)}'
         f'{pie("MAG (Índice Novillo), empalme Liniers→MAG y dólar blue y oficial", fecha=p.inmag.fecha_dato, nota="Valores nominales: dólares corrientes, sin ajuste por inflación de EE.UU. Área sombreada: brecha entre el blue y el oficial.")}</figure>'
         f'{bloque_nov}'
-        f'<div class="dos"><div><h3>{t100}</h3>{G.base100(p.mensual("ars"), p.mensual("usd_blue"), p.mes.ym)}'
-        f'<div class="nota">Pesos y dólares a base 100 doce meses atrás, valores nominales: la distancia entre las líneas es '
+        f'<div class="dos"><div><h3>Variación en doce meses: pesos y dólares</h3>{G.base100(p.mensual("ars"), p.mensual("usd_blue"), p.mes.ym)}'
+        f'<div class="nota">{t100 + ". " if t100 else ""}Pesos y dólares a base 100 doce meses atrás, valores nominales: la distancia entre las líneas es '
         f'cuánto de la suba fue en pesos. Fuente: MAG (Índice Novillo) y dólar blue; cálculo propio · consignatarias.com.ar</div></div>'
         f'<div><h3>Índice Novillo, promedio anual en dólares</h3><table class="chica"><thead><tr><th>Año</th><th>USD/kg (blue)</th></tr></thead>'
         f'<tbody>{filas}</tbody></table><div class="nota">Valores nominales. * Año incompleto: promedio de los meses con dato.</div></div></div>'
@@ -459,13 +469,13 @@ def p_estacional(p: D.Paquete, x: D2.Extra) -> str:
     otros = {k: D2.estacionalidad(p.mensual(c))["indice"].get(p.mes.mes) for k, c in (("blue", "usd_blue"), ("pesos", "ars"))}
     base = _base5(p)
     eb = D2.etiqueta_base(base)
-    titulo = estacional_titulo(p) or "La forma del año, en dólares"
+    titulo = estacional_titulo(p) or ""
     nota_otros = ""
     if all(otros.values()) and tip:
         nota_otros = (f" Al dólar blue {p.mes.nombre} daría {G2._num(otros['blue'], 3)} y en pesos "
                       f"{G2._num(otros['pesos'], 3)}: al blue, los años de brecha exageran el mes.")
     return (
-        f'<h2>{titulo}</h2>'
+        f'{encabezado("Estacionalidad del precio", titulo)}'
         f'<p class="ancho">{D.MESES[baratos[0]].capitalize()} y {D.MESES[baratos[1]]} son los meses más baratos del año '
         f'(índice {G2._num(idx[baratos[0]], 3)} y {G2._num(idx[baratos[1]], 3)}); {D.MESES[caros[0]]} y '
         f'{D.MESES[caros[1]]}, los más caros ({G2._num(idx[caros[0]], 3)} y {G2._num(idx[caros[1]], 3)}). Índice típico de '
@@ -473,9 +483,9 @@ def p_estacional(p: D.Paquete, x: D2.Extra) -> str:
         f'sobre {est["anios"]} años, al dólar oficial.</p>'
         f'<figure>{G2.espagueti(p.mensual("usd_blue"), p.mes.anio, base, alto_mm=74, rotulo_base=f"promedio\n{eb}")}'
         f'{pie("MAG (Índice Novillo) y dólar blue", fecha=p.inmag.fecha_dato, nota=f"Valores nominales. Gris: cada año completo desde 2015; gris oscuro: {p.mes.anio - 1}. Punteado: promedio de {eb}, los años de cambio unificado (2020–2024 quedan afuera por la brecha cambiaria).")}</figure>'
-        f'<h3>Cuánto se apartó cada mes de su propio entorno, en %, al dólar oficial</h3>'
+        f'<h3>Desvío de cada mes respecto de la media de 12 meses, en %</h3>'
         f'<figure>{G2.mapa_calor(est["razon"], idx)}'
-        f'{pie("MAG (Índice Novillo) y dólar oficial", nota="Razón sobre la media móvil centrada de 12 meses, la cuenta de la tool price_seasonality, calculada al dólar oficial." + nota_otros + " Los últimos seis meses no tienen celda: la media centrada necesita medio año por delante.")}</figure>'
+        f'{pie("MAG (Índice Novillo) y dólar oficial", nota="Razón sobre la media móvil centrada de 12 meses, calculada al dólar oficial." + nota_otros + " Los últimos seis meses no tienen celda: la media centrada necesita medio año por delante.")}</figure>'
     )
 
 
@@ -505,9 +515,9 @@ def p_banda1(p: D.Paquete, x: D2.Extra) -> str:
         for b in sorted(p.bandas.puntos, key=lambda b: b.get("mediana") or 0, reverse=True)
     )
     return (
-        f'<h2>{banda_titulo(p)}</h2>'
-        f'<p class="ancho">La <span class="fuerte">{BANDA}</span> mide cuánto se abre el precio de una misma categoría: '
-        f'es la distancia entre el lote barato y el caro, {DEF_BANDA}, con el P10 y el P90 de los lotes de los últimos 30 '
+        f'{encabezado("Dispersión de precios por categoría", banda_titulo(p))}'
+        f'<p class="ancho">La <span class="fuerte">{BANDA}</span> mide la dispersión del precio dentro de una misma '
+        f'categoría: es la distancia entre los lotes de menor y mayor valor, {DEF_BANDA}, con el P10 y el P90 de los lotes de los últimos 30 '
         f'días. Se compara siempre contra cuatro semanas antes. En los paneles, el área va del P10 al P90 y la línea es la '
         f'mediana; misma escala en los seis.</p>'
         f'<figure>{G2.grilla_bandas(x.bandas_hist.puntos, alto_mm=120)}'
@@ -523,15 +533,15 @@ def p_banda2(p: D.Paquete, x: D2.Extra) -> str:
     if not len(p.por_peso):
         return ""
     novi = next((g for g in p.por_peso.puntos if g["categoria"] == "NOVILLITO"), None)
-    titulo = "El precio del kilo según el peso del lote"
+    titulo = ""
     if novi and len(novi["rangos"]) >= 2:
         a, b = novi["rangos"][0], novi["rangos"][-1]
         titulo = (f'Novillito: {G.ars(a["mediana"])} el kilo a {a["desde_kg"]}–{a["hasta_kg"]} kg, '
                   f'{G.ars(b["mediana"])} a {b["desde_kg"]}–{b["hasta_kg"]} kg')
     return (
-        f'<h2>{titulo}</h2>'
-        f'<p class="ancho">La {BANDA} por rango de 50 kg dentro de cada categoría: cuánto se castiga o se premia el kilo '
-        f'a medida que el animal pesa más.</p>'
+        f'{encabezado("Precio por categoría y peso", titulo)}'
+        f'<p class="ancho">La {BANDA} por rango de 50 kg dentro de cada categoría: cómo varía el precio del '
+        f'kilo según el peso del animal.</p>'
         f'<figure>{G2.escalera_pesos(p.por_peso.puntos, fila_h=13)}'
         f'{pie("MAG, operaciones de lote por rango de 50 kg (Valor de Referencia VR v1.0)", fecha=p.por_peso.fecha_dato, nota="Barra: P10 a P90. Punto: mediana. Barra hueca: menos de 30 lotes.")}</figure>'
     )
@@ -552,7 +562,7 @@ def p_relativos(p: D.Paquete, x: D2.Extra) -> str:
     bloque_rel = ""
     if len(x.relativos):
         bloque_rel = (
-            f'<h2>{relativos_titulo(x)}</h2>'
+            f'{encabezado("Relación de precios entre categorías", relativos_titulo(x))}'
             f'<figure>{G2.relativos_paneles(x.relativos.puntos, alto_mm=58)}'
             f'{pie("MAG, operaciones de lote (mediana de la " + BANDA + " de cada categoría sobre la del novillo)", fecha=x.relativos.fecha_dato, nota="Misma escala en los tres paneles. Línea negra: 1,00, el precio del novillo. Punteada: promedio de la propia serie, que empieza en junio de 2026.")}</figure>'
         )
@@ -570,14 +580,15 @@ def p_relativos(p: D.Paquete, x: D2.Extra) -> str:
     if x.maiz_vigente:
         m = p.maiz.puntos[-1]
         bloque_maiz = (
-            f'<h3>Un kilo de novillo compró {_d(m["relacion"])} kg de maíz en {ym_largo(m["ym"])}</h3>'
+            f'<h3>Relación novillo/maíz</h3>'
+            f'<p class="hallazgo">Un kilo de novillo compró {_d(m["relacion"])} kg de maíz en {ym_largo(m["ym"])}.</p>'
             f'<figure>{G2.ratio_maiz(p.maiz.puntos, alto_mm=50)}'
             f'{pie("MAG (Índice Novillo), maíz FOB (MAGyP) y dólar blue", fecha=None, nota=f"Dato de {ym_largo(m['ym'])}. Línea punteada: mediana de la serie dibujada.")}</figure>'
         )
     return (
         f'{bloque_rel}{bloque_maiz}'
-        f'<div class="aviso">No hay relación ternero/novillo en este informe. El Mercado Agroganadero no opera terneros, '
-        f'así que cualquier precio de ternero sería un derivado del índice y la relación saldría circular.</div>'
+        f'<div class="aviso">El informe no incluye la relación ternero/novillo porque el Mercado Agroganadero no opera '
+        f'terneros.</div>'
     )
 
 
@@ -592,31 +603,31 @@ def p_ciclo(p: D.Paquete, x: D2.Extra) -> str:
         # La serie mensual del MAGyP (página siguiente) reemplaza al acumulado del año.
         fu = x.faena["u"]
         bloque_nac = (f'<div class="aviso">A nivel nacional, las hembras fueron el {_d(fu["pct_hembras"])}% de la faena '
-                      f'de {ym_largo(fu["periodo"])} (MAGyP; la serie mes a mes va en la página de faena nacional). '
-                      f'<strong>Las dos series no se grafican juntas</strong>: Cañuelas concentra venta de vientres y '
+                      f'de {ym_largo(fu["periodo"])} (MAGyP; la serie mes a mes va en la sección Faena y stock nacional). '
+                      f'Las dos series no son comparables entre sí: Cañuelas concentra venta de vientres y '
                       f'corre quince a veinte puntos por encima del país.</div>')
     elif nac.get("pct"):
         cuando = f'acumulado del año a {nac["mes_informe"].lower()}' if nac.get("mes_informe") else "acumulado del año"
         bloque_nac = (f'<div class="aviso">A nivel nacional, las hembras fueron el {_d(nac["pct"])}% de la faena '
-                      f'({cuando}; {I.esc(nac.get("fuente"))}). <strong>Las dos series no se grafican juntas</strong>: '
+                      f'({cuando}; {I.esc(nac.get("fuente"))}). Las dos series no son comparables entre sí: '
                       f'Cañuelas concentra venta de vientres y corre quince a veinte puntos por encima del país.</div>')
     filas = "".join(
         f'<tr><td>{ym_ar(q["ym"])}</td><td class="num">{_d(q["pct"])}%</td><td class="num">{_miles(q["cabezas"])}</td>'
-        f'<td class="num">{_miles(q["lotes"])}</td></tr>' for q in p.liquidacion.puntos[-6:]
+        f'<td class="num">{_miles(q["vacas"])}</td><td class="num">{_miles(q["vaquillonas"])}</td></tr>' for q in p.liquidacion.puntos[-6:]
     )
     liq = next((q for q in p.liquidacion.puntos if q["ym"] == p.mes.ym), None)
-    base_comp = (f'sobre el mismo total que la tabla ({_miles(liq["cabezas"])} cabezas de {p.mes.nombre}); "otras" junta '
-                 f'las categorías con menos de 10 lotes') if liq else "por categoría"
+    base_comp = (f'sobre el mismo total que la tabla ({_miles(liq["cabezas"])} cabezas de {p.mes.nombre})') if liq else "por categoría"
+    hallazgo = (f'Hembras: {_d(u["pct"])}% de lo operado en {D.MESES[int(u["ym"][5:])]}, {_pp(u["pct"] - med)} '
+                f'contra la mediana de la serie')
     return (
-        f'<h2>Hembras: {_d(u["pct"])}% de lo operado en {D.MESES[int(u["ym"][5:])]}, {_pp(u["pct"] - med)} '
-        f'contra la mediana propia</h2>'
+        f'{encabezado("Participación de hembras en Cañuelas", hallazgo)}'
         f'<figure>{G2.hembras_franja(p.liquidacion.puntos, alto_mm=72)}'
-        f'{pie("MAG, cabezas operadas en Cañuelas por lote", fecha=p.liquidacion.fecha_dato, nota="Hembras = vacas y vaquillonas sobre todas las cabezas del mes. Meses con menos de 5.000 cabezas no se publican.")}</figure>'
+        f'{pie("MAG, informe mensual por categoría", fecha=p.liquidacion.fecha_dato, nota="Hembras = vacas y vaquillonas sobre todas las cabezas del mes. Meses con menos de 5.000 cabezas no se publican.")}</figure>'
         f'{bloque_nac}'
-        f'<div class="dos"><div><h3>Hembras por mes</h3><table><thead><tr><th>Mes</th><th>Hembras</th><th>Cabezas</th><th>Lotes</th></tr></thead>'
+        f'<div class="dos"><div><h3>Hembras por mes</h3><table><thead><tr><th>Mes</th><th>Hembras</th><th>Cabezas</th><th>Vacas</th><th>Vaq.</th></tr></thead>'
         f'<tbody>{filas}</tbody></table></div>'
-        f'<div><h3>Qué entró al mercado en {p.mes.nombre}</h3>{G2.barras_composicion(x.composicion)}'
-        f'<div class="nota">Cabezas operadas por categoría, {base_comp}. Fuente: MAG, lotes; cálculo propio.</div></div></div>'
+        f'<div><h3>Composición de la oferta en {p.mes.nombre}</h3>{G2.barras_composicion(x.composicion)}'
+        f'<div class="nota">Cabezas operadas por categoría, {base_comp}. Fuente: MAG, informe mensual; cálculo propio.</div></div></div>'
     )
 
 
@@ -670,7 +681,7 @@ def calendario(p: D.Paquete) -> str:
     )
     total = sum(len(v) for v in por_dia.values())
     mes = r.get("mes") or ""
-    return (f'<table class="chica apretada"><thead><tr><th>Fecha</th><th>Primera firma del día</th><th>Lugar</th>'
+    return (f'<table class="chica apretada"><thead><tr><th>Fecha</th><th class="izq">Primera firma del día</th><th class="izq">Lugar</th>'
             f'<th>Remates</th></tr></thead><tbody>{filas}</tbody></table>'
             f'<p class="nota">{total} remates convocados para {ym_largo(mes) if mes else "el mes que viene"} en {len(por_dia)} '
             f'jornadas al cierre de esta edición: una fila por jornada, con la primera firma del calendario y cuántos remates '
@@ -707,7 +718,7 @@ def p_remates(p: D.Paquete, x: D2.Extra) -> str:
     nota_sin = f"{sin} sin dato de provincia: no se grafican." if sin else ""
     donde = f"; {con[0][1]} en {D2_prov(con[0][0])}" if con else ""
     return (
-        f'<h2>{rm["total"]} remates en {p.mes.nombre} en el calendario{donde}</h2>'
+        f'{encabezado("Calendario de remates", f"{rm['total']} remates en {p.mes.nombre} en el calendario{donde}")}'
         f'<div class="fichas">'
         f'{I.ficha("Remates", str(rm["total"]), f"<div class=delta>{rm['jornadas']} jornadas</div>")}'
         f'{I.ficha("Firmas", str(rm["firmas"]), "<div class=delta>con al menos un remate</div>")}'
@@ -718,7 +729,7 @@ def p_remates(p: D.Paquete, x: D2.Extra) -> str:
         f'<div><h3>Por tipo</h3><p class="nota" style="font-size:8.5pt;line-height:12pt">{I.esc(tipos)}.</p>'
         f'<p class="nota">El conteo es el del calendario, que crece a medida que se suman fuentes: no se compara contra '
         f'meses anteriores como si fuera actividad del mercado. Las cabezas son las que anuncia cada firma, no las vendidas.</p></div></div>'
-        f'<h3>Los del mes que viene</h3>{calendario(p)}'
+        f'<h3>Próximos remates</h3>{calendario(p)}'
     )
 
 
@@ -752,14 +763,14 @@ def p_mundo(p: D.Paquete, x: D2.Extra) -> str:
               f'<td>rueda del cierre</td><td>{fecha_ar(p.cierre["fecha"])}</td><td>MAG, Índice Novillo; dólar blue</td></tr>')
     atrib = sorted({q.get("atribucion") for q in intl["paises"] if q.get("atribucion")})
     return (
-        f'<h2>{mundo_titulo(x)}</h2>'
+        f'{encabezado("Comparación internacional", mundo_titulo(x))}'
         f'<figure>{G2.barras_ordenadas(filas_g, ancho_mm=180, fila_h=26, L=120, R=150, destacar="Argentina", titulo="Novillo en pie, USD por kilo vivo")}'
-        f'{pie("USDA AMS, INAC y MLA; Argentina: Índice Novillo del MAG al dólar blue", fecha=p.cierre["fecha"], nota="Argentina: cierre del mes, la misma base en toda la página. Solo fuentes que publican peso vivo: no se estima rendimiento de carcasa en ningún país.")}</figure>'
-        f'<h3>El novillo argentino de los últimos dos años, contra el nivel de hoy afuera</h3>'
+        f'{pie("USDA AMS e INAC; Argentina: Índice Novillo del MAG al dólar blue", fecha=p.cierre["fecha"], nota="Argentina: cierre del mes, la misma base en toda la página. Solo fuentes que publican peso vivo: no se estima rendimiento de carcasa en ningún país.")}</figure>'
+        f'<h3>Novillo argentino y referencias externas</h3>'
         f'<figure>{G2.argentina_vs_niveles(p.mensual("usd_blue"), intl["paises"], p.cierre)}'
-        f'{pie("Índice Novillo del MAG al dólar blue (línea: promedio mensual; punto: cierre); USDA AMS, INAC y MLA", fecha=p.cierre["fecha"], nota="Valores nominales. Las líneas punteadas son el último dato de cada país, no su serie.")}</figure>'
-        f'<table class="chica"><thead><tr><th>País</th><th>USD/kg vivo</th><th>Dato nativo</th><th>Período</th><th>Fecha</th><th>Fuente</th></tr></thead><tbody>{tabla}</tbody></table>'
-        f'<div class="aviso">Brasil no figura porque la licencia de CEPEA prohíbe retransmitir sus series.</div>'
+        f'{pie("Índice Novillo del MAG al dólar blue (línea: promedio mensual; punto: cierre); USDA AMS e INAC", fecha=p.cierre["fecha"], nota="Valores nominales. Las líneas punteadas son el último dato de cada país, no su serie.")}</figure>'
+        f'<table class="chica"><thead><tr><th>País</th><th>USD/kg vivo</th><th class="izq">Dato original</th><th class="izq">Período</th><th class="izq">Fecha</th><th class="izq">Fuente</th></tr></thead><tbody>{tabla}</tbody></table>'
+        f'<div class="aviso">Brasil y Australia no figuran: los términos de CEPEA y de MLA no permiten redistribuir sus datos sin autorización.</div>'
         + (f'<p class="nota">{I.esc(" ".join(atrib))}</p>' if atrib else "")
     )
 
@@ -789,8 +800,10 @@ def p_tierra(p: D.Paquete, x: D2.Extra) -> str:
     )
     barras = [(nombre(z), z["kg_novillo_ha"], f'{_miles(z["kg_novillo_ha"])} kg') for z in t]
     nom = f'{top["provincia"]}{" (" + top["zona"] + ")" if top["zona"] else ""}'
+    hallazgo = (f'La hectárea de mayor valor con dato vigente, {I.esc(nom)}, equivale a '
+                f'{_miles(top["kg_novillo_ha"])} kg de novillo')
     return (
-        f'<h2>La hectárea ganadera más cara con dato vigente, {I.esc(nom)}, cuesta {_miles(top["kg_novillo_ha"])} kg de novillo</h2>'
+        f'{encabezado("Valor de la tierra ganadera", hallazgo)}'
         f'<figure>{G2.barras_ordenadas(barras, ancho_mm=180, fila_h=15, L=230, R=70, titulo="Kilos de novillo por hectárea")}'
         f'{pie("Relevamiento propio y Compañía Argentina de Tierras; Índice Novillo del MAG al dólar blue", fecha=p.cierre["fecha"])}</figure>'
         f'<table class="chica apretada"><thead><tr><th>Zona</th><th>USD/ha</th><th>P25–P75</th><th>Kg novillo/ha</th><th>Canon kg/ha/mes</th>'
@@ -811,8 +824,8 @@ def p_metodologia(p: D.Paquete, x: D2.Extra) -> str:
         ("Novillito", "MAG, por rueda desde 2006", "Dólares y promedios mensuales"),
         (BANDA, "Lotes del MAG, 30 días", f"P10, mediana, P90; {DEF_BANDA}"),
         ("Estacionalidad", "Índice Novillo al dólar oficial", "Razón sobre media móvil de 12 meses"),
-        ("Hembras", "Lotes del MAG", "Hembras sobre el total del mes"),
-        ("Brecha internacional", "USDA AMS, INAC, MLA", "USD por kg vivo"),
+        ("Hembras", "MAG, informe mensual por categoría", "Vacas y vaquillonas sobre el total del mes"),
+        ("Brecha internacional", "USDA AMS e INAC", "USD por kg vivo"),
         ("Tierra", "Relevamiento propio y CAT", "Kg de novillo; renta solo con canon de la zona"),
         ("Remates", "Calendario propio", "Conteo por provincia y tipo"),
         ("Faena y stock", "MAGyP y SENASA, CC BY 4.0", "Interanuales; stock desde 2012"),
@@ -821,22 +834,22 @@ def p_metodologia(p: D.Paquete, x: D2.Extra) -> str:
     ]
     tabla = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in fuentes)
     faltan = ausencias(p, x)
-    linea_aus = (f'<p class="ancho"><span class="fuerte">Ausencias de esta edición.</span> {I.esc("; ".join(faltan))}.</p>'
-                 if faltan else '<p class="ancho"><span class="fuerte">Ausencias de esta edición.</span> Ninguna.</p>')
+    linea_aus = (f'<p class="ancho"><span class="fuerte">Datos no disponibles.</span> {I.esc("; ".join(faltan))}.</p>'
+                 if faltan else '<p class="ancho"><span class="fuerte">Datos no disponibles.</span> Ninguno.</p>')
     contacto = I.p_metodologia(p)
     contacto = contacto[contacto.index('<section class="contacto">'):]
     return (
-        f'<h2>Cómo se construye esto</h2>'
-        f'<p class="ancho"><span class="fuerte">Lo propio y lo de terceros.</span> Los precios y los lotes los publica el '
-        f'Mercado Agroganadero (MAG). Nuestros son el empalme, los dólares, la {BANDA}, la estacionalidad, las hembras, '
-        f'los precios relativos y la cuenta de la tierra. Faena, stock, exportaciones, IPC y clima: organismos '
+        f'{encabezado("Metodología y fuentes")}'
+        f'<p class="ancho"><span class="fuerte">Origen de los datos.</span> Los precios y los lotes los publica el '
+        f'Mercado Agroganadero (MAG). Son cálculo propio de consignatarias.com.ar el empalme, la conversión a '
+        f'dólares, la {BANDA}, la estacionalidad, la participación de hembras, los precios relativos y el valor de la '
+        f'tierra en kilos. Faena, stock, exportaciones, IPC y clima: organismos '
         f'públicos.</p>'
-        f'<p class="ancho"><span class="fuerte">Lo que no está.</span> Precio de ternero: el MAG no opera terneros. Las '
-        f'hembras de Cañuelas y la faena nacional no se grafican juntas. Ningún umbral de afuera para leer una serie '
-        f'propia: se marca su mediana. Valores nominales, salvo el precio real. Índice de la carne de la FAO: su licencia no '
+        f'<p class="ancho"><span class="fuerte">Alcance.</span> Precio de ternero: el MAG no opera terneros. Cada '
+        f'serie propia se compara con su mediana. Valores nominales, salvo el precio real. Índice de la carne de la FAO: su licencia no '
         f'permite republicarlo. Relación novillo/FOB: mezclaría kilo vivo y kilo de producto con un rendimiento estimado.</p>'
         f'{linea_aus}'
-        f'<table class="chica apretada"><thead><tr><th>Dato</th><th>Origen</th><th>Lo que hacemos</th></tr></thead><tbody>{tabla}</tbody></table>'
+        f'<table class="chica apretada"><thead><tr><th>Dato</th><th class="izq">Origen</th><th class="izq">Tratamiento</th></tr></thead><tbody>{tabla}</tbody></table>'
         f'<div class="cita-caja"><div class="rotulo">Licencia y cita</div>'
         f'<p class="ancho" style="margin:1mm 0 2mm">Citar es libre y gratis; la atribución es la condición de uso. Republicar '
         f'nuestras compilaciones o usarlas en un producto propio requiere licencia: {URL_LICENCIA.replace("https://www.", "")}</p>'
@@ -886,7 +899,7 @@ def p_anexo(p: D.Paquete, x: D2.Extra) -> str:
         for s in p.subcategorias.puntos
     )
     alcance = "del mes cerrado" if entero else f"acumulado de {periodo}"
-    return (f'<h2>Anexo · Las {len(p.subcategorias)} subcategorías del MAG, {periodo}</h2>'
+    return (f'{encabezado("Anexo: precios por subcategoría", f"{len(p.subcategorias)} subcategorías del Mercado Agroganadero, {periodo}")}'
             f'<table class="chica apretada"><thead><tr><th>Subcategoría</th><th>Cabezas</th><th>Kg prom.</th><th>Mín.</th>'
             f'<th>Mediana</th><th>Promedio</th><th>Máx.</th></tr></thead><tbody>{filas}</tbody></table>'
             f'<p class="nota">Fuente: Mercado Agroganadero, informe por categoría (Resol. 32/2018) {alcance} · '
@@ -958,7 +971,7 @@ def p_real(p: D.Paquete, x: D2.Extra) -> str:
             f'entra en la edición siguiente.' if base < p.mes.ym else "")
     proc = r["procedencia"]
     return (
-        f'<h2>{titulo}</h2>'
+        f'{encabezado("Precio del novillito ajustado por inflación", titulo)}'
         f'<div class="fichas">'
         f'{I.ficha(f"Novillito · {_mes_ym(u["ym"])}", G.ars(u["valor"]), _var_ficha(v, detalle=" contra un año antes"))}'
         f'{I.ficha(f"Promedio {nov[0]["ym"][:4]}–{int(u["ym"][:4]) - 1}", G.ars(prom) if prom else "—", "<div class=delta>mismos pesos constantes</div>")}'
@@ -969,7 +982,7 @@ def p_real(p: D.Paquete, x: D2.Extra) -> str:
         f'<div class="dos"><div><h3>Promedio anual, en pesos de {ym_largo(base)}</h3>'
         f'<table class="chica apretada"><thead><tr><th>Año</th><th>Novillito</th><th>Índice Novillo</th></tr></thead>'
         f'<tbody>{filas}</tbody></table><div class="nota">* Año incompleto: promedio de los meses con IPC.</div></div>'
-        f'<div><h3>Cómo se lee</h3><p class="nota" style="font-size:8.5pt;line-height:12pt">El precio en pesos de cada '
+        f'<div><h3>Criterio de cálculo</h3><p class="nota" style="font-size:8.5pt;line-height:12pt">El precio en pesos de cada '
         f'mes se lleva a pesos de {ym_largo(base)} con el IPC nacional del INDEC. La serie arranca en enero de 2017 '
         f'porque el IPC nacional empieza en diciembre de 2016; para años anteriores la única serie disponible es un '
         f'empalme con el IPC de una sola provincia (San Luis), que este informe no usa.{oct_} El resto del informe va en '
@@ -1018,15 +1031,16 @@ def p_exportacion(p: D.Paquete, x: D2.Extra) -> str:
                   "rot": f'{_miles(d["t"])} t · {_signo(d["var_t"]) if d["var_t"] is not None else "—"} · USD {_miles(d["fob"])} M'}
                  for d in e["destinos"]]
         china = next((d for d in e["destinos"] if d["clave"] == "china"), None)
-        h3 = (f'Destinos, {per} {anio} contra {per} {anio - 1}: China llevó el {_d(china["share"])}% de las toneladas'
-              if china and china.get("share") else f'Destinos, {per} {anio} contra {per} {anio - 1}')
+        tramo = f'enero a {mes}' if n > 1 else "enero"
+        dato_china = (f'<p class="hallazgo">China concentró el {_d(china["share"])}% de las toneladas.</p>'
+                      if china and china.get("share") else "")
         bloque_dest = (
-            f'<h3>{h3}</h3>'
+            f'<h3>Destinos, {tramo} de {anio} y {anio - 1}</h3>{dato_china}'
             f'<figure>{G2.barras_pareadas(filas, fila_h=19, et_actual=f"{per} {anio}", et_anterior=f"{per} {anio - 1}")}'
             f'{pie("INDEC, exportaciones por país de destino (NCM 02.01 + 02.02)", dato=ym_largo(u["periodo"]), nota="Toneladas en peso producto, acumuladas en el año. Unión Europea: los 27 miembros actuales, composición fija; Chile incluye las zonas francas de Iquique y Punta Arenas; Brasil, Manaos. Ordenado por toneladas del año.")}</figure>'
         )
     return (
-        f'<h2>{titulo}</h2>{fichas}'
+        f'{encabezado("Exportaciones de carne bovina", titulo)}{fichas}'
         f'<div class="dos"><div><h3>Toneladas por mes</h3>{G2.columnas_exportacion(e["mensual"])}'
         f'<div class="nota">Peso producto. Parte hueca: partida 0202.20 (congelada con hueso), que incluye huesos de '
         f'desposte con destino a China. Fuente: INDEC; cálculo propio · consignatarias.com.ar</div></div>'
@@ -1035,7 +1049,7 @@ def p_exportacion(p: D.Paquete, x: D2.Extra) -> str:
         f'publicadas. Dólares corrientes (valores nominales). Fuente: INDEC; cálculo propio · consignatarias.com.ar</div></div></div>'
         f'{bloque_dest}'
         f'<div class="aviso">Toneladas en <strong>peso producto</strong> (lo que declara la Aduana), no en res con hueso: no '
-        f'se comparan con la producción de la página de faena. Desde 2018 rige el secreto estadístico: los envíos de '
+        f'se comparan con la producción de la sección de faena. Desde 2018 rige el secreto estadístico: los envíos de '
         f'destinos con pocos exportadores van al país 999 ("confidencial"), así que un destino puede no figurar un mes '
         f'sin haber dejado de comprar. {anio} es provisorio: el INDEC lo reemplaza entero cada mes. Fuente: INDEC '
         f'(CC BY-SA 4.0); las sumas por grupo de países y por año son cálculo propio.</div>'
@@ -1075,14 +1089,14 @@ def p_ciclo_nacional(p: D.Paquete, x: D2.Extra) -> str:
         ca = D2.mes_corto(u["periodo"])
         cb = D2.mes_corto(ant["periodo"]) if ant else "año anterior"
         partes.append(
-            f'<h2>{titulo}</h2>'
+            f'{encabezado("Faena y stock nacional", titulo)}'
             f'<div class="fichas">'
             f'{I.ficha("Faena", _miles(u["total"]), _var_ficha(fm["var_total"], detalle=vs))}'
             f'{I.ficha("Hembras", f"{_d(u["pct_hembras"])}%", _var_ficha(fm["pp_hembras"], " pp", detalle=vs))}'
             f'{I.ficha("Peso medio de res", f"{u["peso_medio_res_kg"]} kg", _var_ficha(fm["var_peso"], detalle=vs))}'
             f'{I.ficha("Producción", f"{_miles(u["produccion_t"])} t", _var_ficha(fm["var_prod"], detalle=vs))}'
             f'</div>'
-            f'<h3>Hembras sobre la faena nacional, mes a mes</h3>'
+            f'<h3>Participación de hembras en la faena</h3>'
             f'<figure>{G2.hembras_franja(fm["serie"], alto_mm=50)}'
             f'{pie(fm["procedencia"].fuente, propio=False, dato=mes, nota="% de hembras en cabezas, publicado por la fuente. Datos provisorios: cada edición revisa los meses anteriores.")}</figure>'
             f'<table class="chica apretada"><thead><tr><th>Categoría</th><th>Cabezas {ca}</th><th>{cb}</th><th>Var.</th>'
@@ -1094,10 +1108,13 @@ def p_ciclo_nacional(p: D.Paquete, x: D2.Extra) -> str:
     if st:
         u, a = st["u"], st["ant"]
         vac = 100 * u["vacas_sobre_total"]
+        # Sin faena, el stock abre la página y el título de la sección va con él.
         partes.append(
-            f'<h3 style="margin-top:3mm">Stock al 31/12/{u["periodo"]}: {_miles(u["total"])} cabezas, '
+            ("" if fm else encabezado("Faena y stock nacional"))
+            + f'<h3 style="margin-top:3mm">Stock bovino al 31/12/{u["periodo"]}</h3>'
+            f'<p class="hallazgo">{_miles(u["total"])} cabezas, '
             f'{_d(abs(st["var_total"]))}% {"más" if st["var_total"] >= 0 else "menos"} que un año antes; las vacas, '
-            f'{_d(vac)}% del total</h3>'
+            f'{_d(vac)}% del total.</p>'
             f'<figure>{G2.stock_paneles(st["puntos"], STOCK_CATS, alto_mm=60)}'
             f'{pie(st["procedencia"].fuente, propio=False, dato=f"31/12/{u["periodo"]}", nota="Millones de cabezas. Cada panel tiene su propia escala: se leen los números escritos, no la pendiente. " + (f"{st["fuera"][0]}–{st["fuera"][-1]} no se grafican: la fuente los marca estimados. " if st["fuera"] else "") + "Toritos discriminados recién desde 2013 (cambio de clasificación).")}</figure>'
         )
@@ -1134,7 +1151,7 @@ def p_clima(p: D.Paquete, x: D2.Extra) -> str:
             cola = ""
         proc = c["enso_procedencia"]
         partes.append(
-            f'<h2>El RONI de {desde}–{hasta} de {u["periodo"][:4]} midió {val} °C{cola}</h2>'
+            f'{encabezado("Clima: El Niño y lluvias", f"El índice RONI de {desde}–{hasta} de {u["periodo"][:4]} midió {val} °C{cola}")}'
             f'<p class="ancho">Desde el 1 de febrero de 2026 el Centro de Predicción Climática de la NOAA (CPC) clasifica '
             f'El Niño y La Niña con el <span class="fuerte">RONI</span> (índice relativo del Niño Oceánico, aviso NWS PNS '
             f'26-05), no con el ONI: el ONI va como comparación. Un episodio oficial pide cinco trimestres seguidos del '
@@ -1168,13 +1185,12 @@ def p_clima(p: D.Paquete, x: D2.Extra) -> str:
         proc = c["lluvias_procedencia"]
         tri = f'{D2.MESES_AB_ES[int(tres[0][5:7])]}–{D2.MESES_AB_ES[int(tres[-1][5:7])]}' if len(tres) == 3 else ""
         partes.append(
-            f'<h3 style="margin-top:2mm">Lluvia de {ym_largo(mes)}: {abajo} de {len(filas)} estaciones por debajo de su '
-            f'normal 1991–2020</h3>'
+            ("" if c.get("enso") else encabezado("Clima: El Niño y lluvias"))
+            + f'<h3 style="margin-top:2mm">Lluvias de {_mes_ym(mes)} por estación, contra la normal 1991–2020</h3>'
+            f'<p class="hallazgo">{abajo} de {len(filas)} estaciones por debajo de su normal en {ym_largo(mes)}.</p>'
             f'<figure>{G2.barras_lluvia(filas, fila_h=16)}'
             f'{pie("SMN vía mensajes CLIMAT de la OMM, publicados por el Deutscher Wetterdienst; normal 1991–2020 de cada estación", dato=ym_largo(mes), nota=f"Estaciones de norte a sur. % de la normal = lluvia del mes ÷ normal del mes. " + (f"«trim.»: {tri} sumados contra la suma de sus normales. " if tri else "") + "CC BY 4.0 (DWD). Datos sin el control de calidad completo del DWD: pueden corregirse.")}</figure>'
-            f'<div class="aviso">El NEA casi no tiene cobertura: Corrientes y Mercedes (Ctes.) no transmiten el CLIMAT '
-            f'completo, así que no figuran; lo más cercano son Reconquista, Ceres y Paraná. Un mes no transmitido no es '
-            f'un cero: no aparece.'
+            f'<div class="aviso">{I.esc(D2.lluvia_corrientes(p.mes.ym))}'
             + (f' Sin dato de {ym_largo(mes)}: {I.esc(", ".join(sin))}.' if sin else "") + '</div>'
         )
     return "".join(partes)
