@@ -254,16 +254,31 @@ const VENUE_FIX = {
   "LA RURAL": { location: "La Rural, Palermo", province: "CAPITAL FEDERAL" },
 };
 
+// Sedes que llegan con la dirección completa en vez del nombre corto. Caso real
+// (id 1269, 03-12-2026): Campos y Ganados publicó su televisado como «Canal Rural -
+// Honduras 5952 Palermo» con provincia Catamarca → quedaba «…Palermo, CATAMARCA».
+// Los estudios de Canal Rural están en Honduras 5952, Palermo (CABA).
+const VENUE_PATTERNS = [
+  { re: /\bCANAL RURAL\b|\bHONDURAS 5952\b/, location: "Canal Rural, Palermo", province: "CAPITAL FEDERAL" },
+  { re: /\bPREDIO FERIAL DE PALERMO\b|\bLA RURAL\b.*\bPALERMO\b/, location: "La Rural, Palermo", province: "CAPITAL FEDERAL" },
+];
+
+/** Sede conocida a partir del texto de localidad ya normalizado (mayúsculas, sin acentos). */
+export function venueFixOf(city) {
+  if (VENUE_FIX[city]) return VENUE_FIX[city];
+  return VENUE_PATTERNS.find((v) => v.re.test(city)) || null;
+}
+
 /**
  * Correct province based on city name.
  * Overrides bad API or curated province assignments.
  */
-function correctProvince(auction) {
+export function correctProvince(auction) {
   const rawCity = (auction.location || "").split(",")[0].trim();
   const city = rawCity.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
   // Venue override (La Rural / Palermo): el nombre es una sede, no una localidad.
-  const venue = VENUE_FIX[city];
+  const venue = venueFixOf(city);
   if (venue) {
     if (auction.province !== venue.province || auction.location !== venue.location) {
       console.log(`  [VENUE] ${rawCity}: ${auction.province} → ${venue.location} (${venue.province})`);
@@ -331,11 +346,37 @@ function withProvinceSuffix(location, prov) {
   return `${parts.join(",").trim()}, ${nuevo}`;
 }
 
+/**
+ * Provincia por localidad, sin red: VENUE_FIX → CITY_PROVINCE_MAP → cache de georef.
+ * Muta y devuelve `a`. Es el paso sincrónico de enrichProvinces.
+ */
+export function applyLocalityProvince(a, { log = false } = {}) {
+  const city = normCity(a.location);
+  if (!city) return a;
+  const venue = venueFixOf(city);
+  if (venue) {
+    if (a.province !== venue.province) a.province = venue.province;
+    a.location = venue.location;
+    return a;
+  }
+  const explicit = explicitProvince(a.location);
+  let prov = CITY_PROVINCE_MAP[city] || LOCALITY_CACHE[city];
+  if (AMBIGUOUS_CITIES.has(city) && explicit) prov = explicit;
+  if (prov && prov !== a.province) {
+    if (log) console.log(`  [GEO] ${a.location}: ${a.province} → ${prov}`);
+    a.province = prov;
+  }
+  // El sufijo de la localidad lo armó la fuente con SU provincia: si georef/mapa la
+  // corrigió, el texto tiene que acompañar (evita "JUNIN, CORRIENTES" con BUENOS AIRES).
+  if (prov && explicit && explicit !== prov) a.location = withProvinceSuffix(a.location, prov);
+  return a;
+}
+
 async function enrichProvinces(auctions) {
   const unique = [...new Set(auctions.map((a) => normCity(a.location)).filter(Boolean))];
   let resolved = 0;
   for (const city of unique) {
-    if (VENUE_FIX[city] || CITY_PROVINCE_MAP[city] || LOCALITY_CACHE[city]) continue;
+    if (venueFixOf(city) || CITY_PROVINCE_MAP[city] || LOCALITY_CACHE[city]) continue;
     const prov = await georefProvince(city);
     if (prov) { LOCALITY_CACHE[city] = prov; resolved++; }
     await new Promise((z) => setTimeout(z, 60));
@@ -343,26 +384,7 @@ async function enrichProvinces(auctions) {
   if (resolved > 0) {
     try { writeFileSync(LOCALITY_CACHE_PATH, JSON.stringify(LOCALITY_CACHE, null, 2) + "\n"); } catch {}
   }
-  for (const a of auctions) {
-    const city = normCity(a.location);
-    if (!city) continue;
-    const venue = VENUE_FIX[city];
-    if (venue) {
-      if (a.province !== venue.province) a.province = venue.province;
-      a.location = venue.location;
-      continue;
-    }
-    const explicit = explicitProvince(a.location);
-    let prov = CITY_PROVINCE_MAP[city] || LOCALITY_CACHE[city];
-    if (AMBIGUOUS_CITIES.has(city) && explicit) prov = explicit;
-    if (prov && prov !== a.province) {
-      console.log(`  [GEO] ${a.location}: ${a.province} → ${prov}`);
-      a.province = prov;
-    }
-    // El sufijo de la localidad lo armó la fuente con SU provincia: si georef/mapa la
-    // corrigió, el texto tiene que acompañar (evita "JUNIN, CORRIENTES" con BUENOS AIRES).
-    if (prov && explicit && explicit !== prov) a.location = withProvinceSuffix(a.location, prov);
-  }
+  for (const a of auctions) applyLocalityProvince(a, { log: true });
   console.log(`  Georef: ${resolved} localidades nuevas resueltas (cache: ${Object.keys(LOCALITY_CACHE).length})`);
 }
 
@@ -1048,7 +1070,7 @@ async function scrapeCategoryPrices() {
   }
   return null;
 }
-
+  
 async function scrapeCategoryPricesDe(dateStr) {
   const url = `https://www.mercadoagroganadero.com.ar/dll/hacienda1.dll/haciinfo000002?txtFECHAINI=${dateStr}&txtFECHAFIN=${dateStr}&CP=&LISTADO=SI`;
   const html = await fetchHTML(url);
@@ -1992,7 +2014,7 @@ async function main() {
         continue;
       }
       let newVal, source;
-
+      
       if (useReal && realCategories[key]) {
         // Precio observado: la variación se mide entre ruedas, no entre corridas.
         market.categories[key] = entradaObservada(
