@@ -17,6 +17,55 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 ### Seguridad
 - **Mail de compradores en un log público.** La reconciliación devolvía el mail y el workflow lo imprimía (pasó una vez, el 27-10). Se sacó de la respuesta, también de los mensajes de error (si fallaba la entrega de un informe, el error traía el mail), y las casillas internas, del log del digest de leads.
 
+## [1.264.23] — 2026-12-14
+
+> Puesta al día de la documentación. Incluye lo que entró a `main` sin anotarse entre el 18-11 y el 13-12.
+
+### Agregado
+- **MEMOLA, quién opera la plataforma:** bloques y líneas con enlace en arrendamiento, frigoríficos, consignatarias, remates y guías, y medición de cuántas veces se ven (`memola_block_view`). 18 al 24-11 y 02-12.
+- **Control de la provincia de cada frigorífico** contra el padrón de SENASA (`scripts/check-frigorificos-provincia.mjs`). 07-12.
+
+### Cambiado
+- **`/mercado/arrendamiento` muestra el INMAG como valor principal**; el índice sugerido del MAG queda como referencia secundaria. Se suma el cierre mensual oficial, y el promedio del período deja de presentarse como el que se liquida. 18-11 y 01-12.
+- **Títulos y descripciones para buscadores**, en tandas del 04 al 13-12: precios por categoría, arrendamiento, guías, directorio y valor de la hectárea en Buenos Aires. Se quitó el año fijo de los títulos que envejecían.
+
+### Corregido
+- **El calendario ya no lista dos veces la misma subasta** cuando una firma aparece en dos fuentes. Vale para `/remates`, sus vistas y el MCP. 22-11.
+- **`/mercado/inmag` muestra la fecha del dato**, no la de la corrida. Una fecha sola ya no se corre al día anterior. 05-12 (#162).
+- **El Corredor:** el encabezado muestra el INMAG mensual oficial de la edición y rotula aparte el dato del día. La publicación reintenta si `main` avanzó mientras tanto. 01 y 07-12.
+- **`/precios/terneros`** dice «sin dato» en vez de una variación de +0 % falsa. 07-12.
+- **Frigoríficos:** un establecimiento de Ezeiza pasa a Buenos Aires, como figura en SENASA. 07-12.
+- **Fechas y porcentajes en formato argentino** en arrendamiento e INMAG. 07 y 09-12.
+
+### Documentación
+- README con las cifras de hoy (1.127 frigoríficos, 2.335 ruedas de INMAG) y con la Banda, El Corredor, los remates en vivo del MCP y el ternero observado. Decía tres endpoints públicos y son dos.
+- El README ya no repite el número de versión, que había quedado en 1.252.0: remite a este archivo.
+
+## [1.264.22] — 2026-12-14
+
+### Corregido
+- **El agente no escribe si no puede leer las bajas.** Un error al leer `agente_bajas` se tomaba como «nadie pidió la baja». Ahora la corrida se corta y queda en error.
+- **Una baja que no se pudo guardar se reintenta.** Se guarda antes de dar el correo por procesado; si falla, el correo queda sin leer para la próxima corrida. El tablero de prospectos también avisa si no pudo leer las bajas.
+
+## [1.264.21] — 2026-12-07
+
+### Agregado
+- **Scraper de remates, CACG: predio y web de la firma.** `mapCacgRow` (pura, exportada) agrega `venue` (el predio, `building_name`) y `firmWebsite` (web normalizada a `https://`, `null` si no es válida). Son campos opcionales y aditivos en `Auction`, y `deduplicateAuctions` los completa si faltan, como ya hacía con hora y cabezas. Habilita el pin del mapa a nivel predio. Test unitario sin red.
+
+### Corregido
+- **Filas viejas de feeds.** Las filas guardadas de Entre Surcos y Canal Rural nunca se reemplazaban, porque `scrapableSlugs` es por firma. Ahora `dropSupersededFeedRows` hace que el feed mande en su ventana (fechas futuras, de su primera a su última) cuando trae ≥10 remates futuros distintos: una cartelera vieja no borra lo que viene. Medido el 07/12 sobre `remates.json` (sin red): 66 filas reemplazadas por la fila fresca del feed y 7 que el feed ya no trae.
+- **Identidad de firma antes del primer dedup.** `normalizeFirmIdentity` corre antes; se suma el alias `cyg-n-hacienda` → `campos-y-ganados`. Medido el 07/12: 14 filas cambian de firma canónica, y el dedup colapsa 21.
+- **Provincias homónimas.** Washington pasa a Córdoba; San Roque y Esquina, a Corrientes. Además, `parseColomboHtml` ya no inventa «Buenos Aires» cuando falta el lugar.
+- `scripts/remates-efecto-fixes.mjs`: medición del efecto, sin red ni escritura.
+## [1.264.18] — 2026-12-11
+
+### Corregido
+- **El mismo remate de UMC / Urioste Canessa salía dos o tres veces en el calendario.** Haciendas Villaguay SRL pasó a llamarse Urioste Canessa SRL (aviso del 04-12-2026, mismo CUIT 30-58511655-2), y `uriostecanessa.com` publica los mismos remates que `umcsa.net` y `umchv.ar`. El slug `urioste-canessa-s-r-l` no estaba entre las variantes del perfil `umc-villaguay`, así que el colapso del calendario y de la ficha no lo juntaba. Se agregan `urioste-canessa-s-r-l`, `urioste-canessa` y `uc-urioste-canessa-consignatarios` (elrural.com) al perfil y su razón social canónica pasa a «Urioste Canessa SRL».
+- Efecto medido sobre `remates.json` del 08-12 (sin red): Mercedes 10-12 (1301/1321/1323), Durazno 11-12 (1332/1350) y Villaguay 18-12 (1429/1430/1433) quedan una vez cada uno. Comandante Fontana y Durazno del 11-12 siguen siendo dos remates distintos (test).
+- **«Canal Rural - Honduras 5952 Palermo, CATAMARCA».** El televisado de Campos y Ganados del 03-12 (id 1269) llegó con la dirección completa de los estudios y provincia Catamarca, y `VENUE_FIX` solo reconocía «PALERMO» a secas. Nuevo `venueFixOf` con patrones de sede: Canal Rural / Honduras 5952 → «Canal Rural, Palermo», CAPITAL FEDERAL. La usa `applyLocalityProvince`, el paso que corre en producción. (El «Durazno» del 11-12 ya figura en Entre Ríos en la fuente.)
+- **El agente cerrador no escalaba un aviso de cambio de razón social.** El 04-12 Haciendas Villaguay avisó que pasa a Urioste Canessa SRL con correos nuevos; el modelo lo leyó como «automatica» con `escalar=false` y quedó en la base sin que nadie lo viera. Nueva regla determinística `avisaCambioDeFirma` (razón social, CUIT, correos, domicilio, CBU o cuenta bancaria): `debeEscalar` la respeta aunque el modelo diga automática, el filtro de autorespuestas por encabezado no la descarta, también si el aviso viene solo en el asunto, y el prompt lo aclara. Sobre los 15 correos entrantes guardados, marca solo ese.
+
+---
 ## [1.264.14] — 2026-12-04
 
 ### Seguridad
@@ -25,6 +74,7 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 ### Corregido
 - **Fichas de firmas: 644 errores de Postgres por día.** La galería de videos filtraba `consignatarias` por `slug`, una columna que no existe; ahora usa `canonical_slug`.
 - **El fetch local del NEA respeta `AGENT_STOP`.** La guarda vivía solo en la copia de la PC y se perdía al alinearla con GitHub.
+
 ## [1.264.13] — 2026-12-04
 
 ### Corregido
@@ -34,9 +84,8 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 - **Maíz, soja y dólar: la variación es contra el día anterior**, no contra la corrida anterior (se borraba en la segunda corrida del día).
 - **`/mercado`, comparativa por categoría:** decía «Precio actual» sobre un dato de diciembre de 2024. Ahora dice el mes.
 - **Respaldo para el atraso de los crons de GitHub.** Si el scraper no corrió desde las 14:00, lo lanza el agente de operaciones (`agente.yml`), que siempre está vivo. Entre el 29-11 y el 02-12 el cron llegó a salir 21 h tarde. También lanza cada 30 minutos la reconciliación de pagos, que está programada cada 10 y corría una vez por día.
-## [1.264.12] — 2026-12-03
 
-> Va después de los PRs #135 (1.260.0) y #137 (1.260.1), todavía sin mergear: se rebasea sobre ellos al entrar.
+## [1.264.12] — 2026-12-03
 
 ### Cambiado
 - **Agente cerrador: un solo recordatorio a la contraparte, el día 7.** `CADENCIA_CONTRAPARTE_DIAS` (`src/lib/agente/reglas.ts`) pasa de `[0, 3, 7, 14]` a `[0, 7]`. Medido el 13-11-2026: de 171 correos salientes, 77 fueron `recordatorio_oferta` y ninguno trajo una respuesta positiva; el único ACEPTO llegó a la hora del primer correo y las dos respuestas a recordatorios fueron negativas (una terminó en baja definitiva). El único efecto es mandar menos: no cambia ninguna regla de envío (días hábiles 8–19, tope de 20 contactos nuevos por día, BAJA para siempre, contacto solo después de un ACEPTO por escrito, el agente nunca acuerda precio ni comisión). `DIAS_OFERTA_VIVA` sigue en 17. Para volver atrás alcanza con restaurar el arreglo.

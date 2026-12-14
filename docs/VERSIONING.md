@@ -32,7 +32,9 @@ major: no rompió ninguna API.)
 
 1. Cambios mergeados a `main` → Vercel deploya.
 2. Para un release con nombre: bump en `package.json` + entrada en `CHANGELOG.md` (con fecha y
-   resumen orientado a evolución de plataforma).
+   resumen orientado a evolución de plataforma). Si el cambio toca algo que cuenta el `README.md`
+   (una página, un plan, una tool, una cifra), el README se actualiza en la misma PR. Los cambios
+   de títulos y descripciones para buscadores también se anotan, agrupados por tanda.
 3. Taguear el commit del release:
    ```bash
    git tag -a v1.29.0 -m "v1.29.0 — <título>"
