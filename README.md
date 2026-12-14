@@ -5,7 +5,7 @@
 El precio de referencia del ganado argentino, hecho dato: la **familia de índices** (INMAG diario
 desde 2015, en pesos y en dólares, panel de categorías, arrendamiento, spread maíz-novillo e
 **Índice de Liquidación** = % hembras), el **directorio**
-de 107 consignatarias en 12 provincias y 1.119 frigoríficos cruzados contra SENASA (habilitación por
+de 107 consignatarias en 12 provincias y 1.127 frigoríficos cruzados contra SENASA (habilitación por
 rubro del registro APS2), el **calendario** de remates, la vidriera de **lotes de hacienda**, una **API pública** y un **servidor MCP** para agentes IA (registry oficial:
 `ar.com.consignatarias/cattle-market`). Datos abiertos y citables; **gratis para el productor**;
 PRO Consignataria para operadores y Enterprise API/MCP para integradores.
@@ -128,9 +128,10 @@ Activación en [`/planes`](https://www.consignatarias.com.ar/planes). Pago en pe
 
 Todo lo que aparece en tu perfil tiene una fuente verificable:
 
-- **Calendario** se scrapea de 9 fuentes (CACG API, sitios de consignatarias, MAG) todos los días a las 14:00 ART. Los datos públicamente disponibles que dejás en tu propio sitio entran solos
+- **Calendario** se scrapea de 9 fuentes (CACG API, sitios de consignatarias, MAG) todos los días desde las 14:00 ART, con dos corridas de respaldo. Si el mismo remate llega por dos fuentes, se muestra una sola vez. Los datos públicamente disponibles que dejás en tu propio sitio entran solos
 - **Habilitación SENASA** (frigoríficos) cruzada mensualmente contra el registro oficial de SENASA Ciclo I/II/III
-- **INMAG** desde el Mercado Agroganadero, scrapeado diariamente. 2.237 días de historia (2015 → hoy)
+- **INMAG** desde el Mercado Agroganadero, scrapeado diariamente. 2.335 ruedas de historia al 11-12-2026 (desde enero de 2015)
+- **Ternero** con el precio observado que publica MAGyP, que es mensual. El rótulo dice si el precio es observado o estimado
 - **Persona detrás** se llena con datos publicados por la propia consignataria (web, redes oficiales, prensa con caption explícito). Sin invención: cuando no hay fuente clara, dejamos el campo vacío y mostramos "Reclamar perfil →"
 - **Reseñas** pasan por moderación manual antes de publicarse. Una reseña por email por consignataria. Sin reseñas anónimas no verificadas
 
@@ -147,14 +148,16 @@ Si lo que querés es comprar o vender hacienda:
 - [`/remates/en-vivo`](https://www.consignatarias.com.ar/remates/en-vivo) · streamings activos (canal-match con YouTube)
 - [`/precios`](https://www.consignatarias.com.ar/precios) · cotización diaria de las 6 categorías + INMAG
 - [`/vr`](https://www.consignatarias.com.ar/vr) · **Valor de Referencia**: cuánto se pagó de verdad por cada categoría y rango de peso, con el rango a la vista
+- [`/banda`](https://www.consignatarias.com.ar/banda) · **Banda Consignatarias**: cuánto se abrió el precio de la misma categoría en la semana, entre el 10 % que menos cobró y el 10 % que más
+- [`/el-corredor`](https://www.consignatarias.com.ar/el-corredor) · **El Corredor**, el informe mensual del mercado, con una página por edición y piezas para compartir
 - [`/mi-ganado`](https://www.consignatarias.com.ar/mi-ganado) · **la libreta del campo**: cargá tu hacienda una vez y mirá cuánto vale **hoy, contra el Valor de Referencia** (ARS + USD), con la variación desde tu última visita y la curva de cómo evoluciona tu rodeo. Gratis con tu cuenta; queda guardado y el valor se mueve solo con el mercado
 - [`/mercado`](https://www.consignatarias.com.ar/mercado) · análisis de tendencia con USD blue / oficial
 - [`/overview`](https://www.consignatarias.com.ar/overview) · **la terminal** — home estilo broker: mercado hoy, tu ganado valuado (7d), remates de hoy y la semana, precios por categoría
 - [`/comparar`](https://www.consignatarias.com.ar/comparar) · comparador de consignatarias — actividad, frecuencia y quién remata más seguido
 - [`/calendario-exportar`](https://www.consignatarias.com.ar/calendario-exportar) · exportá a tu calendario (`.ics`) los remates de **varias localidades a la vez** (checkboxes por provincia)
-- [`/remates`](https://www.consignatarias.com.ar/remates) · el calendario completo, agrupado por día: hora, firma, lugar, tipo y cabezas, con botones para ver la transmisión, el catálogo o compartir por WhatsApp
+- [`/remates`](https://www.consignatarias.com.ar/remates) · el calendario completo, agrupado por día: hora, firma, lugar, tipo y cabezas, con pin de mapa, logo de la firma y botones para ver la transmisión, el catálogo o compartir por WhatsApp
 - [`/consignatarias`](https://www.consignatarias.com.ar/consignatarias) · el directorio: buscador por nombre o provincia, y cada firma con sus provincias y cuántos remates tiene por delante
-- [`/frigorificos`](https://www.consignatarias.com.ar/frigorificos) · 1.119 plantas con su habilitación SENASA por rubro (las que no faenan bovinos no reciben ofertas de hacienda)
+- [`/frigorificos`](https://www.consignatarias.com.ar/frigorificos) · 1.127 plantas con su habilitación SENASA por rubro (las que no faenan bovinos no reciben ofertas de hacienda)
 - [`/lotes`](https://www.consignatarias.com.ar/lotes) · lotes de hacienda publicados, con la referencia de lo que se pagó por esa categoría y peso, y oferta por lote
 - [`/mercado/demanda`](https://www.consignatarias.com.ar/mercado/demanda) · **la mesa de demanda**: quién busca y quién ofrece hacienda o campos hoy, por región y en rangos ("2 a 4 en el NEA"), sin identificar a nadie. Si dejás tu pedido, la mesa lo trabaja: busca la contraparte y pasa el contacto solo después de que la otra parte acepta por escrito. Nunca acuerda precio ni firma por vos
 
@@ -182,7 +185,7 @@ gratis y toma veinte segundos.
 
 ## Para integradores · API pública
 
-Tres endpoints con Bearer auth. Pricing público en [`/enterprise`](https://www.consignatarias.com.ar/enterprise).
+Dos endpoints con Bearer auth. Pricing público en [`/enterprise`](https://www.consignatarias.com.ar/enterprise).
 
 | Endpoint | Devuelve |
 |---|---|
@@ -201,11 +204,12 @@ Facturación mensual en ARS vía Rebill (anual –15%; exterior: transferencia o
 
 También como **servidor MCP** para agentes IA: endpoint `https://www.consignatarias.com.ar/api/mcp`
 (**30 tools** con nombres en inglés y descripciones bilingües, los nombres viejos siguen como alias;
-registry oficial `ar.com.consignatarias/cattle-market` **v1.9.0** (22-10-2026), Glama, Smithery, awesome-remote-mcp-servers y Forge; mcpservers.org, MCP Market y mcp.so en revisión; estado y envíos pendientes en [`docs/mcp-distribucion.md`](docs/mcp-distribucion.md)). Gratis y
+registry oficial `ar.com.consignatarias/cattle-market`, Glama, Smithery, awesome-remote-mcp-servers y Forge; mcpservers.org, MCP Market y mcp.so en revisión; estado y envíos pendientes en [`docs/mcp-distribucion.md`](docs/mcp-distribucion.md)). Gratis y
 sin cupo para consultar; se cobra la descarga masiva (x402 / Enterprise) y la redistribución.
 Cada respuesta cierra con la cita ya redactada. Demo animada con los datos del día en [`/mcp`](https://www.consignatarias.com.ar/mcp).
 Cubre mercado (INMAG, precios por categoría, macro, **Índice de Liquidación** = % hembras, **Banda
-Consignatarias**, estacionalidad, brecha contra EE. UU./Uruguay/Australia, renta del campo), remates,
+Consignatarias**, estacionalidad, brecha contra EE. UU./Uruguay/Australia, renta del campo), remates
+(incluido `live_auctions`: qué remate está en vivo ahora, con el link a la transmisión),
 directorio de consignatarias y frigoríficos, **valuaciones** (hacienda, arrendamiento y **valor de la
 hectárea por provincia y zona**), **sanidad SENASA** (calendario de vacunación, requisitos de movimiento,
 RENSPA, DT-e) y **Buenas Prácticas Ganaderas** — todo con la fuente citada.
@@ -272,4 +276,4 @@ Operadores comerciales que construyen infraestructura propietaria — no agencia
 
 ---
 
-v1.252.0 · 2026-10-22 · [www.consignatarias.com.ar](https://www.consignatarias.com.ar) · [CHANGELOG](CHANGELOG.md) · API contract v1.0.0
+Actualizado el 14-12-2026 · la versión vigente es la primera del [CHANGELOG](CHANGELOG.md) · [www.consignatarias.com.ar](https://www.consignatarias.com.ar) · API contract v1.0.0

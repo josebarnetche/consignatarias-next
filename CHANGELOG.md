@@ -7,6 +7,30 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.264.23] — 2026-12-14
+
+> Puesta al día de la documentación. Incluye lo que entró a `main` sin anotarse entre el 18-11 y el 13-12.
+
+### Agregado
+- **MEMOLA, quién opera la plataforma:** bloques y líneas con enlace en arrendamiento, frigoríficos, consignatarias, remates y guías, y medición de cuántas veces se ven (`memola_block_view`). 18 al 24-11 y 02-12.
+- **Control de la provincia de cada frigorífico** contra el padrón de SENASA (`scripts/check-frigorificos-provincia.mjs`). 07-12.
+
+### Cambiado
+- **`/mercado/arrendamiento` muestra el INMAG como valor principal**; el índice sugerido del MAG queda como referencia secundaria. Se suma el cierre mensual oficial, y el promedio del período deja de presentarse como el que se liquida. 18-11 y 01-12.
+- **Títulos y descripciones para buscadores**, en tandas del 04 al 13-12: precios por categoría, arrendamiento, guías, directorio y valor de la hectárea en Buenos Aires. Se quitó el año fijo de los títulos que envejecían.
+
+### Corregido
+- **El calendario ya no lista dos veces la misma subasta** cuando una firma aparece en dos fuentes. Vale para `/remates`, sus vistas y el MCP. 22-11.
+- **`/mercado/inmag` muestra la fecha del dato**, no la de la corrida. Una fecha sola ya no se corre al día anterior. 05-12 (#162).
+- **El Corredor:** el encabezado muestra el INMAG mensual oficial de la edición y rotula aparte el dato del día. La publicación reintenta si `main` avanzó mientras tanto. 01 y 07-12.
+- **`/precios/terneros`** dice «sin dato» en vez de una variación de +0 % falsa. 07-12.
+- **Frigoríficos:** un establecimiento de Ezeiza pasa a Buenos Aires, como figura en SENASA. 07-12.
+- **Fechas y porcentajes en formato argentino** en arrendamiento e INMAG. 07 y 09-12.
+
+### Documentación
+- README con las cifras de hoy (1.127 frigoríficos, 2.335 ruedas de INMAG) y con la Banda, El Corredor, los remates en vivo del MCP y el ternero observado. Decía tres endpoints públicos y son dos.
+- El README ya no repite el número de versión, que había quedado en 1.252.0: remite a este archivo.
+
 ## [1.264.22] — 2026-12-14
 
 ### Corregido
@@ -40,6 +64,7 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 ### Corregido
 - **Fichas de firmas: 644 errores de Postgres por día.** La galería de videos filtraba `consignatarias` por `slug`, una columna que no existe; ahora usa `canonical_slug`.
 - **El fetch local del NEA respeta `AGENT_STOP`.** La guarda vivía solo en la copia de la PC y se perdía al alinearla con GitHub.
+
 ## [1.264.13] — 2026-12-04
 
 ### Corregido
@@ -49,9 +74,8 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 - **Maíz, soja y dólar: la variación es contra el día anterior**, no contra la corrida anterior (se borraba en la segunda corrida del día).
 - **`/mercado`, comparativa por categoría:** decía «Precio actual» sobre un dato de diciembre de 2024. Ahora dice el mes.
 - **Respaldo para el atraso de los crons de GitHub.** Si el scraper no corrió desde las 14:00, lo lanza el agente de operaciones (`agente.yml`), que siempre está vivo. Entre el 29-11 y el 02-12 el cron llegó a salir 21 h tarde. También lanza cada 30 minutos la reconciliación de pagos, que está programada cada 10 y corría una vez por día.
-## [1.264.12] — 2026-12-03
 
-> Va después de los PRs #135 (1.260.0) y #137 (1.260.1), todavía sin mergear: se rebasea sobre ellos al entrar.
+## [1.264.12] — 2026-12-03
 
 ### Cambiado
 - **Agente cerrador: un solo recordatorio a la contraparte, el día 7.** `CADENCIA_CONTRAPARTE_DIAS` (`src/lib/agente/reglas.ts`) pasa de `[0, 3, 7, 14]` a `[0, 7]`. Medido el 13-11-2026: de 171 correos salientes, 77 fueron `recordatorio_oferta` y ninguno trajo una respuesta positiva; el único ACEPTO llegó a la hora del primer correo y las dos respuestas a recordatorios fueron negativas (una terminó en baja definitiva). El único efecto es mandar menos: no cambia ninguna regla de envío (días hábiles 8–19, tope de 20 contactos nuevos por día, BAJA para siempre, contacto solo después de un ACEPTO por escrito, el agente nunca acuerda precio ni comisión). `DIAS_OFERTA_VIVA` sigue en 17. Para volver atrás alcanza con restaurar el arreglo.
