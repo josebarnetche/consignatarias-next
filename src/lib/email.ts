@@ -2839,7 +2839,7 @@ export async function sendEnterpriseWelcome(p: EnterpriseWelcomeParams) {
   const docsUrl = `${APP_URL}/api-docs`
 
   try {
-    await resend.emails.send({
+    await enviarOFallar(resend, {
       from: FROM,
       to: p.to,
       replyTo: ADMIN_EMAIL,
@@ -2888,7 +2888,7 @@ export async function sendEnterpriseWelcome(p: EnterpriseWelcomeParams) {
             Mesa de mercado &middot; consignatarias.com
           </p>
       `),
-    })
+    }, 'bienvenida de Enterprise')
     return { success: true }
   } catch (err) {
     return { success: false, error: err instanceof Error ? err.message : 'Unknown error' }
@@ -3591,7 +3591,7 @@ export async function sendGuiaPurchaseDelivery(opts: {
   guia: { slug: string; title: string; tagline: string }
 }) {
   const resend = await getResend()
-  if (!resend) return
+  if (!resend) throw new Error('RESEND_API_KEY sin configurar')
   const { to, guia } = opts
   const url = `${APP_URL}/api/guias-premium/${guia.slug}/download`
   await enviarOFallar(resend, {
@@ -3630,7 +3630,7 @@ export async function sendInformePurchaseDelivery(opts: {
   varianteLabel?: string | null
 }) {
   const resend = await getResend()
-  if (!resend) return
+  if (!resend) throw new Error('RESEND_API_KEY sin configurar')
   const { to, producto, variante, varianteLabel } = opts
   const url = `${APP_URL}/api/informes/${producto.slug}/download${
     variante ? `?variante=${encodeURIComponent(variante)}` : ''
@@ -3668,7 +3668,7 @@ export async function sendProductoSubscriptionWelcome(opts: {
   producto: { slug: string; nombre: string; tagline: string; precio: number }
 }) {
   const resend = await getResend()
-  if (!resend) return
+  if (!resend) throw new Error('RESEND_API_KEY sin configurar')
   const { to, producto } = opts
   const url = `${APP_URL}/api/informes/${producto.slug}/download`
 

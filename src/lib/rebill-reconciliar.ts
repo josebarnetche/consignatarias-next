@@ -9,8 +9,8 @@ const DIA = 86_400_000
 export const cubreHasta = (pagoCreado: string) => new Date(Date.parse(pagoCreado) + 30 * DIA)
 
 /**
- * ¿El período registrado ya cubre este pago? Un día de margen: el webhook calcula el
- * período desde que lo recibe. Vale también para una suscripción cancelada después de
+ * ¿El período registrado ya cubre este pago? Tres días de margen: el webhook suma un mes
+ * de calendario a los productos, y el de febrero tiene 28 días, no 30. Vale también para una suscripción cancelada después de
  * pagar (la gracia ya está registrada y no se reactiva), pero no para una impaga.
  */
 export function periodoCubierto(
@@ -18,7 +18,7 @@ export function periodoCubierto(
   pagoCreado: string,
 ): boolean {
   if (!sub?.current_period_end || !['active', 'cancelled'].includes(sub.status)) return false
-  return Date.parse(sub.current_period_end) >= cubreHasta(pagoCreado).getTime() - DIA
+  return Date.parse(sub.current_period_end) >= cubreHasta(pagoCreado).getTime() - 3 * DIA
 }
 
 /**

@@ -12,6 +12,9 @@ describe('periodoCubierto', () => {
     expect(periodoCubierto({ status: 'active', current_period_end: '2026-12-31T12:00:00Z' }, PAGO)).toBe(true)
     expect(periodoCubierto({ status: 'cancelled', current_period_end: '2026-12-31T12:00:00Z' }, PAGO)).toBe(true)
   })
+  it('una baja en febrero no se reactiva: el mes del webhook tiene 28 días', () => {
+    expect(periodoCubierto({ status: 'cancelled', current_period_end: '2027-03-02T14:00:00Z' }, '2027-02-02T14:00:00Z')).toBe(true)
+  })
   it('una fila impaga no cubre', () => {
     expect(periodoCubierto({ status: 'past_due', current_period_end: '2026-12-31T12:00:00Z' }, PAGO)).toBe(false)
   })

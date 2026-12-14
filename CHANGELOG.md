@@ -10,7 +10,8 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 ## [1.264.15] — 2026-12-04
 
 ### Corregido
-- **Pagos sin otorgar.** El webhook de Rebill no valida ningún pago, y la reconciliación salteaba el PRO de usuario, Enterprise y las suscripciones a informes: quien pagaba eso no recibía nada. Ahora otorga los tres. Si un informe quedó pagado y el mail no salió, reintenta la entrega.
+- **Pagos sin otorgar.** El webhook de Rebill no valida ningún pago, y la reconciliación salteaba el PRO de usuario, Enterprise y las suscripciones a informes: quien pagaba eso no recibía nada. Ahora otorga los tres. Si el acceso quedó dado y el mail no salió, reintenta solo el mail.
+- **Cada pago se aplica una sola vez.** La reconciliación anota cada pago en un registro (`src/lib/rebill-turno.ts`), con la misma clave que va a usar el webhook para Rebill v3: no se duplica el mail, una baja posterior no se reactiva y, con dos planes de API pagados seguidos, queda el último. Las altas guardan el id de la suscripción, que es lo que habilita la baja. Un error al leer la base corta ese pago en vez de tratarlo como cliente nuevo.
 - **El workflow falla si queda un pago cobrado sin otorgar.** La ruta respondía 200 igual y daba verde.
 
 ### Seguridad
