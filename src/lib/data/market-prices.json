@@ -1833,7 +1833,7 @@
       }
     ],
     "latestVolume": 4498,
-    "periodVolume": 154826
+    "periodVolume": 148070
   },
   "categories": {
     "novillos": {
@@ -1907,61 +1907,51 @@
     "prev": 1680,
     "change": 0,
     "unit": "ARS",
-    "source": "dolarapi.com/v1/dolares/blue"
+    "source": "dolarapi.com/v1/dolares/blue",
+    "dia": "2026-12-14"
   },
   "usdOficial": {
     "current": 1655,
     "prev": 1655,
     "change": 0,
     "unit": "ARS",
-    "source": "dolarapi.com/v1/dolares/oficial"
+    "source": "dolarapi.com/v1/dolares/oficial",
+    "dia": "2026-12-14"
   },
-  "lastUpdate": "2026-12-13",
+  "lastUpdate": "2026-12-14",
   "provinceEntry": {
-    "date": "2026-12-11",
-    "totalCabezas": 4505,
+    "date": "2026-12-14",
+    "totalCabezas": 3676,
     "provinces": [
       {
         "province": "BUENOS AIRES",
-        "enPie": 3633,
-        "total": 3638,
-        "percentage": 80.75
-      },
-      {
-        "province": "SANTA FE",
-        "enPie": 264,
-        "total": 265,
-        "percentage": 5.88
-      },
-      {
-        "province": "ENTRE RIOS",
-        "enPie": 212,
-        "total": 212,
-        "percentage": 4.71
-      },
-      {
-        "province": "LA PAMPA",
-        "enPie": 116,
-        "total": 116,
-        "percentage": 2.57
-      },
-      {
-        "province": "SANTIAGO DEL ESTERO",
-        "enPie": 110,
-        "total": 110,
-        "percentage": 2.44
+        "enPie": 3224,
+        "total": 3225,
+        "percentage": 87.73
       },
       {
         "province": "CORDOBA",
-        "enPie": 97,
-        "total": 100,
-        "percentage": 2.22
+        "enPie": 187,
+        "total": 187,
+        "percentage": 5.09
       },
       {
-        "province": "CORRIENTES",
-        "enPie": 64,
-        "total": 64,
-        "percentage": 1.42
+        "province": "SANTA FE",
+        "enPie": 108,
+        "total": 108,
+        "percentage": 2.94
+      },
+      {
+        "province": "ENTRE RIOS",
+        "enPie": 91,
+        "total": 91,
+        "percentage": 2.48
+      },
+      {
+        "province": "LA PAMPA",
+        "enPie": 63,
+        "total": 65,
+        "percentage": 1.77
       }
     ]
   },
