@@ -7,6 +7,12 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.264.22] — 2026-12-14
+
+### Corregido
+- **El agente no escribe si no puede leer las bajas.** Un error al leer `agente_bajas` se tomaba como «nadie pidió la baja». Ahora la corrida se corta y queda en error.
+- **Una baja que no se pudo guardar se reintenta.** Se guarda antes de dar el correo por procesado; si falla, el correo queda sin leer para la próxima corrida. El tablero de prospectos también avisa si no pudo leer las bajas.
+
 ## [1.264.21] — 2026-12-07
 
 ### Agregado
