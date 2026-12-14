@@ -2393,7 +2393,7 @@ export async function sendElCorredorDelivery(email: string, edition: string, pdf
     await enviarOFallar(resend, {
       from: FROM,
       to: email,
-      subject: `El Corredor · ${edition} — tu copia adentro`,
+      subject: `El Corredor · ${edition} · Informe mensual del mercado ganadero`,
       html: darkEmailShell(`
           <div style="font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #71717a; margin-bottom: 24px;">
             ${EYEBROW_EL_CORREDOR}
