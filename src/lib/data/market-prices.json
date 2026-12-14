@@ -1,16 +1,11 @@
 {
   "inmag": {
-    "current": 4063.5,
-    "prev": 3806.14,
-    "change": 6.8,
+    "current": 3881.96,
+    "prev": 4063.5,
+    "change": -4.5,
     "unit": "$/kg vivo",
     "source": "mercadoagroganadero.com.ar",
     "series": [
-      {
-        "date": "2024-06-05",
-        "value": 1671.81,
-        "volume": 8288
-      },
       {
         "date": "2024-06-07",
         "value": 1708.87,
@@ -1830,59 +1825,64 @@
         "date": "2026-12-10",
         "value": 4063.5,
         "volume": 3373
+      },
+      {
+        "date": "2026-12-11",
+        "value": 3881.96,
+        "volume": 4498
       }
     ],
-    "latestVolume": 3373,
-    "periodVolume": 155336
+    "latestVolume": 4498,
+    "periodVolume": 154826
   },
   "categories": {
     "novillos": {
-      "current": 4063.5,
-      "prev": 3806.14,
-      "change": 6.8,
+      "current": 3882.41,
+      "prev": 3882.41,
+      "change": 0,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
-      "latestVolume": 794,
-      "observedDate": "10/12/2026",
+      "latestVolume": 406,
+      "observedDate": "11/12/2026",
       "observado": true
     },
     "novillitos": {
-      "current": 4501.95,
-      "prev": 4195.91,
-      "change": 7.3,
+      "current": 4288.09,
+      "prev": 4288.09,
+      "change": 0,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
-      "latestVolume": 795,
-      "observedDate": "10/12/2026",
+      "latestVolume": 949,
+      "observedDate": "11/12/2026",
       "observado": true
     },
     "vaquillonas": {
-      "current": 4344.27,
-      "prev": 4013.07,
-      "change": 8.3,
+      "current": 3984.4,
+      "prev": 3984.4,
+      "change": 0,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
-      "latestVolume": 858,
-      "observedDate": "10/12/2026",
+      "latestVolume": 1441,
+      "observedDate": "11/12/2026",
       "observado": true
     },
     "vacas": {
-      "current": 3014.91,
-      "prev": 2645.91,
-      "change": 13.9,
+      "current": 2649.62,
+      "prev": 2649.62,
+      "change": 0,
       "source": "mercadoagroganadero.com.ar (observed)",
-      "latestVolume": 881,
-      "observedDate": "10/12/2026",
+      "latestVolume": 1420,
+      "observedDate": "11/12/2026",
       "observado": true
     },
     "toros": {
-      "current": 3437.37,
-      "prev": 3040.08,
-      "change": 13.1,
+      "current": 3006.31,
+      "prev": 3006.31,
+      "change": 0,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
-      "latestVolume": 82,
-      "observedDate": "10/12/2026",
+      "latestVolume": 103,
+      "observedDate": "11/12/2026",
       "observado": true
     },
     "terneros": {
@@ -1896,72 +1896,72 @@
     }
   },
   "corn": {
-    "current": 216.3,
-    "prev": 219.67,
-    "change": -1.5,
+    "current": 216.1,
+    "prev": 216.1,
+    "change": 0,
     "unit": "USD/tn",
     "source": "MAGYP FOB API"
   },
   "usdBlue": {
-    "current": 1670,
-    "prev": 1675,
-    "change": -0.3,
+    "current": 1680,
+    "prev": 1680,
+    "change": 0,
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/blue"
   },
   "usdOficial": {
     "current": 1655,
-    "prev": 1650,
-    "change": 0.3,
+    "prev": 1655,
+    "change": 0,
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/oficial"
   },
-  "lastUpdate": "2026-12-11",
+  "lastUpdate": "2026-12-13",
   "provinceEntry": {
     "date": "2026-12-11",
-    "totalCabezas": 4463,
+    "totalCabezas": 4505,
     "provinces": [
       {
         "province": "BUENOS AIRES",
-        "enPie": 3591,
-        "total": 3596,
-        "percentage": 80.57
+        "enPie": 3633,
+        "total": 3638,
+        "percentage": 80.75
       },
       {
         "province": "SANTA FE",
         "enPie": 264,
         "total": 265,
-        "percentage": 5.94
+        "percentage": 5.88
       },
       {
         "province": "ENTRE RIOS",
         "enPie": 212,
         "total": 212,
-        "percentage": 4.75
+        "percentage": 4.71
       },
       {
         "province": "LA PAMPA",
         "enPie": 116,
         "total": 116,
-        "percentage": 2.6
+        "percentage": 2.57
       },
       {
         "province": "SANTIAGO DEL ESTERO",
         "enPie": 110,
         "total": 110,
-        "percentage": 2.46
+        "percentage": 2.44
       },
       {
         "province": "CORDOBA",
         "enPie": 97,
         "total": 100,
-        "percentage": 2.24
+        "percentage": 2.22
       },
       {
         "province": "CORRIENTES",
         "enPie": 64,
         "total": 64,
-        "percentage": 1.43
+        "percentage": 1.42
       }
     ]
   },
@@ -2392,19 +2392,19 @@
     ]
   },
   "arrendamientoOficial": {
-    "date": "2026-12-10",
-    "index": 4134.367,
-    "periodStart": "2026-12-01",
-    "periodEnd": "2026-12-10",
-    "periodIndex": 3954.352,
+    "date": "2026-12-11",
+    "index": 4024.885,
+    "periodStart": "2026-12-04",
+    "periodEnd": "2026-12-11",
+    "periodIndex": 3962.562,
     "source": "Mercado Agroganadero — haciinfo000013 (índice sugerido para arrendamientos rurales)"
   },
   "soy": {
-    "current": 477,
-    "prev": 478,
-    "change": -0.2,
+    "current": 472.5,
+    "prev": 472.5,
+    "change": 0,
     "unit": "USD/tn",
     "source": "MAGYP FOB API",
-    "date": "2026-12-10"
+    "date": "2026-12-11"
   }
 }

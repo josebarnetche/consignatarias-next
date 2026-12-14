@@ -153,7 +153,7 @@ export async function provinceMetadata(provincia: string) {
   const count = consignatariasInProvince.length
 
   return {
-    title: `Consignatarias en ${provinceDisplay}: ${count} Activas con Remates 2026`,
+    title: `Consignatarias en ${provinceDisplay}: ${count} Activas con Remates`,
     description: `${count} consignatarias de hacienda con remates en ${provinceDisplay}. Perfiles, datos de contacto y próximos remates por consignataria. Directorio actualizado a diario.`,
     keywords: [
       `consignatarias ${provinceDisplay.toLowerCase()}`,
