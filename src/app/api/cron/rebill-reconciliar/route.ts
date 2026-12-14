@@ -11,7 +11,7 @@ import { getProducto } from '@/lib/productos-datos'
 import { getGuiaPremium } from '@/lib/guias-premium'
 import { getCanonicalSlug } from '@/lib/data/consignataria-slugs'
 import { asegurarReclamoPorPago } from '@/lib/claims/reclamo-por-pago'
-import { cubreHasta, enterpriseAplicado, esTierApi, periodoCubierto } from '@/lib/rebill-reconciliar'
+import { cubreHasta, enterpriseAplicado, esTierApi, periodoCubierto, sinMails } from '@/lib/rebill-reconciliar'
 import { revalidatePath } from 'next/cache'
 
 export const runtime = 'nodejs'
@@ -143,7 +143,7 @@ export async function POST(req: NextRequest) {
         }
         otorgados.push(`${p.id} · PRO ${entityType} ${slug} hasta ${new Date(cubreHasta).toISOString().slice(0, 10)}`)
       } catch (e) {
-        errores.push(`${p.id}: ${e instanceof Error ? e.message : 'error'}`)
+        errores.push(`${p.id}: ${sinMails(e instanceof Error ? e.message : 'error')}`)
       }
       continue
     }
@@ -298,7 +298,7 @@ export async function POST(req: NextRequest) {
         await sendEnterpriseWelcome({ to: email, plan: tier })
       }
     } catch (e) {
-      errores.push(`${p.id}: ${e instanceof Error ? e.message : 'error'}`)
+      errores.push(`${p.id}: ${sinMails(e instanceof Error ? e.message : 'error')}`)
     }
   }
 

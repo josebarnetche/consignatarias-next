@@ -36,6 +36,12 @@ export function enterpriseAplicado(
   return sub.api_tier === tier || despues(sub.api_tier_activated_at) || despues(sub.api_tier_cancelled_at)
 }
 
+/**
+ * Tapa los mails de un texto. El workflow imprime la respuesta en un log público, y un
+ * error de Resend o de la base puede traer el mail del comprador adentro.
+ */
+export const sinMails = (texto: string) => texto.replace(/[^\s@<>()"'=,;:]+@[^\s@<>()"'=,;:]+/g, '[mail]')
+
 export const TIERS_API = ['starter', 'growth', 'scale'] as const
 export type TierApi = (typeof TIERS_API)[number]
 export const esTierApi = (t: unknown): t is TierApi => TIERS_API.includes(t as TierApi)

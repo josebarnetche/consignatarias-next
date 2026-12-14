@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { periodoCubierto, enterpriseAplicado } from './rebill-reconciliar'
+import { periodoCubierto, enterpriseAplicado, sinMails } from './rebill-reconciliar'
 
 const PAGO = '2026-12-01T12:00:00Z'
 
@@ -29,5 +29,17 @@ describe('enterpriseAplicado', () => {
   })
   it('volvió a pagar después de cancelar: hay que otorgar', () => {
     expect(enterpriseAplicado({ ...fila, api_tier_activated_at: '2026-10-01T00:00:00Z', api_tier_cancelled_at: '2026-11-01T00:00:00Z' }, 'starter', PAGO)).toBe(false)
+  })
+})
+
+describe('sinMails', () => {
+  it('tapa el mail en el error de entrega y en el de la base', () => {
+    expect(sinMails('Resend rechazó entrega del informe x a comprador+1@example.com: validation_error'))
+      .toBe('Resend rechazó entrega del informe x a [mail]: validation_error')
+    expect(sinMails('Key (producto_slug, email)=(x, comprador@example.com) already exists.'))
+      .toBe('Key (producto_slug, email)=(x, [mail]) already exists.')
+  })
+  it('no toca un error sin mails', () => {
+    expect(sinMails('enterprise sin userId o api_tier válido')).toBe('enterprise sin userId o api_tier válido')
   })
 })

@@ -14,7 +14,7 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 - **El workflow falla si queda un pago cobrado sin otorgar.** La ruta respondía 200 igual y daba verde.
 
 ### Seguridad
-- **Mail de compradores en un log público.** La reconciliación devolvía el mail y el workflow lo imprimía (pasó una vez, el 27-10). Se sacó de la respuesta, y las casillas internas, del log del digest de leads.
+- **Mail de compradores en un log público.** La reconciliación devolvía el mail y el workflow lo imprimía (pasó una vez, el 27-10). Se sacó de la respuesta, también de los mensajes de error (si fallaba la entrega de un informe, el error traía el mail), y las casillas internas, del log del digest de leads.
 
 ## [1.264.11] — 2026-12-03
 
