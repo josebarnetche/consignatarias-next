@@ -1,5 +1,23 @@
 [
   {
+    "title": ". Holandos - Liquidación de recría del tambo Doña Carolina de Granja Tres Arroyos S.A. - 11.00hs.",
+    "consignatariaName": "Pedro Noel Irey S.R.L.",
+    "consignatariaSlug": "pedro-noel-irey-s-r-l",
+    "date": "2026-12-14",
+    "time": "11:00",
+    "location": "Brandsen, Buenos Aires",
+    "province": "BUENOS AIRES",
+    "type": "cria",
+    "mainCategory": "mixto",
+    "estimatedHeads": 325,
+    "description": "Brandsen. Holandos - Liquidación de recría del tambo Doña Carolina de Granja Tres Arroyos S.A. - 11.00hs.",
+    "youtubeUrl": null,
+    "catalogUrl": null,
+    "source": "web",
+    "sourceUrl": "https://www.entresurcosycorrales.com",
+    "liveLink": null
+  },
+  {
     "title": "Invernada, Cria y Consumo",
     "consignatariaName": "Pedro Noel Irey S.R.L.",
     "consignatariaSlug": "pedro-noel-irey-s-r-l",
@@ -18,17 +36,17 @@
     "liveLink": null
   },
   {
-    "title": "Remate Fín de Año - 13.30hs.",
+    "title": "DIFERIDO AL MIERCOLES 16/12",
     "consignatariaName": "Goenaga",
     "consignatariaSlug": "goenaga",
     "date": "2026-12-15",
-    "time": "13:30",
+    "time": null,
     "location": "Azul, Buenos Aires",
     "province": "BUENOS AIRES",
     "type": "general",
     "mainCategory": "mixto",
     "estimatedHeads": 1500,
-    "description": "Azul Remate Fín de Año - 13.30hs.",
+    "description": "Azul DIFERIDO AL MIERCOLES 16/12",
     "youtubeUrl": null,
     "catalogUrl": null,
     "source": "web",
@@ -245,6 +263,24 @@
     "mainCategory": "mixto",
     "estimatedHeads": 1300,
     "description": "Algarrobo del Aguila Haciendas Generales - 11.00hs.",
+    "youtubeUrl": null,
+    "catalogUrl": null,
+    "source": "web",
+    "sourceUrl": "https://www.entresurcosycorrales.com",
+    "liveLink": null
+  },
+  {
+    "title": "Remate Fín de Año - 11.00 hs.",
+    "consignatariaName": "Goenaga",
+    "consignatariaSlug": "goenaga",
+    "date": "2026-12-16",
+    "time": "11:00",
+    "location": "Azul, Buenos Aires",
+    "province": "BUENOS AIRES",
+    "type": "general",
+    "mainCategory": "mixto",
+    "estimatedHeads": 1500,
+    "description": "Azul Remate Fín de Año - 11.00 hs.",
     "youtubeUrl": null,
     "catalogUrl": null,
     "source": "web",
@@ -885,7 +921,7 @@
     "title": "Sociedad Rural de Jesus Maria | Consignaciones Córdoba",
     "consignatariaName": "Sociedad Rural de Jesús Maria",
     "consignatariaSlug": "sociedad-rural-de-jesus-maria",
-    "date": "2026-12-13",
+    "date": "2026-12-14",
     "time": "10:30",
     "location": "",
     "province": "CORDOBA",
@@ -915,7 +951,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6815-talano-hnos-invernada-y-cria",
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
-    "status": "scheduled"
+    "status": "live"
   },
   {
     "title": "AFA | Totoras | Gordos y Conserva",
@@ -1077,7 +1113,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6841-sociedad-rural-de-jesus-maria-consignaciones-cordoba",
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
-    "status": "scheduled"
+    "status": "live"
   },
   {
     "title": "Talano Hnos. | Invernada y cría",
@@ -1095,7 +1131,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6815-talano-hnos-invernada-y-cria",
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
-    "status": "scheduled"
+    "status": "live"
   },
   {
     "title": "AFA | Totoras | Gordos y Conserva",
