@@ -130,6 +130,18 @@ describe("dropSupersededFeedRows", () => {
     expect(dropped).toHaveLength(0);
   });
 
+  it("una cartelera ya pasada no borra remates futuros", () => {
+    const vieja = Array.from({ length: 20 }, (_, i) => row({ date: "2026-11-1" + (i % 9), consignatariaSlug: `v${i}` }));
+    const { dropped } = dropSupersededFeedRows([row({ date: "2027-12-04" })], vieja, { today });
+    expect(dropped).toHaveLength(0);
+  });
+
+  it("no borra más allá de la última fecha del feed ni cuenta filas repetidas", () => {
+    expect(dropSupersededFeedRows([row({ date: "2027-02-10" })], fresh, { today }).dropped).toHaveLength(0);
+    const repetidas = [...fresh.slice(0, 5), ...fresh.slice(0, 5)];
+    expect(dropSupersededFeedRows([row({ date: "2026-11-22" })], repetidas, { today }).dropped).toHaveLength(0);
+  });
+
   it("feedHostOf normaliza esquema y path", () => {
     expect(feedHostOf({ sourceUrl: "https://www.entresurcosycorrales.com" })).toBe("www.entresurcosycorrales.com");
     expect(feedHostOf({ sourceUrl: "www.umcsa.net/" })).toBe("www.umcsa.net");
@@ -150,8 +162,13 @@ describe("parseColomboHtml", () => {
     ]);
   });
 
-  it("no inventa 'Buenos Aires' si falta un lugar (listas desalineadas)", () => {
+  it("no inventa 'Buenos Aires' si falta un lugar, y conserva el de los demás", () => {
     const out = parseColomboHtml(ev("27", "11", "Remate", null) + ev("02", "12", "Otro", "Rosario"));
-    expect(out.map((a) => [a.location, a.province])).toEqual([["", null], ["", null]]);
+    expect(out.map((a) => [a.location, a.province])).toEqual([["", null], ["Rosario", "SANTA FE"]]);
+  });
+
+  it("dos remates del mismo día con sedes distintas no se funden", () => {
+    const out = parseColomboHtml(ev("27", "11", "Uno", "Hotel Colón, Santa Fe") + ev("27", "11", "Dos", "Rosario"));
+    expect(deduplicateAuctions(out)).toHaveLength(2);
   });
 });

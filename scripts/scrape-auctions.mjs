@@ -603,11 +603,10 @@ async function scrapeColombo() {
 }
 
 /**
- * Parser puro del calendario de Colombo y Colombo. Las fechas, títulos y lugares
- * se levantan como listas paralelas por índice: si la cantidad de lugares no
- * coincide con la de fechas, un lugar faltante corre a todos los siguientes y
- * el índice ya no identifica al evento. En ese caso (y cuando el evento no trae
- * lugar) NO se inventa "Buenos Aires": la localidad queda vacía y la provincia
+ * Parser puro del calendario de Colombo y Colombo. El título y el lugar se buscan
+ * dentro de cada evento (del día hasta el día siguiente): con listas paralelas, un
+ * lugar faltante corría a todos los demás. Cuando el evento no trae lugar NO se
+ * inventa "Buenos Aires": la localidad queda vacía y la provincia
  * la completa después el fallback por domicilio de la firma. (id 1307: el
  * remate en el Hotel Colón de Santa Fe quedaba como "Buenos Aires".)
  */
@@ -617,19 +616,16 @@ export function parseColomboHtml(html) {
   const dayMatches = [...html.matchAll(/class="day">(\d+)/g)];
   const monthMatches = [...html.matchAll(/month_(\d{2})_ar/g)];
   const yearMatches = [...html.matchAll(/class="year">(\d{4})/g)];
-  const titleMatches = [...html.matchAll(/class="event-title[^"]*"[^>]*>([^<]+)/gi)];
-  const locationMatches = [...html.matchAll(/class="event-location[^"]*"[^>]*>([^<]+)/gi)];
-
   const count = Math.min(dayMatches.length, monthMatches.length, yearMatches.length);
-  const locationsAligned = locationMatches.length === count;
 
   for (let i = 0; i < count; i++) {
     const day = dayMatches[i][1].padStart(2, "0");
     const month = monthMatches[i][1];
     const year = yearMatches[i][1];
     const date = `${year}-${month}-${day}`;
-    const title = titleMatches[i]?.[1]?.trim() || "Remate CyC";
-    const location = (locationsAligned && locationMatches[i]?.[1]?.trim()) || "";
+    const evento = html.slice(dayMatches[i].index, dayMatches[i + 1]?.index);
+    const title = evento.match(/class="event-title[^"]*"[^>]*>([^<]+)/i)?.[1]?.trim() || "Remate CyC";
+    const location = evento.match(/class="event-location[^"]*"[^>]*>([^<]+)/i)?.[1]?.trim() || "";
     const lower = location.toLowerCase();
 
     const province = !location
@@ -1685,8 +1681,11 @@ export function feedHostOf(a) {
  * 1321, 1347, 1282, 1377).
  *
  * Regla: si en esta corrida un feed (mismo host de `sourceUrl`) trajo al menos
- * `minRows` remates, ese feed es la verdad para su ventana: se descartan las filas
- * guardadas del mismo host con fecha >= la fecha mínima del feed y POSTERIOR a hoy.
+ * `minRows` remates FUTUROS distintos, ese feed es la verdad para su ventana: se
+ * descartan las filas guardadas del mismo host POSTERIORES a hoy que caen entre la
+ * primera y la última fecha del feed. Más allá de su última fecha el feed no dice nada.
+ * Solo cuentan los futuros porque `remates-local-nea.json` puede ser de hace días: una
+ * cartelera ya pasada no borra lo que viene.
  * Las de hoy y las pasadas quedan (historia, y el remate del día puede salir de la
  * cartelera mientras ocurre); si el feed las trae, el dedup las une. Si el feed
  * vino vacío o casi (fetch caído), no se toca nada.
@@ -1696,20 +1695,21 @@ export function dropSupersededFeedRows(existing, fresh, { today, minRows = 10 } 
   for (const a of fresh) {
     const h = feedHostOf(a);
     if (!h || !a.date) continue;
-    const cur = byHost.get(h) || { n: 0, min: a.date };
-    cur.n++;
+    const cur = byHost.get(h) || { futuros: new Set(), min: a.date, max: a.date };
+    if (!today || a.date > today) cur.futuros.add(`${a.date}|${a.consignatariaSlug}|${a.location}|${a.time}`);
     if (a.date < cur.min) cur.min = a.date;
+    if (a.date > cur.max) cur.max = a.date;
     byHost.set(h, cur);
   }
-  const floors = new Map();
-  for (const [h, { n, min }] of byHost) {
-    if (n >= minRows) floors.set(h, min);
+  const ventanas = new Map();
+  for (const [h, { futuros, min, max }] of byHost) {
+    if (futuros.size >= minRows) ventanas.set(h, { min, max });
   }
   const kept = [];
   const dropped = [];
   for (const a of existing) {
-    const floor = floors.get(feedHostOf(a));
-    if (floor && a.date >= floor && !(today && a.date <= today)) dropped.push(a);
+    const v = ventanas.get(feedHostOf(a));
+    if (v && a.date >= v.min && a.date <= v.max && !(today && a.date <= today)) dropped.push(a);
     else kept.push(a);
   }
   return { kept, dropped };
