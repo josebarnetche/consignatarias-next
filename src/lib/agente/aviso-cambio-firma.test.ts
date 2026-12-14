@@ -14,6 +14,11 @@ describe('aviso de cambio de datos de la firma', () => {
     expect(debeEscalar({ tipo: 'automatica', escalar: false }, AVISO_UMC)).toBe(true)
   })
 
+  it('escala aunque el cambio venga solo en el asunto', () => {
+    expect(debeEscalar({ tipo: 'automatica' }, 'Ver adjunto', 'Nuevo CBU')).toBe(true)
+    expect(debeEscalar({ tipo: 'acepta' }, 'ACEPTO', 'Re: 40 terneros en El Rabón')).toBe(false)
+  })
+
   it('reconoce cambios de cuenta bancaria, CUIT y correo', () => {
     expect(avisaCambioDeFirma('Les informamos nuestro nuevo CBU para transferencias')).toBe(true)
     expect(avisaCambioDeFirma('Por cambio de cuenta bancaria, los pagos van a...')).toBe(true)

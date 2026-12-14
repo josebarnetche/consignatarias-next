@@ -345,11 +345,37 @@ function withProvinceSuffix(location, prov) {
   return `${parts.join(",").trim()}, ${nuevo}`;
 }
 
+/**
+ * Provincia por localidad, sin red: VENUE_FIX → CITY_PROVINCE_MAP → cache de georef.
+ * Muta y devuelve `a`. Es el paso sincrónico de enrichProvinces.
+ */
+export function applyLocalityProvince(a, { log = false } = {}) {
+  const city = normCity(a.location);
+  if (!city) return a;
+  const venue = venueFixOf(city);
+  if (venue) {
+    if (a.province !== venue.province) a.province = venue.province;
+    a.location = venue.location;
+    return a;
+  }
+  const explicit = explicitProvince(a.location);
+  let prov = CITY_PROVINCE_MAP[city] || LOCALITY_CACHE[city];
+  if (AMBIGUOUS_CITIES.has(city) && explicit) prov = explicit;
+  if (prov && prov !== a.province) {
+    if (log) console.log(`  [GEO] ${a.location}: ${a.province} → ${prov}`);
+    a.province = prov;
+  }
+  // El sufijo de la localidad lo armó la fuente con SU provincia: si georef/mapa la
+  // corrigió, el texto tiene que acompañar (evita "JUNIN, CORRIENTES" con BUENOS AIRES).
+  if (prov && explicit && explicit !== prov) a.location = withProvinceSuffix(a.location, prov);
+  return a;
+}
+
 async function enrichProvinces(auctions) {
   const unique = [...new Set(auctions.map((a) => normCity(a.location)).filter(Boolean))];
   let resolved = 0;
   for (const city of unique) {
-    if (VENUE_FIX[city] || CITY_PROVINCE_MAP[city] || LOCALITY_CACHE[city]) continue;
+    if (venueFixOf(city) || CITY_PROVINCE_MAP[city] || LOCALITY_CACHE[city]) continue;
     const prov = await georefProvince(city);
     if (prov) { LOCALITY_CACHE[city] = prov; resolved++; }
     await new Promise((z) => setTimeout(z, 60));
@@ -357,26 +383,7 @@ async function enrichProvinces(auctions) {
   if (resolved > 0) {
     try { writeFileSync(LOCALITY_CACHE_PATH, JSON.stringify(LOCALITY_CACHE, null, 2) + "\n"); } catch {}
   }
-  for (const a of auctions) {
-    const city = normCity(a.location);
-    if (!city) continue;
-    const venue = VENUE_FIX[city];
-    if (venue) {
-      if (a.province !== venue.province) a.province = venue.province;
-      a.location = venue.location;
-      continue;
-    }
-    const explicit = explicitProvince(a.location);
-    let prov = CITY_PROVINCE_MAP[city] || LOCALITY_CACHE[city];
-    if (AMBIGUOUS_CITIES.has(city) && explicit) prov = explicit;
-    if (prov && prov !== a.province) {
-      console.log(`  [GEO] ${a.location}: ${a.province} → ${prov}`);
-      a.province = prov;
-    }
-    // El sufijo de la localidad lo armó la fuente con SU provincia: si georef/mapa la
-    // corrigió, el texto tiene que acompañar (evita "JUNIN, CORRIENTES" con BUENOS AIRES).
-    if (prov && explicit && explicit !== prov) a.location = withProvinceSuffix(a.location, prov);
-  }
+  for (const a of auctions) applyLocalityProvince(a, { log: true });
   console.log(`  Georef: ${resolved} localidades nuevas resueltas (cache: ${Object.keys(LOCALITY_CACHE).length})`);
 }
 

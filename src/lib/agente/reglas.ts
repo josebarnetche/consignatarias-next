@@ -161,13 +161,14 @@ export interface Intencion {
  *  · alguien pide negociar precio o condiciones de la comisión;
  *  · un "otro" que no es un mensaje automático.
  */
-export function debeEscalar(i: Intencion, texto: string): boolean {
+export function debeEscalar(i: Intencion, texto: string, asunto = ''): boolean {
   if (i.escalar) return true
   if (i.tipo === 'otro') return true
   const t = texto.toLowerCase()
   if (/abogad|denuncia|carta documento|estafa|fraude|demanda judicial/.test(t)) return true
   if (i.tipo === 'pregunta' && /(comisi[oó]n|el 1 ?%|uno por ciento)/.test(t)) return true
-  if (avisaCambioDeFirma(texto)) return true
+  // El aviso puede venir solo en el asunto («Nuevo CBU», cuerpo «ver adjunto»).
+  if (avisaCambioDeFirma(`${asunto}\n${texto}`)) return true
   return false
 }
 

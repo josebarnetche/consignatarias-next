@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { correctProvince, venueFixOf } from "./scrape-auctions.mjs";
+import { applyLocalityProvince, correctProvince, venueFixOf } from "./scrape-auctions.mjs";
 
 describe("sedes de Palermo (CABA) que llegaban con provincia equivocada", () => {
   it("Canal Rural con la dirección completa no es Catamarca (id 1269, 03-12-2026)", () => {
@@ -13,6 +13,15 @@ describe("sedes de Palermo (CABA) que llegaban con provincia equivocada", () => 
     const a = { location: "PALERMO, CATAMARCA", province: "CATAMARCA" };
     correctProvince(a);
     expect(a).toEqual({ location: "La Rural, Palermo", province: "CAPITAL FEDERAL" });
+  });
+
+  it("el paso que corre en producción (enrichProvinces) también la corrige", () => {
+    const a = { location: "Canal Rural - Honduras 5952 Palermo, CATAMARCA", province: "CATAMARCA" };
+    applyLocalityProvince(a);
+    expect(a).toEqual({ location: "Canal Rural, Palermo", province: "CAPITAL FEDERAL" });
+    const b = { location: "PALERMO, CATAMARCA", province: "CATAMARCA" };
+    applyLocalityProvince(b);
+    expect(b).toEqual({ location: "La Rural, Palermo", province: "CAPITAL FEDERAL" });
   });
 
   it("no toca localidades que no son sedes", () => {
