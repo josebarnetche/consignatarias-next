@@ -113,7 +113,7 @@ const PASOS_APERTURA = [
 ]
 
 export const metadata: Metadata = {
-  title: 'Qué es una consignataria de hacienda y cuánto cobra',
+  title: 'Qué es un consignatario de hacienda y cuánto cobra',
   description:
     'Una consignataria de hacienda es el intermediario entre el productor y el comprador: vende la hacienda por cuenta y orden del productor y cobra una comisión, habitualmente 2–4% (a veces hasta 5%) más IVA sobre el valor de venta. Definición, diferencia con frigorífico y rematador, cómo cobra y marco de matrícula.',
   keywords: [
