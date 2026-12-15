@@ -7,6 +7,14 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.268.0] — 2026-12-15
+
+### Agregado
+- **Comercio Exterior, etapa 1 (datos): qué plantas están habilitadas para China y Japón.** La base de plantas argentinas en los registros de destino entra al repo (`src/lib/data/frigorificos-exportadores.json`, 109 plantas, lectura del 14-12-2026): registro de la Aduana de China (CIFER) por especie y listado del MAFF de Japón, cruzados con el padrón de SENASA. La clave es el **número oficial de SENASA**, no el CUIT ni la matrícula: una empresa con varias plantas muestra cada una con su propio estado (Arre Beef Escobar, 1301, vigente; Pérez Millán, 2082, suspendida). Sin domicilios, teléfonos ni correos.
+- **Consultas tipadas** en `src/lib/comercio-exterior/plantas-habilitadas.ts`: plantas por destino, especie, estado y provincia; vigentes para China que faenan vacunos (39; Brekan, 1974, queda afuera por su rubro de faena suspendido en SENASA); búsqueda por número oficial; y la línea de fuente de cada dato.
+- **La ficha del frigorífico muestra la habilitación por destino**, planta por planta: «Habilitada para China · carne vacuna» o «Suspendida», con registro, vencimiento, fuente y fecha («Aduana de China (CIFER), leído el 14-12-2026»; «MAFF de Japón, listado del 30-11-2026»). Nunca dice «exporta». En las suspensiones sin causa publicada va «motivo no informado»; sólo la 2082 tiene motivo publicado, con su fuente. 71 fichas muestran el bloque.
+- Tests: China vacuna 71 / 66 / 5, Japón 5, las 39 que faenan, Corrientes, Chaco, Formosa y Misiones sin plantas habilitadas, y el JSON sin datos personales.
+
 ## [1.267.0] — 2026-12-15
 
 ### Cambiado

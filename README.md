@@ -137,6 +137,7 @@ Todo lo que aparece en tu perfil tiene una fuente verificable:
 
 - **Calendario** se scrapea de 9 fuentes (CACG API, sitios de consignatarias, MAG) todos los días desde las 14:00 ART, con dos corridas de respaldo. Si el mismo remate llega por dos fuentes, se muestra una sola vez. Los datos públicamente disponibles que dejás en tu propio sitio entran solos
 - **Habilitación SENASA** (frigoríficos) cruzada mensualmente contra el registro oficial de SENASA Ciclo I/II/III
+- **Habilitación para exportar** (China y Japón) leída del registro de la Aduana china (CIFER) y del listado del MAFF de Japón, cruzada con el padrón de SENASA por número oficial de planta (`src/lib/data/frigorificos-exportadores.json`, lectura del 14-12-2026)
 - **INMAG** desde el Mercado Agroganadero, scrapeado diariamente. 2.335 ruedas de historia al 11-12-2026 (desde enero de 2015)
 - **Ternero** con el precio observado que publica MAGyP, que es mensual. El rótulo dice si el precio es observado o estimado
 - **Persona detrás** se llena con datos publicados por la propia consignataria (web, redes oficiales, prensa con caption explícito). Sin invención: cuando no hay fuente clara, dejamos el campo vacío y mostramos "Reclamar perfil →"
@@ -165,6 +166,7 @@ Si lo que querés es comprar o vender hacienda:
 - [`/remates`](https://www.consignatarias.com.ar/remates) · el calendario completo, agrupado por día: hora, firma, lugar, tipo y cabezas, con pin de mapa, logo de la firma y botones para ver la transmisión, el catálogo o compartir por WhatsApp
 - [`/consignatarias`](https://www.consignatarias.com.ar/consignatarias) · el directorio: buscador por nombre o provincia, y cada firma con sus provincias y cuántos remates tiene por delante
 - [`/frigorificos`](https://www.consignatarias.com.ar/frigorificos) · 1.127 plantas con su habilitación SENASA por rubro (las que no faenan bovinos no reciben ofertas de hacienda)
+  - Desde v1.268.0, la ficha de cada frigorífico muestra **si sus plantas están habilitadas para China o Japón**, planta por planta (por número oficial de SENASA, no por CUIT), con el estado (vigente o suspendida), la fuente y la fecha de lectura: registro de la Aduana de China (CIFER) y listado del MAFF de Japón, leídos el 14-12-2026. Al 14-12-2026, China tiene 71 plantas argentinas registradas para carne vacuna (66 vigentes y 5 suspendidas) y Japón, 5. Habilitada no quiere decir que esté embarcando: no hay fuente pública de embarques por planta. Base y consultas en `src/lib/comercio-exterior/plantas-habilitadas.ts`
 - [`/lotes`](https://www.consignatarias.com.ar/lotes) · lotes de hacienda publicados, con la referencia de lo que se pagó por esa categoría y peso, y oferta por lote
 - [`/mercado/demanda`](https://www.consignatarias.com.ar/mercado/demanda) · **la mesa de demanda**: quién busca y quién ofrece hacienda o campos hoy, por región y en rangos ("2 a 4 en el NEA"), sin identificar a nadie. Si dejás tu pedido, la mesa lo trabaja: busca la contraparte y pasa el contacto solo después de que la otra parte acepta por escrito. Nunca acuerda precio ni firma por vos
 

@@ -23,6 +23,8 @@ import {
   getSenasaScrapedDate,
 } from '@/lib/data/senasa-habilitados'
 import OcultarSiPremium from './OcultarSiPremium'
+import HabilitacionExportacion from './HabilitacionExportacion'
+import { plantasDeFicha } from '@/lib/comercio-exterior/plantas-habilitadas'
 import { tituloFicha, descripcionFicha, estadoSenasaCorto } from '@/lib/frigorificos/metadata-ficha'
 import {
   getFichaFrigorifico,
@@ -362,6 +364,9 @@ export default async function FrigorificoDetailPage({
   // decidiendo lo que es de la ficha reclamada (no ofrecer "reclamar" de nuevo).
   const selloVerificado = verified && senasaVigente
   const senasaScrapedDate = getSenasaScrapedDate()
+  // Habilitación por destino (China, Japón): por número oficial de planta, nunca colapsada por
+  // CUIT — una empresa puede tener una planta vigente y otra suspendida (Arre Beef 1301 / 2082).
+  const plantasExportadoras = plantasDeFicha(cuit, senasaRecord?.nroOficial ?? null)
 
   // Vitrina de carne: el gate es el plan del DUEÑO del frigorífico (no el del
   // visitante). Sólo se muestra el catálogo + RFQ si el frigorífico es PRO y
@@ -784,6 +789,8 @@ export default async function FrigorificoDetailPage({
           )}
         </div>
       </div>
+
+      <HabilitacionExportacion plantas={plantasExportadoras} nombreFicha={name} />
 
       {/* Contact info */}
       {hasContact && (
