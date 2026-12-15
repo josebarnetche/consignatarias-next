@@ -7,6 +7,23 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.265.0] — 2026-12-14
+
+### Cambiado
+- **PRO Consignataria ahora es El Corredor con tu marca.** Dos hojas por mes del mercado con el logo, los colores y el contacto de la firma, para mandar por WhatsApp a sus clientes. ARS 150.000 + IVA por mes, sin permanencia. Reemplaza al plan de ARS 45.000. Nombre, precio, qué incluye y qué no salen de un solo archivo (`src/lib/pro-consignataria.ts`).
+- **Portada nueva para la consignataria**, con acceso directo del productor al valuador, el INMAG y los próximos remates.
+- **El plan se pide por correo; no se paga por internet.** El checkout público, USDC, el canje de puntos y la suscripción desde el panel devuelven 410 para este plan. Las suscripciones existentes, los webhooks y los demás productos no cambian.
+- **El sello ★ PRO y el orden preferente dependen solo de una suscripción vigente.** La marca manual `featured` ya no da sello ni funciones a consignatarias (frigoríficos sin cambios).
+- **Correos al día con el plan nuevo:** propuesta a pedido, bienvenida, aviso de visitas, resumen mensual, pie del newsletter semanal y aviso de consulta. El aviso de consulta ya no ofrece el contacto del productor a cambio de PRO.
+- **La ficha gratuita** suma el cartel de remates para la web de la firma y sus estadísticas: visitas, origen y búsquedas en Google.
+- Planes, términos, propuesta en PDF, llms.txt, API de planes y servidor MCP actualizados con el plan nuevo.
+
+### Corregido
+- **Planes:** se sacó la cifra fija «500+ productores reciben los emails»; la lista tiene 240.
+
+### Eliminado
+- Componentes de la portada anterior, capturas y demos de la propuesta vieja y el canje de puntos del panel, que quedaron sin uso.
+
 ## [1.264.26] — 2026-12-14
 
 ### Corregido
