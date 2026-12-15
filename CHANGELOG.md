@@ -7,6 +7,11 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.268.7] — 2026-12-15
+
+### Agregado
+- **/productividad: bloque «Un ternero cada 2,2 segundos» (ancla `#terneros`).** Terneros y terneras del conteo al 31-12-2025 (14.405.022, MAGyP sobre SIGSA/SENASA) repartidos en los segundos del año, y las seis provincias con más terneros con su ritmo (Buenos Aires uno cada 4,9 s … Corrientes uno cada 32,4 s). Aclara que es el conteo de fin de año, no los nacimientos. Calculado de `stock-departamental.json` en el render; es la página que cita el reel 25 de Instagram.
+
 ## [1.268.6] — 2026-12-15
 
 ### Cambiado
