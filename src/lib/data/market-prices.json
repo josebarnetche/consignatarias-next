@@ -1963,15 +1963,15 @@
         "category": "NOVILLOS Esp.Joven + 430",
         "minPrice": 3000,
         "maxPrice": 4500,
-        "avgPrice": 3998.98,
-        "cabezas": 302
+        "avgPrice": 4070.41,
+        "cabezas": 618
       },
       {
         "category": "NOVILLOS Regular h 430",
-        "minPrice": 3100,
-        "maxPrice": 3400,
-        "avgPrice": 3246.29,
-        "cabezas": 31
+        "minPrice": 2600,
+        "maxPrice": 3800,
+        "avgPrice": 3245.74,
+        "cabezas": 44
       },
       {
         "category": "NOVILLOS Regular + 430",
@@ -1984,43 +1984,43 @@
         "category": "NOVILLITOS Esp. h 390",
         "minPrice": 3700,
         "maxPrice": 5000,
-        "avgPrice": 4536.15,
-        "cabezas": 374
+        "avgPrice": 4522.51,
+        "cabezas": 564
       },
       {
         "category": "NOVILLITOS Esp. + 390",
         "minPrice": 3600,
         "maxPrice": 4700,
-        "avgPrice": 4330.7,
-        "cabezas": 319
+        "avgPrice": 4359.95,
+        "cabezas": 624
       },
       {
         "category": "NOVILLITOS Regular",
         "minPrice": 3000,
         "maxPrice": 4600,
-        "avgPrice": 3525.26,
-        "cabezas": 89
+        "avgPrice": 3549.51,
+        "cabezas": 98
       },
       {
         "category": "VAQUILLONAS Esp. h 390",
         "minPrice": 2500,
         "maxPrice": 5160,
-        "avgPrice": 4376.88,
-        "cabezas": 1088
+        "avgPrice": 4380.59,
+        "cabezas": 1397
       },
       {
         "category": "VAQUILLONAS Esp. + 390",
         "minPrice": 2500,
         "maxPrice": 4200,
-        "avgPrice": 3537.31,
-        "cabezas": 129
+        "avgPrice": 3761.14,
+        "cabezas": 260
       },
       {
         "category": "VAQUILLONAS Regular",
         "minPrice": 3300,
-        "maxPrice": 4200,
-        "avgPrice": 3736.5,
-        "cabezas": 163
+        "maxPrice": 4700,
+        "avgPrice": 3814.26,
+        "cabezas": 198
       },
       {
         "category": "VACAS Esp.Joven h 430",
@@ -2033,43 +2033,43 @@
         "category": "VACAS Esp.Joven + 430",
         "minPrice": 2000,
         "maxPrice": 3600,
-        "avgPrice": 3009.74,
-        "cabezas": 441
+        "avgPrice": 3020.09,
+        "cabezas": 488
       },
       {
         "category": "VACAS Regular",
-        "minPrice": 2100,
+        "minPrice": 2000,
         "maxPrice": 3100,
-        "avgPrice": 2646.04,
-        "cabezas": 918
+        "avgPrice": 2640.71,
+        "cabezas": 933
       },
       {
         "category": "VACAS Conserva Buena",
         "minPrice": 2100,
         "maxPrice": 3070,
-        "avgPrice": 2673.52,
-        "cabezas": 240
+        "avgPrice": 2640.86,
+        "cabezas": 272
       },
       {
         "category": "VACAS Conserva Inferior",
         "minPrice": 2000,
         "maxPrice": 2700,
-        "avgPrice": 2207.37,
-        "cabezas": 119
+        "avgPrice": 2215.44,
+        "cabezas": 140
       },
       {
         "category": "TOROS Esp.",
         "minPrice": 3000,
         "maxPrice": 3800,
-        "avgPrice": 3349.04,
-        "cabezas": 112
+        "avgPrice": 3347.37,
+        "cabezas": 117
       },
       {
         "category": "TOROS Regular",
         "minPrice": 3000,
         "maxPrice": 3350,
-        "avgPrice": 2851.87,
-        "cabezas": 41
+        "avgPrice": 2829.07,
+        "cabezas": 45
       },
       {
         "category": "MEJ Esp. h 430",
@@ -2081,16 +2081,16 @@
       {
         "category": "MEJ Regular",
         "minPrice": 3500,
-        "maxPrice": 3500,
-        "avgPrice": 3425.18,
-        "cabezas": 7
+        "maxPrice": 3800,
+        "avgPrice": 3621.08,
+        "cabezas": 16
       },
       {
         "category": "Totales",
         "minPrice": 0,
         "maxPrice": 0,
-        "avgPrice": 3474.92,
-        "cabezas": 4585
+        "avgPrice": 3618.37,
+        "cabezas": 6026
       }
     ]
   },
@@ -2243,7 +2243,7 @@
     "index": 4530.508,
     "periodStart": "2026-12-09",
     "periodEnd": "2026-12-14",
-    "periodIndex": 4089.818,
+    "periodIndex": 4101.114,
     "source": "Mercado Agroganadero — haciinfo000013 (índice sugerido para arrendamientos rurales)"
   },
   "soy": {
