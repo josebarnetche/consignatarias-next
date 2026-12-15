@@ -14,18 +14,22 @@ import { getFeaturedSlugs } from "@/lib/featured";
 import { FAQPageSchema } from "@/components/seo/JsonLd";
 import { FaqList } from "@/components/seo/FaqList";
 import ValuationWidget from "@/components/landing/ValuationWidget";
-import { vrCobertura, VR_VENTANA_DIAS } from "@/lib/vr";
+import { getBandasPublicas, vrCobertura, VR_VENTANA_DIAS } from "@/lib/vr";
 import { RemateFila } from "@/components/remates/RemateFila";
 import { esRematePro } from "@/lib/remates-pro";
 import corredorManifest from "../../public/el-corredor/manifest.json";
 import { rematesDesdeHoy } from "@/lib/remates-conteo";
+import { FAQ_PRO } from "@/components/pro/CorredorConMarca";
 import {
-  ContactoMuestra,
-  FAQ_PRO,
-  HeroCorredorMarca,
-  QueRecibeTuCliente,
-  QuienHaceCadaCosa,
-} from "@/components/pro/CorredorConMarca";
+  CierreMuestra,
+  ComoEmpieza,
+  ComoLlega,
+  HeroLienzo,
+  HojaPorHoja,
+  Precio,
+  Respaldo,
+  type DatosPortada,
+} from "@/components/pro/PortadaPro";
 import { mesDeEdicion } from "@/lib/el-corredor-mes";
 
 /* ================================================================== */
@@ -55,6 +59,29 @@ const VR_COBERTURA = vrCobertura();
 
 // La última edición publicada de El Corredor pone el mes de las tapas y del enlace.
 const EDICION = mesDeEdicion(corredorManifest.current.edition_label);
+
+const fechaAr = (iso: string) => iso.slice(0, 10).split("-").reverse().join("/");
+
+// Lo que dibujan las hojas de la portada: datos reales del sitio, nada inventado.
+// Las seis categorías del informe, en su orden; si una no llega al mínimo de lotes, no va.
+const ORDEN_HOJA = ["NOVILLITO", "NOVILLO", "VAQUILLONA", "VACA", "TORO", "MEJ"];
+const DATOS_PORTADA: DatosPortada = {
+  mes: EDICION.largo,
+  bandas: ORDEN_HOJA.flatMap((c) => {
+    const b = getBandasPublicas().find((x) => x.codigo === c);
+    return b ? [{ categoria: c === "MEJ" ? "MEJ" : b.categoria, p10: b.p10, mediana: b.mediana, p90: b.p90 }] : [];
+  }),
+  fechaBandas: fechaAr(VR_COBERTURA.hasta),
+  lotes: VR_COBERTURA.lotes,
+  inmag: marketPrices.inmag.current,
+  usdBlue: marketPrices.usdBlue.current,
+  fechaDia: fechaAr(marketPrices.lastUpdate),
+  ediciones: corredorManifest.history.map((h) => ({
+    etiqueta: mesDeEdicion(h.edition_label).largo,
+    tapa: `/el-corredor/cover-${h.pdf_path.replace("/el-corredor/", "").replace(".pdf", "")}.png`,
+    pdf: h.pdf_path,
+  })),
+};
 
 // Los próximos remates en filas livianas; el calendario completo está en /remates.
 const REMATES_PORTADA = [...rematesProximos]
@@ -197,14 +224,18 @@ export default async function LandingPage() {
           </nav>
         </div>
 
-        <HeroCorredorMarca mes={EDICION.largo} />
-        <QueRecibeTuCliente mes={EDICION.largo} mesCorto={EDICION.mes} />
-        <QuienHaceCadaCosa />
+        <HeroLienzo d={DATOS_PORTADA} />
+        <ComoLlega d={DATOS_PORTADA} />
+        <HojaPorHoja d={DATOS_PORTADA} />
+        <Respaldo d={DATOS_PORTADA} />
+        <ComoEmpieza />
+        <Precio />
 
         {/*  EL PRODUCTOR — valuador y remates reales                      */}
-        <section id="productor" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-14 sm:px-6">
-          <h2 className="text-3xl font-semibold tracking-tight text-ink text-balance sm:text-4xl">
-            Precios y remates para el productor
+        <section id="productor" className="mx-auto max-w-6xl scroll-mt-28 border-t border-terminal-border px-4 py-20 sm:px-6">
+          <p className="text-sm font-medium text-accent">Para el productor, gratis</p>
+          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-ink text-balance sm:text-[2.5rem] sm:leading-[1.1]">
+            Cuánto vale tu hacienda y dónde se remata
           </h2>
           <p className="mt-4 text-lg text-zinc-400">
             Gratis, con lo que se pagó en el Mercado Agroganadero de Cañuelas.
@@ -246,7 +277,7 @@ export default async function LandingPage() {
           <FaqList items={FAQ_ITEMS} />
         </section>
 
-        <ContactoMuestra />
+        <CierreMuestra />
       </main>
 
       {/*  FOOTER — el mismo del terminal (components/SiteFooter)       */}
