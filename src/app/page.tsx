@@ -20,16 +20,10 @@ import { esRematePro } from "@/lib/remates-pro";
 import corredorManifest from "../../public/el-corredor/manifest.json";
 import { rematesDesdeHoy } from "@/lib/remates-conteo";
 import { FAQ_PRO } from "@/components/pro/CorredorConMarca";
-import {
-  CierreMuestra,
-  ComoEmpieza,
-  ComoLlega,
-  HeroLienzo,
-  HojaPorHoja,
-  Precio,
-  Respaldo,
-  type DatosPortada,
-} from "@/components/pro/PortadaPro";
+import { HojaPrecios, type DatosPortada } from "@/components/pro/PortadaPro";
+import ConsignatariasShowcase from "@/components/landing/ConsignatariasShowcase";
+import { getLogoUrl, getBrandColor, getBrandKeepColor, getBrandSolidLogo } from "@/lib/data/logo-map";
+import { CONDICION_PRO_CONSIGNATARIA, enlaceMuestraPro } from "@/lib/pro-consignataria";
 import { mesDeEdicion } from "@/lib/el-corredor-mes";
 
 /* ================================================================== */
@@ -83,13 +77,24 @@ const DATOS_PORTADA: DatosPortada = {
   })),
 };
 
+// El muro: firmas con remates en los últimos 60 días, más las PRO vigentes. Una firma
+// común entra solo con logo curado (el muro es de marcas); ordenado por actividad.
+const CUTOFF_60D = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10);
+const FIRMAS_ACTIVAS = getAllProfiles()
+  .map((p) => {
+    const slugs = new Set(p.allSlugs);
+    const count = rematesData.filter((r) => r.date >= CUTOFF_60D && slugs.has(r.consignatariaSlug)).length;
+    return { slug: p.canonicalSlug, name: p.displayName, count };
+  })
+  .filter((c) => c.count > 0)
+  .sort((a, b) => b.count - a.count);
+
 // Los próximos remates en filas livianas; el calendario completo está en /remates.
 const REMATES_PORTADA = [...rematesProximos]
   .sort((a, b) => a.date.localeCompare(b.date) || (a.time ?? "").localeCompare(b.time ?? ""))
   .slice(0, 5);
 
 const FAQ_ITEMS = [
-  ...FAQ_PRO,
   {
     question: "¿Qué es una consignataria de hacienda?",
     answer: "Es una empresa que vende hacienda por cuenta del productor, en remates o en forma directa, y le cobra una comisión por la operación.",
@@ -102,6 +107,7 @@ const FAQ_ITEMS = [
     question: "¿De dónde salen los datos?",
     answer: `Los precios salen de los lotes vendidos en el Mercado Agroganadero de Cañuelas (${fmt(VR_COBERTURA.lotes)} en los últimos ${VR_VENTANA_DIAS} días) y de su índice INMAG. Los remates, de lo que publica cada firma. Cada dato del informe lleva su fuente y su fecha.`,
   },
+  ...FAQ_PRO,
 ];
 
 /* Los caminos del productor que más se buscan. Son también el enlazado interno de la
@@ -162,13 +168,23 @@ export const metadata: Metadata = {
 /* ================================================================== */
 
 /**
- * La portada, desde el 14-12-2026, es de la consignataria: vende El Corredor con la marca
- * de la firma (lib/pro-consignataria). El productor tiene la línea de arriba y su bloque
- * con el valuador y los próximos remates. El title y la description siguen siendo los del
- * precio de la hacienda, que es por lo que se llega desde Google: no tocarlos sin medir.
+ * La portada (15-12-2026): primero el muro de firmas, que es la red y lo que no se copia.
+ * Después el productor (valuador y remates) y, para las firmas, la ficha gratis con el
+ * informe con su marca como un servicio más. Decisión de José: la portada no vende solo
+ * el informe, que se descarga en PDF y cualquiera puede replicar. El title y la
+ * description siguen siendo los del precio de la hacienda: no tocarlos sin medir.
  */
 export default async function LandingPage() {
   const proSlugs = await getFeaturedSlugs()
+  const activas = new Set(FIRMAS_ACTIVAS.map((c) => c.slug))
+  const muro = [
+    ...FIRMAS_ACTIVAS,
+    ...[...proSlugs].filter((s) => !activas.has(s)).map((s) => ({ slug: s, name: getAllProfiles().find((p) => p.canonicalSlug === s)?.displayName ?? s, count: 0 })),
+  ]
+    .map((c) => ({ slug: c.slug, name: c.name, logoUrl: getLogoUrl(c.slug), brandColor: getBrandColor(c.slug), keepColor: getBrandKeepColor(c.slug), solidLogo: getBrandSolidLogo(c.slug), isPro: proSlugs.has(c.slug) }))
+    .filter((c) => c.isPro || (c.logoUrl && c.brandColor))
+    .sort((a, b) => Number(b.isPro) - Number(a.isPro))
+
 
   return (
     <div className="font-sans text-zinc-300 selection:bg-zinc-800 selection:text-zinc-100">
@@ -199,13 +215,11 @@ export default async function LandingPage() {
               <MobileMenu groups={NAV_GROUPS} />
             </div>
             <ThemeToggle />
-            {/* Desde el 14-12-2026 la portada es de la firma: el botón lleva al contacto, y el
-                productor tiene su línea justo abajo. */}
-            <a
-              href="#contacto"
+                        <a
+              href="#para-firmas"
               className="whitespace-nowrap rounded bg-accent px-4 py-2 text-xs font-medium text-zinc-950 transition-colors hover:bg-accent-bright claro:text-white"
             >
-              Ver una muestra
+              Sumá tu consignataria
             </a>
           </div>
         </div>
@@ -224,14 +238,37 @@ export default async function LandingPage() {
           </nav>
         </div>
 
-        <HeroLienzo d={DATOS_PORTADA} />
-        <ComoLlega d={DATOS_PORTADA} />
-        <HojaPorHoja d={DATOS_PORTADA} />
-        <Respaldo d={DATOS_PORTADA} />
-        <ComoEmpieza />
-        <Precio />
+        {/*  EL MURO — la red de firmas es lo primero (15-12-2026)        */}
+        <section className="relative overflow-hidden border-b border-terminal-border">
+          <div className="lienzo-puntos absolute inset-0 opacity-60" aria-hidden="true" />
+          <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 lg:pt-16">
+            <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+              <div>
+                <p className="text-sm font-medium text-accent">El directorio del mercado ganadero</p>
+                <h1 className="mt-3 text-[2.15rem] font-semibold leading-[1.05] tracking-tight text-ink text-balance sm:text-[3.25rem]">
+                  Las consignatarias de hacienda de la Argentina, en un solo lugar
+                </h1>
+              </div>
+              <div>
+                <p className="text-lg leading-relaxed text-zinc-400">
+                  {fmt(totalConsignatarias)} firmas con su ficha, {fmt(rematesProximos.length)} remates programados y el precio de lo que se vendió en Cañuelas, todos los días.
+                </p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Link href="/consignatarias" className="inline-flex items-center justify-center rounded-lg bg-accent px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-accent-bright oscuro:text-zinc-950">Buscar una consignataria</Link>
+                  <Link href="/remates" className="inline-flex items-center justify-center rounded-lg border border-terminal-border-light bg-terminal-panel px-5 py-3 text-base font-medium text-ink transition-colors hover:border-accent hover:text-accent">Ver los remates</Link>
+                </div>
+              </div>
+            </div>
+            <div className="mt-12">
+              <ConsignatariasShowcase items={muro} soloMuro />
+              <p className="mt-4 text-sm text-zinc-500">
+                Firmas con remates en los últimos 60 días. Tocá cualquiera para ver su calendario y su ficha.{" "}
+                <Link href="/consignatarias" className="text-accent hover:underline">Ver las {fmt(totalConsignatarias)}</Link>
+              </p>
+            </div>
+          </div>
+        </section>
 
-        {/*  EL PRODUCTOR — valuador y remates reales                      */}
         <section id="productor" className="mx-auto max-w-6xl scroll-mt-28 border-t border-terminal-border px-4 py-20 sm:px-6">
           <p className="text-sm font-medium text-accent">Para el productor, gratis</p>
           <h2 className="mt-2 text-3xl font-semibold tracking-tight text-ink text-balance sm:text-[2.5rem] sm:leading-[1.1]">
@@ -271,13 +308,41 @@ export default async function LandingPage() {
           </ul>
         </section>
 
+        {/*  PARA LAS FIRMAS — ficha gratis; PRO como un servicio más     */}
+        <section id="para-firmas" className="border-y border-terminal-border bg-terminal-panel">
+          <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_0.8fr] lg:items-center">
+            <div>
+              <p className="text-sm font-medium text-accent">Para las consignatarias</p>
+              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-ink text-balance sm:text-[2.5rem] sm:leading-[1.1]">
+                ¿Tu firma no está en el muro?
+              </h2>
+              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-zinc-400">
+                La ficha es gratis: cargás tus remates y sus resultados, y tenés tu página con código QR y el cartel de remates para tu web. Con remates cargados y tu logo, tu marca entra al muro.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link href="/consignatarias" className="inline-flex items-center justify-center rounded-lg bg-accent px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-accent-bright oscuro:text-zinc-950">Buscar mi firma</Link>
+                <Link href="/para-consignatarias" className="inline-flex items-center justify-center rounded-lg border border-terminal-border-light bg-terminal-panel px-5 py-3 text-base font-medium text-ink transition-colors hover:border-accent hover:text-accent">Todo lo que tiene la ficha</Link>
+              </div>
+              <div className="mt-10 border-t border-terminal-border pt-6">
+                <h3 className="text-lg font-semibold text-ink">Y si querés, el informe del mes con tu marca</h3>
+                <p className="mt-2 max-w-2xl text-base leading-relaxed text-zinc-400">
+                  Dos hojas con los precios de Cañuelas y tus próximos remates, con tu logo, para mandar por WhatsApp a tus clientes. {CONDICION_PRO_CONSIGNATARIA}.{" "}
+                  <a href={enlaceMuestraPro()} className="font-medium text-accent hover:underline">Pedir una muestra</a>
+                </p>
+              </div>
+            </div>
+            <div className="mx-auto w-full max-w-[17rem]" aria-hidden="true">
+              <HojaPrecios d={DATOS_PORTADA} />
+            </div>
+          </div>
+        </section>
+
         {/*  FAQ — las mismas que van en el schema                         */}
         <section id="faq" className="mx-auto max-w-6xl scroll-mt-28 px-4 pb-20 pt-14 sm:px-6">
           <FAQPageSchema items={FAQ_ITEMS} />
           <FaqList items={FAQ_ITEMS} />
         </section>
 
-        <CierreMuestra />
       </main>
 
       {/*  FOOTER — el mismo del terminal (components/SiteFooter)       */}
