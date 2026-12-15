@@ -1,56 +1,56 @@
-# Reporte SEO/Tráfico — 2026-W49
+# Reporte SEO/Tráfico — 2026-W50
 
-GSC: 2026-11-29 → 2026-12-05. Generado 2026-12-08.
+GSC: 2026-12-06 → 2026-12-12. Generado 2026-12-15.
 
 ## Search Console
-- Clicks: 1.173 (39.1%)
-- Impresiones: 85.052 (34.2%)
-- CTR: 1.38% · Posición: 6.4
+- Clicks: 972 (-17.1%)
+- Impresiones: 71.594 (-15.8%)
+- CTR: 1.36% · Posición: 6.5
 
 ### Top queries
-- precio novillo para arrendamiento hoy — 14 clicks, pos 6.7
-- indice novillo arrendamiento — 11 clicks, pos 7.0
-- precio novillo arrendamiento mercado de cañuelas — 9 clicks, pos 7.7
-- precio novillo arrendamiento mensual — 8 clicks, pos 7.0
-- precio novillo arrendamiento mercado de liniers — 8 clicks, pos 7.0
-- precio novillo para arrendamiento hoy canal rural — 7 clicks, pos 5.2
-- precio novillo arrendamiento — 6 clicks, pos 7.2
-- inmag arrendamiento — 5 clicks, pos 7.2
-- indice novillo arrendamiento mensual — 4 clicks, pos 7.6
-- índice arrendamiento — 4 clicks, pos 12.3
-- índice novillo arrendamiento mensual — 4 clicks, pos 7.7
-- indice arrendamiento mercado de cañuelas — 3 clicks, pos 8.4
+- precio novillo arrendamiento mercado de cañuelas — 12 clicks, pos 7.0
+- precio novillo para arrendamiento hoy canal rural — 10 clicks, pos 4.2
+- precio novillo arrendamiento mensual — 8 clicks, pos 6.2
+- indice novillo arrendamiento — 6 clicks, pos 6.8
+- precio novillo arrendamiento — 5 clicks, pos 7.5
+- precio novillo arrendamiento mercado de liniers — 5 clicks, pos 7.0
+- sivero y cia — 5 clicks, pos 3.9
+- indice novillo arrendamiento mensual — 4 clicks, pos 7.2
+- precio del kg de novillo para arrendamiento diario la nacion — 4 clicks, pos 6.7
+- precio del novillo de arrendamiento de 401 a 420 kg en liniers — 4 clicks, pos 9.1
+- indice novillo arrendamiento mercado de cañuelas — 3 clicks, pos 6.7
+- novillo arrendamiento — 3 clicks, pos 8.3
 
 ### Top páginas
-- /mercado/arrendamiento — 180 clicks
-- /mercado/arrendamiento/liniers — 49 clicks
-- /mercado/arrendamiento/mensual — 39 clicks
-- /mercado/arrendamiento/canuelas — 33 clicks
-- /frigorificos — 17 clicks
-- /cuanto-cuesta-el-flete-de-hacienda — 16 clicks
-- /como-se-calcula-el-canon-de-arrendamiento — 14 clicks
-- /campos/valuar — 12 clicks
-- /novillo-vs-vaquillona — 12 clicks
-- /remates/corrientes — 10 clicks
+- /mercado/arrendamiento — 108 clicks
+- /mercado/arrendamiento/canuelas — 40 clicks
+- /mercado/arrendamiento/liniers — 40 clicks
+- /mercado/arrendamiento/mensual — 24 clicks
+- /frigorificos — 18 clicks
+- /cuanto-vale-una-vaca — 16 clicks
+- /consignatarias — 14 clicks
+- /precios/hacienda-en-pie — 12 clicks
+- /campos/valor-hectarea/buenos-aires — 10 clicks
+- /campos/valor-hectarea/chaco — 9 clicks
 
 ## Tráfico (últimos 7 días)
-- Visitantes: 1.604 · Desde IA: 24 · Vistas de perfil: 227
+- Visitantes: 3.559 · Desde IA: 28 · Vistas de perfil: 534
 
 ### Motores de IA
-- chatgpt: 21
-- gemini: 3
+- chatgpt: 24
+- gemini: 4
 
 ### Perfiles más visitados
-- lartirigoyen — 133
-- reggi — 15
-- umc-villaguay — 9
-- etchevehere-rural — 8
-- cooperativa-guillermo-lehmann — 5
-- ferias-rodeo-huinca — 5
-- rosgan — 5
-- mondino — 4
-- pastore — 4
-- travaglia — 4
-- ganaderos-de-formosa — 3
-- ildarraz-hnos — 3
+- lartirigoyen — 77
+- umc-villaguay — 61
+- travaglia — 46
+- afa — 44
+- monasterio-tattersall — 44
+- talano-hermanos — 42
+- hasenkamp — 31
+- j-s-russo — 23
+- ofarrell — 21
+- colombo-y-magliano — 16
+- mondino — 16
+- reggi — 16
 
