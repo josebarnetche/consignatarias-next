@@ -7,6 +7,15 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.268.2] — 2026-12-15
+
+### Corregido
+- **/mercado/canuelas no mezcla la fecha de la rueda con un INMAG de otra rueda.** Cuando el tablero por categoría (`detailedCategories`) es de una rueda cuyo INMAG todavía no cerró (el scraper descarta las filas «Falta cerrar»), el último INMAG es de la rueda anterior. La página decía «rueda del 14 de diciembre … novillo $3.882 (INMAG)» con el INMAG del 11/12.
+  - Nuevo `src/lib/mercado/inmag-rueda.ts` (`inmagVsRueda`): compara la fecha del último punto de `inmag.series` con `detailedCategories.date`.
+  - Si no coinciden: la description, el párrafo de respuesta, la FAQ, el Dataset y el Speakable usan las categorías de la rueda y rotulan el novillo como «INMAG de la rueda del 11 de diciembre»; la tarjeta «Novillo (INMAG)» muestra su fecha y `variableMeasured.observationDate` pasa a ser la fecha del INMAG.
+  - Si coinciden, el texto queda igual que antes. Title, H1 y canonical sin cambios.
+  - Tests del helper.
+
 ## [1.268.1] — 2026-12-15
 
 ### Corregido
