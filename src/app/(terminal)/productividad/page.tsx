@@ -71,20 +71,7 @@ export default function ProductividadPage() {
     .slice(0, 10)
 
   const fmt = (n: number) => n.toLocaleString('es-AR')
-
-  // Terneros y terneras del conteo al 31-12, repartidos en los segundos del año.
-  const SEGUNDOS_ANIO = 365 * 24 * 60 * 60
   const ternerosPais = pais ? pais.terneros + pais.terneras : 0
-  const cadaSeg = (n: number) =>
-    (SEGUNDOS_ANIO / n).toLocaleString('es-AR', { maximumFractionDigits: 1 })
-  const ternerosProv = provincias
-    .map((p) => {
-      const f = totalProvincial(p.clave, anio)
-      return { p, t: f ? f.terneros + f.terneras : 0 }
-    })
-    .filter((x) => x.t > 0)
-    .sort((a, b) => b.t - a.t)
-    .slice(0, 6)
   const variacionPais =
     pais && paisAntes && paisAntes.total ? (pais.total - paisAntes.total) / paisAntes.total : null
 
@@ -148,32 +135,6 @@ export default function ProductividadPage() {
           )}{' '}
           ({(Math.abs(variacionPais) * 100).toLocaleString('es-AR', { maximumFractionDigits: 1 })} %).
         </p>
-      )}
-
-      {ternerosPais > 0 && (
-        <section id="terneros" className="mt-12 scroll-mt-20">
-          <h2 className="text-xl font-semibold text-slate-100">
-            Un ternero cada {cadaSeg(ternerosPais)} segundos
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">
-            Al 31 de diciembre de {anio} había{' '}
-            <strong className="text-slate-200">{fmt(ternerosPais)} terneros y terneras</strong>{' '}
-            en el país. Repartidos en los segundos de un año, es uno cada{' '}
-            {cadaSeg(ternerosPais)} segundos. Es el conteo de fin de año: los que nacieron y
-            siguen en pie. Nacen algunos más.
-          </p>
-          <ol className="mt-5 divide-y divide-slate-800 overflow-hidden rounded-lg border border-slate-800">
-            {ternerosProv.map((x) => (
-              <li key={x.p.clave} className="flex items-center justify-between px-5 py-3">
-                <span className="flex items-baseline gap-3">
-                  <span className="text-slate-200">{x.p.nombre}</span>
-                  <span className="text-xs text-slate-500">{fmt(x.t)} terneros y terneras</span>
-                </span>
-                <span className="font-medium text-sky-300">uno cada {cadaSeg(x.t)} s</span>
-              </li>
-            ))}
-          </ol>
-        </section>
       )}
 
       <section className="mt-12">
@@ -246,6 +207,11 @@ export default function ProductividadPage() {
           partidos con al menos {META.minUpPublicable} unidades productivas — abajo de esa
           escala el agregado dejaría de serlo.
         </p>
+        {ternerosPais > 0 && (
+          <p id="terneros" className="mt-2 text-xs leading-relaxed text-slate-500">
+            Terneros y terneras en el país al 31-12-{anio}: {fmt(ternerosPais)}.
+          </p>
+        )}
       </section>
     </div>
   )
