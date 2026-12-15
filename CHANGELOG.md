@@ -7,6 +7,14 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.268.4] — 2026-12-15
+
+### Corregido
+- **/mercado/canuelas no atribuye a la rueda del tablero los promedios por categoría de otra rueda.** El tablero (`detailedCategories`, haciinfo000502) se carga durante la rueda y el cierre por categoría (`categories`) llega después. La página decía «rueda del 15 de diciembre … la vaca promedió $3.147» con la vaca del cierre del 14/12 (provisorio del MAG del 15/12: $2.724).
+  - `cierreVsRueda` en `src/lib/mercado/inmag-rueda.ts`: compara la `observedDate` de las categorías del MAG con `detailedCategories.date` (el ternero, mensual, no cuenta).
+  - Si no coinciden: la description, el párrafo de respuesta y la FAQ 1 dan el tablero de la rueda con sus cabezas y rotulan novillo (INMAG), vaca, novillito y vaquillona como «cierre de la rueda del 14 de diciembre»; las tarjetas de categoría muestran esa fecha.
+  - Si coinciden, el texto queda como en 1.268.2. Title, H1 y canonical sin cambios. Tests del helper. Corrida SEO 490.
+
 ## [1.268.3] — 2026-12-15
 
 ### Cambiado

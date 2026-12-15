@@ -8,7 +8,7 @@ import { DESCARGA_PRECIOS, FUENTE_MAG } from '@/lib/seo/schemas'
 import { Delta, DataTable, PriceCell, type DataColumn } from '@/components/ui'
 import { signedTone } from '@/lib/ui/tokens'
 import { MemolaBridge } from '@/components/MemolaBridge'
-import { inmagVsRueda } from '@/lib/mercado/inmag-rueda'
+import { cierreVsRueda, inmagVsRueda } from '@/lib/mercado/inmag-rueda'
 
 // SSG con rebuild diario: el scraper reescribe market-prices.json (14:00 ART → commit →
 // Vercel), y la rueda anterior sale de mag_prices_detailed (cron 15:30 ART, mar/mié/vie).
@@ -31,7 +31,7 @@ const URL = 'https://www.consignatarias.com.ar/mercado/canuelas'
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 
 const inmag = marketData.inmag as { current: number; prev: number; change: number; unit: string; series?: { date: string }[] }
-const categorias = marketData.categories as Record<string, { current: number; change: number; source?: string; latestVolume?: number }>
+const categorias = marketData.categories as Record<string, { current: number; change: number; source?: string; latestVolume?: number; observedDate?: string }>
 const detallado = marketData.detailedCategories as {
   date: string
   categories: { category: string; minPrice: number; maxPrice: number; avgPrice: number; cabezas: number }[]
@@ -63,6 +63,16 @@ const enumerar = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0
 // fecha y la frase de la rueda usa sólo las categorías de esa rueda (ver lib/mercado/inmag-rueda).
 const { fecha: inmagFecha, alDia: inmagAlDia } = inmagVsRueda(inmag.series, detallado.date)
 const rotuloInmag = inmagAlDia ? 'INMAG' : inmagFecha ? `INMAG de la rueda del ${fmtDiaMes(inmagFecha)}` : 'último INMAG publicado'
+
+// Segunda guarda: el tablero (haciinfo000502) se carga durante la rueda y el cierre por
+// categoría (marketData.categories) llega después. Si el cierre es de otra rueda, los
+// promedios de vaca, novillito, etc. se rotulan con su propia fecha y no con la del tablero
+// (ver cierreVsRueda). Con fechas iguales el texto es el de antes.
+const { fecha: cierreFecha, alDia: cierreAlDia } = cierreVsRueda(categorias, detallado.date)
+const cierreDesfasado = !cierreAlDia && cierreFecha != null
+/** Novillo para el texto del cierre: «INMAG» si es de la misma rueda que el cierre, si no con su fecha. */
+const rotuloInmagCierre =
+  inmagFecha == null ? 'último INMAG publicado' : inmagFecha === cierreFecha ? 'INMAG' : `INMAG de la rueda del ${fmtDiaMes(inmagFecha)}`
 
 // Las 6 categorías con página propia en /precios/[categoria]. El ternero es referencia
 // derivada (no se opera en el MAG), por eso no entra en el tablero de la rueda.
@@ -156,7 +166,9 @@ const toro = categorias.toros?.current ?? null
 
 export const metadata: Metadata = {
   title: `Precios Mercado de Cañuelas Hoy: novillo $${fmt(inmag.current)}/kg${vaca ? ` · vaca $${fmt(vaca)}/kg` : ''}`,
-  description: inmagAlDia
+  description: cierreDesfasado
+    ? `Precios del Mercado de Cañuelas (Mercado Agroganadero, ex Liniers): tablero de la rueda del ${fmtFecha(detallado.date)} con mínimo, máximo, promedio y cabezas de cada categoría${totales ? ` sobre ${fmt(totales.cabezas)} cabezas` : ''}. Cierre de la rueda del ${fmtDiaMes(cierreFecha as string)}: ${enumerar([`novillo $${fmt(inmag.current)}/kg vivo (${rotuloInmagCierre})`, vaca ? `vaca $${fmt(vaca)}/kg` : '', novillito ? `novillito $${fmt(novillito)}/kg` : ''].filter(Boolean))}. Y de dónde vino la hacienda.`
+    : inmagAlDia
     ? `Precios del Mercado de Cañuelas (Mercado Agroganadero, ex Liniers) de la rueda del ${fmtFecha(detallado.date)}: novillo $${fmt(inmag.current)}/kg vivo (INMAG)${vaca ? `, vaca $${fmt(vaca)}/kg` : ''}${novillito ? `, novillito $${fmt(novillito)}/kg` : ''}. Tabla con mínimo, máximo, promedio y cabezas de cada categoría${totales ? ` sobre ${fmt(totales.cabezas)} cabezas` : ''}, y de dónde vino la hacienda.`
     : `Precios del Mercado de Cañuelas (Mercado Agroganadero, ex Liniers) de la rueda del ${fmtFecha(detallado.date)}${vaca || novillito ? `: ${enumerar([vaca ? `vaca $${fmt(vaca)}/kg` : '', novillito ? `novillito $${fmt(novillito)}/kg` : ''].filter(Boolean))}` : ''}; novillo $${fmt(inmag.current)}/kg vivo (${rotuloInmag}). Tabla con mínimo, máximo, promedio y cabezas de cada categoría${totales ? ` sobre ${fmt(totales.cabezas)} cabezas` : ''}, y de dónde vino la hacienda.`,
   keywords: [
@@ -193,11 +205,21 @@ export default async function MercadoCanuelasPage() {
     vaquillona ? `la vaquillona $${fmt(vaquillona)}/kg` : '',
     toro ? `el toro $${fmt(toro)}/kg` : '',
   ].filter(Boolean)
+  // Frase del último cierre (para cuando el cierre por categoría es de otra rueda que el tablero).
+  const cierreFrases = [
+    `el novillo $${fmt(inmag.current)} por kilo vivo (${rotuloInmagCierre === 'INMAG' ? `INMAG, ${isPositive ? '+' : ''}${inmag.change.toFixed(1)}% contra la rueda anterior` : rotuloInmagCierre})`,
+    vaca ? `la vaca $${fmt(vaca)}/kg` : '',
+    novillito ? `el novillito $${fmt(novillito)}/kg` : '',
+    vaquillona ? `la vaquillona $${fmt(vaquillona)}/kg` : '',
+    toro ? `el toro $${fmt(toro)}/kg` : '',
+  ].filter(Boolean)
 
   const faq = [
     {
       question: '¿Cuáles son los precios del Mercado de Cañuelas hoy?',
-      answer: inmagAlDia
+      answer: cierreDesfasado
+        ? `En la rueda del ${fmtFecha(detallado.date)} del Mercado Agroganadero de Cañuelas${totales ? ` se vendieron ${fmt(totales.cabezas)} cabezas con un promedio general de $${fmt(totales.avgPrice)}/kg` : ' hay operaciones'}. Los promedios por categoría publicados son los del último cierre, la rueda del ${fmtFecha(cierreFecha as string)}: ${enumerar(cierreFrases)}. La tabla de esta página tiene el mínimo, el máximo y el promedio de cada una de las ${filas.length} categorías de la rueda del ${fmtDiaMes(detallado.date)}.`
+        : inmagAlDia
         ? `En la rueda del ${fmtFecha(detallado.date)} del Mercado Agroganadero de Cañuelas el novillo promedió $${fmt(inmag.current)} por kilo vivo (índice INMAG, ${isPositive ? '+' : ''}${inmag.change.toFixed(1)}% contra la rueda anterior)${vaca ? `, la vaca $${fmt(vaca)}/kg` : ''}${novillito ? `, el novillito $${fmt(novillito)}/kg` : ''}${vaquillona ? `, la vaquillona $${fmt(vaquillona)}/kg` : ''}${toro ? ` y el toro $${fmt(toro)}/kg` : ''}.${totales ? ` Se vendieron ${fmt(totales.cabezas)} cabezas con un promedio general de $${fmt(totales.avgPrice)}/kg.` : ''} La tabla de esta página tiene el mínimo, el máximo y el promedio de cada una de las ${filas.length} categorías que publica el mercado.`
         : `${categoriasRueda.length ? `En la rueda del ${fmtFecha(detallado.date)} del Mercado Agroganadero de Cañuelas ${enumerar(categoriasRueda)}.` : `La última rueda del Mercado Agroganadero de Cañuelas es la del ${fmtFecha(detallado.date)}.`}${totales ? ` Se vendieron ${fmt(totales.cabezas)} cabezas con un promedio general de $${fmt(totales.avgPrice)}/kg.` : ''} El índice INMAG del novillo de esa rueda todavía no está publicado: el último es el de la rueda del ${inmagFecha ? fmtFecha(inmagFecha) : 'cierre anterior'}, $${fmt(inmag.current)} por kilo vivo (${isPositive ? '+' : ''}${inmag.change.toFixed(1)}% contra la rueda previa). La tabla de esta página tiene el mínimo, el máximo y el promedio de cada una de las ${filas.length} categorías que publica el mercado.`,
     },
@@ -318,7 +340,19 @@ export default async function MercadoCanuelasPage() {
           </h1>
           {/* Respuesta primero: los números de la rueda, con fecha. Es lo que cita un buscador con IA. */}
           <p className="speakable-content text-zinc-300 text-base leading-relaxed max-w-2xl">
-            {inmagAlDia ? (
+            {cierreDesfasado ? (
+              <>
+                En la rueda del <strong className="text-zinc-100">{fmtFecha(detallado.date)}</strong> del Mercado
+                Agroganadero de Cañuelas
+                {totales ? <> se vendieron {fmt(totales.cabezas)} cabezas</> : <> hay operaciones</>}. Los promedios
+                por categoría publicados son los del último cierre, la rueda del{' '}
+                <strong className="text-zinc-100">{fmtDiaMes(cierreFecha as string)}</strong>: novillo{' '}
+                <strong className="text-accent">${fmt(inmag.current)}/kg vivo</strong> ({rotuloInmagCierre})
+                {vaca ? <>, vaca <strong className="text-zinc-100">${fmt(vaca)}/kg</strong></> : null}
+                {novillito ? <>, novillito <strong className="text-zinc-100">${fmt(novillito)}/kg</strong></> : null}
+                {vaquillona ? <> y vaquillona <strong className="text-zinc-100">${fmt(vaquillona)}/kg</strong></> : null}.
+              </>
+            ) : inmagAlDia ? (
               <>
                 En la rueda del <strong className="text-zinc-100">{fmtFecha(detallado.date)}</strong> del Mercado
                 Agroganadero de Cañuelas el novillo promedió{' '}
@@ -386,6 +420,7 @@ export default async function MercadoCanuelasPage() {
                 <p className="text-zinc-400 text-xs mb-1 group-hover:text-accent transition-colors">{c.label}</p>
                 <p className="text-zinc-100 text-lg font-semibold tabular-nums">${fmt(d.current)}<span className="text-xs text-zinc-500">/kg</span></p>
                 <p className={`text-xs ${pos ? 'text-emerald-500' : 'text-red-500'}`}>
+                  {cierreDesfasado && c.slug !== 'terneros' ? `rueda del ${fmtDiaMes(cierreFecha as string)} · ` : ''}
                   {pos ? '+' : ''}{d.change.toFixed(1)}%
                 </p>
               </Link>
