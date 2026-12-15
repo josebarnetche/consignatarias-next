@@ -7,15 +7,23 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
-## [1.265.1] — 2026-12-15
+## [1.267.0] — 2026-12-15
 
-### Corregido
-- **Frigoríficos: el ciclo sale del padrón SENASA.** En 22 plantas que ya estaban en el directorio, el ciclo venía de la lista curada original y no se actualizaba con el padrón. Por ejemplo, Duhalde y Cía (Curuzú Cuatiá) y la Municipalidad de Riachuelo figuraban como Ciclo III (depósito, «no faena») y SENASA las registra como Ciclo I, con faena bovina. `merge-senasa-into-frigorificos.mjs` ahora toma el ciclo del padrón cuando el CUIT figura en él. Se corrige en las fichas, el listado, el filtro por ciclo y el MCP (`find_meat_plant`). Conteo por ciclo: I 187→203, II 538→540, III 402→384.
+### Cambiado
+- **La portada vuelve a abrir con el muro de consignatarias.** Las firmas con remates en los últimos 60 días, con su logo, son lo primero que se ve, bajo «Las consignatarias de hacienda de la Argentina, en un solo lugar». Después viene el productor (valuador, próximos remates y enlaces) y, para las firmas, la ficha gratis; el informe con su marca queda como un servicio más, no como el producto de la portada. El title y la description no cambian. Las secciones de venta del informe siguen en `src/components/pro/PortadaPro.tsx`, fuera de la portada.
+
+### Restaurado
+- `ConsignatariasShowcase`, el muro de firmas, con la opción `soloMuro` para usarlo sin su encabezado.
 
 ## [1.266.0] — 2026-12-15
 
 ### Cambiado
 - **Portada completa para PRO Consignataria**, como un archivo de Figma (lienzo con grilla de puntos, frames con nombre, manijas y cursores). Las dos hojas del producto se dibujan con datos reales del sitio: las bandas de precio de los últimos 30 días y el INMAG y el dólar del día. Secciones nuevas: cómo le llega al cliente por WhatsApp, hoja por hoja con cada parte señalada, el respaldo de El Corredor con las tapas de las últimas ediciones y sus fuentes, cómo empieza en tres pasos y el precio con lo que incluye y lo que no. El bloque del productor (valuador, remates y enlaces) queda abajo, sin cambios de contenido. El title y la description no se tocaron.
+
+## [1.265.1] — 2026-12-15
+
+### Corregido
+- **Frigoríficos: el ciclo sale del padrón SENASA.** En 22 plantas que ya estaban en el directorio, el ciclo venía de la lista curada original y no se actualizaba con el padrón. Por ejemplo, Duhalde y Cía (Curuzú Cuatiá) y la Municipalidad de Riachuelo figuraban como Ciclo III (depósito, «no faena») y SENASA las registra como Ciclo I, con faena bovina. `merge-senasa-into-frigorificos.mjs` ahora toma el ciclo del padrón cuando el CUIT figura en él. Se corrige en las fichas, el listado, el filtro por ciclo y el MCP (`find_meat_plant`). Conteo por ciclo: I 187→203, II 538→540, III 402→384.
 
 ## [1.265.0] — 2026-12-14
 
