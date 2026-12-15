@@ -27,7 +27,7 @@ function LoginFallback() {
       </div>
       {/* Benefits for SEO */}
       <div className="mt-6 text-center text-xxs text-zinc-600 space-y-1">
-        <p>✓ Verificá y destacá tu perfil de consignataria</p>
+        <p>✓ Verificá el perfil de tu consignataria</p>
         <p>✓ Publicá remates con catálogos y transmisiones</p>
         <p>✓ Recibí alertas y estadísticas de tu cuenta</p>
       </div>

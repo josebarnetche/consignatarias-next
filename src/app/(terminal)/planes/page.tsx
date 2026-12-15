@@ -4,14 +4,19 @@ import { Metadata } from 'next'
 import { Suspense } from 'react'
 import PlanesTracker from './PlanesTracker'
 import PlatformStats from './PlatformStats'
-import SocialProofToast from './SocialProofToast'
 import PlanesToggle from './PlanesToggle'
+import {
+  CONDICION_PRO_CONSIGNATARIA,
+  CONTACTO_PRO_CONSIGNATARIA,
+  PRECIO_PRO_CONSIGNATARIA_MES,
+  PRO_CONSIGNATARIA,
+} from '@/lib/pro-consignataria'
 import { SaaSPricingSchema, FAQPageSchema, SectionBreadcrumbSchema } from '@/components/seo/JsonLd'
 
 // Pricing data for schema. Todo en ARS (Rebill factura en ARS) — antes estaba en USD
 // stale y SaaSPricingSchema lee `currency` (no `priceCurrency`), así que renderizaba
 // los números USD etiquetados como ARS (ej. "ARS 49"). Ahora refleja los precios reales
-// visibles en PlanesToggle (Starter 74.000 / Growth 451.000 / Scale a medida / PRO 45.000).
+// visibles en PlanesToggle (Starter 74.000 / Growth 451.000 / Scale a medida). PRO Consignataria sale de lib/pro-consignataria.
 const PRICING_PLANS = [
   {
     name: 'Productor (gratis)',
@@ -43,11 +48,12 @@ const PRICING_PLANS = [
     features: ['Volumen alto (500K → 5M req)', 'SLA + uptime garantizado', 'Multi-usuario con roles', 'Integración ERP/BI', 'White-label opcional'],
   },
   {
-    name: 'Consignataria (alcance)',
-    description: 'Tu firma primera en el directorio con el sello ★ PRO, tus remates primeros en el newsletter semanal y las consultas con nombre y contacto. Facturación mensual en ARS.',
-    price: 45000,
-    currency: 'ARS',
-    features: ['Sello ★ PRO y primera en el directorio y en el muro de la portada', 'Remates resaltados en el calendario y primeros en el newsletter semanal', 'Leads con nombre y contacto', 'Panel de quién te mira', 'Widget de remates y página con QR', 'Cruce contra el Mercado de Cañuelas, si operás ahí'],
+    name: PRO_CONSIGNATARIA.nombre,
+    description: PRO_CONSIGNATARIA.resumen,
+    price: PRO_CONSIGNATARIA.precioArs,
+    currency: PRO_CONSIGNATARIA.moneda,
+    sinIva: true,
+    features: [...PRO_CONSIGNATARIA.incluye],
   },
 ]
 
@@ -55,22 +61,22 @@ const FAQ_ITEMS = [
   {
     question: '¿Qué es gratis y qué se paga?',
     answer:
-      'Para el productor es gratis: el Valor de Referencia, Mi Ganado, precios INMAG, remates, directorio, calculadoras, el aviso semanal de tu rodeo y la alerta del novillo en dólares. Se paga el acceso programático al dato (API + MCP) para apps, agentes IA, agtech, frigoríficos, fondos, bancos y aseguradoras; el plan PRO Consignataria para firmas; y, como compras sueltas, los informes por zona y el PRO abierto (series completas, exportación y alertas sin límite).',
+      'Para el productor es gratis: el Valor de Referencia, Mi Ganado, precios INMAG, remates, directorio, calculadoras, el aviso semanal de tu rodeo y la alerta del novillo en dólares. Se paga el acceso programático al dato (API + MCP) para apps, agentes IA, agtech, frigoríficos, fondos, bancos y aseguradoras; PRO Consignataria, el informe mensual con la marca de la firma; y, como compras sueltas, los informes por zona y el PRO abierto (series completas, exportación y alertas sin límite).',
   },
   {
     question: '¿Cómo funciona el pago?',
     answer:
-      'Los planes de API y de alcance se facturan en ARS vía Rebill, con renovación mensual y 15% off en pago anual. El productor no paga nada.',
+      `Los planes de API se facturan en ARS vía Rebill, con renovación mensual y 15% off en pago anual. PRO Consignataria (${CONDICION_PRO_CONSIGNATARIA}) no se paga por internet: se pide a ${CONTACTO_PRO_CONSIGNATARIA}. El productor no paga nada.`,
   },
   {
     question: '¿Puedo cancelar en cualquier momento?',
     answer:
-      'Sí, podés cancelar desde tu dashboard cuando quieras. El acceso PRO continúa hasta el final del período facturado.',
+      'Sí. Los planes que se pagan por internet se cancelan desde tu cuenta y el acceso continúa hasta el final del período facturado. PRO Consignataria no tiene permanencia.',
   },
   {
     question: '¿Cuánto tarda en activarse?',
     answer:
-      'Inmediato. Una vez confirmado el pago, el plan se activa automáticamente.',
+      'Los planes que se pagan por internet, en el momento. PRO Consignataria arranca cuando tu firma aprueba la primera edición.',
   },
 ]
 
@@ -79,7 +85,7 @@ const GUIA = getGuiaPremium('abrir-una-consignataria')!
 export const metadata: Metadata = {
   title: 'Planes y Precios',
   description:
-    'El Valor de Referencia y Mi Ganado son gratis para el productor. El dato por API y MCP, para empresas y agentes de IA, desde ARS 74.000/mes; PRO Consignataria ARS 45.000/mes.',
+    `El Valor de Referencia y Mi Ganado son gratis para el productor. Para consignatarias, un informe mensual con su marca: ${PRECIO_PRO_CONSIGNATARIA_MES}. API y MCP desde ARS 74.000/mes.`,
   openGraph: {
     images: [{ url: '/og-image.png', width: 1200, height: 630 }],
     title: 'Planes y Precios',
@@ -118,8 +124,8 @@ export default function PlanesPage() {
             tu rodeo valuado en <Link href="/mi-ganado" className="text-accent hover:text-accent-bright">Mi Ganado</Link>,
             los remates y el directorio no cuestan nada y no van a costar nada. Se paga en dos casos: si sos una{' '}
             <strong className="font-medium text-sky-200">empresa</strong> que usa el dato en su sistema (por API o MCP),
-            o si sos una <strong className="font-medium text-amber-200">consignataria</strong> que quiere ver lo que no
-            ve de su propio negocio.
+            o si sos una <strong className="font-medium text-amber-200 claro:text-accent">consignataria</strong> que quiere mandarles
+            a sus clientes un informe mensual con su propia marca.
           </p>
 
           <div className="mt-6 grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-3">
@@ -133,10 +139,10 @@ export default function PlanesPage() {
             </div>
             <div className="rounded-xl border border-amber-500/30 bg-amber-500/[0.04] p-4">
               <p className="text-sm font-semibold text-zinc-100">Consignataria</p>
-              <p className="mt-0.5 text-xs font-medium text-amber-300">ARS 45.000/mes</p>
+              <p className="mt-0.5 text-xs font-medium text-amber-300 claro:text-accent">{PRECIO_PRO_CONSIGNATARIA_MES}</p>
               <p className="mt-2 text-sm leading-snug text-zinc-400">
-                Qué remitentes dejaron de consignarte y a qué casa se fueron, y si vendés
-                arriba o abajo del mercado en cada categoría.
+                Dos hojas por mes del mercado con tu logo y tu contacto, listas para mandar por
+                WhatsApp a tus clientes.
               </p>
             </div>
             <div className="rounded-xl border border-terminal-border bg-terminal-panel p-4">
@@ -152,8 +158,8 @@ export default function PlanesPage() {
           <p className="mt-4 max-w-3xl text-xs leading-relaxed text-zinc-500">
             Además, compras sueltas para quien necesita algo puntual:{' '}
             <Link href="/informes" className="text-zinc-300 hover:text-accent">informes por zona</Link> (compra única),{' '}
-            <Link href="/pro" className="text-zinc-300 hover:text-accent">PRO abierto</Link> (series completas, exportar y
-            alertas sin límite, ARS 9.900/mes) y la guía para abrir una consignataria (abajo).
+            <Link href="/pro" className="text-zinc-300 hover:text-accent">PRO abierto</Link> (para cualquiera: series
+            completas, exportar y alertas sin límite, ARS 9.900/mes; no es PRO Consignataria) y la guía para abrir una consignataria (abajo).
           </p>
 
           <PlatformStats />
@@ -241,7 +247,6 @@ export default function PlanesPage() {
 
       </div>
 
-      <SocialProofToast />
     </>
   )
 }

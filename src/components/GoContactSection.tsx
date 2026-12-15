@@ -71,8 +71,8 @@ export default function GoContactSection({
         </p>
         {!isPro && (
           <p>
-            <Link href="/planes" className="text-amber-400 hover:text-amber-300 transition-colors">
-              ¿Sos consignatario? Destacá tu perfil →
+            <Link href="/para-consignatarias" className="text-amber-400 hover:text-amber-300 transition-colors">
+              ¿Tenés una consignataria? Mirá qué hacemos para firmas →
             </Link>
           </p>
         )}

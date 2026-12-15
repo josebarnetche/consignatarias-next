@@ -3,7 +3,7 @@
 > **For AI agents and new contributors.** This file is the *single one-screen briefing*. For depth, read in order:
 > [`README.md`](./README.md) → [`CHANGELOG.md`](./CHANGELOG.md) → [`ROADMAP.md`](./ROADMAP.md).
 
-**Current version:** v1.264.26 (2026-12-14). See [CHANGELOG.md](CHANGELOG.md) for the full history. Brand system v2.0 (desde v1.88): **identidad v2.0 aplicada a todo el sitio** — isotipo/favicons/OGs (helper `src/lib/og/brand.tsx`), consolidación de acentos (cielo único acento de marca; emerald/amber solo semánticos — doctrina de `src/lib/ui/tokens.ts`), El Corredor manifest-driven, universo gráfico dentro de las páginas (`public/marca/`: glifos e íconos COLOR en chips hueso, martillazo animado, hero-pampa) y terminal/overview bajo el manual. El sistema de marca fuente vive en `marca/` (gitignorado; manual navegable en `marca/manual/index.html`). Versioning policy: [docs/VERSIONING.md](docs/VERSIONING.md) — the Enterprise API contract (still v1.0.0) is the MAJOR boundary, so the product stays on 1.x.
+**Current version:** v1.265.0 (2026-12-14). See [CHANGELOG.md](CHANGELOG.md) for the full history. Brand system v2.0 (desde v1.88): **identidad v2.0 aplicada a todo el sitio** — isotipo/favicons/OGs (helper `src/lib/og/brand.tsx`), consolidación de acentos (cielo único acento de marca; emerald/amber solo semánticos — doctrina de `src/lib/ui/tokens.ts`), El Corredor manifest-driven, universo gráfico dentro de las páginas (`public/marca/`: glifos e íconos COLOR en chips hueso, martillazo animado, hero-pampa) y terminal/overview bajo el manual. El sistema de marca fuente vive en `marca/` (gitignorado; manual navegable en `marca/manual/index.html`). Versioning policy: [docs/VERSIONING.md](docs/VERSIONING.md) — the Enterprise API contract (still v1.0.0) is the MAJOR boundary, so the product stays on 1.x.
 
 > **Tema claro (desde v1.217.0, Fases 1-2 de [docs/PLAN-TEMA-WHITE.md](docs/PLAN-TEMA-WHITE.md)):**
 > el sitio abre en **claro** (blanco puro, acento `blue-700`), con un botón en el header
@@ -75,9 +75,13 @@ neto en mano, comparador, spread, seasonality, INMAG history) are free. The prod
    Rebill factura en ARS), MCP server (`ar.com.consignatarias/cattle-market`). Institutions pay for
    **access + service** (maintained USD-normalized feed, bulk delivery, support, our derived
    indices) — *not* a license/redistribution of MAG's public series
-2. **PRO Consignataria** (sales-led B2B, **ARS 45.000/mes**) — featured listings, claimed profile,
-   leads, email reach. Producto DISTINTO del API (en /planes va en ámbar, el color de su badge;
-   el API va en cielo) — no mezclar precios ni copy entre ambos
+2. **PRO Consignataria: El Corredor con tu marca** (B2B, **ARS 150.000 + IVA/mes**, sin permanencia,
+   desde el 14-12-2026) — dos hojas por mes con la marca de la firma para sus propios clientes.
+   Fuente única: `src/lib/pro-consignataria.ts`. NO se paga online (`VENTA_ONLINE_PRO_CONSIGNATARIA`,
+   410 en las rutas de alta). No prometer consultas, clientes ni lugar en las IA; el contacto del
+   productor no es parte del plan. El sello ★ PRO y el orden salen SOLO de una suscripción vigente
+   (`src/lib/featured.ts`), nunca de `consignatarias.featured`. Distinto del API y del PRO abierto
+   de ARS 9.900 — no mezclar precios ni copy
 3. **Guías premium** (one-time, **ARS 100.000**) — *Cómo abrir tu consignataria de hacienda*,
    PDF de 53 páginas. NO es suscripción: el entitlement es una fila en `guia_purchases`
    anclada al EMAIL del comprador, el maestro vive en `private/guias/` (jamás en `/public`)

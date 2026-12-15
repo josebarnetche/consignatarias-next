@@ -90,23 +90,6 @@ export function Vacio({ titulo, texto, accion, icono }: { titulo: string; texto?
   )
 }
 
-/** Lo que trae PRO, dicho sin datos de ejemplo: qué es y cómo activarlo. */
-export function SoloPro({ titulo, beneficio, desde = 'panel' }: { titulo: string; beneficio: string; desde?: string }) {
-  return (
-    <div className="rounded-xl bg-gradient-to-br from-accent/[0.08] to-transparent px-5 py-5 ring-1 ring-inset ring-accent/20">
-      <p className="text-xs font-semibold text-accent">★ PRO</p>
-      <p className="mt-1 text-base font-semibold text-ink">{titulo}</p>
-      <p className="mt-1 max-w-lg text-sm text-zinc-400">{beneficio}</p>
-      <Link
-        href={`/planes?audience=consignataria&from=${desde}`}
-        className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white oscuro:text-zinc-950 transition-colors hover:bg-accent-bright"
-      >
-        Activar PRO <span aria-hidden="true">→</span>
-      </Link>
-    </div>
-  )
-}
-
 const BASE_BOTON = 'inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-colors disabled:opacity-50'
 
 export function BotonPrimario({ children, onClick, href, disabled, type = 'button' }: { children: ReactNode; onClick?: () => void; href?: string; disabled?: boolean; type?: 'button' | 'submit' }) {

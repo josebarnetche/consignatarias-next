@@ -71,7 +71,7 @@ export default function WelcomeChecklist({
     {
       key: 'remate',
       label: 'Publicá un remate',
-      porque: 'Es lo que trae gente a tu perfil. Sale en el calendario, en tu widget y primero en el newsletter semanal.',
+      porque: 'Es lo que trae gente a tu perfil. Sale en el calendario, en tu widget y en el mail semanal, si queda lugar.',
       done: tieneRemate,
       tab: 'remates',
     },

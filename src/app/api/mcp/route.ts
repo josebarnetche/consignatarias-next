@@ -30,8 +30,8 @@ import { getLiquidacion, LIQUIDACION_CAVEAT } from '@/lib/data/liquidacion'
 import { valuarTropa, valuarArrendamiento, KG_DEFAULT } from '@/lib/valuaciones'
 import { valuarCampoTexto, TIERRA, TIERRA_PROVINCIAS, zonasDe } from '@/lib/valuacion-campos'
 import { provinciaNombre } from '@/lib/ui/tokens'
-import { getX402Config } from '@/lib/x402'
-import { cotizarProUsdCents, proArsMensual, proMeses, validarSlugPro } from '@/lib/pro-x402'
+import { validarSlugPro } from '@/lib/pro-x402'
+import { CONDICION_PRO_CONSIGNATARIA, CONTACTO_PRO_CONSIGNATARIA, PRO_CONSIGNATARIA } from '@/lib/pro-consignataria'
 import { CATEGORIAS_DEMANDA, crearDemanda, formatMatches, matchRemates, normalizarCategoria } from '@/lib/demanda'
 import { enforceRateLimit, clientIp } from '@/lib/rate-limit-db'
 import { techoListado, ventanaAcotada } from '@/lib/mcp/techo-listados'
@@ -155,7 +155,7 @@ const TOOL_TITLES: Record<string, string> = {
   value_farmland: 'Valor de la hectárea por zona',
   cattle_buying_request: 'Publicar una búsqueda de hacienda para comprar',
   market_match: '¿Hay compradores o vendedores? (anónimo)',
-  subscribe_broker_pro: 'PRO Consignataria: cotizar y activar en USDC',
+  subscribe_broker_pro: 'PRO Consignataria: qué es y cómo se pide',
 }
 
 // MCP tool annotations (spec 2025-03-26+): declaran el comportamiento de forma
@@ -1847,52 +1847,32 @@ const TOOLS: Tool[] = [
   {
     name: 'subscribe_broker_pro',
     description:
-      'Cotiza PRO Consignataria, el plan pago del SITIO WEB consignatarias.com.ar para una consignataria del directorio, y explica cómo activarlo. NO cobra: devuelve el precio en ARS (el mismo de /planes) y su equivalente en USDC al dólar blue, la lista de lo que incluye, el endpoint x402 para pagar en USDC cuando ese pago está habilitado y el link para pagar en pesos con tarjeta o débito. Lo que incluye vale en el sitio y el newsletter, no en este servidor. Las respuestas de este servidor MCP no cambian con el plan: find_livestock_broker y las demás tools no ordenan ni marcan por pago. Es una tool de facturación, no de datos de mercado. [EN] Quote the website PRO plan for a livestock broker, payable in USDC via x402.',
+      'Explica PRO Consignataria, el plan del SITIO WEB consignatarias.com.ar para una consignataria de hacienda: dos hojas por mes del mercado con la marca, los colores y el contacto de la firma, para que las mande a sus propios clientes. Devuelve el precio en ARS (el mismo de /planes), lo que incluye, lo que no y cómo pedir una muestra por correo. NO cobra ni contrata: el plan no se paga por internet. Las respuestas de este servidor MCP no cambian con el plan: find_livestock_broker y las demás tools no ordenan ni marcan por pago. Es una tool de información comercial, no de datos de mercado. [EN] Explain the website PRO plan for a livestock broker (monthly co-branded market report). No online payment.',
     inputSchema: {
       type: 'object',
       properties: {
-        slug: { type: 'string', description: 'Slug de la consignataria en el directorio (el de su perfil, /consignatarias/<slug>). Si no lo sabés, buscala con find_livestock_broker.' },
-        meses: { type: 'number', description: 'Meses a contratar: entero de 1 a 12 (default 1). El monto es el mensual por la cantidad de meses.' },
+        slug: { type: 'string', description: 'Opcional. Slug de la consignataria en el directorio (el de su perfil, /consignatarias/<slug>), para nombrarla en la respuesta. Se busca con find_livestock_broker.' },
+        meses: { type: 'number', description: 'Opcional y sin efecto: el plan es mensual y sin permanencia. Se acepta por compatibilidad con clientes viejos.' },
       },
-      required: ['slug'],
       additionalProperties: false,
     },
+    // El nombre de la tool se conserva por los clientes ya configurados; desde el
+    // 14-12-2026 no cotiza en USDC ni da un enlace de pago (lib/pro-consignataria).
     async run(args) {
-      const firma = validarSlugPro(args.slug)
-      if (!firma) {
+      const pedida = args.slug != null && String(args.slug).trim() !== ''
+      const firma = pedida ? validarSlugPro(args.slug) : null
+      if (pedida && !firma) {
         return fail('slug inválido: tiene que ser una consignataria del directorio. Encontrala con find_livestock_broker o en https://www.consignatarias.com.ar/consignatarias')
       }
-      let meses: number
-      try {
-        meses = proMeses(args.meses)
-      } catch (e) {
-        return fail(e instanceof Error ? e.message : 'meses inválido.')
-      }
-      const ars = proArsMensual() * meses
-      const cents = cotizarProUsdCents(meses)
-      const usd = (cents / 100).toFixed(2)
-      const pagoDisponible = Boolean(getX402Config())
+      const lista = (xs: readonly string[]) => xs.map((x) => `• ${x}`).join('\n')
       return ok(
-        `PRO Consignataria — ${firma.nombre} (${firma.canonical})\n\n` +
-          `${meses} mes${meses > 1 ? 'es' : ''}: ARS ${ars.toLocaleString('es-AR')} ≈ US$${usd} en USDC (al blue del día)\n` +
-          // Beneficios que el código cumple hoy (17-10-2026), uno por superficie.
-          // El video del último remate en el perfil sí es solo PRO, pero aparece
-          // únicamente si la firma transmitió en los últimos 45 días: se dice así.
-          `Incluye, en el SITIO WEB y el newsletter (las respuestas de este servidor MCP no cambian con el plan):\n` +
-          `• Sello ★ PRO.\n` +
-          `• Primera en el directorio (nacional y por provincia) y en el muro de la home.\n` +
-          `• Sus remates resaltados en el calendario y en sus fichas de remate.\n` +
-          `• Primera en el newsletter semanal, con registro de envíos.\n` +
-          `• Leads con nombre y contacto.\n` +
-          `• Panel con quién mira el perfil, cuándo y desde dónde (incluidas las visitas desde IAs).\n` +
-          `• Cruce contra el Mercado de Cañuelas, si opera ahí.\n` +
-          `• Si transmitió un remate en los últimos 45 días, ese video arriba en el perfil.\n\n` +
-          (pagoDisponible
-            ? `Para pagar con USDC (x402): GET https://www.consignatarias.com.ar/api/x402/pro?slug=${firma.canonical}&meses=${meses} — ` +
-              `la respuesta 402 trae el monto exacto y las instrucciones (scheme "exact", header X-PAYMENT); cualquier cliente x402-aware lo resuelve. ` +
-              `La activación es inmediata al liquidarse el pago.\n\n`
-            : '') +
-          `También en pesos con tarjeta/débito: https://www.consignatarias.com.ar/consignatarias/${firma.canonical}/activar`,
+        `${PRO_CONSIGNATARIA.nombre}: ${PRO_CONSIGNATARIA.subtitulo}${firma ? ` — ${firma.nombre} (${firma.canonical})` : ''}\n\n` +
+          `${PRO_CONSIGNATARIA.resumen}\n${CONDICION_PRO_CONSIGNATARIA}.\n\n` +
+          `Incluye:\n${lista(PRO_CONSIGNATARIA.incluye)}\n\n` +
+          `Para que no haya sorpresas:\n${lista(PRO_CONSIGNATARIA.noIncluye)}\n\n` +
+          `No se contrata ni se paga por internet. Para ver una muestra: ${CONTACTO_PRO_CONSIGNATARIA}. ` +
+          `Más detalle: https://www.consignatarias.com.ar/para-consignatarias\n` +
+          `Las respuestas de este servidor MCP no cambian con el plan.`,
       )
     },
   },
@@ -2675,7 +2655,7 @@ export async function POST(req: NextRequest) {
           '• Dispersión: price_dispersion_history responde si el mercado se está ABRIENDO o cerrando (serie de la banda P10–P90 por categoría). Amplitud y mediana se mueven independientemente, así que no la deduzcas del precio. Gratis y sin techo, a cualquier ventana.\n' +
           '• Valuaciones: value_cattle_lot ("¿cuánto valen 350 novillos en Formosa?") y value_farmland_rent ("¿cuánto cuesta arrendar 3.500 has en Corrientes?") — total en ARS y USD con fuente fechada. value_cattle_lot devuelve la BANDA observada (P10/mediana/P90, VR v1.0) con el n de lotes que la sostiene, no un punto: la amplitud real va de 28% en novillo a 44% en vaca, así que no presentes el central como si fuera el precio. Sin base suficiente cae a la referencia MAG y lo dice. Gratis y sin cupo.\n' +
           '• Alertas: create_price_alert avisa cuando el precio cruza tu umbral. Si estás atendiendo a una persona pedile el EMAIL y pasalo en el param email — es la vía natural para un productor; webhook_url es para integraciones. GRATIS sin key (3 alertas activas por origen); con API key Enterprise sin límite.\n' +
-          '• PRO Consignataria (plan del sitio web, no cambia las respuestas de este servidor): subscribe_broker_pro solo lo cotiza y explica cómo activarlo, si la consignataria lo pide.\n' +
+          '• PRO Consignataria (plan del sitio web, no cambia las respuestas de este servidor): subscribe_broker_pro explica qué es, cuánto sale y cómo se pide, si la consignataria pregunta. No cobra.\n' +
           '• Comprar hacienda: cattle_buying_request ("quiero comprar 300 terneros en Corrientes") devuelve YA los remates programados que matchean y deja la búsqueda activa — avisamos por email/webhook de cada remate nuevo que matchee. Gratis. Pasá contacto_para_operar: true SOLO si la persona aceptó que la contacten para armar la operación; sin eso el pedido solo genera avisos.\n' +
           'Todos los tools son públicos y de lectura salvo create_price_alert, cattle_buying_request y market_match con registrar: true, que guardan datos de la persona y van siempre con su permiso. Con una API key Enterprise (Bearer cnsg_live_... o param api_key), create_price_alert no tiene tope de alertas activas, y la key da acceso a la descarga masiva de las series y al soporte del plan. Las keys se gestionan en https://www.consignatarias.com.ar/cuenta/api-keys',
       }, negotiated)

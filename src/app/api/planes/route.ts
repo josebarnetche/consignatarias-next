@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { BENEFICIOS_PRO_CONSIGNATARIA } from '@/lib/pro-consignataria-beneficios'
+import { FICHA_GRATUITA, PRO_CONSIGNATARIA, VENTA_ONLINE_PRO_CONSIGNATARIA, enlaceMuestraPro } from '@/lib/pro-consignataria'
 
 export const dynamic = 'force-static';
 export const revalidate = false // Cost optimization: static at build time
@@ -11,16 +11,9 @@ const PLANS = {
     price: 0,
     currency: 'ARS',
     billing: 'monthly',
-    description: 'Presencia básica en el directorio de consignatarias argentinas.',
-    features: [
-      'Perfil básico en el directorio',
-      'Calendario de remates visible',
-      'Datos de mercado limitados',
-    ],
+    description: 'La ficha de la firma en el directorio y su panel, sin costo.',
+    features: [...FICHA_GRATUITA],
     limits: {
-      remates_per_month: 5,
-      logo: false,
-      analytics: false,
       api_access: true,
       api_rate_limit: '1 req/min',
       priority_support: false,
@@ -29,28 +22,20 @@ const PLANS = {
   },
   pro: {
     id: 'pro',
-    name: 'PRO',
-    price: 45000,
-    currency: 'ARS',
+    name: PRO_CONSIGNATARIA.nombre,
+    price: PRO_CONSIGNATARIA.precioArs,
+    currency: PRO_CONSIGNATARIA.moneda,
+    price_includes_vat: false,
+    minimum_term: null,
+    online_checkout: VENTA_ONLINE_PRO_CONSIGNATARIA,
     billing: 'monthly',
-    description: 'Sello ★ PRO, primera en el directorio y en el newsletter semanal, leads con nombre y contacto y panel de visitas.',
-    // La misma lista verificada que usa el panel (lib/pro-consignataria-beneficios).
-    // Antes decía "soporte prioritario" y "hasta 50 remates/mes": ninguna de las dos
-    // existía, y logo/descripción los edita cualquier firma que reclamó su ficha.
-    features: [...BENEFICIOS_PRO_CONSIGNATARIA],
-    limits: {
-      remates_per_month: 50,
-      logo: true,
-      analytics: true,
-      api_access: false,
-      api_rate_limit: null,
-      priority_support: false,
-    },
+    description: PRO_CONSIGNATARIA.resumen,
+    features: [...PRO_CONSIGNATARIA.incluye],
+    not_included: [...PRO_CONSIGNATARIA.noIncluye],
     cta: {
-      text: 'Suscribirse',
-      url: '/planes',
+      text: 'Ver una muestra',
+      url: enlaceMuestraPro(),
     },
-    popular: true,
   },
   enterprise: {
     id: 'enterprise',
@@ -90,7 +75,7 @@ export async function GET() {
     plans: Object.values(PLANS),
     metadata: {
       default_currency: 'ARS',
-      payment_provider: 'Rebill',
+      payment_provider: 'Rebill (planes de API; PRO Consignataria se pide por correo)',
       contact_email: 'agro@memola.com.ar',
       updated_at: new Date().toISOString(),
     },

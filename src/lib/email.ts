@@ -4,6 +4,7 @@ import { SEGMENT_SOURCES, PRODUCT_UPDATE_ONLY } from './newsletter-segments'
 import { computeSpread, spreadReading } from './leads/spread'
 import { urlBaja, urlBajaOneClick } from '@/lib/newsletter/baja'
 import { elegirDestacado } from '@/lib/newsletter/remates-semana'
+import { PRO_CONSIGNATARIA, CONDICION_PRO_CONSIGNATARIA, PRECIO_PRO_CONSIGNATARIA, enlaceMuestraPro } from '@/lib/pro-consignataria'
 
 let resendInstance: Resend | null = null
 
@@ -271,7 +272,7 @@ export async function sendConsignatariaProWelcome(email: string, displayName: st
     html: darkEmailShell(`
       <p style="color:#fbbf24;font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 6px">&#9733; Consignataria PRO</p>
       <h2 style="color:#fafafa;font-size:19px;font-weight:700;margin:0 0 12px">Bienvenida a PRO</h2>
-      <p style="color:#a1a1aa;font-size:13px;line-height:1.7;margin:0 0 16px">El perfil de <strong style="color:#fafafa">${safeName}</strong> en consignatarias.com.ar quedó <strong style="color:#fafafa">activo como PRO</strong>: tu firma va primera en el directorio y en el muro de la portada, con el sello &#9733; PRO; tus remates van resaltados en el calendario y primeros en el newsletter semanal; las consultas de productores te llegan con nombre y contacto, y en tu panel ves quién te mira.</p>
+      <p style="color:#a1a1aa;font-size:13px;line-height:1.7;margin:0 0 16px">El perfil de <strong style="color:#fafafa">${safeName}</strong> en consignatarias.com.ar quedó <strong style="color:#fafafa">activo como PRO</strong>. Te vamos a mandar ${PRO_CONSIGNATARIA.resumen.charAt(0).toLowerCase()}${PRO_CONSIGNATARIA.resumen.slice(1)} Tu ficha lleva el sello &#9733; PRO mientras el plan esté vigente.</p>
       <p style="margin:0 0 20px"><a href="${APP_URL}/consignatarias/${slug}" style="color:#38bdf8">Ver tu perfil</a> &middot; <a href="${APP_URL}/dashboard" style="color:#38bdf8">Ir a tu panel</a></p>
       <p style="color:#52525b;font-size:11px;margin:22px 0 0;border-top:1px solid #27272a;padding-top:12px">Consignatarias.com.ar — la referencia del mercado ganadero</p>
     `),
@@ -304,8 +305,8 @@ export async function sendConsignatariaViewsOutreach(opts: {
       html: darkEmailShell(`
         <p style="color:#a1a1aa;font-size:13px;line-height:1.7;margin:0 0 12px">Hola, equipo de <strong style="color:#fafafa">${safeName}</strong>:</p>
         <p style="color:#a1a1aa;font-size:13px;line-height:1.7;margin:0 0 12px">Tu perfil en consignatarias.com.ar recibió <strong style="color:#fafafa">${opts.views} visitas</strong> en los últimos 30 días.</p>
-        <p style="color:#a1a1aa;font-size:13px;line-height:1.7;margin:0 0 12px">Con <strong style="color:#fbbf24">PRO</strong> tu firma va primera en el directorio con el sello &#9733; PRO, tus remates van resaltados en el calendario y primeros en el newsletter semanal, y las consultas te llegan con nombre y contacto — para que esas visitas se vuelvan consultas.</p>
-        <p style="color:#a1a1aa;font-size:13px;line-height:1.7;margin:0 0 16px"><a href="${APP_URL}/consignatarias/${opts.slug}/activar" style="color:#38bdf8">Activá PRO acá</a> — ARS 45.000/mes, cancelás cuando quieras.</p>
+        <p style="color:#a1a1aa;font-size:13px;line-height:1.7;margin:0 0 12px">Con <strong style="color:#fbbf24">PRO Consignataria</strong> te mandamos ${PRO_CONSIGNATARIA.resumen.charAt(0).toLowerCase()}${PRO_CONSIGNATARIA.resumen.slice(1)}</p>
+        <p style="color:#a1a1aa;font-size:13px;line-height:1.7;margin:0 0 16px"><a href="${APP_URL}/para-consignatarias" style="color:#38bdf8">Ver qué trae</a> — ${CONDICION_PRO_CONSIGNATARIA}. Si querés ver una edición terminada, respondé este mail.</p>
         <p style="color:#a1a1aa;font-size:13px;line-height:1.7;margin:0 0 4px">Saludos,<br>José — consignatarias.com.ar</p>
         ${legalIdentificationHtml(opts.to)}
       `),
@@ -839,7 +840,7 @@ export async function sendMonthlyMetrics(
         <p style="color:#71717a;font-size:12px;line-height:1.6;margin:0 0 18px">
           ${datos.esPro
             ? 'En tu panel tenés el detalle: de dónde llegan las visitas, las consultas con su contacto y cada envío.'
-            : 'En tu panel tenés el detalle. Con PRO ves además el contacto de cada consulta y de dónde llegan las visitas.'}
+            : 'En tu panel tenés el detalle: cuántas visitas tuvo tu ficha y desde dónde llegaron.'}
         </p>
         <div style="margin:20px 0;text-align:center">
           <a href="${APP_URL}/dashboard" style="background:#38bdf8;color:#09090b;padding:11px 26px;text-decoration:none;border-radius:2px;display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">Ver mi panel</a>
@@ -1295,8 +1296,8 @@ export function buildWeeklyNewsletterHtml(
     </td></tr>
 
     <tr><td style="background:#18181b;border:1px solid rgba(251,191,36,.4);border-radius:2px;padding:12px 14px;text-align:center">
-      <p style="font-family:${MONO};color:#fbbf24;font-size:11px;margin:0 0 4px;font-weight:700;letter-spacing:.08em">&#9733; CONSIGNATARIAS PRO</p>
-      <p style="font-family:${MONO};color:#a1a1aa;font-size:11px;margin:0;line-height:1.5">Los remates destacados son de consignatarias PRO. <a href="${APP_URL}/planes" style="color:#fbbf24">Conoc&eacute; los beneficios &rarr;</a></p>
+      <p style="font-family:${MONO};color:#fbbf24;font-size:11px;margin:0 0 4px;font-weight:700;letter-spacing:.08em">&#9733; PRO CONSIGNATARIA</p>
+      <p style="font-family:${MONO};color:#a1a1aa;font-size:11px;margin:0;line-height:1.5">${PRO_CONSIGNATARIA.subtitulo}: el informe mensual del mercado para mandar a tus clientes. <a href="${APP_URL}/para-consignatarias" style="color:#fbbf24">Ver qu&eacute; trae &rarr;</a></p>
     </td></tr>
 
     <tr><td style="border-top:1px solid #27272a;padding:14px 0 0;margin-top:18px">
@@ -3292,8 +3293,7 @@ export async function sendLeadAlert(opts: {
       <table width="100%" cellpadding="0" cellspacing="0" style="background:#18181b;border:1px solid #f59e0b40;border-radius:2px;margin:16px 0">
         <tr><td style="padding:16px">
           <p style="color:#fafafa;font-size:14px;margin:0 0 10px">Tenés una consulta nueva de <b>${escapeHtml(lead.name)}</b>${lead.message ? ` sobre: "${escapeHtml(lead.message.slice(0, 60))}${lead.message.length > 60 ? '…' : ''}"` : ''}.</p>
-          <p style="color:#f59e0b;font-size:13px;margin:0">🔒 El teléfono y el email del interesado están disponibles con <b>PRO Consignataria</b>.</p>
-          <a href="${APP_URL}/planes?audience=consignataria&from=lead-alert" style="display:inline-block;margin-top:12px;background:#f59e0b;color:#09090b;font-size:13px;font-weight:700;padding:9px 16px;border-radius:2px;text-decoration:none">Activar PRO y ver el contacto →</a>
+          <a href="${APP_URL}/dashboard" style="display:inline-block;margin-top:4px;color:#38bdf8;font-size:13px;text-decoration:none">Ver la consulta en tu panel →</a>
         </td></tr>
       </table>`
 
@@ -4107,14 +4107,15 @@ export async function sendPropuestaPro(to: string, p: PropuestaMail) {
       <h1 style="margin:0 0 6px;font-size:26px;line-height:1.2;color:${ink}">PRO Consignataria</h1>
       <p style="margin:0 0 24px;font-size:15px;color:${gris}">Para ${e(p.firma)}</p>
       ${datos ? `<p style="margin:0 0 8px;font-size:12px;font-weight:600;color:${ink};text-transform:uppercase;letter-spacing:.06em">Su firma hoy en el sitio</p>${datos}` : ''}
-      <p style="margin:0 0 14px;font-size:14px;color:${ink};line-height:1.6">${p.pdf || p.pdf169 ? 'Le adjuntamos la presentación en PDF, en versión para pantalla y para imprimir. Ahí' : `En la <a href="${p.linkPropuesta}" style="color:${acento};font-weight:600">presentación completa</a>`} está cada función con la captura de cómo queda dentro del sitio: sus remates destacados en el calendario, el mail semanal con su remate primero, la pre-oferta con video, las consultas y el panel de visitas.</p>
+      <p style="margin:0 0 14px;font-size:14px;color:${ink};line-height:1.6">${e(PRO_CONSIGNATARIA.subtitulo)}: ${e(PRO_CONSIGNATARIA.resumen.charAt(0).toLowerCase() + PRO_CONSIGNATARIA.resumen.slice(1))} ${p.pdf || p.pdf169 ? 'Le adjuntamos la presentación en PDF, en versión para pantalla y para imprimir.' : `El detalle está en la <a href="${p.linkPropuesta}" style="color:${acento};font-weight:600">presentación completa</a>.`}</p>
       <p style="margin:0 0 8px;font-size:12px;font-weight:600;color:${ink};text-transform:uppercase;letter-spacing:.06em">Qué incluye</p>
-      <ul style="margin:0 0 24px;padding:0 0 0 18px;font-size:14px;line-height:1.7;color:${ink}">${p.beneficios.map((b) => `<li>${e(b)}</li>`).join('')}</ul>
-      <p style="margin:0 0 6px;font-size:13px;color:${gris};line-height:1.6">El sitio tuvo ${e(p.sitio.impresiones)} impresiones en Google desde ${e(p.sitio.desde)}${p.sitio.ia90 ? `, y ${p.sitio.ia90.toLocaleString('es-AR')} visitas llegaron desde asistentes de IA en los últimos 90 días` : ''}.</p>
-      <p style="margin:18px 0 4px;font-size:30px;font-weight:700;color:${ink}">ARS 45.000<span style="font-size:15px;font-weight:400;color:${gris}">/mes</span></p>
-      <p style="margin:0 0 24px;font-size:13px;color:${gris}">Facturación mensual en pesos · sin permanencia · se cancela desde el panel</p>
+      <ul style="margin:0 0 18px;padding:0 0 0 18px;font-size:14px;line-height:1.7;color:${ink}">${PRO_CONSIGNATARIA.incluye.map((b) => `<li>${e(b)}</li>`).join('')}</ul>
+      <p style="margin:0 0 8px;font-size:12px;font-weight:600;color:${ink};text-transform:uppercase;letter-spacing:.06em">Qué no incluye</p>
+      <ul style="margin:0 0 24px;padding:0 0 0 18px;font-size:13px;line-height:1.6;color:${gris}">${PRO_CONSIGNATARIA.noIncluye.map((b) => `<li>${e(b)}</li>`).join('')}</ul>
+      <p style="margin:18px 0 4px;font-size:30px;font-weight:700;color:${ink}">${PRECIO_PRO_CONSIGNATARIA} + IVA<span style="font-size:15px;font-weight:400;color:${gris}">/mes</span></p>
+      <p style="margin:0 0 24px;font-size:13px;color:${gris}">Facturación mensual en pesos · sin permanencia · no se paga por internet: arranca cuando su firma aprueba la primera edición</p>
       <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 12px"><tr>
-        <td style="background:${acento};border-radius:6px"><a href="${APP_URL}/consignatarias/${p.slug}/activar" style="display:inline-block;padding:13px 26px;font-family:${sans};font-size:14px;font-weight:600;color:#ffffff;text-decoration:none">Activar PRO</a></td>
+        <td style="background:${acento};border-radius:6px"><a href="${enlaceMuestraPro(p.firma)}" style="display:inline-block;padding:13px 26px;font-family:${sans};font-size:14px;font-weight:600;color:#ffffff;text-decoration:none">Pedir una muestra</a></td>
         <td style="padding-left:14px"><a href="${p.linkPropuesta}" style="font-family:${sans};font-size:14px;color:${acento}">Ver la propuesta en línea</a></td>
       </tr></table>
       <p style="margin:18px 0 26px;font-size:13px;color:${gris};line-height:1.6">¿Preferís hablarlo? <a href="https://calendar.app.google/gr2BXY1ooDMki8TK7" style="color:${acento}">Reservá una reunión</a> o respondé este mail.</p>

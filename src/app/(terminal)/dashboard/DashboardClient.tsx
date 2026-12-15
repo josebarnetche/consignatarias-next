@@ -5,7 +5,6 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useSearchParams, useRouter } from 'next/navigation'
-import ProfileProgressTracker from '@/components/onboarding/ProfileProgressTracker'
 import { ProActivatedModule, type NextStep } from '@/components/welcome'
 import { WhatsAppIconButton } from '@/components/share/WhatsAppShare'
 import { LayoutDashboard, CalendarDays, Pencil, BarChart3, CreditCard, Building2, Inbox, Package, TrendingUp } from 'lucide-react'
@@ -30,9 +29,9 @@ import type { AgendaRegional } from '@/lib/reports/agenda-regional'
 import type { ResumenDistribucion } from '@/lib/promotion'
 import type { Performance } from '@/lib/reports/performance'
 import type { ConsignatariaPlanStatus } from '@/lib/features'
-import { BENEFICIOS_PRO_CONSIGNATARIA } from '@/lib/pro-consignataria-beneficios'
+import { CONDICION_PRO_CONSIGNATARIA, CONTACTO_PRO_CONSIGNATARIA, PRO_CONSIGNATARIA, enlaceMuestraPro } from '@/lib/pro-consignataria'
 import OrigenVisitas from '@/components/dashboard/OrigenVisitas'
-import type { PreofertaFirma, OfertaRecibida } from '@/components/dashboard/PreofertasManager'
+import type { PreofertaFirma, OfertaRecibida } from '@/lib/preofertas-firma'
 import ResultadoVsMercado from '@/components/dashboard/ResultadoVsMercado'
 import BusquedasGoogle from '@/components/dashboard/BusquedasGoogle'
 import CambiarContrasena from '@/components/dashboard/CambiarContrasena'
@@ -41,7 +40,7 @@ import type { ResultadoVsMercado as ResultadoVsMercadoDatos } from '@/lib/report
 import type { OrigenVisitas as OrigenVisitasDatos } from '@/lib/reports/origen-visitas'
 import { provinciaNombre } from '@/lib/ui/tokens'
 import { mensajeError } from '@/lib/ui/mensaje-error'
-import { Tarjeta, Numero, Vacio, SoloPro, BotonPrimario, BotonSecundario, Hoja, BloqueFecha, fmt } from '@/components/panel/PanelUi'
+import { Tarjeta, Numero, Vacio, BotonPrimario, BotonSecundario, Hoja, BloqueFecha, fmt } from '@/components/panel/PanelUi'
 import ConsultasLista from '@/components/panel/ConsultasLista'
 import RematesPanel, { hoyAr } from '@/components/panel/RematesPanel'
 import CompartirRemate from '@/components/panel/CompartirRemate'
@@ -249,8 +248,6 @@ interface Props {
   frigoProducts?: FrigoProduct[]
   frigoRfqs?: FrigoRfq[]
   frigoIsPro?: boolean
-  dteCount?: number
-  alreadyRedeemed?: boolean
   /** Productores que reciben el mail semanal de remates. */
   alcanceMail?: number
 }
@@ -275,7 +272,7 @@ export default function DashboardClient({
   email, consignataria, claims, scrapedAuctions, ownerAuctions: initialOwnerAuctions,
   auctionResults, viewCount, whatsappClicks, leadsCount, followersCount = 0, leads = [], provincialRank, completedFields, subscription, plan = PLAN_FREE, origenVisitas = null, vistaAdmin = null, preofertasFirma = [], ofertasFirma = [], resultadosVR = null, busquedasGoogle = null, frigorifico, frigoClaims = [],
   frigoProducts = [], frigoRfqs = [], frigoIsPro = false,
-  dteCount = 0, alreadyRedeemed = false, alcanceMail = 0, performance = null, distribucion = null, benchmark = null, cartera = null, territorio = null, territorioTitular = '', participacion = null, hayDatosMag = false, agenda = null,
+  alcanceMail = 0, performance = null, distribucion = null, benchmark = null, cartera = null, territorio = null, territorioTitular = '', participacion = null, hayDatosMag = false, agenda = null,
 }: Props) {
   const searchParams = useSearchParams()
   const router = useRouter()
@@ -296,11 +293,6 @@ export default function DashboardClient({
   }, [tabParam])
 
 
-
-  // Points redemption state
-  const [isRedeeming, setIsRedeeming] = useState(false)
-  const [hasRedeemed, setHasRedeemed] = useState(alreadyRedeemed)
-  const [redeemError, setRedeemError] = useState<string | null>(null)
 
   // El plan lo decide el server (`plan`, la misma regla que gatea los datos). Acá no
   // se recalcula: si el cliente dijera PRO y el server no, el panel mostraría los
@@ -324,7 +316,7 @@ export default function DashboardClient({
           onClick: () => { setActiveTab('editar'); setShowUpgradeToast(false) },
         },
         {
-          label: 'Cargá tu primer remate destacado',
+          label: 'Cargá tu próximo remate',
           done: ownerAuctions.length > 0,
           onClick: () => { setActiveTab('remates'); setShowUpgradeToast(false) },
         },
@@ -335,29 +327,6 @@ export default function DashboardClient({
         },
       ]
     : []
-
-  // Handle points redemption
-  const handleRedeemPoints = async () => {
-    setIsRedeeming(true)
-    setRedeemError(null)
-    
-    try {
-      const res = await fetch('/api/redeem-points', { method: 'POST' })
-      const data = await res.json()
-      
-      if (res.ok) {
-        setHasRedeemed(true)
-        // Show success and refresh to get updated subscription
-        window.location.reload()
-      } else {
-        setRedeemError(mensajeError(data, 'Error al canjear puntos'))
-      }
-    } catch {
-      setRedeemError('Error de conexión')
-    } finally {
-      setIsRedeeming(false)
-    }
-  }
 
   // Poll subscription status after upgrade redirect
   useEffect(() => {
@@ -449,7 +418,7 @@ export default function DashboardClient({
   const sugerencias: { id: string; texto: React.ReactNode; boton: string; accion: () => void }[] = []
   if (consignataria?.verified) {
     const nuevas = leads.filter((l) => (l.status ?? 'new') === 'new' && Date.now() - new Date(l.created_at).getTime() < 14 * 86_400_000).length
-    if (nuevas > 0) sugerencias.push({ id: 'consultas', texto: <><strong className="text-ink">{nuevas === 1 ? 'Tenés una consulta nueva.' : `Tenés ${nuevas} consultas nuevas.`}</strong> Contestá rápido: el productor suele escribirle a varias casas.</>, boton: 'Ver consultas', accion: () => irA('leads') })
+    if (nuevas > 0) sugerencias.push({ id: 'consultas', texto: <><strong className="text-ink">{nuevas === 1 ? 'Tenés una consulta nueva.' : `Tenés ${nuevas} consultas nuevas.`}</strong> {esPro ? 'Contestá rápido: el productor suele escribirle a varias casas.' : 'Mirá qué te preguntaron.'}</>, boton: 'Ver consultas', accion: () => irA('leads') })
     if (prox && diasAlProx != null && diasAlProx <= 14) {
       sugerencias.push({
         id: 'compartir',
@@ -503,7 +472,7 @@ export default function DashboardClient({
       <UpgradeConfirmTracker
         confirmed={proActivated}
         plan={subscription?.plan_name || (tierLabel === 'ENTERPRISE' ? 'ENTERPRISE' : 'PRO_CONSIGNATARIA')}
-        price={tierLabel === 'ENTERPRISE' ? 0 : 45000}
+        price={tierLabel === 'ENTERPRISE' ? 0 : PRO_CONSIGNATARIA.precioArs}
         dedupeId={subscription?.rebill_subscription_id ?? null}
       />
       {showUpgradeToast && (tierLabel === 'PRO' || tierLabel === 'ENTERPRISE' || proConfirming) && (
@@ -604,7 +573,7 @@ export default function DashboardClient({
           {/* Alcance: lo que la plataforma hizo por la firma, con número real. */}
           <Tarjeta titulo="Tu alcance" bajada="Lo que movimos por tu firma en los últimos 30 días.">
             <div className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
-              {esPro && busquedasGoogle?.d28 ? (
+              {busquedasGoogle?.d28 ? (
                 <Numero etiqueta="Veces que apareciste en Google" valor={busquedasGoogle.d28.impresiones} detalle={`${fmt(busquedasGoogle.d28.clics)} entraron a tu ficha`} tono="accent" />
               ) : null}
               <Numero etiqueta="Visitas a tu perfil" valor={viewCount} detalle={provincialRank.position > 0 ? `#${provincialRank.position} en ${provincialRank.province} por remates` : undefined} />
@@ -613,18 +582,12 @@ export default function DashboardClient({
               ) : (
                 <Numero etiqueta="Productores que te siguen" valor={followersCount} detalle="Reciben tus remates" />
               )}
-              {esPro && origenVisitas && origenVisitas.iasTotal > 0 ? (
+              {origenVisitas && origenVisitas.iasTotal > 0 ? (
                 <Numero etiqueta="Visitas desde una IA" valor={origenVisitas.iasTotal} detalle="ChatGPT, Gemini y otras · 90 días" />
               ) : (
                 <Numero etiqueta="Consultas" valor={leadsCount} detalle={leadsCount ? 'En los últimos 30 días' : 'Todavía ninguna este mes'} />
               )}
             </div>
-            {!esPro && (
-              <p className="mt-5 border-t border-terminal-border pt-4 text-sm text-zinc-500">
-                Con PRO tus remates salen primeros en el mail semanal a {fmt(alcanceMail)} productores y ves cuántas veces te mostró Google.{' '}
-                <Link href="/planes?audience=consignataria&from=alcance" className="font-semibold text-accent hover:underline">Ver PRO →</Link>
-              </p>
-            )}
           </Tarjeta>
 
           <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-5">
@@ -700,7 +663,7 @@ export default function DashboardClient({
       {/* ============ REMATES (con sus pre-ofertas) ============ */}
       {seccion === 'remates' && consignataria?.verified && (
         <>
-          {encabezado('Remates', 'Cargá, compartí y abrí pre-ofertas para cada remate.')}
+          {encabezado('Remates', esPro ? 'Cargá, compartí y abrí pre-ofertas para cada remate.' : 'Cargá tus remates y compartilos.')}
           <RematesPanel
             slug={consignataria.canonical_slug}
             firma={consignataria.display_name}
@@ -766,12 +729,8 @@ export default function DashboardClient({
               </div>
             )}
           </Tarjeta>
-          <Tarjeta titulo={esPro && resultadosVR?.length ? undefined : 'Tu precio contra el mercado'} incrustado={!!(esPro && resultadosVR?.length)}>
-            {esPro ? (
-              resultadosVR && resultadosVR.length > 0 ? <ResultadoVsMercado resultados={resultadosVR} /> : <Vacio titulo="Sin resultados para comparar." texto="Cuando cargues un resultado con precio por categoría, aparece acá contra el Valor de Referencia de esa semana." />
-            ) : (
-              <SoloPro titulo="Tu precio contra el mercado" beneficio="Cada categoría de tu remate contra el Valor de Referencia de esa semana. El número para pelear una consignación." desde="resultados" />
-            )}
+          <Tarjeta titulo={resultadosVR?.length ? undefined : 'Tu precio contra el mercado'} incrustado={!!resultadosVR?.length}>
+            {resultadosVR && resultadosVR.length > 0 ? <ResultadoVsMercado resultados={resultadosVR} /> : <Vacio titulo="Sin resultados para comparar." texto="Cuando cargues un resultado con precio por categoría, aparece acá contra el Valor de Referencia de esa semana." />}
           </Tarjeta>
         </>
       )}
@@ -780,8 +739,15 @@ export default function DashboardClient({
       {seccion === 'estadisticas' && consignataria?.verified && (
         <>
           {encabezado('Estadísticas', 'Quién te mira, de dónde llega y cómo estás en el mercado.')}
-          {esPro ? (
-            <>
+          {/* Las estadísticas de la propia ficha son de la firma: abiertas a cualquiera que la
+              haya reclamado (14-12-2026). Lo de Cañuelas cita a terceros y no se abre. */}
+          <Tarjeta>
+            <div className="grid grid-cols-2 gap-6 sm:grid-cols-3">
+              <Numero etiqueta="Visitas a tu perfil" valor={viewCount} />
+              <Numero etiqueta="Clics en tu WhatsApp" valor={whatsappClicks} />
+              <Numero etiqueta="Productores que te siguen" valor={followersCount} />
+            </div>
+          </Tarjeta>
               {performance && <Tarjeta incrustado><PerformanceMes perf={performance} /></Tarjeta>}
               <Tarjeta incrustado={!!origenVisitas} titulo={origenVisitas ? undefined : 'De dónde llegan'}>
                 {origenVisitas ? <OrigenVisitas d={origenVisitas} /> : <Vacio titulo="Todavía no hay visitas registradas." />}
@@ -792,32 +758,17 @@ export default function DashboardClient({
               <Tarjeta incrustado={!!distribucion} titulo={distribucion ? undefined : 'A cuántos les llegaron tus remates'}>
                 {distribucion ? <Distribucion dist={distribucion} /> : <Vacio titulo="Tus remates todavía no salieron en el mail semanal." texto={`El próximo envío es el lunes, a ${fmt(alcanceMail)} productores.`} />}
               </Tarjeta>
-            </>
-          ) : (
-            <>
-              <Tarjeta>
-                <div className="grid grid-cols-2 gap-6 sm:grid-cols-3">
-                  <Numero etiqueta="Visitas a tu perfil" valor={viewCount} />
-                  <Numero etiqueta="Clics en tu WhatsApp" valor={whatsappClicks} />
-                  <Numero etiqueta="Productores que te siguen" valor={followersCount} />
-                </div>
-              </Tarjeta>
-              <SoloPro titulo="Estadísticas completas" beneficio="Tus visitas día por día, si llegan desde Google, el calendario o una IA, qué escriben en Google cuando aparece tu ficha y a cuántos productores les llegó cada remate." desde="estadisticas" />
-            </>
-          )}
           <Tarjeta incrustado={!!agenda} titulo={agenda ? undefined : 'Tu agenda contra la de tu provincia'}>
             {agenda ? <AgendaRegionalPanel a={agenda} /> : <Vacio titulo="Sin remates en tu provincia para comparar." />}
           </Tarjeta>
-          {hayDatosMag && (esPro ? (
+          {hayDatosMag && esPro && (
             <>
               {territorio && <Tarjeta incrustado><TerritorioPanel t={territorio} titular={territorioTitular} /></Tarjeta>}
               {cartera && <Tarjeta incrustado><CarteraPanel c={cartera} /></Tarjeta>}
               {benchmark && <Tarjeta incrustado><BenchmarkMercado b={benchmark} /></Tarjeta>}
               {participacion && <Tarjeta incrustado><ParticipacionMercado p={participacion} /></Tarjeta>}
             </>
-          ) : (
-            <SoloPro titulo="Tu negocio en Cañuelas" beneficio="Tu cartera de remitentes, tu precio contra el promedio de las 22 casas, tu cuota y en qué partidos no tenés remitentes." desde="mercado" />
-          ))}
+          )}
           <Tarjeta incrustado><MagPulse /></Tarjeta>
           <Tarjeta incrustado><MarketIntelPanel /></Tarjeta>
         </>
@@ -853,7 +804,6 @@ export default function DashboardClient({
             logoUrl={consignataria.logo_url}
           />
           <Tarjeta titulo="Tus remates en tu web" bajada="Un código que se pega una vez y se actualiza solo.">
-            {esPro ? (
               <div className="space-y-3">
                 <pre className="overflow-x-auto rounded-xl bg-terminal-bg/60 p-4 font-mono text-xs text-zinc-300">
                   {`<iframe src="${sitio}/api/widget/${consignataria.canonical_slug}" width="400" height="300" frameborder="0"></iframe>`}
@@ -863,9 +813,6 @@ export default function DashboardClient({
                   <BotonSecundario href={`/api/widget/${consignataria.canonical_slug}?theme=light`} externo>Ver cómo queda</BotonSecundario>
                 </div>
               </div>
-            ) : (
-              <SoloPro titulo="Widget de remates" beneficio="Tus próximos remates en tu propia web, siempre al día." desde="widget" />
-            )}
           </Tarjeta>
         </>
       )}
@@ -875,28 +822,6 @@ export default function DashboardClient({
         <>
           {encabezado('Mi plan', esPro ? 'PRO Consignataria' : 'Plan gratis', undefined)}
           <SubscriptionPanel tier={tierLabel} subscription={subscription} plan={plan} />
-          {consignataria?.verified && !esPro && (
-            <div>
-              <ProfileProgressTracker
-                profile={{
-                  cuit: consignataria.cuit,
-                  phone: consignataria.phone,
-                  email: consignataria.email,
-                  whatsapp: consignataria.whatsapp,
-                  website: consignataria.website,
-                  description: consignataria.description,
-                  logo: consignataria.logo_url,
-                  dteCount,
-                  remateCount: ownerAuctions.length,
-                  hasResults: auctionResults.length > 0,
-                }}
-                alreadyRedeemed={hasRedeemed}
-                onRedeem={handleRedeemPoints}
-              />
-              {redeemError && <p className="mt-2 text-sm text-negative">{redeemError}</p>}
-              {isRedeeming && <p className="mt-2 text-sm text-warning">Canjeando puntos…</p>}
-            </div>
-          )}
           {esPro && consignataria && (
             <Tarjeta titulo="Reporte mensual en PDF" bajada="Tus visitas, consultas y remates del mes, listo para compartir.">
               <BotonSecundario href={`/api/consignatarias/${consignataria.canonical_slug}/report`}>Descargar reporte</BotonSecundario>
@@ -1940,17 +1865,9 @@ function SubscriptionPanel({ tier, subscription, plan }: { tier: string; subscri
       <div className="px-panel py-3 space-y-3">
         {plan.isPro && !plan.source && !subscription ? (
           <p className="text-xs text-zinc-300">
-            Vista previa de administrador: así ve la firma su panel con PRO activo. Lo que pagaría:
-            ARS 45.000/mes, sin permanencia.
+            Vista previa de administrador: así ve la firma su panel con una suscripción PRO vigente. El plan de
+            hoy: {PRO_CONSIGNATARIA.subtitulo}, {CONDICION_PRO_CONSIGNATARIA}.
           </p>
-        ) : plan.source === 'featured' ? (
-          // Destaque manual: PRO sin cargo y sin vencimiento, otorgado por nosotros.
-          <div className="space-y-2">
-            <p className="text-xs text-zinc-200">Tu firma tiene PRO sin cargo, otorgado por consignatarias.com.ar.</p>
-            <ul className="text-xxs font-terminal text-zinc-400 space-y-1 list-none">
-              {BENEFICIOS_PRO_CONSIGNATARIA.map((b) => <li key={b}>→ {b}</li>)}
-            </ul>
-          </div>
         ) : subscription && subscription.status === 'cancelled' && plan.isPro ? (
           <p className="text-xs text-zinc-300">
             Cancelaste la suscripción. Seguís con PRO hasta el{' '}
@@ -1982,13 +1899,16 @@ function SubscriptionPanel({ tier, subscription, plan }: { tier: string; subscri
           </>
         ) : (
           <div className="space-y-3">
-            <p className="text-xxs font-terminal text-zinc-500">Tu plan actual es gratuito. Con PRO (ARS 45.000/mes, sin permanencia):</p>
-            <ul className="text-xxs font-terminal text-zinc-400 space-y-1 list-none">
-              {BENEFICIOS_PRO_CONSIGNATARIA.map((b) => <li key={b}>→ {b}</li>)}
-            </ul>
-            <Link href="/planes?audience=consignataria&from=dashboard-subscription" className="inline-flex items-center gap-2 px-4 py-2 bg-amber-400/15 border border-amber-500/40 text-amber-400 text-xxs font-terminal uppercase tracking-wider hover:bg-amber-400/25 transition-colors">
-              <span>★</span> Activar PRO Consignataria — $45.000/mes
-            </Link>
+            <p className="text-sm text-zinc-400">Tu firma usa la ficha gratuita: panel, remates, página con QR, cartel para tu web y estadísticas.</p>
+            <div className="border-t border-terminal-border pt-3">
+              <p className="text-sm font-semibold text-ink">{PRO_CONSIGNATARIA.nombre}: {PRO_CONSIGNATARIA.subtitulo}</p>
+              <p className="mt-1 text-sm leading-relaxed text-zinc-400">{PRO_CONSIGNATARIA.resumen}</p>
+              <p className="mt-2 text-sm text-ink">{CONDICION_PRO_CONSIGNATARIA}.</p>
+              <a href={enlaceMuestraPro()} className="mt-3 inline-flex rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-bright oscuro:text-zinc-950">
+                Ver una muestra
+              </a>
+              <p className="mt-2 text-xs text-zinc-500">Se pide a {CONTACTO_PRO_CONSIGNATARIA}; no se paga desde el panel.</p>
+            </div>
           </div>
         )}
       </div>

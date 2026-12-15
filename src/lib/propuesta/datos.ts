@@ -13,7 +13,7 @@
 import 'server-only'
 import rematesData from '@/lib/data/remates.json'
 import type { Auction } from '@/lib/db/schema'
-import { getAllProfiles, getAuctionsForProfile, type ConsignatariaProfile } from '@/lib/data/consignataria-slugs'
+import { getAuctionsForProfile, type ConsignatariaProfile } from '@/lib/data/consignataria-slugs'
 import { getLogoUrl } from '@/lib/data/logo-map'
 import { createServiceClient } from '@/lib/supabase'
 import { esMotorIA, nombreMotor } from '@/lib/reports/origen-visitas'
@@ -45,31 +45,6 @@ export interface DatosFirma {
   consultas90: number | null
   /** Sólo si la firma opera en el Mercado Agroganadero de Cañuelas. */
   mag: { cabezas: number; puesto: number; totalCasas: number; cuota: number } | null
-}
-
-export interface DatosSitio {
-  firmas: number
-  proximosCalendario: number
-  /** Visitas desde asistentes de IA al sitio entero. */
-  iaMesAnterior: { mes: string; visitas: number } | null
-  ia90: number | null
-}
-
-/** Etiqueta "septiembre de 2026" del mes calendario anterior y su rango [desde, hasta). */
-function mesAnterior(hoy: string): { etiqueta: string; desde: string; hasta: string } {
-  const [y, m] = hoy.split('-').map(Number)
-  const anioPrev = m === 1 ? y - 1 : y
-  const mesPrev = m === 1 ? 12 : m - 1
-  const pad = (n: number) => String(n).padStart(2, '0')
-  // Bordes en hora argentina (UTC−3): el mes arranca a las 03:00 UTC.
-  const desde = `${anioPrev}-${pad(mesPrev)}-01T03:00:00Z`
-  const hasta = `${y}-${pad(m)}-01T03:00:00Z`
-  const etiqueta = new Date(Date.UTC(anioPrev, mesPrev - 1, 15)).toLocaleDateString('es-AR', {
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  })
-  return { etiqueta, desde, hasta }
 }
 
 export async function getDatosFirma(profile: ConsignatariaProfile): Promise<DatosFirma> {
@@ -201,49 +176,4 @@ export async function getDatosFirma(profile: ConsignatariaProfile): Promise<Dato
     consultas90: consultas,
     mag,
   }
-}
-
-export async function getDatosSitio(): Promise<DatosSitio> {
-  const hoy = hoyArgentina()
-  const out: DatosSitio = {
-    firmas: getAllProfiles().length,
-    proximosCalendario: auctions.filter((a) => a.date >= hoy).length,
-    iaMesAnterior: null,
-    ia90: null,
-  }
-  const db = createServiceClient()
-  if (!db) return out
-
-  const mes = mesAnterior(hoy)
-  const hace90 = new Date(Date.now() - 90 * DIA).toISOString()
-  const [mesCount, ia90] = await Promise.all([
-    (async () => {
-      try {
-        const { count, error } = await db
-          .from('ai_referrals')
-          .select('*', { count: 'exact', head: true })
-          .neq('engine', 'bing-organico')
-          .gte('created_at', mes.desde)
-          .lt('created_at', mes.hasta)
-        return error ? null : (count ?? 0)
-      } catch {
-        return null
-      }
-    })(),
-    (async () => {
-      try {
-        const { count, error } = await db
-          .from('ai_referrals')
-          .select('*', { count: 'exact', head: true })
-          .neq('engine', 'bing-organico')
-          .gte('created_at', hace90)
-        return error ? null : (count ?? 0)
-      } catch {
-        return null
-      }
-    })(),
-  ])
-  out.iaMesAnterior = mesCount === null ? null : { mes: mes.etiqueta, visitas: mesCount }
-  out.ia90 = ia90
-  return out
 }

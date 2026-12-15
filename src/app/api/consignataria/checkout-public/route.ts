@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { createConsignatariaSubscriptionLink } from '@/lib/rebill'
 import { getCanonicalSlug, getProfile } from '@/lib/data/consignataria-slugs'
 import { checkRateLimit, getClientId } from '@/lib/rate-limit'
+import { ERROR_SIN_VENTA_ONLINE, VENTA_ONLINE_PRO_CONSIGNATARIA } from '@/lib/pro-consignataria'
 
 export const dynamic = 'force-dynamic'
 
@@ -14,6 +15,9 @@ const schema = z.object({
 /**
  * POST /api/consignataria/checkout-public  { slug, email }
  *
+ * CERRADO desde el 14-12-2026: devuelve 410 mientras VENTA_ONLINE_PRO_CONSIGNATARIA
+ * sea false. Lo que sigue describe el flujo cuando estaba abierto.
+ *
  * Email-first PRO Consignataria checkout — the money path for a firm's first peso.
  * Mirrors /api/subscribe/checkout-public, but PRO Consignataria activates by
  * entitySlug (webhook Branch 2), not by userId, so no server-side auth user is
@@ -23,6 +27,12 @@ const schema = z.object({
  * profile shows the PRO badge immediately (redirect lands on the profile).
  */
 export async function POST(req: NextRequest) {
+  // El plan no se vende por internet (ver lib/pro-consignataria.ts): se corta antes de
+  // tocar al cobrador. El código de abajo queda para cuando se habilite.
+  if (!VENTA_ONLINE_PRO_CONSIGNATARIA) {
+    return NextResponse.json(ERROR_SIN_VENTA_ONLINE, { status: 410 })
+  }
+
   const rl = checkRateLimit(`consignataria-checkout:${getClientId(req)}`)
   if (!rl.success) {
     return NextResponse.json(

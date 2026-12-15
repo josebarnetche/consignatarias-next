@@ -125,7 +125,7 @@ export function buildNavGroups(totales: { plantas: number; firmas: number }): Na
       href: '/para-empresas',
       items: [
         { label: 'Para empresas', href: '/para-empresas', hint: 'Firmas, datos y uso institucional' },
-        { label: 'PRO Consignataria', href: '/para-consignatarias', hint: 'Tu firma y tus remates, primero', tag: 'pro' },
+        { label: 'PRO Consignataria', href: '/para-consignatarias', hint: 'Un informe mensual con tu marca', tag: 'pro' },
         { label: 'Datos por API', href: '/enterprise', hint: 'Precios, lotes y series' },
         { label: 'Servidor MCP', href: '/mcp', hint: 'El dato del mercado para agentes de IA' },
         { label: 'Informes por zona', href: '/informes', hint: 'El dato de tu zona, en PDF' },

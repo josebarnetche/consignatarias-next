@@ -2,14 +2,22 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase-server'
 import { requireServiceClient } from '@/lib/supabase'
 import { calculateProfilePoints, PRO_MONTH_THRESHOLD } from '@/lib/points'
+import { ERROR_SIN_VENTA_ONLINE, VENTA_ONLINE_PRO_CONSIGNATARIA } from '@/lib/pro-consignataria'
 
 /**
  * POST /api/redeem-points
  * 
  * Redeems 4,500 points for 1 month of PRO (early adopter bonus).
  * One redemption per user lifetime.
+ *
+ * CERRADO desde el 14-12-2026: canjear puntos creaba una suscripción PRO sin pago, y con
+ * ella el sello. Los meses ya canjeados se respetan hasta su vencimiento.
  */
 export async function POST() {
+  if (!VENTA_ONLINE_PRO_CONSIGNATARIA) {
+    return NextResponse.json(ERROR_SIN_VENTA_ONLINE, { status: 410 })
+  }
+
   try {
     const supabase = await createClient()
     const { data: { user } } = await supabase.auth.getUser()

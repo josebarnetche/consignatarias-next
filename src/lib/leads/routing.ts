@@ -3,7 +3,7 @@
  *
  * Dos trabajos:
  *  1) matchConsignatarias(): dado un lead (provincia), devuelve las firmas
- *     candidatas ordenadas por prioridad — featured (partner PRO) primero, luego
+ *     candidatas ordenadas por prioridad — con PRO vigente (partner) primero, luego
  *     las que tienen contacto cargado, luego el resto de la zona. El registro de
  *     consignatarias guarda la provincia en mayúsculas y a veces con acentos/case
  *     mezclado, así que normalizamos ambos lados antes de comparar.
@@ -20,6 +20,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import marketPrices from '@/lib/data/market-prices.json'
 import { getProfile } from '@/lib/data/consignataria-slugs'
 import rematesData from '@/lib/data/remates.json'
+import { getFeaturedSlugs } from '@/lib/featured'
 
 export const DEFAULT_FEE_PCT = 1.0
 
@@ -280,7 +281,7 @@ function matchZona(
 /**
  * Firmas candidatas para un lead, ordenadas por prioridad de ruteo.
  *
- * Orden: **zona (200)** → featured/partner (100) → contactable (20) → verified (5).
+ * Orden: **zona (200)** → partner PRO con suscripción vigente (100) → contactable (20) → verified (5).
  *
  * La zona pesa MÁS que el destaque a propósito: una firma PRO que no opera donde
  * está la hacienda no puede resolver el lead, y mandárselo quema el lead y la
@@ -302,10 +303,15 @@ export async function matchConsignatarias(
 
   // Traemos las firmas con datos de contacto/ubicación. Filtrar por provincia en JS
   // porque en la DB viene en distintos casings ("BUENOS AIRES" vs "Corrientes").
-  const { data } = await db
-    .from('consignatarias')
-    .select('canonical_slug, display_name, province, location, region_operativa, phone, whatsapp, featured, verified')
-    .limit(1000)
+  // El partner sale de la suscripción vigente (lib/featured), no de la columna
+  // `featured`: ese destaque manual dejó de contar el 14-12-2026.
+  const [{ data }, proSlugs] = await Promise.all([
+    db
+      .from('consignatarias')
+      .select('canonical_slug, display_name, province, location, region_operativa, phone, whatsapp, verified')
+      .limit(1000),
+    getFeaturedSlugs(),
+  ])
 
   const rows = (data || []) as Array<{
     canonical_slug: string
@@ -315,7 +321,6 @@ export async function matchConsignatarias(
     region_operativa: string | null
     phone: string | null
     whatsapp: string | null
-    featured: boolean | null
     verified: boolean | null
   }>
 
@@ -354,7 +359,7 @@ export async function matchConsignatarias(
     const zona = targetZona ? matchZona(targetZona, r) : { match: false, motivo: null }
     const zoneMatch = zona.match
     const contactable = !!(r.phone || r.whatsapp)
-    const featured = !!r.featured
+    const featured = proSlugs.has(r.canonical_slug)
     const verified = !!r.verified
 
     const porQue: string[] = []

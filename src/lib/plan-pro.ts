@@ -8,8 +8,8 @@
  * veterinario, frigorífico— puede contratar para tres cosas puntuales que hasta ahora no
  * existían o estaban sueltas.
  *
- * PRO Consignataria (ARS 45.000/mes) es OTRO producto y no se toca: es B2B, va sobre una
- * firma con perfil reclamado y da leads y alcance. Este es personal y va sobre la cuenta.
+ * PRO Consignataria (lib/pro-consignataria) es OTRO producto: es B2B, dos hojas por mes
+ * con la marca de una firma, y no se paga por internet. Este es personal y va sobre la cuenta.
  *
  * LA REGLA DE QUÉ SE PUEDE GATEAR
  * Sólo entra acá lo que no rompe el motor de descubrimiento. Queda afuera, y por escrito:

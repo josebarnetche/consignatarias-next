@@ -245,8 +245,8 @@ export default async function CuentaPage({ searchParams }: PageProps) {
           </p>
           <p className="text-zinc-500 font-mono text-xs">
             {isConsigPro
-              ? 'Suscripción activa. Gestioná tu perfil destacado, remates y badge PRO.'
-              : 'Activá PRO Consignataria: tu remate va primero en el newsletter semanal, badge dorado y analytics.'}
+              ? 'Suscripción activa. Gestioná tu perfil y tus remates.'
+              : 'Ficha gratuita: cargá tus remates, mirá tus visitas y bajá tu página con QR.'}
           </p>
         </Link>
       )}

@@ -156,7 +156,7 @@ export default function ConsignatariaEditor({
           />
           <Toggle
             label="Destacada"
-            hint="Destaque manual: la firma queda PRO sin suscripción ni vencimiento."
+            hint="Marca interna. No da el sello ★ PRO ni prioridad: eso sale solo de una suscripción vigente."
             checked={Boolean(form.featured)}
             tone="warning"
             onChange={(v) => setForm((f) => ({ ...f, featured: v }))}
