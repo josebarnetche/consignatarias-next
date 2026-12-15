@@ -7,6 +7,14 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.268.5] — 2026-12-15
+
+### Cambiado
+- **/que-es-el-equivalente-vaca: title y description orientados a la búsqueda «equivalente vaca».** La página está en posición ~4 con CTR 1,3 % (GSC, 28 días); el title arrancaba con «Qué es…» y sumaba «receptividad», y la description (282 car.) se cortaba antes de los coeficientes.
+  - Title: «Equivalente vaca (EV): qué es y tabla por categoría».
+  - Description (161 car.): definición (vaca de cría de 400 kg = 1,00 EV) y coeficientes de la tabla (toro 1,20, novillo 1,10, novillito 0,75, ternero 0,55). Open Graph alineado.
+  - H1, cuerpo, schema y canonical sin cambios. Corrida SEO 491.
+
 ## [1.268.4] — 2026-12-15
 
 ### Corregido
