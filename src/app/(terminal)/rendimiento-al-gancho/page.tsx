@@ -107,8 +107,8 @@ const PASOS = [
 ]
 
 export const metadata: Metadata = {
-  title: `Rendimiento al gancho: qué es y cómo se calcula el rinde de un novillo (56-58%)`,
-  description: `El rendimiento al gancho (o rinde) es el porcentaje del peso vivo que queda como res: en un novillo ronda el 56-58%, de 450 kg vivos se obtienen ~${kgGancho} kg de carne. Con el novillo a $${fmt(novillo)}/kg vivo (Mercado Agroganadero, ${lastUpdate}), el equivalente al gancho ≈ $${fmt(precioGancho)}/kg. Cómo calcularlo y convertir precio vivo a gancho.`,
+  title: `Rendimiento al gancho: cuánto rinde un novillo (56-58%)`,
+  description: `Un novillo rinde al gancho el 56-58% de su peso vivo: de 450 kg vivos salen ~${kgGancho} kg de res. Fórmula, ejemplo y cómo pasar el precio vivo a precio gancho.`,
   keywords: [
     'rendimiento al gancho',
     'que es el rendimiento al gancho',

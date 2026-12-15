@@ -7,6 +7,14 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.268.3] — 2026-12-15
+
+### Cambiado
+- **/rendimiento-al-gancho: title y description que entran enteros en el resultado de Google.** El title rendido tenía 96 caracteres y la description 313, y Google cortaba la respuesta.
+  - Title: «Rendimiento al gancho: cuánto rinde un novillo (56-58%)».
+  - Description (~153 car.): rinde 56-58%, 450 kg vivos → ~`kgGancho` kg de res, fórmula y paso de precio vivo a gancho. El precio por kg fechado queda en el cuerpo de la página.
+  - H1, Open Graph, cuerpo y canonical sin cambios. Corrida SEO 488.
+
 ## [1.268.2] — 2026-12-15
 
 ### Corregido
