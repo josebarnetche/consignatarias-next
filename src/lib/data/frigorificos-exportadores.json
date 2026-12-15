@@ -1,0 +1,3347 @@
+{
+ "generado": "2026-12-14",
+ "aviso": "Habilitada no significa que esté embarcando: no hay fuente pública de embarques por planta.",
+ "resumen": {
+  "plantas": 109,
+  "china_bovina": 71,
+  "china_bovina_vigentes": 66,
+  "china_bovina_suspendidas": 5,
+  "china_bovina_vigentes_con_faena": 39,
+  "china_tipos": {
+   "faena bovina": 43,
+   "elaboración o despostada": 18,
+   "sin dato vigente en SENASA": 3,
+   "dador de frío": 6,
+   "matadero sin rubro de faena bovina": 1
+  },
+  "china_porcina": {
+   "vigente": 13,
+   "suspendida": 1
+  },
+  "china_ovina": {
+   "suspendida": 5
+  },
+  "china_aviar": {
+   "suspendida": 32
+  },
+  "japon": 5,
+  "japon_con_faena_bovina": [
+   "2534",
+   "4450"
+  ],
+  "china_y_japon": [
+   [
+    "2534",
+    [
+     "China:bovina:vigente",
+     "Japón:pezuña hendida (el listado no separa por especie):vigente"
+    ]
+   ],
+   [
+    "4449",
+    [
+     "China:ovina:suspendida",
+     "Japón:pezuña hendida (el listado no separa por especie):vigente"
+    ]
+   ]
+  ],
+  "provincias_china_bovina": {
+   "BUENOS AIRES": 36,
+   "SANTA FE": 14,
+   "LA PAMPA": 6,
+   "CORDOBA": 5,
+   "ENTRE RIOS": 4,
+   "CIUDAD AUTONOMA DE BUENOS AIRES": 2,
+   "SAN LUIS": 1,
+   "RIO NEGRO": 1,
+   "SALTA": 1,
+   "SANTIAGO DEL ESTERO": 1
+  },
+  "nea": [],
+  "sin_senasa": [
+   "1326",
+   "2531",
+   "2550"
+  ],
+  "rubro_suspendido": [
+   "1974"
+  ],
+  "sin_ficha": [
+   "1326",
+   "2531",
+   "2550"
+  ]
+ },
+ "plantas": [
+  {
+   "nro_oficial": "13",
+   "titular_senasa": "SWIFT ARGENTINA S.A.",
+   "nombre_registro_destino": "SWIFT ARGENTINA S A",
+   "cuit": "30560378056",
+   "provincia": "SANTA FE",
+   "localidad": "VILLA GOBERNADOR GALVEZ",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011808010062",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "89",
+   "titular_senasa": "MEATEX S. A.",
+   "nombre_registro_destino": "MATTIEVICH S.A.",
+   "cuit": "33626365669",
+   "provincia": "SANTA FE",
+   "localidad": "CARCARAÑA",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": "China lo registra como Mattievich S.A.; en SENASA el titular actual es Meatex S.A.",
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011911290120",
+     "desde": "2019-01-01",
+     "vence": "2028-12-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "131",
+   "titular_senasa": "LA PIAMONTESA S.A.",
+   "nombre_registro_destino": "LA PIAMONTESA S.A.",
+   "cuit": "30503861638",
+   "provincia": "CORDOBA",
+   "localidad": "BRINKMANN",
+   "ciclo_senasa": "I",
+   "tipo_planta": "matadero sin rubro de faena bovina",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "porcina",
+     "estado": "vigente",
+     "registro": "CARG01021911110012",
+     "desde": "2019-11-11",
+     "vence": "2029-11-10",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "189",
+   "titular_senasa": "S A IMPORTADORA Y EXPORTADORA DE LA PATAGONIA",
+   "nombre_registro_destino": "S. A. IMPORTADORA Y EXPORTADORA DE LA PATAGONIA",
+   "cuit": "30506730038",
+   "provincia": "BUENOS AIRES",
+   "localidad": "SALTO",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011808010065",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "249",
+   "titular_senasa": "F R I A R S. A.",
+   "nombre_registro_destino": "FRIAR S.A.",
+   "cuit": "30504005085",
+   "provincia": "SANTA FE",
+   "localidad": "NELSON",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011808010075",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "350",
+   "titular_senasa": null,
+   "nombre_registro_destino": "WADE S.A.",
+   "cuit": null,
+   "provincia": null,
+   "localidad": null,
+   "ciclo_senasa": null,
+   "tipo_planta": "aves (padrón avícola no consultado)",
+   "faena_bovina": null,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": null,
+   "tiene_ficha_en_el_sitio": false,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01051808010031",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "391",
+   "titular_senasa": "AGRO PATAGONICO SA",
+   "nombre_registro_destino": "AGRO PATAGONICO SA",
+   "cuit": "30633641966",
+   "provincia": "BUENOS AIRES",
+   "localidad": "AVELLANEDA",
+   "ciclo_senasa": "II",
+   "tipo_planta": "elaboración o despostada",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011808010081",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1014",
+   "titular_senasa": "QUICKFOOD S. A.",
+   "nombre_registro_destino": "QUICKFOOD S A",
+   "cuit": "30504131889",
+   "provincia": "SANTA FE",
+   "localidad": "SAN JORGE",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011808010060",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1113",
+   "titular_senasa": "MERCOBEEF S.A.",
+   "nombre_registro_destino": "MERCOBEEF S.A.",
+   "cuit": "30718308204",
+   "provincia": "SAN LUIS",
+   "localidad": "VILLA MERCEDES",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": "TRANSFERIDO",
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011808010061",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1130",
+   "titular_senasa": "PALADINI  S.A.",
+   "nombre_registro_destino": "FRIGORÍFICO PALADINI SA",
+   "cuit": "30503348728",
+   "provincia": "SANTA FE",
+   "localidad": "VILLA GOBERNADOR GALVEZ",
+   "ciclo_senasa": "I",
+   "tipo_planta": "matadero sin rubro de faena bovina",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "porcina",
+     "estado": "vigente",
+     "registro": "CARG01021904240011",
+     "desde": "2019-04-24",
+     "vence": "2029-04-23",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1237",
+   "titular_senasa": "FRIGORIFICO H V S A",
+   "nombre_registro_destino": "FRIGORIFICO H V S A",
+   "cuit": "30660375631",
+   "provincia": "BUENOS AIRES",
+   "localidad": "LOMAS DEL MIRADOR",
+   "ciclo_senasa": "II",
+   "tipo_planta": "elaboración o despostada",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011809280085",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1301",
+   "titular_senasa": "ARRE BEEF S A",
+   "nombre_registro_destino": "ARRE BEEF S.A.",
+   "cuit": "30666277550",
+   "provincia": "BUENOS AIRES",
+   "localidad": "BELEN DE ESCOBAR",
+   "ciclo_senasa": "II",
+   "tipo_planta": "elaboración o despostada",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011808010063",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1304",
+   "titular_senasa": null,
+   "nombre_registro_destino": "WADE S.A.",
+   "cuit": null,
+   "provincia": null,
+   "localidad": null,
+   "ciclo_senasa": null,
+   "tipo_planta": "aves (padrón avícola no consultado)",
+   "faena_bovina": null,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": null,
+   "tiene_ficha_en_el_sitio": false,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01051808010001",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1310",
+   "titular_senasa": null,
+   "nombre_registro_destino": "AVICOLA CAPITAN SARMIENTO S.A.",
+   "cuit": null,
+   "provincia": null,
+   "localidad": null,
+   "ciclo_senasa": null,
+   "tipo_planta": "aves (padrón avícola no consultado)",
+   "faena_bovina": null,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": null,
+   "tiene_ficha_en_el_sitio": false,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01051808010002",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1315",
+   "titular_senasa": null,
+   "nombre_registro_destino": "INDAVISA (INDUSTRIAS AVICOLAS S.A.)",
+   "cuit": null,
+   "provincia": null,
+   "localidad": null,
+   "ciclo_senasa": null,
+   "tipo_planta": "aves (padrón avícola no consultado)",
+   "faena_bovina": null,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": null,
+   "tiene_ficha_en_el_sitio": false,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01051809280015",
+     "desde": "2018-09-28",
+     "vence": "2028-09-27",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1325",
+   "titular_senasa": null,
+   "nombre_registro_destino": "Frigorifico Entrerriano de Productores Avicolas S.A. (F.E.P.A.S.A.)",
+   "cuit": null,
+   "provincia": null,
+   "localidad": null,
+   "ciclo_senasa": null,
+   "tipo_planta": "aves (padrón avícola no consultado)",
+   "faena_bovina": null,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": null,
+   "tiene_ficha_en_el_sitio": false,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01051808010003",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1326",
+   "titular_senasa": null,
+   "nombre_registro_destino": "ESTABLECIMIENTO FRIGORIFICO AZUL S.A. (E.F.A.S.A)",
+   "cuit": null,
+   "provincia": "BUENOS AIRES",
+   "localidad": null,
+   "ciclo_senasa": null,
+   "tipo_planta": "sin dato vigente en SENASA",
+   "faena_bovina": null,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": false,
+   "tiene_ficha_en_el_sitio": false,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011911110051",
+     "desde": "2019-11-11",
+     "vence": "2029-11-10",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    },
+    {
+     "destino": "China",
+     "especie": "porcina",
+     "estado": "vigente",
+     "registro": "CARG01021911110006",
+     "desde": "2019-01-01",
+     "vence": "2028-12-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    },
+    {
+     "destino": "China",
+     "especie": "ovina",
+     "estado": "suspendida",
+     "registro": "CARG01031911110004",
+     "desde": "2019-01-01",
+     "vence": "2028-12-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    },
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01051911110030",
+     "desde": "2019-01-01",
+     "vence": "2029-01-01",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1352",
+   "titular_senasa": "SANTA GIULIA S. A.",
+   "nombre_registro_destino": "SANTA GIULIA S A",
+   "cuit": "30707916075",
+   "provincia": "BUENOS AIRES",
+   "localidad": "ALEJANDRO KORN",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011809280086",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1373",
+   "titular_senasa": "SWIFT ARGENTINA S.A.",
+   "nombre_registro_destino": "SWIFT ARGENTINA S.A.",
+   "cuit": "30560378056",
+   "provincia": "SANTA FE",
+   "localidad": "VENADO TUERTO",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01012408070010",
+     "desde": "2024-08-07",
+     "vence": "2029-08-07",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1399",
+   "titular_senasa": "RAFAELA ALIMENTOS S. A.",
+   "nombre_registro_destino": "Rafaela Alimentos S.A.",
+   "cuit": "33500529909",
+   "provincia": "SANTA FE",
+   "localidad": "CASILDA",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011808010064",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1543",
+   "titular_senasa": null,
+   "nombre_registro_destino": "SEDE AMERICA S.A.",
+   "cuit": null,
+   "provincia": null,
+   "localidad": null,
+   "ciclo_senasa": null,
+   "tipo_planta": "aves (padrón avícola no consultado)",
+   "faena_bovina": null,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": null,
+   "tiene_ficha_en_el_sitio": false,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01051809280016",
+     "desde": "2018-09-28",
+     "vence": "2028-09-27",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1567",
+   "titular_senasa": null,
+   "nombre_registro_destino": "MIRALEJOS SACIFIyA.",
+   "cuit": null,
+   "provincia": null,
+   "localidad": null,
+   "ciclo_senasa": null,
+   "tipo_planta": "aves (padrón avícola no consultado)",
+   "faena_bovina": null,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": null,
+   "tiene_ficha_en_el_sitio": false,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01051808010004",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1610",
+   "titular_senasa": null,
+   "nombre_registro_destino": "GRANJA TRES ARROYOS S.A.C.A.F.e I.",
+   "cuit": null,
+   "provincia": null,
+   "localidad": null,
+   "ciclo_senasa": null,
+   "tipo_planta": "aves (padrón avícola no consultado)",
+   "faena_bovina": null,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": null,
+   "tiene_ficha_en_el_sitio": false,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01051808010028",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1612",
+   "titular_senasa": null,
+   "nombre_registro_destino": "UNION AGRICOLA DE AVELLANEDA COOP LTDA",
+   "cuit": null,
+   "provincia": null,
+   "localidad": null,
+   "ciclo_senasa": null,
+   "tipo_planta": "aves (padrón avícola no consultado)",
+   "faena_bovina": null,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": null,
+   "tiene_ficha_en_el_sitio": false,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01051809280017",
+     "desde": "2018-09-28",
+     "vence": "2028-09-27",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1621",
+   "titular_senasa": null,
+   "nombre_registro_destino": "PROSAVIC S.R.L.",
+   "cuit": null,
+   "provincia": null,
+   "localidad": null,
+   "ciclo_senasa": null,
+   "tipo_planta": "aves (padrón avícola no consultado)",
+   "faena_bovina": null,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": null,
+   "tiene_ficha_en_el_sitio": false,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01051808010005",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1631",
+   "titular_senasa": null,
+   "nombre_registro_destino": "Domvil S.A.I.C.A.",
+   "cuit": null,
+   "provincia": null,
+   "localidad": null,
+   "ciclo_senasa": null,
+   "tipo_planta": "aves (padrón avícola no consultado)",
+   "faena_bovina": null,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": null,
+   "tiene_ficha_en_el_sitio": false,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01051808010006",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1646",
+   "titular_senasa": null,
+   "nombre_registro_destino": "POLLOLIN S A",
+   "cuit": null,
+   "provincia": null,
+   "localidad": null,
+   "ciclo_senasa": null,
+   "tipo_planta": "aves (padrón avícola no consultado)",
+   "faena_bovina": null,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": null,
+   "tiene_ficha_en_el_sitio": false,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01051808010007",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1683",
+   "titular_senasa": null,
+   "nombre_registro_destino": "INDUSTRIALIZADORA S.A.",
+   "cuit": null,
+   "provincia": null,
+   "localidad": null,
+   "ciclo_senasa": null,
+   "tipo_planta": "aves (padrón avícola no consultado)",
+   "faena_bovina": null,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": null,
+   "tiene_ficha_en_el_sitio": false,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01051808010008",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1774",
+   "titular_senasa": null,
+   "nombre_registro_destino": "FRIGORIFICO DE AVES SOYCHU SAICFIA",
+   "cuit": null,
+   "provincia": null,
+   "localidad": null,
+   "ciclo_senasa": null,
+   "tipo_planta": "aves (padrón avícola no consultado)",
+   "faena_bovina": null,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": null,
+   "tiene_ficha_en_el_sitio": false,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01051808010009",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1775",
+   "titular_senasa": null,
+   "nombre_registro_destino": "FRIGORÍFICO DE AVES SOYCHU SAICFIA",
+   "cuit": null,
+   "provincia": null,
+   "localidad": null,
+   "ciclo_senasa": null,
+   "tipo_planta": "aves (padrón avícola no consultado)",
+   "faena_bovina": null,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": null,
+   "tiene_ficha_en_el_sitio": false,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01051809280018",
+     "desde": "2018-09-28",
+     "vence": "2028-09-27",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1838",
+   "titular_senasa": "GUAICOS S A I C I F",
+   "nombre_registro_destino": "GUAICOS S.A.IC.I.F.",
+   "cuit": "30536780811",
+   "provincia": "CIUDAD AUTONOMA DE BUENOS AIRES",
+   "localidad": "CRUZ OSVALDO 3001/3400",
+   "ciclo_senasa": "II",
+   "tipo_planta": "elaboración o despostada",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011809280087",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1918",
+   "titular_senasa": "ECOCARNES S.A.",
+   "nombre_registro_destino": "ECOCARNES S.A.",
+   "cuit": "33707751059",
+   "provincia": "BUENOS AIRES",
+   "localidad": "SAN FERNANDO",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011808010066",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1920",
+   "titular_senasa": "FRIGORIFICO RIOPLATENSE S A I C I F",
+   "nombre_registro_destino": "FRIGORIFICO RIOPLATENSE S A I C I F",
+   "cuit": "30540080298",
+   "provincia": "BUENOS AIRES",
+   "localidad": "GENERAL PACHECO",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011808010067",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1930",
+   "titular_senasa": "PROCESADORA GANADERA ENTRERRIANA S.A.",
+   "nombre_registro_destino": "PROCESADORA GANADERA ENTRERRIANA S.A.",
+   "cuit": "30712019340",
+   "provincia": "ENTRE RIOS",
+   "localidad": "SAN JOSE",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011808010068",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1970",
+   "titular_senasa": "F R I A R S. A.",
+   "nombre_registro_destino": "FRIGORIFICO REGIONAL INDUSTRIAS ALIMENTICIAS RECONQUISTA S.A.",
+   "cuit": "30504005085",
+   "provincia": "SANTA FE",
+   "localidad": "RECONQUISTA",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011808010069",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1974",
+   "titular_senasa": "BREKAN S A",
+   "nombre_registro_destino": "BREKAN S.A.",
+   "cuit": "30708126191",
+   "provincia": "BUENOS AIRES",
+   "localidad": "PILAR",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": "SUSPENDIDO",
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": "Para carne porcina China lo registra como Amancay S.A.I.C.A.F.I.; para vacuna, como Brekan S.A.",
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011809280088",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    },
+    {
+     "destino": "China",
+     "especie": "porcina",
+     "estado": "vigente",
+     "registro": "CARG01022211090001",
+     "desde": "2022-11-09",
+     "vence": "2027-11-09",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1989",
+   "titular_senasa": "COTO CENTRO INTEGRAL DE COMERCIALIZACION SOCIEDAD ANONIMA",
+   "nombre_registro_destino": "COTO CENTRO INTEGRAL DE COMERCIALIZACION SOCIEDAD ANONIMA",
+   "cuit": "30548083156",
+   "provincia": "SANTA FE",
+   "localidad": "ROSARIO",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011808010070",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "2025",
+   "titular_senasa": "FRIGORIFICO GORINA S A I C",
+   "nombre_registro_destino": "FRIGORIFICO GORINA S A I C",
+   "cuit": "30537869158",
+   "provincia": "BUENOS AIRES",
+   "localidad": "JOAQUIN GORINA",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "suspendida",
+     "registro": "CARG01011808010071",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14",
+     "suspendida_desde": null,
+     "motivo": "Fecha y motivo de la suspensión vigente sin confirmar.",
+     "fuente_suspension": null
+    }
+   ]
+  },
+  {
+   "nro_oficial": "2035",
+   "titular_senasa": "BLACK BAMBOO ENTERPRISES S. A.",
+   "nombre_registro_destino": "BLACK BAMBOO ENTERPRISES S.A.",
+   "cuit": "30715068768",
+   "provincia": "SANTA FE",
+   "localidad": "HUGHES",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011808010072",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "2062",
+   "titular_senasa": "COMPAÑIA BERNAL S. A.",
+   "nombre_registro_destino": "COMPAÑÍA BERNAL S.A.",
+   "cuit": "30711952841",
+   "provincia": "BUENOS AIRES",
+   "localidad": "BERNAL",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011808010073",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "2067",
+   "titular_senasa": "SWIFT ARGENTINA S.A.",
+   "nombre_registro_destino": "SWIFT ARGENTINA SA",
+   "cuit": "30560378056",
+   "provincia": "BUENOS AIRES",
+   "localidad": "PONTEVEDRA",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01012408070009",
+     "desde": "2024-08-07",
+     "vence": "2029-08-07",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "2075",
+   "titular_senasa": "MATADERO Y FRIGORIFICO FEDERAL S A",
+   "nombre_registro_destino": "MATADERO Y FRIGORÍFICO FEDERAL S.A.",
+   "cuit": "33614072429",
+   "provincia": "BUENOS AIRES",
+   "localidad": "BARRIO EL DORADO (QUILMES OEST",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "suspendida",
+     "registro": "CARG01011911290118",
+     "desde": "2019-01-01",
+     "vence": "2028-12-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14",
+     "suspendida_desde": null,
+     "motivo": "Fecha y motivo de la suspensión vigente sin confirmar.",
+     "fuente_suspension": null
+    }
+   ]
+  },
+  {
+   "nro_oficial": "2082",
+   "titular_senasa": "ARRE BEEF S A",
+   "nombre_registro_destino": "ARRE BEEF S A",
+   "cuit": "30666277550",
+   "provincia": "BUENOS AIRES",
+   "localidad": "PEREZ MILLAN",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "suspendida",
+     "registro": "CARG01011808010074",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14",
+     "suspendida_desde": "2026-03-19",
+     "motivo": "Detección informada de cloranfenicol en un embarque; la empresa sostiene que fue un falso positivo.",
+     "fuente_suspension": "https://www.apea.org.ar/tras-cinco-meses-de-suspension-un-frigorifico-argentino-confia-en-una-pronta-rehabilitacion-de-china/"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "2083",
+   "titular_senasa": "INDUSTRIAS FRIGORIFICAS RECREO S.A.I.C.",
+   "nombre_registro_destino": "INDUSTRIAS FRIGORIFICAS RECREO SAIC",
+   "cuit": "30504677032",
+   "provincia": "SANTA FE",
+   "localidad": "RECREO",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011809280089",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "2085",
+   "titular_senasa": "DELTACAR S A",
+   "nombre_registro_destino": "DELTACAR S A",
+   "cuit": "33684058679",
+   "provincia": "BUENOS AIRES",
+   "localidad": "GENERAL RODRIGUEZ",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01012212300001",
+     "desde": "2022-12-30",
+     "vence": "2027-12-30",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "2090",
+   "titular_senasa": "BUSTOS Y BELTRAN S. A.",
+   "nombre_registro_destino": "BUSTOS Y BELTRAN S.A.",
+   "cuit": "30564189657",
+   "provincia": "CORDOBA",
+   "localidad": "JUAREZ CELMAN",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01012607150013",
+     "desde": "2026-07-15",
+     "vence": "2031-07-15",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "2516",
+   "titular_senasa": "ORENAIKE SA",
+   "nombre_registro_destino": "ORENAIKE S.A.",
+   "cuit": "33611146499",
+   "provincia": "SANTA CRUZ",
+   "localidad": "RIO GALLEGOS",
+   "ciclo_senasa": "I",
+   "tipo_planta": "matadero sin rubro de faena bovina",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "Japón",
+     "especie": "pezuña hendida (el listado no separa por especie)",
+     "estado": "vigente",
+     "registro": "2516",
+     "desde": null,
+     "vence": null,
+     "organismo": "MAFF (Sanidad Animal de Japón)",
+     "fuente": "https://www.maff.go.jp/aqs/tetuzuki/facility/attach/pdf/seijo-building-1059.pdf",
+     "fecha_listado": "2026-11-30",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "2520",
+   "titular_senasa": "SOCIEDAD ANONIMA CARNES PAMPEANAS S. A.",
+   "nombre_registro_destino": "SOCIEDAD ANONIMA CARNES PAMPEANAS S.A.",
+   "cuit": "30678597194",
+   "provincia": "LA PAMPA",
+   "localidad": "SANTA ROSA",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011911050107",
+     "desde": "2019-01-01",
+     "vence": "2028-12-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "2531",
+   "titular_senasa": null,
+   "nombre_registro_destino": "FRIGORÍFICO GENERAL PICO S.A.",
+   "cuit": null,
+   "provincia": "LA PAMPA",
+   "localidad": null,
+   "ciclo_senasa": null,
+   "tipo_planta": "sin dato vigente en SENASA",
+   "faena_bovina": null,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": false,
+   "tiene_ficha_en_el_sitio": false,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011809280090",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "2534",
+   "titular_senasa": "FRIDEVI SOCIEDAD ANONIMA FRIGORIFICA INDUSTRIAL Y COMERCIAL",
+   "nombre_registro_destino": "FRIDEVI S.A.F.I.C.",
+   "cuit": "30602260336",
+   "provincia": "RIO NEGRO",
+   "localidad": "VIEDMA",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011809280091",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    },
+    {
+     "destino": "Japón",
+     "especie": "pezuña hendida (el listado no separa por especie)",
+     "estado": "vigente",
+     "registro": "2534",
+     "desde": null,
+     "vence": null,
+     "organismo": "MAFF (Sanidad Animal de Japón)",
+     "fuente": "https://www.maff.go.jp/aqs/tetuzuki/facility/attach/pdf/seijo-building-1059.pdf",
+     "fecha_listado": "2026-11-30",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "2550",
+   "titular_senasa": null,
+   "nombre_registro_destino": "FRIGORÍFICO REGIONAL GENERAL LAS HERAS S.A.",
+   "cuit": null,
+   "provincia": "BUENOS AIRES",
+   "localidad": null,
+   "ciclo_senasa": null,
+   "tipo_planta": "sin dato vigente en SENASA",
+   "faena_bovina": null,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": false,
+   "tiene_ficha_en_el_sitio": false,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "suspendida",
+     "registro": "CARG01011808010076",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14",
+     "suspendida_desde": "2025-03-03",
+     "motivo": "Motivo no informado por la Aduana china.",
+     "fuente_suspension": "https://www.boyar.cn/article/1222628.html"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "2553",
+   "titular_senasa": "FRIGORIFICO FAIMALI SOCIEDAD ANONIMA",
+   "nombre_registro_destino": "FRIGORÍFICO FAIMALI SA",
+   "cuit": "30562437858",
+   "provincia": "SANTA CRUZ",
+   "localidad": "RIO GALLEGOS",
+   "ciclo_senasa": "I",
+   "tipo_planta": "matadero sin rubro de faena bovina",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "Japón",
+     "especie": "pezuña hendida (el listado no separa por especie)",
+     "estado": "vigente",
+     "registro": "2553",
+     "desde": null,
+     "vence": null,
+     "organismo": "MAFF (Sanidad Animal de Japón)",
+     "fuente": "https://www.maff.go.jp/aqs/tetuzuki/facility/attach/pdf/seijo-building-1059.pdf",
+     "fecha_listado": "2026-11-30",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "2555",
+   "titular_senasa": "RAFAELA ALIMENTOS S. A.",
+   "nombre_registro_destino": "CARNES DEL INTERIOR S.A.",
+   "cuit": "33500529909",
+   "provincia": "ENTRE RIOS",
+   "localidad": "ALDEA MARIA LUISA",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": "China lo registra como Carnes del Interior S.A.; en SENASA el titular actual es Rafaela Alimentos S.A.",
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01012310200005",
+     "desde": "2023-10-20",
+     "vence": "2028-10-20",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "2589",
+   "titular_senasa": null,
+   "nombre_registro_destino": "LAS CAMELIAS S A",
+   "cuit": null,
+   "provincia": null,
+   "localidad": null,
+   "ciclo_senasa": null,
+   "tipo_planta": "aves (padrón avícola no consultado)",
+   "faena_bovina": null,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": null,
+   "tiene_ficha_en_el_sitio": false,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01051808010010",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "2595",
+   "titular_senasa": "FRIGORIFICO ALBERDI SOCIEDAD ANONIMA",
+   "nombre_registro_destino": "FRIGORÍFICO ALBERDI SA.",
+   "cuit": "33609706959",
+   "provincia": "ENTRE RIOS",
+   "localidad": "ORO VERDE",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011911290119",
+     "desde": "2019-01-01",
+     "vence": "2028-12-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "2629",
+   "titular_senasa": "COTO CENTRO INTEGRAL DE COMERCIALIZACION SOCIEDAD ANONIMA",
+   "nombre_registro_destino": "COTO CENTRO INTEGRAL DE COMERCIALIZACION S.A.",
+   "cuit": "30548083156",
+   "provincia": "CIUDAD AUTONOMA DE BUENOS AIRES",
+   "localidad": "RODO JOSE ENRIQUE 4801/7500",
+   "ciclo_senasa": "II",
+   "tipo_planta": "elaboración o despostada",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01012607150012",
+     "desde": "2026-07-15",
+     "vence": "2031-07-15",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "2792",
+   "titular_senasa": "FRIGORIFICO GENERAL PICO S A",
+   "nombre_registro_destino": "FRIGORIFICO GENERAL PICO S.A.",
+   "cuit": "30585790822",
+   "provincia": "LA PAMPA",
+   "localidad": "TRENEL",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011911110111",
+     "desde": "2019-01-01",
+     "vence": "2028-12-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "2830",
+   "titular_senasa": "CATTER MEAT S. A.",
+   "nombre_registro_destino": "CATTER MEAT S.A.",
+   "cuit": "30636345454",
+   "provincia": "BUENOS AIRES",
+   "localidad": "9 DE ABRIL",
+   "ciclo_senasa": "II",
+   "tipo_planta": "elaboración o despostada",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011809280092",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "2845",
+   "titular_senasa": "FRIGORIFICO BERMEJO S.A.",
+   "nombre_registro_destino": "FRIGORÍFICO BERMEJO SA.",
+   "cuit": "30604999657",
+   "provincia": "SALTA",
+   "localidad": "PICHANAL",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01012607150011",
+     "desde": "2026-07-15",
+     "vence": "2031-07-15",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "3008",
+   "titular_senasa": "EDGAR A CIRIBE S A",
+   "nombre_registro_destino": "EDGAR A. CIRIBE S.A.",
+   "cuit": "30543550023",
+   "provincia": "SANTA FE",
+   "localidad": "GENERAL LAGOS",
+   "ciclo_senasa": "II",
+   "tipo_planta": "elaboración o despostada",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011809280093",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "3092",
+   "titular_senasa": "CAMPO AUSTRAL S. A.",
+   "nombre_registro_destino": "CAMPO AUSTRAL SA",
+   "cuit": "30663197599",
+   "provincia": "BUENOS AIRES",
+   "localidad": "SAN ANDRES DE GILES",
+   "ciclo_senasa": "I",
+   "tipo_planta": "matadero sin rubro de faena bovina",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "porcina",
+     "estado": "vigente",
+     "registro": "CARG01021904240001",
+     "desde": "2019-04-24",
+     "vence": "2029-04-23",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "3203",
+   "titular_senasa": "RUNFO  S A",
+   "nombre_registro_destino": "RUNFO SA",
+   "cuit": "33653249549",
+   "provincia": "BUENOS AIRES",
+   "localidad": "VIRREY DEL PINO",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011909120106",
+     "desde": "2019-09-12",
+     "vence": "2029-09-11",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "3270",
+   "titular_senasa": "FRIMSA S.A.",
+   "nombre_registro_destino": "FRIMSA S.A.",
+   "cuit": "33653239829",
+   "provincia": "BUENOS AIRES",
+   "localidad": "BELEN DE ESCOBAR",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011809280094",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "3492",
+   "titular_senasa": "TOP MEAT S A",
+   "nombre_registro_destino": "TOP MEAT SA.",
+   "cuit": "30690137336",
+   "provincia": "BUENOS AIRES",
+   "localidad": "GENERAL RODRIGUEZ",
+   "ciclo_senasa": "II",
+   "tipo_planta": "elaboración o despostada",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011911110112",
+     "desde": "2019-01-01",
+     "vence": "2028-12-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "3540",
+   "titular_senasa": "CINA S.R.L.",
+   "nombre_registro_destino": "CINA S.R.L.",
+   "cuit": "30685472534",
+   "provincia": "SANTA FE",
+   "localidad": "PUEBLO ESTHER",
+   "ciclo_senasa": "III",
+   "tipo_planta": "dador de frío",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011911110055",
+     "desde": "2019-11-11",
+     "vence": "2029-11-10",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    },
+    {
+     "destino": "China",
+     "especie": "porcina",
+     "estado": "vigente",
+     "registro": "CARG01021911110007",
+     "desde": "2019-01-01",
+     "vence": "2029-01-01",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    },
+    {
+     "destino": "China",
+     "especie": "ovina",
+     "estado": "suspendida",
+     "registro": "CARG01031911110001",
+     "desde": "2019-11-11",
+     "vence": "2030-06-30",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    },
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01051911110024",
+     "desde": "2019-11-11",
+     "vence": "2025-09-16",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "3574",
+   "titular_senasa": "INDUSTRIAS FRIGORIFICAS SUR SA",
+   "nombre_registro_destino": "INDUSTRIAS FRIGORIFICAS SUR SA",
+   "cuit": "30710163592",
+   "provincia": "BUENOS AIRES",
+   "localidad": "LOMA HERMOSA",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01012310060003",
+     "desde": "2023-10-02",
+     "vence": "2028-10-02",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "3648",
+   "titular_senasa": "FRIGORIFICO MANECA SOCIEDAD ANONIMA",
+   "nombre_registro_destino": "FRIGORÍFICO MANECA S.A.",
+   "cuit": "30708122757",
+   "provincia": "BUENOS AIRES",
+   "localidad": "SAN FERNANDO",
+   "ciclo_senasa": "II",
+   "tipo_planta": "elaboración o despostada",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011911110114",
+     "desde": "2019-01-01",
+     "vence": "2028-12-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "3649",
+   "titular_senasa": null,
+   "nombre_registro_destino": "BONNIN HNOS DE BONNIN GUILLERMO VICTOR BONNIN ABEL EDUARDO Y BONNIN MARIA E",
+   "cuit": null,
+   "provincia": null,
+   "localidad": null,
+   "ciclo_senasa": null,
+   "tipo_planta": "aves (padrón avícola no consultado)",
+   "faena_bovina": null,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": null,
+   "tiene_ficha_en_el_sitio": false,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01051808010011",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "3655",
+   "titular_senasa": "ALIMENTARIA LA POMPEYA S.A.",
+   "nombre_registro_destino": "ALIMENTARIA LA POMPEYA S.A.",
+   "cuit": "30715383744",
+   "provincia": "BUENOS AIRES",
+   "localidad": "MARCOS PAZ",
+   "ciclo_senasa": "I",
+   "tipo_planta": "matadero sin rubro de faena bovina",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "porcina",
+     "estado": "vigente",
+     "registro": "CARG01021904240002",
+     "desde": "2019-04-24",
+     "vence": "2028-04-24",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "3675",
+   "titular_senasa": "MADEKA SOCIEDAD ANONIMA",
+   "nombre_registro_destino": "MADEKA SOCIEDAD ANONIMA",
+   "cuit": "30678815272",
+   "provincia": "BUENOS AIRES",
+   "localidad": "BURZACO",
+   "ciclo_senasa": "II",
+   "tipo_planta": "elaboración o despostada",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011808010079",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "3676",
+   "titular_senasa": "FRIGOLAR S. A.",
+   "nombre_registro_destino": "FRIGOLAR S.A.",
+   "cuit": "30565654019",
+   "provincia": "BUENOS AIRES",
+   "localidad": "ABASTO",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011808010080",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "3696",
+   "titular_senasa": "TUTTO PORKY S S R L",
+   "nombre_registro_destino": "TUTTO PORKY´S SRL",
+   "cuit": "30636764155",
+   "provincia": "SANTA FE",
+   "localidad": "RECONQUISTA",
+   "ciclo_senasa": "I",
+   "tipo_planta": "matadero sin rubro de faena bovina",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "porcina",
+     "estado": "vigente",
+     "registro": "CARG01021911110003",
+     "desde": "2019-11-11",
+     "vence": "2029-11-10",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "3745",
+   "titular_senasa": "COTO CENTRO INTEGRAL DE COMERCIALIZACION SOCIEDAD ANONIMA",
+   "nombre_registro_destino": "COTO CENTRO INTEGRAL DE COMERCIALIZACION SOCIEDAD ANONIMA",
+   "cuit": "30548083156",
+   "provincia": "BUENOS AIRES",
+   "localidad": "9 DE ABRIL",
+   "ciclo_senasa": "III",
+   "tipo_planta": "dador de frío",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01012312130006",
+     "desde": "2023-12-13",
+     "vence": "2028-12-13",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "3811",
+   "titular_senasa": null,
+   "nombre_registro_destino": "C ALI S A COMPLEJO ALIMENTARIO S A",
+   "cuit": null,
+   "provincia": null,
+   "localidad": null,
+   "ciclo_senasa": null,
+   "tipo_planta": "aves (padrón avícola no consultado)",
+   "faena_bovina": null,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": null,
+   "tiene_ficha_en_el_sitio": false,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01051808010012",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "3879",
+   "titular_senasa": "CAMPO Y FAENA S.A.",
+   "nombre_registro_destino": "CAMPO Y FAENA S.A.",
+   "cuit": "30715191217",
+   "provincia": "BUENOS AIRES",
+   "localidad": "MAR DEL PLATA",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011809280095",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "3976",
+   "titular_senasa": null,
+   "nombre_registro_destino": "Supermercados Toledo S.A",
+   "cuit": null,
+   "provincia": null,
+   "localidad": null,
+   "ciclo_senasa": null,
+   "tipo_planta": "aves (padrón avícola no consultado)",
+   "faena_bovina": null,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": null,
+   "tiene_ficha_en_el_sitio": false,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01051808010013",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4069",
+   "titular_senasa": "LOGROS S. A.",
+   "nombre_registro_destino": "LOGROS S.A.",
+   "cuit": "30708051191",
+   "provincia": "CORDOBA",
+   "localidad": "RIO SEGUNDO",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011808010082",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4071",
+   "titular_senasa": "VARE SA",
+   "nombre_registro_destino": "FRIGORIFICO PAMPA DE VARE S.A.",
+   "cuit": "30703376009",
+   "provincia": "CORDOBA",
+   "localidad": "RIO SEGUNDO",
+   "ciclo_senasa": "II",
+   "tipo_planta": "elaboración o despostada",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011911110115",
+     "desde": "2019-01-01",
+     "vence": "2028-12-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4072",
+   "titular_senasa": "FRIGORIFICO VISOM S A",
+   "nombre_registro_destino": "FRIGORIFICO VISOM S.A.",
+   "cuit": "30707656480",
+   "provincia": "BUENOS AIRES",
+   "localidad": "LOS POLVORINES",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011809280096",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4073",
+   "titular_senasa": "LA GANADERA ARENALES S A",
+   "nombre_registro_destino": "LA GANADERA ARENALES S.A.",
+   "cuit": "30707393897",
+   "provincia": "BUENOS AIRES",
+   "localidad": "MONTE GRANDE",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011808010083",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4121",
+   "titular_senasa": "BAJO CERO SA S. A.",
+   "nombre_registro_destino": "BAJO CERO S.A.",
+   "cuit": "30701977188",
+   "provincia": "BUENOS AIRES",
+   "localidad": "ITUZAINGO",
+   "ciclo_senasa": "III",
+   "tipo_planta": "dador de frío",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011905310103",
+     "desde": "2019-05-31",
+     "vence": "2029-08-30",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    },
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01052211090002",
+     "desde": "2022-11-09",
+     "vence": "2027-11-09",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4305",
+   "titular_senasa": "SUPERMERCADOS TOLEDO S.A.",
+   "nombre_registro_destino": "SUPERMERCADOS TOLEDO S.A.",
+   "cuit": "30551497492",
+   "provincia": "BUENOS AIRES",
+   "localidad": "CORONEL VIDAL",
+   "ciclo_senasa": "I",
+   "tipo_planta": "matadero sin rubro de faena bovina",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "porcina",
+     "estado": "vigente",
+     "registro": "CARG01021911110008",
+     "desde": "2019-01-01",
+     "vence": "2029-01-01",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4325",
+   "titular_senasa": "FRIO DOCK SA",
+   "nombre_registro_destino": "FRIO DOCK S.A.",
+   "cuit": "30708983809",
+   "provincia": "BUENOS AIRES",
+   "localidad": "TORTUGUITAS",
+   "ciclo_senasa": "III",
+   "tipo_planta": "dador de frío",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "suspendida",
+     "registro": "CARG01012306160002",
+     "desde": "2023-06-16",
+     "vence": "2028-06-16",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14",
+     "suspendida_desde": "2025-03-03",
+     "motivo": "Motivo no informado por la Aduana china.",
+     "fuente_suspension": "https://www.boyar.cn/article/1222628.html"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4407",
+   "titular_senasa": "OFFAL EXP S.A.",
+   "nombre_registro_destino": "OFFAL EXP S.A.",
+   "cuit": "30703233550",
+   "provincia": "BUENOS AIRES",
+   "localidad": "BURZACO",
+   "ciclo_senasa": "II",
+   "tipo_planta": "elaboración o despostada",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011809280097",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4449",
+   "titular_senasa": "FRIGORIFICO MONTECARLO SOCIEDAD ANONIMA",
+   "nombre_registro_destino": "FRIGORÍFICO MONTECARLO S.A.",
+   "cuit": "30702544226",
+   "provincia": "SANTA CRUZ",
+   "localidad": "RIO GALLEGOS",
+   "ciclo_senasa": "I",
+   "tipo_planta": "matadero sin rubro de faena bovina",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "ovina",
+     "estado": "suspendida",
+     "registro": "CARG01031911110002",
+     "desde": "2019-11-11",
+     "vence": "2029-11-10",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    },
+    {
+     "destino": "Japón",
+     "especie": "pezuña hendida (el listado no separa por especie)",
+     "estado": "vigente",
+     "registro": "4449",
+     "desde": null,
+     "vence": null,
+     "organismo": "MAFF (Sanidad Animal de Japón)",
+     "fuente": "https://www.maff.go.jp/aqs/tetuzuki/facility/attach/pdf/seijo-building-1059.pdf",
+     "fecha_listado": "2026-11-30",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4450",
+   "titular_senasa": "ESTANCIAS DE PATAGONIA SOCIEDAD ANONIMA",
+   "nombre_registro_destino": "ESTANCIAS DE PATAGONIA SOCIEDAD ANONIMA",
+   "cuit": "30707396586",
+   "provincia": "SANTA CRUZ",
+   "localidad": "RIO GALLEGOS",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "Japón",
+     "especie": "pezuña hendida (el listado no separa por especie)",
+     "estado": "vigente",
+     "registro": "4450",
+     "desde": null,
+     "vence": null,
+     "organismo": "MAFF (Sanidad Animal de Japón)",
+     "fuente": "https://www.maff.go.jp/aqs/tetuzuki/facility/attach/pdf/seijo-building-1059.pdf",
+     "fecha_listado": "2026-11-30",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4491",
+   "titular_senasa": null,
+   "nombre_registro_destino": "Avex S.A.",
+   "cuit": null,
+   "provincia": null,
+   "localidad": null,
+   "ciclo_senasa": null,
+   "tipo_planta": "aves (padrón avícola no consultado)",
+   "faena_bovina": null,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": null,
+   "tiene_ficha_en_el_sitio": false,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01051808010014",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4555",
+   "titular_senasa": "S A IMPORTADORA Y EXPORTADORA DE LA PATAGONIA",
+   "nombre_registro_destino": "S A IMPORTADORA Y EXPORTADORA DE LA PATAGONIA",
+   "cuit": "30506730038",
+   "provincia": "LA PAMPA",
+   "localidad": "SPELUZZI",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011809280098",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4560",
+   "titular_senasa": "SANTA FAZ S.A.",
+   "nombre_registro_destino": "SANTA FAZ SOCIEDAD ANONIMA",
+   "cuit": "30710439245",
+   "provincia": "BUENOS AIRES",
+   "localidad": "JOSE CLEMENTE PAZ",
+   "ciclo_senasa": "II",
+   "tipo_planta": "elaboración o despostada",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011809280099",
+     "desde": "2018-09-28",
+     "vence": "2028-09-27",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4563",
+   "titular_senasa": null,
+   "nombre_registro_destino": "ALIBUE S.A.",
+   "cuit": null,
+   "provincia": null,
+   "localidad": null,
+   "ciclo_senasa": null,
+   "tipo_planta": "aves (padrón avícola no consultado)",
+   "faena_bovina": null,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": null,
+   "tiene_ficha_en_el_sitio": false,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01051809280019",
+     "desde": "2018-09-28",
+     "vence": "2028-09-27",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4635",
+   "titular_senasa": "PATAGONIA MEAT S.A. S. A.",
+   "nombre_registro_destino": "PATAGONIA MEAT S.A.",
+   "cuit": "30710235364",
+   "provincia": "LA PAMPA",
+   "localidad": "GENERAL PICO",
+   "ciclo_senasa": "I",
+   "tipo_planta": "matadero sin rubro de faena bovina",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011911110116",
+     "desde": "2019-01-01",
+     "vence": "2028-12-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4641",
+   "titular_senasa": "RAFAELA ALIMENTOS S. A.",
+   "nombre_registro_destino": "RAFAELA ALIMENTOS S.A.",
+   "cuit": "33500529909",
+   "provincia": "SANTA FE",
+   "localidad": "CORREA",
+   "ciclo_senasa": "II",
+   "tipo_planta": "elaboración o despostada",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011905310104",
+     "desde": "2019-05-31",
+     "vence": "2029-08-30",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4704",
+   "titular_senasa": "M DODERO COMPANIA GENERAL DE SERVICIOS S A",
+   "nombre_registro_destino": "M. DODERO COMPAÑÍA GENERAL DE SERVICIOS S.A.",
+   "cuit": "30640500235",
+   "provincia": "BUENOS AIRES",
+   "localidad": "EL TALAR",
+   "ciclo_senasa": "III",
+   "tipo_planta": "dador de frío",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011911110059",
+     "desde": "2019-11-11",
+     "vence": "2029-11-10",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    },
+    {
+     "destino": "China",
+     "especie": "porcina",
+     "estado": "vigente",
+     "registro": "CARG01021911110009",
+     "desde": "2019-01-01",
+     "vence": "2028-12-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    },
+    {
+     "destino": "China",
+     "especie": "ovina",
+     "estado": "suspendida",
+     "registro": "CARG01031911110003",
+     "desde": "2019-11-11",
+     "vence": "2029-11-10",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    },
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01051911110025",
+     "desde": "2019-11-11",
+     "vence": "2025-09-16",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4720",
+   "titular_senasa": "FRIGORIFICO FORRES-BELTRAN SA",
+   "nombre_registro_destino": "FRIGORÍFICO FORRES-BELTRÁN S.A.",
+   "cuit": "30710014287",
+   "provincia": "SANTIAGO DEL ESTERO",
+   "localidad": "FORRES",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011808010084",
+     "desde": "2018-08-01",
+     "vence": "2028-07-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4750",
+   "titular_senasa": "MENUDENCIAS DEL CENTRO S. A.",
+   "nombre_registro_destino": "MENUDENCIAS DEL CENTRO S.A",
+   "cuit": "30712002820",
+   "provincia": "CORDOBA",
+   "localidad": "JUAREZ CELMAN",
+   "ciclo_senasa": "II",
+   "tipo_planta": "elaboración o despostada",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011905310105",
+     "desde": "2019-05-31",
+     "vence": "2029-09-30",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    },
+    {
+     "destino": "China",
+     "especie": "porcina",
+     "estado": "vigente",
+     "registro": "CARG01022310200002",
+     "desde": "2023-10-20",
+     "vence": "2028-10-20",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4770",
+   "titular_senasa": "COLD LAND S.A.",
+   "nombre_registro_destino": "COLD LAND S.A.",
+   "cuit": "30710949529",
+   "provincia": "BUENOS AIRES",
+   "localidad": "ZARATE",
+   "ciclo_senasa": "III",
+   "tipo_planta": "dador de frío",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011809280100",
+     "desde": "2018-09-28",
+     "vence": "2028-09-27",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    },
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01052210250001",
+     "desde": "2022-10-25",
+     "vence": "2027-10-25",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4776",
+   "titular_senasa": null,
+   "nombre_registro_destino": "FAENAR S.R.L.",
+   "cuit": null,
+   "provincia": null,
+   "localidad": null,
+   "ciclo_senasa": null,
+   "tipo_planta": "aves (padrón avícola no consultado)",
+   "faena_bovina": null,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": null,
+   "tiene_ficha_en_el_sitio": false,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01051911110026",
+     "desde": "2019-11-11",
+     "vence": "2029-11-10",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4782",
+   "titular_senasa": null,
+   "nombre_registro_destino": "GRANJA TRES ARROYOS SOCIEDAD ANONIMA COMERCIAL AGROPECUARIA FIN E INDUSTRIAL",
+   "cuit": null,
+   "provincia": null,
+   "localidad": null,
+   "ciclo_senasa": null,
+   "tipo_planta": "aves (padrón avícola no consultado)",
+   "faena_bovina": null,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": null,
+   "tiene_ficha_en_el_sitio": false,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01051809280020",
+     "desde": "2018-09-28",
+     "vence": "2028-09-27",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4795",
+   "titular_senasa": "GRANJA S.R.L.",
+   "nombre_registro_destino": "GRANJA S.R.L.",
+   "cuit": "30707401008",
+   "provincia": "CORDOBA",
+   "localidad": "CORDOBA",
+   "ciclo_senasa": "II",
+   "tipo_planta": "elaboración o despostada",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011911110117",
+     "desde": "2019-01-01",
+     "vence": "2028-12-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    },
+    {
+     "destino": "China",
+     "especie": "porcina",
+     "estado": "vigente",
+     "registro": "CARG01021911110010",
+     "desde": "2019-01-01",
+     "vence": "2028-12-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    },
+    {
+     "destino": "China",
+     "especie": "ovina",
+     "estado": "suspendida",
+     "registro": "CARG01031911110007",
+     "desde": "2019-01-01",
+     "vence": "2028-12-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    },
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01051911110027",
+     "desde": "2019-11-11",
+     "vence": "2025-09-16",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4880",
+   "titular_senasa": null,
+   "nombre_registro_destino": "FADEL S.A.",
+   "cuit": null,
+   "provincia": null,
+   "localidad": null,
+   "ciclo_senasa": null,
+   "tipo_planta": "aves (padrón avícola no consultado)",
+   "faena_bovina": null,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": null,
+   "tiene_ficha_en_el_sitio": false,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01051809280021",
+     "desde": "2018-09-28",
+     "vence": "2028-09-27",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4886",
+   "titular_senasa": "FRIGORIFICO QUALITA SA",
+   "nombre_registro_destino": "FRIGORÍFICO QUALITA S.A.",
+   "cuit": "30710810199",
+   "provincia": "CORDOBA",
+   "localidad": "COLONIA CAROYA",
+   "ciclo_senasa": "I",
+   "tipo_planta": "matadero sin rubro de faena bovina",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "porcina",
+     "estado": "vigente",
+     "registro": "CARG01021911110004",
+     "desde": "2019-11-11",
+     "vence": "2029-11-10",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4889",
+   "titular_senasa": null,
+   "nombre_registro_destino": "COTO CENTRO INTEGRAL DE COMERCIALIZACION S.A.",
+   "cuit": null,
+   "provincia": null,
+   "localidad": null,
+   "ciclo_senasa": null,
+   "tipo_planta": "aves (padrón avícola no consultado)",
+   "faena_bovina": null,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": null,
+   "tiene_ficha_en_el_sitio": false,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01051809280022",
+     "desde": "2018-09-28",
+     "vence": "2028-09-27",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4948",
+   "titular_senasa": "CARNES PORCINAS SELECCIONADAS  SA",
+   "nombre_registro_destino": "CARNES PORCINAS SELECCIONADAS SA",
+   "cuit": "30707702695",
+   "provincia": "BUENOS AIRES",
+   "localidad": "GENERAL LAS HERAS",
+   "ciclo_senasa": "I",
+   "tipo_planta": "matadero sin rubro de faena bovina",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "porcina",
+     "estado": "suspendida",
+     "registro": "CARG01021911110005",
+     "desde": "2019-11-11",
+     "vence": "2025-06-30",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "5029",
+   "titular_senasa": null,
+   "nombre_registro_destino": "QUE RICO S.A",
+   "cuit": null,
+   "provincia": null,
+   "localidad": null,
+   "ciclo_senasa": null,
+   "tipo_planta": "aves (padrón avícola no consultado)",
+   "faena_bovina": null,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": null,
+   "tiene_ficha_en_el_sitio": false,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "aviar",
+     "estado": "suspendida",
+     "registro": "CARG01051809280023",
+     "desde": "2018-09-28",
+     "vence": "2028-09-27",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "5039",
+   "titular_senasa": "AZUL NATURAL BEEF S.A.",
+   "nombre_registro_destino": "AZUL NATURAL BEEF S.A.",
+   "cuit": "30715228277",
+   "provincia": "BUENOS AIRES",
+   "localidad": "AZUL",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011809280101",
+     "desde": "2018-09-28",
+     "vence": "2028-09-27",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "5209",
+   "titular_senasa": "METATECH SA",
+   "nombre_registro_destino": "METATECH S.A.",
+   "cuit": "30717576906",
+   "provincia": "LA PAMPA",
+   "localidad": "BERNASCONI",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": "HABILITADO",
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01011911050108",
+     "desde": "2019-01-01",
+     "vence": "2028-12-31",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "5359",
+   "titular_senasa": "COMPAÑIA CENTRAL PAMPEANA S.A.",
+   "nombre_registro_destino": "COMPAÑIA CENTRAL PAMPEANA S.A.",
+   "cuit": "30714617318",
+   "provincia": "ENTRE RIOS",
+   "localidad": "COLONIA ADELA",
+   "ciclo_senasa": "II",
+   "tipo_planta": "elaboración o despostada",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01012405150008",
+     "desde": "2024-05-15",
+     "vence": "2029-05-15",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "5373",
+   "titular_senasa": "PAMPA COMPANIA DE CARNES S.A.S.",
+   "nombre_registro_destino": "PAMPA COMPANIA DE CARNES S.A.S.",
+   "cuit": "30716263645",
+   "provincia": "BUENOS AIRES",
+   "localidad": "TRES LOMAS",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": "TRANSFERIDO",
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01012310060004",
+     "desde": "2023-10-02",
+     "vence": "2028-10-02",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "5400",
+   "titular_senasa": "NESTOR TOMASELLO S.R.L.",
+   "nombre_registro_destino": "NESTOR TOMASELLO S.R.L.",
+   "cuit": "30715529234",
+   "provincia": "SANTA FE",
+   "localidad": "RICARDONE",
+   "ciclo_senasa": "II",
+   "tipo_planta": "elaboración o despostada",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "destino": "China",
+     "especie": "bovina",
+     "estado": "vigente",
+     "registro": "CARG01012403130007",
+     "desde": "2024-03-13",
+     "vence": "2029-03-13",
+     "organismo": "GACC (Aduana de China), registro CIFER",
+     "fuente": "https://ciferquery.singlewindow.cn/",
+     "consultado": "2026-12-14"
+    }
+   ]
+  }
+ ]
+}
