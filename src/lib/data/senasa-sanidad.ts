@@ -32,8 +32,7 @@ export const FUENTES: Record<string, Fuente> = {
   brucelosis_estrategica: { norma: 'Res. SENASA 957/2024', titulo: 'Vacunación estratégica RB51 y DeltaPGM en adultas', url: 'https://www.argentina.gob.ar/noticias/avanza-vacunacion-estrategica-antibrucelica-con-cepas-rb51-y-deltapgm' },
   brucelosis_movimiento: { norma: 'Res. SENASA 421/2025', titulo: 'Requisitos serológicos de brucelosis para movimiento/exposiciones', url: 'https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-421-2025-413903/texto' },
   tuberculosis_plan: { norma: 'Res. SENASA 128/2012', titulo: 'Plan Nacional de Control y Erradicación de la Tuberculosis Bovina', url: 'https://www.argentina.gob.ar/senasa/programas-sanitarios/cadena-animal/bovinos-y-bubalinos/bovinos-y-bubalinos-producci%C3%B3n-primaria/tuberculosis-bovina' },
-  garrapata_plan: { norma: 'Res. SENASA 382/2017', titulo: 'Plan Nacional de Control y/o Erradicación de la Garrapata del Bovino', url: 'https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-382-2017-275903/actualizacion' },
-  garrapata_actualizacion: { norma: 'Res. SENASA 917/2024', titulo: 'Actualización del Plan Nacional de la Garrapata', url: 'https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-917-2024-402629/texto' },
+  garrapata_plan: { norma: 'Res. SENASA 655/2026', titulo: 'Plan Nacional de Control Integrado y Erradicación de la Garrapata Común del Bovino (B.O. 22/07/2026; abrogó las Res. 382/2017 y 917/2024)', url: 'https://www.boletinoficial.gob.ar/detalleAviso/primera/344770/20260722' },
   transporte: { norma: 'Res. SENASA 723/2025', titulo: 'Verificación de habilitación de medios de transporte de animales', url: 'https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-723-2025-417744/texto' },
   dte: { norma: 'DT-e (SIGSA)', titulo: 'Documento de Tránsito electrónico', url: 'https://www.argentina.gob.ar/senasa/micrositios/dte' },
   renspa: { norma: 'RENSPA', titulo: 'Registro Nacional Sanitario de Productores Agropecuarios', url: 'https://www.argentina.gob.ar/senasa/micrositios/renspa' },
@@ -151,12 +150,12 @@ export const PLANES: PlanSanitario[] = [
     especies: ['bovinos'],
     obligatorio: true,
     regimen:
-      'Esquema de barrera: zona libre (indemne) vs zona de control/erradicación (infestada), con tratamientos garrapaticidas obligatorios y baños/certificación para cruzar la barrera. Res. 917/2024 actualiza las estrategias de tratamiento.',
-    categorias_afectadas: 'Bovinos que se mueven a través de la barrera zoosanitaria.',
+      'Tres estrategias por zona (Res. 655/2026, art. 5 y Anexo II): Resguardo Sanitario (RS), zona naturalmente libre; Erradicación (E), zona con presencia de garrapata; Control poblacional con monitoreo voluntario (C), zona endémica. Los egresos de zona C hacia establecimientos o ferias de zonas E y RS requieren inspección pre-despacho (FIDHA) y tratamiento precaucional obligatorio (art. 16).',
+    categorias_afectadas: 'Bovinos, bubalinos y equinos que se mueven entre zonas con distinta estrategia.',
     resumen:
-      'Plan Nacional de Control y/o Erradicación de la Garrapata (Ley 12.566, Dec. 7623/1954, Res. 382/2017, act. Res. 917/2024). La Tristeza bovina (babesiosis + anaplasmosis) es transmitida por la garrapata. Los límites geográficos exactos de la barrera están en los anexos de la Res. 382/2017 y modificatorias.',
+      'Plan Nacional de Control Integrado y Erradicación de la Garrapata Común del Bovino (Ley 12.566; Res. SENASA 655/2026, que abrogó las Res. 382/2017 y 917/2024). La Tristeza bovina (babesiosis + anaplasmosis) es transmitida por la garrapata. Qué provincias y departamentos van en cada estrategia lo fija el Anexo II de la Res. 655/2026: por ejemplo, Corrientes entera está en C y Entre Ríos entera en E.',
     zoonosis: false,
-    fuentes: ['garrapata_plan', 'garrapata_actualizacion'],
+    fuentes: ['garrapata_plan'],
   },
 ]
 
@@ -204,7 +203,7 @@ export const CALENDARIO_AFTOSA_2026: CampanaAftosa[] = [
     ventana: 'Segundo semestre 2026 (según Plan Local)',
     categorias: 'Solo terneros y terneras (refuerzo)',
     detalle:
-      'Desde 2025/2026 la 2da campaña vacuna únicamente terneros y terneras; se dejan de vacunar sistemáticamente vaquillonas, novillos, novillitos y toritos. Verificar la fecha del distrito con el Ente Sanitario.',
+      'Desde 2026 (Res. 711/2025, Anexo III) la 2da campaña vacuna únicamente terneros y terneras; se dejan de vacunar sistemáticamente vaquillonas, novillos, novillitos y toritos. Verificar la fecha del distrito con el Ente Sanitario.',
   },
 ]
 
@@ -300,9 +299,9 @@ export const REQUISITOS_MOVIMIENTO: RequisitoMovimiento[] = [
     fuentes: ['brucelosis_movimiento'],
   },
   {
-    concepto: 'Barrera de garrapata',
-    regla: 'Para cruzar de zona infestada (control/erradicación) a zona libre se exige tratamiento garrapaticida y baño/certificación. Los límites de la barrera están en los anexos de la Res. 382/2017 y modificatorias.',
-    fuentes: ['garrapata_plan', 'garrapata_actualizacion'],
+    concepto: 'Garrapata: movimiento entre zonas (RS / E / C)',
+    regla: 'Res. 655/2026, art. 16: los egresos desde zona C hacia establecimientos o ferias de zonas E y RS requieren inspección pre-despacho (FIDHA) y tratamiento precaucional obligatorio; desde establecimientos oficialmente limpios de zonas E y RS no se exige ni FIDHA ni tratamiento. Ningún animal puede circular con garrapata por zonas E y RS salvo con destino a faena inmediata, que lleva DT-e con la leyenda «FAENA INMEDIATA GARRAPATA» y transporte precintado (art. 17). Las zonas de cada provincia y departamento están en el Anexo II.',
+    fuentes: ['garrapata_plan'],
   },
   {
     concepto: 'Transporte',

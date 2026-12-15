@@ -57,7 +57,7 @@ const PASOS = [
   {
     name: 'Segunda campaña antiaftosa (segundo semestre)',
     text:
-      'En la segunda campaña anual se revacuna contra la fiebre aftosa. Desde 2025/2026 alcanza únicamente a terneros y terneras: se dejan de vacunar sistemáticamente vaquillonas, novillos, novillitos y toritos. El mes exacto lo fija el Ente Sanitario de cada distrito.',
+      'En la segunda campaña anual se revacuna contra la fiebre aftosa. Desde 2026 (Res. SENASA 711/2025, Anexo III) alcanza únicamente a terneros y terneras: se dejan de vacunar sistemáticamente vaquillonas, novillos, novillitos y toritos. El mes exacto lo fija el Ente Sanitario de cada distrito.',
   },
   {
     name: 'Antiparasitarios y sanidad complementaria',
