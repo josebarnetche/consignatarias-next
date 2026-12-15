@@ -7,6 +7,14 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.268.6] — 2026-12-15
+
+### Cambiado
+- **/calendario-sanitario-bovino: title y description que entran enteros y ponen «SENASA» junto al término buscado.** La guía tiene 1.057 impresiones en 28 días, posición ~6,3 y CTR 1,6 % (GSC); la consulta más vista es «calendario sanitario bovino senasa» y el title rendido (93 car.) dejaba «SENASA» al final, cortado. La description (262 car.) se cortaba antes de los datos.
+  - Title: «Calendario sanitario bovino SENASA: aftosa y brucelosis».
+  - Description (162 car.): las dos campañas antiaftosa 2026 (Res. 711/2025) y el vacunador que se elige desde 2027 (Res. 201/2026), datos que ya están en la página con su fuente. Open Graph alineado.
+  - H1, cuerpo, schema y canonical sin cambios. No se agregan fechas 2027: SENASA todavía no publicó el calendario oficial de campañas 2027. Corrida SEO 492.
+
 ## [1.268.5] — 2026-12-15
 
 ### Cambiado

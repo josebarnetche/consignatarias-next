@@ -145,9 +145,9 @@ const FAQ_GUIA: { pregunta: string; respuesta: string; fuentes?: string[] }[] = 
 const FAQ = [...FAQ_GUIA, ...FAQ_SANIDAD]
 
 export const metadata: Metadata = {
-  title: 'Calendario sanitario bovino: vacunación antiaftosa y plan sanitario (SENASA)',
+  title: 'Calendario sanitario bovino SENASA: aftosa y brucelosis',
   description:
-    'El calendario sanitario bovino 2026 con su resolución SENASA citada: campañas antiaftosa (Res. 711/2025), brucelosis, plan por época, el veterinario vacunador que elegís desde 2027 (Res. 201/2026), zonas con y sin vacunación y los requisitos para mover hacienda.',
+    'Vacunación antiaftosa y brucelosis por resolución SENASA: 1ra campaña de enero a abril (2026), 2da solo terneros y terneras, y el vacunador que elegís desde 2027.',
   keywords: [
     'calendario sanitario bovino',
     'calendario sanitario bovino vacunacion antiaftosa',
@@ -166,9 +166,9 @@ export const metadata: Metadata = {
     'elección de vacunador aftosa 2027',
   ],
   openGraph: {
-    title: 'Calendario sanitario bovino: vacunación antiaftosa y plan sanitario',
+    title: 'Calendario sanitario bovino SENASA: aftosa y brucelosis',
     description:
-      'Las campañas antiaftosa 2026, brucelosis, el vacunador elegido desde 2027 y los requisitos para mover hacienda, cada regla con su resolución SENASA.',
+      'Vacunación antiaftosa y brucelosis por resolución SENASA: 1ra campaña de enero a abril (2026), 2da solo terneros y terneras, y el vacunador que elegís desde 2027.',
     url: PAGE_URL,
     type: 'article',
     images: ['https://www.consignatarias.com.ar/og-image.png'],
