@@ -7,6 +7,15 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.268.1] — 2026-12-15
+
+### Corregido
+- **Garrapata: norma vigente.** `senasa-sanidad.ts` (que alimenta `animal_health_plan`, `livestock_movement_rules` y las páginas de sanidad) citaba las Res. SENASA 382/2017 y 917/2024, que la **Res. 655/2026** (B.O. 22/07/2026, art. 29) abrogó.
+  - Ahora cita la 655/2026 y describe sus tres estrategias por zona: RS, E y C (art. 5 y Anexo II).
+  - Reglas de movimiento: inspección pre-despacho (FIDHA) y tratamiento precaucional para los egresos de zona C hacia zonas E y RS (art. 16); faena inmediata con DT-e «FAENA INMEDIATA GARRAPATA» (art. 17).
+  - Ejemplo del Anexo II: Corrientes entera en C, Entre Ríos entera en E.
+- **Aftosa: desde cuándo rige la segunda campaña sólo para terneros.** Decía «desde 2025/2026»; la Res. 711/2025, Anexo III, la fija «a partir del año 2026». Corregido en el calendario del MCP y en `/calendario-sanitario-bovino`.
+
 ## [1.268.0] — 2026-12-15
 
 ### Agregado
