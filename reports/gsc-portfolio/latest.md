@@ -1,60 +1,61 @@
-# Portfolio Search Console — 2026-W49
+# Portfolio Search Console — 2026-W50
 
-Semana 2026-11-29 → 2026-12-05 (vs 2026-11-22 → 2026-11-28). Generado 2026-12-08.
+Semana 2026-12-06 → 2026-12-12 (vs 2026-11-29 → 2026-12-05). Generado 2026-12-15.
 
-**Portfolio:** 1.544 clics (33.3%) · 100.076 impresiones (30%)
+**Portfolio:** 1.250 clics (-19%) · 85.821 impresiones (-14.2%)
 
 ## Alertas
-- 🔴 thisandmate.com: home "Duplicate without user-selected canonical" (rastreada 2026-11-23)
+- 🔴 ethics.ar: clics -90.3% (113 → 11)
+- 🔴 thisandmate.com: home "Duplicate, Google chose different canonical than user" (rastreada 2026-12-14)
+- 🟠 trazabilidadsimple.com.ar: propiedad sin verificar — verificar por DNS o con la meta etiqueta desde el panel del sitio
+- 🟠 trazabilidadsimple.com.ar: propiedad sin verificar — verificar por DNS o con la meta etiqueta desde el panel del sitio
 - 🟠 joyitas.ar: propiedad sin verificar — verificar por DNS o con la meta etiqueta desde el panel del sitio
-- 🟠 trazabilidadsimple.com.ar: propiedad sin verificar — verificar por DNS o con la meta etiqueta desde el panel del sitio
-- 🟠 trazabilidadsimple.com.ar: propiedad sin verificar — verificar por DNS o con la meta etiqueta desde el panel del sitio
 
 ## Por propiedad
 
 | Propiedad | Clics | vs sem. | Impr | CTR | Pos | Págs. impr. 28d | Home | Sitemaps |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| consignatarias.com.ar | 1.173 | 39.1% | 85.052 | 1.4% | 6.4 | 3.068 | Submitted and indexed | /sitemap.xml |
-| ethics.ar | 113 | 18.9% | 1.015 | 11.1% | 6.9 | 32 | Page with redirect | — |
-| platerialossada.com.ar | 93 | 20.8% | 833 | 11.2% | 7.0 | 165 | Submitted and indexed | /sitemap_blog.xml, /sitemap.xml |
-| siagro.com.ar | 55 | 44.7% | 5.263 | 1.0% | 8.4 | 172 | Submitted and indexed | /sitemap_index.xml |
-| golfstats.com.ar | 45 | -13.5% | 4.102 | 1.1% | 10.0 | 330 | Submitted and indexed | /sitemap.xml |
-| proactiverecovery.com.ar | 39 | -17% | 1.364 | 2.9% | 10.5 | 63 | Submitted and indexed | /sitemap.xml |
-| memola.com.ar | 16 | 300% | 906 | 1.8% | 10.7 | 52 | Submitted and indexed | /sitemap-index.xml, /video-sitemap.xml |
-| rincondeurunday.com.ar | 3 | 100% | 1.248 | 0.2% | 7.3 | 4 | Submitted and indexed | /sitemap.xml |
-| estudiozaracho.com.ar | 3 | 200% | 68 | 4.4% | 5.3 | 2 | Submitted and indexed | /sitemap-index.xml |
-| kyl.com.ar | 3 | 100% | 48 | 6.3% | 5.4 | 1 | Submitted and indexed | /sitemap.xml |
-| semen.com.ar | 1 | 100% | 18 | 5.6% | 12.2 | 1 | Submitted and indexed | /sitemap.xml |
-| bovinos.com.ar | 0 | 0% | 82 | 0.0% | 14.4 | 3 | Submitted and indexed | /sitemap.xml |
-| energiasrl.com.ar | 0 | -100% | 34 | 0.0% | 10.7 | 1 | Submitted and indexed | — |
-| sociedadrural.com.ar | 0 | 0% | 32 | 0.0% | 43.1 | 4 | Submitted and indexed | — |
-| ganado.com.ar | 0 | 0% | 6 | 0.0% | 25.0 | 1 | Submitted and indexed | /sitemap.xml |
-| la.com.ar | 0 | 0% | 3 | 0.0% | 31.7 | 11 | Submitted and indexed | /sitemap.xml |
-| thisandmate.com | 0 | 0% | 2 | 0.0% | 2.0 | 2 | Duplicate without user-selected canonical | /sitemap.xml |
+| consignatarias.com.ar | 972 | -17.1% | 71.594 | 1.4% | 6.5 | 3.094 | Submitted and indexed | /sitemap.xml |
+| platerialossada.com.ar | 118 | 26.9% | 1.035 | 11.4% | 7.1 | 186 | Submitted and indexed | /sitemap_blog.xml, /sitemap.xml |
+| siagro.com.ar | 50 | -9.1% | 5.042 | 1.0% | 9.2 | 175 | Submitted and indexed | /sitemap_index.xml |
+| golfstats.com.ar | 49 | 8.9% | 4.394 | 1.1% | 10.1 | 312 | Submitted and indexed | /sitemap.xml |
+| proactiverecovery.com.ar | 32 | -17.9% | 1.338 | 2.4% | 12.6 | 56 | Submitted and indexed | /sitemap.xml |
+| ethics.ar | 11 | -90.3% | 144 | 7.6% | 10.6 | 25 | Page with redirect | — |
+| estudiozaracho.com.ar | 9 | 200% | 82 | 11.0% | 6.6 | 2 | Submitted and indexed | /sitemap-index.xml |
+| memola.com.ar | 5 | -68.7% | 726 | 0.7% | 10.8 | 53 | Submitted and indexed | /sitemap-index.xml, /video-sitemap.xml |
+| rincondeurunday.com.ar | 2 | -33.3% | 1.236 | 0.2% | 7.8 | 4 | Submitted and indexed | /sitemap.xml |
+| kyl.com.ar | 2 | -33.3% | 48 | 4.2% | 23.7 | 1 | Submitted and indexed | /sitemap.xml |
+| bovinos.com.ar | 0 | 0% | 85 | 0.0% | 26.4 | 3 | Submitted and indexed | /sitemap.xml |
+| energiasrl.com.ar | 0 | 0% | 35 | 0.0% | 9.6 | 1 | Submitted and indexed | — |
+| sociedadrural.com.ar | 0 | 0% | 33 | 0.0% | 56.6 | 1 | Submitted and indexed | — |
+| thisandmate.com | 0 | 0% | 11 | 0.0% | 53.3 | 5 | Duplicate, Google chose different canonical than user | /sitemap.xml |
+| ganado.com.ar | 0 | 0% | 11 | 0.0% | 46.8 | 1 | Submitted and indexed | /sitemap.xml |
+| la.com.ar | 0 | 0% | 4 | 0.0% | 13.0 | 12 | Alternate page with proper canonical tag | /sitemap.xml |
+| semen.com.ar | 0 | -100% | 3 | 0.0% | 7.0 | 1 | Submitted and indexed | /sitemap.xml |
 | platerialossada.com | 0 | 0% | 0 | 0.0% | — | 0 | Page with redirect | — |
 | www.platerialossada.com.ar | 0 | 0% | 0 | 0.0% | — | 0 | Alternate page with proper canonical tag | — |
 
 ## Top queries de la semana
 
-- **consignatarias.com.ar**: precio novillo para arrendamiento hoy (14 clics, pos 6.7) · indice novillo arrendamiento (11 clics, pos 7.0) · precio novillo arrendamiento mercado de cañuelas (9 clics, pos 7.7)
-- **ethics.ar**: ethics (60 clics, pos 2.7) · ethics ropa (24 clics, pos 2.0) · ethics ar (6 clics, pos 1.0)
-- **platerialossada.com.ar**: plateria lossada (27 clics, pos 1.1) · lossada (10 clics, pos 3.0) · lossada plateria (9 clics, pos 1.1)
-- **siagro.com.ar**: cletodim 48 marbete (2 clics, pos 7.1) · siagro (2 clics, pos 8.7) · bolsa de maiz de 50 kg precio (1 clics, pos 3.3)
-- **golfstats.com.ar**: area 60 golf club (1 clics, pos 9.8) · areco golf (1 clics, pos 5.6) · ascochinga golf club (1 clics, pos 10.3)
-- **proactiverecovery.com.ar**: pro active recovery (14 clics, pos 1.0) · proactive recovery (3 clics, pos 2.5) · pileta crioterapia (1 clics, pos 7.2)
-- **memola.com.ar**: memola (2 clics, pos 2.3) · acerca de nuestra empresa (0 clics, pos 31.7) · advertising posadas (0 clics, pos 9.7)
-- **rincondeurunday.com.ar**: 1 kg de vacio para cuantas personas alcanza (0 clics, pos 6.5) · 1 kilo de bondiola para cuántas personas alcanza (0 clics, pos 8.0) · 1 kilo de vacio para cuantas personas (0 clics, pos 5.1)
-- **estudiozaracho.com.ar**: accountant near me (0 clics, pos 7.5) · estudio contable (0 clics, pos 7.0) · estudios contables (0 clics, pos 4.0)
-- **kyl.com.ar**: k y l (0 clics, pos 3.5) · kyl (0 clics, pos 3.4) · kyl.com (0 clics, pos 2.0)
+- **consignatarias.com.ar**: precio novillo arrendamiento mercado de cañuelas (12 clics, pos 7.0) · precio novillo para arrendamiento hoy canal rural (10 clics, pos 4.2) · precio novillo arrendamiento mensual (8 clics, pos 6.2)
+- **platerialossada.com.ar**: plateria lossada (42 clics, pos 1.1) · plateria losada (12 clics, pos 1.0) · lossada plateria (7 clics, pos 1.2)
+- **siagro.com.ar**: adv 1151 ig (1 clics, pos 1.5) · bicheron precio (1 clics, pos 1.2) · cletodim 48 (1 clics, pos 5.5)
+- **golfstats.com.ar**: champaqui golf (2 clics, pos 8.0) · ascochinga golf club (1 clics, pos 10.2) · media luna polo club (1 clics, pos 10.0)
+- **proactiverecovery.com.ar**: proactive recovery (6 clics, pos 3.4) · proactive (5 clics, pos 2.7) · pro active recovery (3 clics, pos 1.0)
+- **ethics.ar**: ethics (6 clics, pos 1.5) · ethics ar (2 clics, pos 1.0) · ethics ropa (2 clics, pos 5.3)
+- **estudiozaracho.com.ar**: best tax accountant service (0 clics, pos 1.0) · contadores en corrientes capital (0 clics, pos 17.6) · estudio contable (0 clics, pos 4.3)
+- **memola.com.ar**: memola (2 clics, pos 3.2) · ads agro (0 clics, pos 9.0) · advertising agency (0 clics, pos 1.0)
+- **rincondeurunday.com.ar**: 1 kilo de vacio para cuantas personas (1 clics, pos 5.5) · 1 kg de carne asada para cuantas personas alcanza (0 clics, pos 11.0) · 1 kg de vacio para cuantas personas alcanza (0 clics, pos 4.0)
+- **kyl.com.ar**: kofman y lissarrague (1 clics, pos 2.0) · bb trading dietikon (0 clics, pos 78.0) · k y l (0 clics, pos 4.0)
 
 ## Rozando la primera página (28 días, pos 4-20, ≥30 impr; ⚠ = cero clics)
 
-- **consignatarias.com.ar**: indice novillo arrendamiento (3.873 impr · 25 clics · pos 7.4) · precio novillo para arrendamiento hoy (2.793 impr · 37 clics · pos 6.7) · precio novillo arrendamiento (1.936 impr · 17 clics · pos 7.2) · indice novillo arrendamiento mensual (1.813 impr · 9 clics · pos 8.1) · precio novillo arrendamiento mensual (1.723 impr · 17 clics · pos 6.6)
-- **ethics.ar**: ⚠ ethic (84 impr · 0 clics · pos 13.3) · ⚠ ure (44 impr · 0 clics · pos 6.7)
-- **platerialossada.com.ar**: ⚠ bombilla personalizada (99 impr · 0 clics · pos 7.7) · ⚠ mate personalizado (77 impr · 0 clics · pos 8.6) · ⚠ mates con iniciales (36 impr · 0 clics · pos 4.1)
-- **siagro.com.ar**: ⚠ levamisol gotas (203 impr · 0 clics · pos 9.6) · ⚠ bolsa de maiz (185 impr · 0 clics · pos 5.7) · ⚠ bolsa de maiz precio (159 impr · 0 clics · pos 6.2) · ⚠ bolsa maiz (150 impr · 0 clics · pos 6.8) · ⚠ comida seca para perros (139 impr · 0 clics · pos 10.1)
-- **golfstats.com.ar**: ⚠ acantilados golf (132 impr · 0 clics · pos 9.1) · ⚠ tandil golf club (127 impr · 0 clics · pos 8.0) · ⚠ boulogne golf club (115 impr · 0 clics · pos 7.9) · ⚠ golf club (103 impr · 0 clics · pos 10.9) · ⚠ san sebastian golf (88 impr · 0 clics · pos 7.7)
-- **proactiverecovery.com.ar**: proactive (102 impr · 13 clics · pos 6.1) · pileta crioterapia (88 impr · 2 clics · pos 7.7) · sauna portatil (72 impr · 1 clics · pos 8.1) · ⚠ botas recovery (68 impr · 0 clics · pos 8.8) · ⚠ pileta de crioterapia (64 impr · 0 clics · pos 8.0)
-- **memola.com.ar**: ⚠ inmag (259 impr · 0 clics · pos 9.2) · ⚠ inml (76 impr · 0 clics · pos 5.2) · ⚠ plateria lossada (57 impr · 0 clics · pos 7.9) · pasto nilo (43 impr · 1 clics · pos 8.7)
-- **kyl.com.ar**: ⚠ kyl (39 impr · 0 clics · pos 5.6)
-- **bovinos.com.ar**: ⚠ braford (76 impr · 0 clics · pos 16.7)
+- **consignatarias.com.ar**: indice novillo arrendamiento (4.403 impr · 25 clics · pos 7.2) · precio novillo para arrendamiento hoy (3.084 impr · 35 clics · pos 6.9) · precio novillo arrendamiento (2.354 impr · 22 clics · pos 7.2) · novillo arrendamiento (2.071 impr · 8 clics · pos 8.0) · precio novillo arrendamiento mensual (1.947 impr · 22 clics · pos 6.4)
+- **platerialossada.com.ar**: bombilla personalizada (109 impr · 1 clics · pos 9.2) · ⚠ mate personalizado (100 impr · 0 clics · pos 9.1) · ⚠ bombillo (59 impr · 0 clics · pos 8.6)
+- **siagro.com.ar**: ⚠ bolsa de maiz precio (201 impr · 0 clics · pos 5.5) · ⚠ bolsa de maiz (190 impr · 0 clics · pos 6.4) · ⚠ bolsa maiz (184 impr · 0 clics · pos 6.4) · ⚠ maiz (154 impr · 0 clics · pos 9.1) · ⚠ promectina plus 3.15 (152 impr · 0 clics · pos 4.4)
+- **golfstats.com.ar**: ⚠ acantilados golf (252 impr · 0 clics · pos 9.3) · ⚠ golf club (167 impr · 0 clics · pos 9.2) · ⚠ tandil golf club (139 impr · 0 clics · pos 7.8) · ⚠ la orquidea golf (129 impr · 0 clics · pos 10.4) · ⚠ boulogne golf club (126 impr · 0 clics · pos 9.0)
+- **proactiverecovery.com.ar**: proactive (104 impr · 12 clics · pos 5.2) · pileta crioterapia (81 impr · 2 clics · pos 7.2) · ⚠ botas recovery (69 impr · 0 clics · pos 9.1) · ⚠ crioterapia en casa (67 impr · 0 clics · pos 9.6) · ⚠ pileta de crioterapia (53 impr · 0 clics · pos 8.7)
+- **ethics.ar**: ⚠ ethic (72 impr · 0 clics · pos 10.6)
+- **memola.com.ar**: ⚠ inmag (277 impr · 0 clics · pos 9.2) · ⚠ inml (79 impr · 0 clics · pos 6.5) · ⚠ plateria lossada (43 impr · 0 clics · pos 7.7) · pasto nilo (30 impr · 1 clics · pos 8.9)
+- **kyl.com.ar**: ⚠ kyl (44 impr · 0 clics · pos 5.5)
+- **bovinos.com.ar**: ⚠ braford (86 impr · 0 clics · pos 13.8)
