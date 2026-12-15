@@ -625,7 +625,7 @@
     "name": "FRIGORIFICO H V S A",
     "matricula": "363",
     "province": "LA PAMPA",
-    "stage": 1,
+    "stage": 2,
     "senasaActive": true,
     "senasaLastSeen": "2026-12-07"
   },
@@ -1507,7 +1507,7 @@
     "name": "COOPERATIVA DE TRABAJO AGUA VIVA LIMITADA",
     "matricula": "4002",
     "province": "TUCUMAN",
-    "stage": 2,
+    "stage": 1,
     "senasaActive": true,
     "senasaLastSeen": "2026-12-07"
   },
@@ -2461,7 +2461,7 @@
     "name": "FRIGORIFICO FLOR DE CEIBO S.A.",
     "matricula": "4024",
     "province": "ENTRE RIOS",
-    "stage": 3,
+    "stage": 1,
     "senasaActive": true,
     "senasaLastSeen": "2026-12-07"
   },
@@ -2470,7 +2470,7 @@
     "name": "FRIGORIFICO EL BRILLANTE S.R.L.",
     "matricula": "5327",
     "province": "ENTRE RIOS",
-    "stage": 3,
+    "stage": 1,
     "senasaActive": true,
     "senasaLastSeen": "2026-12-07"
   },
@@ -2488,7 +2488,7 @@
     "name": "PALADINI S.A.",
     "matricula": "6335",
     "province": "SANTA FE",
-    "stage": 3,
+    "stage": 1,
     "senasaActive": true,
     "senasaLastSeen": "2026-12-07"
   },
@@ -2497,7 +2497,7 @@
     "name": "MUNICIPALIDAD DE RIACHUELO",
     "matricula": "18297",
     "province": "CORRIENTES",
-    "stage": 3,
+    "stage": 1,
     "senasaActive": true,
     "senasaLastSeen": "2026-12-07"
   },
@@ -2506,7 +2506,7 @@
     "name": "MUNICIPALIDAD DE ZAPALA",
     "matricula": "6844",
     "province": "NEUQUEN",
-    "stage": 3,
+    "stage": 1,
     "senasaActive": true,
     "senasaLastSeen": "2026-12-07"
   },
@@ -2515,7 +2515,7 @@
     "name": "CARNES ESPECIALES ENTRERRIANAS SRL",
     "matricula": "48621",
     "province": "ENTRE RIOS",
-    "stage": 3,
+    "stage": 1,
     "senasaActive": true,
     "senasaLastSeen": "2026-12-07"
   },
@@ -2524,7 +2524,7 @@
     "name": "ESTANCIAS DE PATAGONIA S.A.",
     "matricula": "7617",
     "province": "SANTA CRUZ",
-    "stage": 3,
+    "stage": 1,
     "senasaActive": true,
     "senasaLastSeen": "2026-12-07"
   },
@@ -2533,7 +2533,7 @@
     "name": "FRIGORIFICO ANSELMO S.A.",
     "matricula": "3516",
     "province": "BUENOS AIRES",
-    "stage": 3,
+    "stage": 1,
     "senasaActive": true,
     "senasaLastSeen": "2026-12-07"
   },
@@ -2542,7 +2542,7 @@
     "name": "AMERICAN MEAT S.A.",
     "matricula": "38870",
     "province": "BUENOS AIRES",
-    "stage": 3,
+    "stage": 1,
     "senasaActive": true,
     "senasaLastSeen": "2026-12-07"
   },
@@ -2551,7 +2551,7 @@
     "name": "INDUSTRIAS CARNICAS SAN MIGUEL S.A.",
     "matricula": "54653",
     "province": "LA PAMPA",
-    "stage": 3,
+    "stage": 1,
     "senasaActive": true,
     "senasaLastSeen": "2026-12-07"
   },
@@ -2560,7 +2560,7 @@
     "name": "FRIGORIFICO SAN JOSE DE FELICIANO S A",
     "matricula": "3683",
     "province": "ENTRE RIOS",
-    "stage": 3,
+    "stage": 1,
     "senasaActive": true,
     "senasaLastSeen": "2026-12-07"
   },
@@ -2569,7 +2569,7 @@
     "name": "CARNES DEL LITORAL S.A.",
     "matricula": "2356",
     "province": "ENTRE RIOS",
-    "stage": 3,
+    "stage": 1,
     "senasaActive": true,
     "senasaLastSeen": "2026-12-07"
   },
@@ -2578,7 +2578,7 @@
     "name": "DUHALDE Y CIA S.R.L.",
     "matricula": "433",
     "province": "CORRIENTES",
-    "stage": 3,
+    "stage": 1,
     "senasaActive": true,
     "senasaLastSeen": "2026-12-07"
   },
@@ -2596,7 +2596,7 @@
     "name": "COOPERATIVA FRIGORIFICA LEANDRO N. ALEM LTDA.",
     "matricula": "1812",
     "province": "MISIONES",
-    "stage": 3,
+    "stage": 1,
     "senasaActive": true,
     "senasaLastSeen": "2026-12-07"
   },
@@ -2614,7 +2614,7 @@
     "name": "FRIGORIFICO MONTECARLO S.A.",
     "matricula": "7695",
     "province": "SANTA CRUZ",
-    "stage": 3,
+    "stage": 1,
     "senasaActive": true,
     "senasaLastSeen": "2026-12-07"
   },
@@ -2731,7 +2731,7 @@
     "name": "NUEVO FRIGORIFICO LA PAZ S.A",
     "matricula": "1556",
     "province": "ENTRE RIOS",
-    "stage": 3,
+    "stage": 1,
     "senasaActive": true,
     "senasaLastSeen": "2026-12-07"
   },
@@ -2902,7 +2902,7 @@
     "name": "ORENAIKE S.A.",
     "matricula": "2709",
     "province": "SANTA CRUZ",
-    "stage": 3,
+    "stage": 1,
     "senasaActive": true,
     "senasaLastSeen": "2026-12-07"
   },
@@ -9112,7 +9112,7 @@
     "name": "DISTRIBUIDORA JOTA BE S.A.",
     "matricula": "4938",
     "province": "CORRIENTES",
-    "stage": 3,
+    "stage": 2,
     "senasaActive": true,
     "senasaLastSeen": "2026-12-07",
     "source": "senasa"
@@ -9322,7 +9322,7 @@
     "name": "EURO S A",
     "matricula": "5028",
     "province": "SANTA FE",
-    "stage": 3,
+    "stage": 2,
     "senasaActive": true,
     "senasaLastSeen": "2026-12-07",
     "source": "senasa"
@@ -10862,7 +10862,7 @@
     "name": "AGROINDUSTRIA CATAMARCA SOCIEDAD DEL ESTADO (A.I.CAT. S.E.)",
     "matricula": "5721",
     "province": "CATAMARCA",
-    "stage": 1,
+    "stage": 3,
     "senasaActive": true,
     "senasaLastSeen": "2026-12-07",
     "source": "senasa"

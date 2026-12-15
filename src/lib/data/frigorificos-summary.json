@@ -2,7 +2,7 @@
   "total": 1127,
   "habilitados": 870,
   "provincias": 25,
-  "generadoEl": "2026-12-07",
+  "generadoEl": "2026-12-15",
   "byProvince": {
     "BUENOS AIRES": 401,
     "SANTA FE": 126,
@@ -31,9 +31,9 @@
     "SAN JUAN": 1
   },
   "byStage": {
-    "1": 187,
-    "2": 538,
-    "3": 402
+    "1": 203,
+    "2": 540,
+    "3": 384
   },
   "topProvinces": [
     {
