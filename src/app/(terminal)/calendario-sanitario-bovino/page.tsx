@@ -9,7 +9,7 @@ import {
 } from '@/components/seo/JsonLd'
 import CalendarioMensual from '@/components/sanidad/CalendarioMensual'
 import {
-  SANIDAD_DISCLAIMER, PLANES, CALENDARIO_AFTOSA_2026, REQUISITOS_MOVIMIENTO,
+  SANIDAD_DISCLAIMER, PLANES, CALENDARIO_AFTOSA_2026, FECHAS_AFTOSA_2026, CAMPANA_2027, REQUISITOS_MOVIMIENTO,
   ZONAS_AFTOSA, FUENTES, fuentesDe, COMO_FUNCIONA, TRAMITES, FAQ_SANIDAD, VACUNADOR_2027,
 } from '@/lib/data/senasa-sanidad'
 import marketPrices from '@/lib/data/market-prices.json'
@@ -47,7 +47,7 @@ const PASOS = [
   {
     name: 'Primera campaña antiaftosa (fin del verano y otoño)',
     text:
-      'En la primera campaña anual de vacunación antiaftosa se vacuna la totalidad del rodeo bovino contra la fiebre aftosa. En 2026 corre de enero a abril, con el grueso del país en marzo (Res. SENASA 711/2025). Es obligatoria, la organiza el ente sanitario o fundación local bajo control de SENASA, y su acta de vacunación es la que habilita a seguir moviendo hacienda.',
+      'En la primera campaña anual de vacunación antiaftosa se vacuna la totalidad del rodeo bovino contra la fiebre aftosa. En 2026 fue del 2 de marzo al 30 de abril en la mayor parte del país; algunos planes del norte arrancaron en enero (Res. SENASA 711/2025). Es obligatoria, la organiza el ente sanitario o fundación local bajo control de SENASA, y su acta de vacunación es la que habilita a seguir moviendo hacienda.',
   },
   {
     name: 'Vacunación de brucelosis en terneras',
@@ -55,9 +55,9 @@ const PASOS = [
       'Junto con la primera campaña (o en la ventana que corresponda) se vacuna contra brucelosis a las terneras de entre 3 y 8 meses de edad con vacuna Cepa 19 o RB51, según el plan nacional. Es una vacunación única en la vida del animal hembra y también es obligatoria y controlada por SENASA.',
   },
   {
-    name: 'Segunda campaña antiaftosa (segundo semestre)',
+    name: 'Segunda campaña antiaftosa (junio y julio)',
     text:
-      'En la segunda campaña anual se revacuna contra la fiebre aftosa. Desde 2026 (Res. SENASA 711/2025, Anexo III) alcanza únicamente a terneros y terneras: se dejan de vacunar sistemáticamente vaquillonas, novillos, novillitos y toritos. El mes exacto lo fija el Ente Sanitario de cada distrito.',
+      'En la segunda campaña anual se revacuna contra la fiebre aftosa. Desde 2026 (Res. SENASA 711/2025, Anexo III) alcanza únicamente a terneros y terneras: se dejan de vacunar sistemáticamente vaquillonas, novillos, novillitos y toritos. En 2026 fue del 8 de junio al 10 de julio en la mayor parte del país, y hasta agosto en el norte.',
   },
   {
     name: 'Antiparasitarios y sanidad complementaria',
@@ -118,8 +118,8 @@ const FAQ_GUIA: { pregunta: string; respuesta: string; fuentes?: string[] }[] = 
   {
     pregunta: '¿Cuándo se vacuna contra la aftosa?',
     respuesta:
-      'La vacunación antiaftosa se hace en dos campañas al año: la primera alcanza a todo el rodeo (en 2026, de enero a abril, con el grueso del país en marzo) y la segunda, en el segundo semestre, solo a terneros y terneras. El día exacto por distrito lo fija el Plan Local del Ente Sanitario; no es el mismo en todo el país ni todos los años.',
-    fuentes: ['aftosa_calendario_2026'],
+      'La vacunación antiaftosa se hace en dos campañas al año: la primera alcanza a todo el rodeo (en 2026, del 2 de marzo al 30 de abril en la mayor parte del país) y la segunda, solo a terneros y terneras (del 8 de junio al 10 de julio). Las fechas cambian según la provincia. SENASA todavía no publicó el calendario 2027.',
+    fuentes: ['aftosa_calendario_2026_pdf', 'aftosa_calendario_2026'],
   },
   {
     pregunta: '¿La vacunación antiaftosa es obligatoria?',
@@ -147,7 +147,7 @@ const FAQ = [...FAQ_GUIA, ...FAQ_SANIDAD]
 export const metadata: Metadata = {
   title: 'Calendario sanitario bovino SENASA: aftosa y brucelosis',
   description:
-    'Vacunación antiaftosa y brucelosis por resolución SENASA: 1ra campaña de enero a abril (2026), 2da solo terneros y terneras, y el vacunador que elegís desde 2027.',
+    'Vacunación antiaftosa y brucelosis por resolución SENASA: fechas 2026 por provincia de las dos campañas, qué categorías van y qué se sabe de 2027.',
   keywords: [
     'calendario sanitario bovino',
     'calendario sanitario bovino vacunacion antiaftosa',
@@ -168,7 +168,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Calendario sanitario bovino SENASA: aftosa y brucelosis',
     description:
-      'Vacunación antiaftosa y brucelosis por resolución SENASA: 1ra campaña de enero a abril (2026), 2da solo terneros y terneras, y el vacunador que elegís desde 2027.',
+      'Vacunación antiaftosa y brucelosis por resolución SENASA: fechas 2026 por provincia de las dos campañas, qué categorías van y qué se sabe de 2027.',
     url: PAGE_URL,
     type: 'article',
     images: ['https://www.consignatarias.com.ar/og-image.png'],
@@ -310,7 +310,7 @@ export default function CalendarioSanitarioBovinoPage() {
         <section id="aftosa" className="scroll-mt-24">
           <h2 className="text-lg font-medium text-zinc-200 mb-1">Vacunación antiaftosa 2026</h2>
           <p className="text-data text-zinc-500 mb-4">
-            Res. SENASA 711/2025. El día exacto por distrito lo fija el Plan Local del Ente Sanitario.
+            Calendario definitivo de SENASA (Res. 711/2025). Las dos campañas de 2026 ya terminaron.
           </p>
           <div className="mb-6">
             <CalendarioMensual />
@@ -318,7 +318,7 @@ export default function CalendarioSanitarioBovinoPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             {CALENDARIO_AFTOSA_2026.map((c) => (
               <div key={c.campana} className="rounded-terminal border border-terminal-border bg-terminal-panel p-4">
-                <div className="flex items-baseline justify-between">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-2">
                   <h3 className="text-base font-semibold text-ink">{c.campana} campaña</h3>
                   <span className="text-xxs text-accent">{c.ventana}</span>
                 </div>
@@ -327,6 +327,39 @@ export default function CalendarioSanitarioBovinoPage() {
               </div>
             ))}
           </div>
+
+          <div id="aftosa-2027" className="mt-4 scroll-mt-24 rounded-terminal border border-accent/40 bg-terminal-panel p-4">
+            <h3 className="text-base font-semibold text-ink">Campaña 2027</h3>
+            <p className="mt-1 text-data text-zinc-200">{CAMPANA_2027.estado}</p>
+            <p className="mt-2 text-data text-zinc-400">{CAMPANA_2027.detalle}</p>
+            <p className="mt-2 text-xxs text-zinc-500">Revisado el {CAMPANA_2027.revisado}.</p>
+          </div>
+
+          <h3 className="mt-6 mb-2 text-data font-semibold text-ink">Fechas 2026 por provincia</h3>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-data border border-terminal-border">
+              <thead>
+                <tr className="border-b border-terminal-border">
+                  <th className="text-xxs uppercase tracking-wider text-zinc-500 px-3 py-2">Provincia</th>
+                  <th className="text-xxs uppercase tracking-wider text-zinc-500 px-3 py-2">1ª: todo el rodeo</th>
+                  <th className="text-xxs uppercase tracking-wider text-zinc-500 px-3 py-2">2ª: terneros y terneras</th>
+                </tr>
+              </thead>
+              <tbody className="text-zinc-400">
+                {FECHAS_AFTOSA_2026.map((f) => (
+                  <tr key={`${f.provincia}-${f.plan ?? ''}`} className="border-b border-terminal-border last:border-b-0">
+                    <td className="px-3 py-2 text-zinc-300">
+                      {f.provincia}
+                      {f.plan && <span className="block text-xxs text-zinc-500">{f.plan}</span>}
+                    </td>
+                    <td className="px-3 py-2 whitespace-nowrap">{f.primera}</td>
+                    <td className="px-3 py-2 whitespace-nowrap">{f.segunda ?? 'No tiene'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <FuenteLinks keys={['aftosa_calendario_2026_pdf']} />
 
           <div className="mt-4 rounded-terminal border border-terminal-border bg-terminal-panel p-4">
             <h3 className="text-data font-semibold text-ink mb-2">Zonas sanitarias</h3>
@@ -377,7 +410,7 @@ export default function CalendarioSanitarioBovinoPage() {
               </thead>
               <tbody className="text-zinc-400">
                 <tr className="border-b border-terminal-border">
-                  <td className="px-3 py-2 text-zinc-300">Enero a abril</td>
+                  <td className="px-3 py-2 text-zinc-300">Marzo y abril</td>
                   <td className="px-3 py-2">Antiaftosa (1ª campaña)</td>
                   <td className="px-3 py-2">Todo el rodeo</td>
                   <td className="px-3 py-2">Obligatoria (SENASA)</td>
@@ -389,7 +422,7 @@ export default function CalendarioSanitarioBovinoPage() {
                   <td className="px-3 py-2">Obligatoria, única (SENASA)</td>
                 </tr>
                 <tr className="border-b border-terminal-border">
-                  <td className="px-3 py-2 text-zinc-300">2º semestre</td>
+                  <td className="px-3 py-2 text-zinc-300">Junio y julio</td>
                   <td className="px-3 py-2">Antiaftosa (2ª campaña)</td>
                   <td className="px-3 py-2">Terneros y terneras</td>
                   <td className="px-3 py-2">Obligatoria (SENASA)</td>
@@ -404,7 +437,7 @@ export default function CalendarioSanitarioBovinoPage() {
             </table>
           </div>
           <p className="text-zinc-500 text-xs">
-            Esquema de referencia. El alcance por categoría y las fechas exactas los define SENASA por
+            Esquema de referencia, con los meses de 2026 en la mayor parte del país. El alcance por categoría y las fechas exactas los define SENASA por
             región y campaña; verificá las fechas vigentes con tu Ente Sanitario.
           </p>
         </section>

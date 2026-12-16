@@ -26,6 +26,7 @@ export const FUENTES: Record<string, Fuente> = {
   ley_24305: { norma: 'Ley 24.305', titulo: 'Sanidad Animal', url: 'https://www.argentina.gob.ar/normativa/nacional/ley-24305-701/texto' },
   aftosa_plan: { norma: 'Res. SENASA 5/2001', titulo: 'Plan Nacional de Erradicación de la Fiebre Aftosa', url: 'https://www.argentina.gob.ar/senasa/programas-sanitarios/cadena-animal/bovinos-y-bubalinos/bovinos-y-bubalinos-produccion-primaria/fiebre-aftosa' },
   aftosa_calendario_2026: { norma: 'Res. SENASA 711/2025', titulo: 'Calendario de vacunación antiaftosa 2026', url: 'https://www.argentina.gob.ar/noticias/calendario-de-vacunacion-2026-para-las-campanas-contra-la-fiebre-aftosa' },
+  aftosa_calendario_2026_pdf: { norma: 'SENASA, calendario definitivo 2026', titulo: 'Primera y segunda campaña de vacunación antiaftosa 2026, por provincia y plan', url: 'https://www.argentina.gob.ar/sites/default/files/vacunacion_aftosa_2026_-_final_1.pdf' },
   aftosa_2027: { norma: 'Res. SENASA 201/2026', titulo: 'Libre elección del veterinario vacunador en las campañas de aftosa y brucelosis (rige desde el 1/1/2027)', url: 'https://www.argentina.gob.ar/normativa/nacional/norma-423874/texto' },
   aftosa_2027_reglamento: { norma: 'Disp. DNSA-SENASA 27/2026', titulo: 'Reglamentación de la Res. 201/2026: elección del VPA, depósitos de frío y plazos (B.O. 15/10/2026)', url: 'https://www.boletinoficial.gob.ar/detalleAviso/primera/348998/20261015' },
   brucelosis_plan: { norma: 'Res. SENASA 67/2019', titulo: 'Plan Nacional de Control y Erradicación de Brucelosis Bovina', url: 'https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-67-2019-319485/texto' },
@@ -182,7 +183,7 @@ export const ZONAS_AFTOSA: ZonaAftosaProvincia[] = [
 ]
 
 // ── Calendario de vacunación antiaftosa 2026 (Res. SENASA 711/2025) ──────────
-// Ventanas por campaña; el DÍA exacto por distrito lo fija el Plan Local del Ente.
+// Fechas del «Calendario definitivo» de SENASA (PDF, fuente aftosa_calendario_2026_pdf).
 export interface CampanaAftosa {
   campana: '1ra' | '2da'
   ventana: string
@@ -193,42 +194,85 @@ export interface CampanaAftosa {
 export const CALENDARIO_AFTOSA_2026: CampanaAftosa[] = [
   {
     campana: '1ra',
-    ventana: 'Enero a abril 2026',
+    ventana: 'Desde marzo en la mayor parte del país',
     categorias: 'Totalidad de las categorías bovinas y bubalinas',
     detalle:
-      'Arranque temprano en enero (Jujuy, Catamarca, Tucumán). El grueso del país en torno al 2 y 9 de marzo (Buenos Aires, Santa Fe, Córdoba, Entre Ríos, La Pampa, San Luis, Mendoza, San Juan, Corrientes, Misiones, Chaco, Formosa, Santiago del Estero, Catamarca, Jujuy). Regiones diferenciadas de Salta y La Rioja en abril. Los feedlots pueden optar por vacunación estratégica al ingreso (exentos del 1er ciclo sistemático). El día exacto por distrito lo fija el Plan Local del Ente Sanitario.',
+      'Del 2 de marzo al 30 de abril en Buenos Aires, Córdoba, Santa Fe, Entre Ríos, La Pampa, San Luis, Corrientes y Chaco. Algunos planes de Jujuy, Catamarca y Tucumán arrancaron en enero; Salta y La Rioja, en abril. Los feedlots pueden optar por vacunación estratégica al ingreso (exentos del 1er ciclo sistemático).',
   },
   {
     campana: '2da',
-    ventana: 'Segundo semestre 2026 (según Plan Local)',
+    ventana: 'Desde junio en la mayor parte del país',
     categorias: 'Solo terneros y terneras (refuerzo)',
     detalle:
-      'Desde 2026 (Res. 711/2025, Anexo III) la 2da campaña vacuna únicamente terneros y terneras; se dejan de vacunar sistemáticamente vaquillonas, novillos, novillitos y toritos. Verificar la fecha del distrito con el Ente Sanitario.',
+      'Del 8 de junio al 10 de julio en Buenos Aires, Córdoba, Santa Fe, Entre Ríos, La Pampa, San Luis, Corrientes y Chaco. En el norte se extendió hasta agosto. Desde 2026 (Res. 711/2025, Anexo III) se dejan de vacunar en esta campaña vaquillonas, novillos, novillitos y toritos. Mendoza, San Juan y La Rioja no tienen segunda campaña en el calendario 2026.',
   },
 ]
 
-// ── Calendario mensual antiaftosa (vista de 12 meses) ───────────────────────
-// Solo se marcan los meses citables: la 1ra campaña corre enero→abril (Res. 711/2025),
-// con el grueso del país en marzo. La 2da campaña cae en el 2do semestre pero el mes
-// exacto lo fija el Ente Sanitario, así que NO se pinta mes por mes: se nota aparte.
+/** Una fila del calendario definitivo 2026. `segunda: null` = el calendario no le fija segunda campaña. */
+export interface FechasAftosa {
+  provincia: string
+  plan?: string
+  primera: string
+  segunda: string | null
+}
+
+const CENTRO = { primera: '2/3 al 30/4', segunda: '8/6 al 10/7' }
+
+export const FECHAS_AFTOSA_2026: FechasAftosa[] = [
+  { provincia: 'Buenos Aires', ...CENTRO },
+  { provincia: 'Catamarca', plan: 'Plan 296', primera: '5/1 al 3/4', segunda: null },
+  { provincia: 'Catamarca', plan: 'Planes 295 y 298', primera: '9/3 al 12/6', segunda: '6/7 al 7/8' },
+  { provincia: 'Chaco', ...CENTRO },
+  { provincia: 'Chaco', plan: 'Plan especial El Impenetrable', primera: '6/7 al 11/9', segunda: null },
+  { provincia: 'Córdoba', ...CENTRO },
+  { provincia: 'Corrientes', ...CENTRO },
+  { provincia: 'Entre Ríos', ...CENTRO },
+  { provincia: 'Formosa', primera: '9/3 al 8/5', segunda: '29/6 al 31/7' },
+  { provincia: 'Formosa', plan: 'Planes del oeste', primera: '9/3 al 8/6', segunda: '29/6 al 31/7' },
+  { provincia: 'Jujuy', plan: 'Plan 789', primera: '2/3 al 29/5', segunda: '27/7 al 28/8' },
+  { provincia: 'Jujuy', plan: 'Plan 790', primera: '19/1 al 17/4', segunda: '27/7 al 28/8' },
+  { provincia: 'La Pampa', ...CENTRO },
+  { provincia: 'La Rioja', primera: '6/4 al 3/7', segunda: null },
+  { provincia: 'Mendoza', primera: '2/3 al 29/5', segunda: null },
+  { provincia: 'Misiones', primera: '2/3 al 29/5', segunda: '22/6 al 24/7' },
+  { provincia: 'Salta', primera: '6/4 al 3/7', segunda: '27/7 al 28/8' },
+  { provincia: 'San Juan', primera: '2/3 al 29/5', segunda: null },
+  { provincia: 'San Luis', ...CENTRO },
+  { provincia: 'Santa Fe', ...CENTRO },
+  { provincia: 'Santiago del Estero', primera: '9/3 al 8/5', segunda: '22/6 al 17/7' },
+  { provincia: 'Tucumán', plan: 'Zonas I, II y III', primera: '9/3 al 12/6', segunda: '6/7 al 7/8' },
+  { provincia: 'Tucumán', plan: 'Zona IV', primera: '5/1 al 3/4', segunda: null },
+]
+
+// ── Campaña 2027 ─────────────────────────────────────────────────────────────
+// Al 16/12/2026 SENASA no publicó el calendario 2027. Cuando salga: cargar las fechas
+// por provincia igual que las de 2026 y reemplazar este texto.
+export const CAMPANA_2027 = {
+  revisado: '16/12/2026',
+  estado: 'SENASA todavía no publicó el calendario 2027.',
+  detalle:
+    'En reuniones provinciales de La Pampa y San Luis se informó que la primera campaña arrancaría el 15 de febrero de 2027; falta la confirmación oficial. El esquema es el mismo de 2026: una campaña para todo el rodeo y otra solo para terneros y terneras (Res. 711/2025).',
+}
+
+// ── Calendario mensual antiaftosa 2026 (vista de 12 meses) ──────────────────
+// `grueso` = vacuna la mayor parte del país; el resto son planes del norte y Cuyo.
 export const MESES = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'] as const
-export const CALENDARIO_MENSUAL: Record<string, { campana: '1ra' | '2da' | null; grueso?: boolean; tentativa?: boolean; nota?: string }> = {
-  ENE: { campana: '1ra', nota: 'Arranque (Jujuy, Catamarca, Tucumán)' },
-  FEB: { campana: '1ra' },
-  MAR: { campana: '1ra', grueso: true, nota: 'Grueso del país' },
-  ABR: { campana: '1ra', nota: 'Salta y La Rioja (regiones diferenciadas)' },
-  MAY: { campana: null },
-  JUN: { campana: null },
-  JUL: { campana: null },
-  AGO: { campana: null },
-  // 2da campaña (terneros/terneras): ventana TENTATIVA del 2do semestre — el mes exacto lo fija cada ente.
-  SEP: { campana: '2da', tentativa: true },
-  OCT: { campana: '2da', tentativa: true, nota: 'Ventana típica' },
-  NOV: { campana: '2da', tentativa: true },
+export const CALENDARIO_MENSUAL: Record<string, { campana: '1ra' | '2da' | null; grueso?: boolean; nota?: string }> = {
+  ENE: { campana: '1ra', nota: 'Algunos planes de Jujuy, Catamarca y Tucumán' },
+  FEB: { campana: '1ra', nota: 'Algunos planes de Jujuy, Catamarca y Tucumán' },
+  MAR: { campana: '1ra', grueso: true, nota: '1ra campaña en la mayor parte del país' },
+  ABR: { campana: '1ra', grueso: true, nota: '1ra campaña en la mayor parte del país' },
+  MAY: { campana: '1ra', nota: 'Cierre de la 1ra campaña en el norte y Cuyo' },
+  JUN: { campana: '2da', grueso: true, nota: '2da campaña en la mayor parte del país' },
+  JUL: { campana: '2da', grueso: true, nota: '2da campaña en la mayor parte del país' },
+  AGO: { campana: '2da', nota: 'Cierre de la 2da campaña en Jujuy, Salta, Catamarca y Tucumán' },
+  SEP: { campana: null },
+  OCT: { campana: null },
+  NOV: { campana: null },
   DIC: { campana: null },
 }
-export const SEGUNDA_CAMPANA_NOTA =
-  '2da campaña (solo terneros y terneras): la ventana del 2do semestre es tentativa — el mes exacto lo fija tu Ente Sanitario.'
+export const CALENDARIO_MENSUAL_NOTA =
+  'El punto marca los meses en que vacuna la mayor parte del país; en los demás lo hacen algunos planes del norte y Cuyo. Las fechas de cada provincia están en la tabla.'
 
 // ── Vacunador elegido desde 2027 (Res. SENASA 201/2026 + Disp. DNSA 27/2026) ──
 // Texto de la resolución: B.O. 13/03/2026, rige desde el 1/1/2027, deroga la Res. 368/2011.
@@ -236,8 +280,8 @@ export const SEGUNDA_CAMPANA_NOTA =
 // 15/10 al 15/12 del año anterior a la 1ra campaña en la que se aplica.
 export const VACUNADOR_2027 = {
   vigencia: 'Desde el 1 de enero de 2027',
-  plazo: 'Del 15/10 al 15/12/2026, ambos inclusive',
-  plazo_detalle: 'Para la 1ra campaña de 2027. En adelante, cada año del 15/10 al 15/12 del año anterior a la campaña.',
+  plazo: 'Cerró el 15/12/2026',
+  plazo_detalle: 'Era el plazo para la 1ra campaña de 2027. En adelante, cada año del 15/10 al 15/12 del año anterior a la campaña.',
   resumen:
     'El titular del RENSPA puede elegir un Veterinario Privado Acreditado (VPA) para vacunar contra aftosa y brucelosis, en lugar del Ente Sanitario. El VPA puede comprar, conservar y aplicar las dos vacunas, en las campañas sistemáticas y en las estratégicas.',
   puntos: [
@@ -354,13 +398,13 @@ export const FAQ_SANIDAD: FaqSanidad[] = [
   {
     pregunta: '¿Qué categorías se vacunan contra la aftosa en cada campaña?',
     respuesta:
-      'En la 1ra campaña (enero a abril) se vacuna la totalidad de las categorías bovinas y bubalinas. En la 2da campaña se vacunan únicamente terneros y terneras (dosis de refuerzo). El día exacto lo fija el Plan Local de tu Ente Sanitario.',
+      'En la 1ra campaña se vacuna la totalidad de las categorías bovinas y bubalinas. En la 2da se vacunan únicamente terneros y terneras (dosis de refuerzo). En 2026, en la mayor parte del país, la primera fue del 2 de marzo al 30 de abril y la segunda del 8 de junio al 10 de julio.',
     fuentes: ['aftosa_calendario_2026'],
   },
   {
     pregunta: '¿Puedo elegir el veterinario que vacuna contra la aftosa?',
     respuesta:
-      'Sí, desde el 1 de enero de 2027. La Res. SENASA 201/2026 permite que el titular del RENSPA elija un veterinario privado acreditado para vacunar contra aftosa y brucelosis. Para la 1ra campaña de 2027 la elección se informa en SIGTrámites entre el 15 de octubre y el 15 de diciembre de 2026, y el veterinario tiene que aceptarla.',
+      'Sí, desde el 1 de enero de 2027. La Res. SENASA 201/2026 permite que el titular del RENSPA elija un veterinario privado acreditado para vacunar contra aftosa y brucelosis. Para la 1ra campaña de 2027 el plazo para informar la elección en SIGTrámites cerró el 15 de diciembre de 2026. En adelante se informa cada año del 15 de octubre al 15 de diciembre, y el veterinario tiene que aceptarla.',
     fuentes: ['aftosa_2027', 'aftosa_2027_reglamento'],
   },
   {
