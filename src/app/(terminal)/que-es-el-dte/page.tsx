@@ -70,7 +70,7 @@ const TERMINOS = [
   {
     name: 'RENSPA',
     description:
-      'Registro Nacional Sanitario de Productores Agropecuarios. Código de 17 dígitos de SENASA que vincula a un productor (CUIT) con un establecimiento. Es requisito del DT-e: tanto el origen como el destino deben tener RENSPA vigente para que SENASA autorice la guía de traslado.',
+      'Registro Nacional Sanitario de Productores Agropecuarios. Código de 13 dígitos de SENASA que vincula a un productor (CUIT) con un establecimiento. Es requisito del DT-e: tanto el origen como el destino deben tener RENSPA vigente para que SENASA autorice la guía de traslado.',
     url: `${BASE_URL}/que-es-el-renspa`,
   },
   {
