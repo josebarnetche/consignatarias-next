@@ -98,9 +98,9 @@ const NOVEDADES: Novedad[] = [
     id: 'santa-fe-visec',
     fecha: '2026-12-03',
     mercado: 'Unión Europea',
-    titulo: 'Los exportadores van a reconocer el certificado ambiental de Santa Fe',
+    titulo: 'Santa Fe y los exportadores avanzan para unir sus trámites ambientales',
     queCambio:
-      'La provincia y el consorcio de exportadores ABC acordaron conectar Santa Fe Produce Sustentable, que es gratuito, con VISEC Carne, la plataforma que usa la industria. La idea es que el productor no haga dos veces el mismo trámite.',
+      'La provincia y el consorcio de exportadores ABC acordaron avanzar en conectar Santa Fe Produce Sustentable, que es gratuito, con VISEC Carne, la plataforma que usa la industria. Todavía no hay plazos. La idea es que el productor no haga dos veces el mismo trámite.',
     aQuienLeToca: 'A los productores de Santa Fe que venden a frigoríficos que trabajan para Europa.',
     queMirar:
       'Falta definir cómo se acredita el origen de los terneros comprados en otras provincias. Si recriás o terminás hacienda de afuera, guardá los papeles de origen.',
