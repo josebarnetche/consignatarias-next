@@ -23,10 +23,19 @@ describe('habilitación de faena bovina', () => {
     expect(motivoNoFaena('999999')).toBeNull()
   })
 
+  it('«transferido» y «reposición» no son un no: General Pico, Carnes Pampeanas y Rafaela faenan', () => {
+    for (const matricula of ['6341', '5373', '4943']) {
+      expect(plantaSenasa(matricula)?.estadoFaenaBovina).toMatch(/^(TRANSFERIDO|REPOSICION)$/)
+      expect(puedeFaenarBovinos(matricula)).toBeNull()
+      expect(motivoNoFaena(matricula)).toBeNull()
+    }
+  })
+
   it('siempre explica por qué, cuando dice que no', () => {
     // No se fija una matrícula concreta: el relevamiento se vuelve a correr y
     // cambia. Lo que no puede cambiar es que un "no" venga con su motivo.
-    const noFaenan = ARCHIVO.plantas.filter((p) => !p.error && !p.faenaBovinaHabilitada)
+    const noFaenan = ARCHIVO.plantas.filter((p) => !p.error && puedeFaenarBovinos(p.matricula) === false)
+    expect(noFaenan.length).toBeGreaterThan(0)
     for (const p of noFaenan) {
       expect(motivoNoFaena(p.matricula)).toBeTruthy()
     }
