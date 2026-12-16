@@ -176,6 +176,21 @@ export default function MercadoPage() {
         </div>
       </div>
 
+      {/* Exportación: a dónde va la carne, cupos y plantas habilitadas */}
+      <div className="px-4 pt-2 pb-1 max-w-6xl mx-auto">
+        <Link
+          href="/mercado/comercio-exterior"
+          className="block border border-terminal-border bg-terminal-panel/60 px-panel py-3 hover:border-accent transition-colors"
+        >
+          <span className="text-xxs font-terminal uppercase tracking-wider text-zinc-500">
+            Comercio exterior →
+          </span>
+          <p className="text-zinc-300 text-data mt-1">
+            A qué países va la carne argentina, cómo viene el cupo de China y qué plantas habilitadas tenés cerca.
+          </p>
+        </Link>
+      </div>
+
       {/* La mesa: demanda y oferta abiertas, agregadas y anónimas. Dato que solo tenemos nosotros. */}
       <div className="px-4 pt-2 pb-1 max-w-6xl mx-auto">
         <Link
