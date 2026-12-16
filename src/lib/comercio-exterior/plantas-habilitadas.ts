@@ -1,9 +1,13 @@
 /**
- * plantas-habilitadas.ts — plantas argentinas habilitadas para exportar carne a China y Japón.
+ * plantas-habilitadas.ts — plantas argentinas habilitadas para exportar carne, por destino.
  *
- * Fuente: `src/lib/data/frigorificos-exportadores.json`, armado el 14-12-2026 con
+ * Fuente: `src/lib/data/frigorificos-exportadores.json`, armado el 14-12-2026 y ampliado el 16-12-2026 con
  *   - China: registro de la Aduana china (GACC), consulta CIFER (https://ciferquery.singlewindow.cn/).
  *   - Japón: listado de plantas del MAFF (Sanidad Animal de Japón), PDF del 30-11-2026.
+ *   - Unión Europea: TRACES NT, carne de ungulados domésticos, lista del 11-12-2026 (sin las de sólo equinos).
+ *   - Estados Unidos: USDA FSIS, listado del 16-11-2026. No separa por especie.
+ *   - Chile: SAG, planilla de bovinos, actualizada al 08-07-2026.
+ *   - Arabia Saudita: SFDA, listado de carne vacuna del 17-03-2026.
  *   - Datos de planta (titular, CUIT, provincia, ciclo, rubros): padrón de SENASA por planta.
  *
  * Trampas, leer antes de tocar:
@@ -21,12 +25,14 @@
  */
 import data from '@/lib/data/frigorificos-exportadores.json'
 
-export type Destino = 'China' | 'Japón'
+export type Destino = 'China' | 'Unión Europea' | 'Estados Unidos' | 'Chile' | 'Arabia Saudita' | 'Japón'
+/** Orden en que se muestran los destinos. */
+export const DESTINOS: readonly Destino[] = ['China', 'Unión Europea', 'Estados Unidos', 'Chile', 'Arabia Saudita', 'Japón']
 export type EstadoHabilitacion = 'vigente' | 'suspendida'
 
 export interface Habilitacion {
   destino: Destino
-  /** 'bovina' | 'porcina' | 'ovina' | 'aviar' (China); Japón no separa por especie. */
+  /** 'bovina' | 'porcina' | 'ovina' | 'aviar' | 'sin separar' (la lista no indica especie); Japón trae su propio texto. */
   especie: string
   estado: EstadoHabilitacion
   /** Número de registro en el país de destino. */
@@ -37,7 +43,7 @@ export interface Habilitacion {
   fuente: string
   /** Fecha de lectura de la fuente, YYYY-MM-DD. */
   consultado: string
-  /** Japón: fecha del listado del MAFF. */
+  /** Fecha que declara el listado oficial (China no la trae: se consulta en línea). */
   fecha_listado?: string
   /** Sólo en suspensiones de carne vacuna. */
   suspendida_desde?: string | null
@@ -185,9 +191,18 @@ export function fechaGuion(iso: string): string {
   return m ? `${m[3]}-${m[2]}-${m[1]}` : iso
 }
 
+const FUENTES: Record<Destino, string> = {
+  China: 'Aduana de China (CIFER)',
+  'Unión Europea': 'Comisión Europea (TRACES)',
+  'Estados Unidos': 'USDA (FSIS)',
+  Chile: 'SAG de Chile',
+  'Arabia Saudita': 'SFDA de Arabia Saudita',
+  Japón: 'MAFF de Japón',
+}
+
 /** Nombre corto de la fuente para la línea de cita. */
 export function nombreFuente(h: Habilitacion): string {
-  return h.destino === 'China' ? 'Aduana de China (CIFER)' : 'MAFF de Japón'
+  return FUENTES[h.destino]
 }
 
 /** «Aduana de China (CIFER), leído el 14-12-2026» / «MAFF de Japón, listado del 30-11-2026, leído el 14-12-2026». */
@@ -204,6 +219,7 @@ export function etiquetaEspecie(h: Habilitacion): string {
     porcina: 'carne porcina',
     ovina: 'carne ovina',
     aviar: 'carne aviar',
+    'sin separar': 'carne (la lista no indica la especie)',
   }
   return m[h.especie] ?? h.especie
 }
@@ -211,7 +227,14 @@ export function etiquetaEspecie(h: Habilitacion): string {
 /** «Habilitada para China · carne vacuna» / «Suspendida para China · carne vacuna». Nunca «exporta». */
 export function textoHabilitacion(h: Habilitacion): string {
   const estado = h.estado === 'vigente' ? 'Habilitada' : 'Suspendida'
-  return `${estado} para ${h.destino} · ${etiquetaEspecie(h)}`
+  const destino = h.destino === 'Unión Europea' ? 'la Unión Europea' : h.destino
+  return `${estado} para ${destino} · ${etiquetaEspecie(h)}`
+}
+
+/** Destinos en los que figuran estas plantas, en el orden de `DESTINOS`. */
+export function destinosDe(plantas: PlantaExportadora[]): Destino[] {
+  const presentes = new Set(plantas.flatMap((p) => p.habilitaciones.map((h) => h.destino)))
+  return DESTINOS.filter((d) => presentes.has(d))
 }
 
 /** Conteos de China (carne vacuna) y Japón, calculados sobre la base. */

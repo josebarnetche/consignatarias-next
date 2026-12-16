@@ -1,5 +1,5 @@
 /**
- * Habilitación por destino (China, Japón) de las plantas de este frigorífico.
+ * Habilitación por destino de las plantas de este frigorífico.
  *
  * Cruza por número oficial de SENASA (ver `src/lib/comercio-exterior/plantas-habilitadas.ts`):
  * cada planta sale por separado con su propio estado, aunque la empresa tenga varias bajo el
@@ -8,7 +8,8 @@
  */
 import {
   AVISO_HABILITADA,
-  esVigenteQueFaenaVacunos,
+  DESTINOS,
+  destinosDe,
   fechaGuion,
   lineaFuente,
   motivoPublicado,
@@ -18,7 +19,7 @@ import {
 } from '@/lib/comercio-exterior/plantas-habilitadas'
 import { titleCaseLugar } from '@/lib/frigorificos/ficha'
 
-function FilaHabilitacion({ h }: { h: Habilitacion }) {
+function FilaHabilitacion({ h, nroOficial }: { h: Habilitacion; nroOficial: string }) {
   const vigente = h.estado === 'vigente'
   const motivo = motivoPublicado(h)
   return (
@@ -48,8 +49,8 @@ function FilaHabilitacion({ h }: { h: Habilitacion }) {
         </span>
       )}
       <span className="block text-xxs font-terminal text-zinc-500 mt-1">
-        Registro {h.registro}
-        {h.vence ? ` · vence ${fechaGuion(h.vence)}` : ''} ·{' '}
+        {h.registro !== nroOficial ? `Registro ${h.registro} · ` : ''}
+        {h.vence ? `vence ${fechaGuion(h.vence)} · ` : ''}
         <a href={h.fuente} rel="nofollow noopener" target="_blank" className="hover:underline">
           {lineaFuente(h)}
         </a>
@@ -66,17 +67,18 @@ export default function HabilitacionExportacion({
   nombreFicha: string
 }) {
   if (plantas.length === 0) return null
+  const destinos = destinosDe(plantas)
   return (
     <div className="terminal-panel" id="habilitacion-exportacion">
       <div className="terminal-panel-header flex items-center justify-between">
         <span className="text-zinc-200 text-label tracking-widest">HABILITACIÓN PARA EXPORTAR</span>
-        <span className="text-xxs font-terminal text-zinc-500">China · Japón</span>
+        <span className="text-xxs font-terminal text-zinc-500">{destinos.join(' · ')}</span>
       </div>
       <div className="px-panel py-3 space-y-3">
         <p className="text-data font-terminal text-zinc-300 leading-relaxed">
           {plantas.length === 1
-            ? `${nombreFicha} tiene una planta en los registros de habilitación de China o Japón.`
-            : `${nombreFicha} tiene ${plantas.length} plantas en los registros de habilitación de China o Japón. Cada planta tiene su propia habilitación.`}
+            ? `${nombreFicha} tiene una planta en las listas oficiales de habilitación de otros países.`
+            : `${nombreFicha} tiene ${plantas.length} plantas en las listas oficiales de habilitación de otros países. Cada planta tiene su propia habilitación.`}
         </p>
         <ul className="divide-y divide-terminal-border border-y border-terminal-border">
           {plantas.map((p) => {
@@ -85,7 +87,13 @@ export default function HabilitacionExportacion({
             const mismoNombre =
               !titular || titular.toUpperCase().replace(/[^A-Z0-9]/g, '') === nombreDestino.toUpperCase().replace(/[^A-Z0-9]/g, '')
             const lugar = [p.localidad, p.provincia].filter(Boolean).map((s) => titleCaseLugar(s as string)).join(', ')
-            const vacunaChina = p.habilitaciones.find((h) => h.destino === 'China' && h.especie === 'bovina')
+            const vacunaVigente = p.habilitaciones.some(
+              (h) => h.estado === 'vigente' && (h.especie === 'bovina' || h.especie === 'sin separar'),
+            )
+            const rubroSuspendido = p.estado_rubro_faena_bovina_oct2026 === 'SUSPENDIDO'
+            const habilitaciones = [...p.habilitaciones].sort(
+              (a, b) => DESTINOS.indexOf(a.destino) - DESTINOS.indexOf(b.destino),
+            )
             return (
               <li key={p.nro_oficial} className="py-2.5">
                 <p className="text-data font-terminal text-zinc-100">
@@ -100,14 +108,14 @@ export default function HabilitacionExportacion({
                   <p className="text-xxs font-terminal text-zinc-500 mt-0.5">{p.aclaracion}</p>
                 )}
                 <ul className="mt-1">
-                  {p.habilitaciones.map((h) => (
-                    <FilaHabilitacion key={`${h.destino}-${h.especie}-${h.registro}`} h={h} />
+                  {habilitaciones.map((h) => (
+                    <FilaHabilitacion key={`${h.destino}-${h.especie}-${h.registro}`} h={h} nroOficial={p.nro_oficial} />
                   ))}
                 </ul>
-                {vacunaChina?.estado === 'vigente' && !esVigenteQueFaenaVacunos(p) && (
+                {vacunaVigente && (p.faena_bovina !== true || rubroSuspendido) && (
                   <p className="text-xxs font-terminal text-zinc-400 mt-1 leading-relaxed">
-                    {p.estado_rubro_faena_bovina_oct2026 === 'SUSPENDIDO'
-                      ? 'No compra hacienda en pie para China: su rubro de faena bovina figuraba suspendido en SENASA el 06-10-2026.'
+                    {rubroSuspendido
+                      ? 'No compra hacienda en pie: su rubro de faena bovina figuraba suspendido en SENASA el 06-10-2026.'
                       : p.faena_bovina === false
                         ? 'No figura con faena bovina en el padrón de SENASA: no es compradora de hacienda vacuna en pie.'
                         : 'Sin dato de faena bovina en el padrón de SENASA del 14-12-2026.'}
@@ -118,8 +126,8 @@ export default function HabilitacionExportacion({
           })}
         </ul>
         <p className="text-xxs font-terminal text-zinc-500 leading-relaxed">
-          {AVISO_HABILITADA} Fuentes: registro de la Aduana de China (CIFER) y listado del MAFF de Japón, cruzados con
-          el padrón de SENASA por número oficial de planta.
+          {AVISO_HABILITADA} Relevamos {DESTINOS.slice(0, -1).join(', ')} y {DESTINOS[DESTINOS.length - 1]}, y cruzamos
+          cada lista oficial con el padrón de SENASA por número de planta. Los demás mercados todavía no los relevamos.
         </p>
       </div>
     </div>
