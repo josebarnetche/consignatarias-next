@@ -7,6 +7,12 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.269.1] — 2026-12-16
+
+### Corregido
+- **Frigoríficos: «transferido» y «reposición» ya no se leen como «no faena bovinos».** Son estados de trámite del registro de SENASA. Contrastados con el padrón vigente y con la lista de mataderos de la Unión Europea, esas plantas faenan (General Pico, Carnes Pampeanas, Mercobeef, Rafaela, entre otras). Vuelven a mostrar el formulario para ofrecerles hacienda y a recibir propuestas. Siguen como «no» las suspendidas, las dadas de baja y las que no tienen el rubro.
+- **El aviso «no encontraron un teléfono al que llamarte» sale sólo si la ficha no muestra teléfono.**
+
 ## [1.269.0] — 2026-12-16
 
 ### Agregado

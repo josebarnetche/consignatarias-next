@@ -959,11 +959,11 @@ export default async function FrigorificoDetailPage({
                     {' '}y{' '}
                     <strong className="text-accent">
                       {demanda.consultas === 1 ? 'una dejó una consulta' : `${demanda.consultas} dejaron una consulta`}
-                    </strong>{' '}
-                    que no pudimos derivarte porque no tenemos tu contacto.
+                    </strong>
+                    {hasContact ? '.' : ' que no pudimos derivarte porque no tenemos tu contacto.'}
                   </>
                 ) : (
-                  <> y no encontraron un teléfono al que llamarte.</>
+                  <>{phone || whatsapp ? '.' : ' y no encontraron un teléfono al que llamarte.'}</>
                 )}
               </p>
             ) : null}
