@@ -1,8 +1,8 @@
 {
- "generado": "2026-12-14",
+ "generado": "2026-12-16",
  "aviso": "Habilitada no significa que esté embarcando: no hay fuente pública de embarques por planta.",
  "resumen": {
-  "plantas": 109,
+  "plantas": 134,
   "china_bovina": 71,
   "china_bovina_vigentes": 66,
   "china_bovina_suspendidas": 5,
@@ -70,7 +70,15 @@
    "1326",
    "2531",
    "2550"
-  ]
+  ],
+  "plantas_por_destino": {
+   "China": 106,
+   "Unión Europea": 82,
+   "Estados Unidos": 60,
+   "Chile": 24,
+   "Arabia Saudita": 42,
+   "Japón": 5
+  }
  },
  "plantas": [
   {
@@ -98,6 +106,54 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "13",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "13",
+     "estado": "vigente",
+     "desde": "2015-11-04",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "13",
+     "estado": "vigente",
+     "desde": "2018-04-02",
+     "vence": "2028-07-12",
+     "consultado": "2026-12-16",
+     "destino": "Chile",
+     "especie": "bovina",
+     "organismo": "SAG (Servicio Agrícola y Ganadero de Chile)",
+     "fuente": "https://www.sag.gob.cl/ambitos-de-accion/establecimientos-pecuarios-habilitados-para-la-importacion/registros",
+     "fecha_listado": "2026-07-08"
+    },
+    {
+     "registro": "13",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -126,6 +182,54 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "89",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "89",
+     "estado": "vigente",
+     "desde": "2021-11-24",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "89",
+     "estado": "vigente",
+     "desde": "2023-05-31",
+     "vence": "2028-07-12",
+     "consultado": "2026-12-16",
+     "destino": "Chile",
+     "especie": "bovina",
+     "organismo": "SAG (Servicio Agrícola y Ganadero de Chile)",
+     "fuente": "https://www.sag.gob.cl/ambitos-de-accion/establecimientos-pecuarios-habilitados-para-la-importacion/registros",
+     "fecha_listado": "2026-07-08"
+    },
+    {
+     "registro": "89",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -158,6 +262,59 @@
    ]
   },
   {
+   "nro_oficial": "152",
+   "titular_senasa": "AMERICOLD LOGISTICS ARGENTINA SA",
+   "nombre_registro_destino": "AMERICOLD LOGISTICS ARGENTINA SA",
+   "cuit": "30628717679",
+   "provincia": "BUENOS AIRES",
+   "localidad": "PILAR",
+   "ciclo_senasa": "III",
+   "tipo_planta": "dador de frío",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "registro": "152",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "152",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "ovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "152",
+     "estado": "vigente",
+     "desde": "2025-03-12",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    }
+   ]
+  },
+  {
    "nro_oficial": "189",
    "titular_senasa": "S A IMPORTADORA Y EXPORTADORA DE LA PATAGONIA",
    "nombre_registro_destino": "S. A. IMPORTADORA Y EXPORTADORA DE LA PATAGONIA",
@@ -182,6 +339,42 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "189",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "189",
+     "estado": "vigente",
+     "desde": "2005-04-01",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "189",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -210,6 +403,83 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "249",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "249",
+     "estado": "vigente",
+     "desde": "2004-02-06",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "249",
+     "estado": "vigente",
+     "desde": "2023-05-31",
+     "vence": "2028-07-12",
+     "consultado": "2026-12-16",
+     "destino": "Chile",
+     "especie": "bovina",
+     "organismo": "SAG (Servicio Agrícola y Ganadero de Chile)",
+     "fuente": "https://www.sag.gob.cl/ambitos-de-accion/establecimientos-pecuarios-habilitados-para-la-importacion/registros",
+     "fecha_listado": "2026-07-08"
+    },
+    {
+     "registro": "249",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "267",
+   "titular_senasa": "INDUSTRIAS FRIGORIFICAS RECREO S.A.I.C.",
+   "nombre_registro_destino": "INDUSTRIAS FRIGORIFICAS RECREO S.A.I.C.",
+   "cuit": "30504677032",
+   "provincia": "SANTA FE",
+   "localidad": "ARIJON",
+   "ciclo_senasa": "III",
+   "tipo_planta": "dador de frío",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "registro": "267",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
     }
    ]
   },
@@ -266,6 +536,30 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "391",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "391",
+     "estado": "vigente",
+     "desde": "2026-02-04",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
     }
    ]
   },
@@ -294,6 +588,124 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "1014",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "1014",
+     "estado": "vigente",
+     "desde": "2019-09-11",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "1014",
+     "estado": "vigente",
+     "desde": "2017-12-31",
+     "vence": "2028-07-12",
+     "consultado": "2026-12-16",
+     "destino": "Chile",
+     "especie": "bovina",
+     "organismo": "SAG (Servicio Agrícola y Ganadero de Chile)",
+     "fuente": "https://www.sag.gob.cl/ambitos-de-accion/establecimientos-pecuarios-habilitados-para-la-importacion/registros",
+     "fecha_listado": "2026-07-08"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1085",
+   "titular_senasa": "CONALLISON SA",
+   "nombre_registro_destino": "Conallison S.A.",
+   "cuit": "30707321721",
+   "provincia": "CIUDAD AUTONOMA DE BUENOS AIRES",
+   "localidad": "PERON EVA 5000/7500",
+   "ciclo_senasa": "II",
+   "tipo_planta": "elaboración o despostada",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "registro": "1085",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "1085",
+     "estado": "vigente",
+     "desde": "2025-12-11",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "1085",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1101",
+   "titular_senasa": "FRIGORIFICO ONETO Y CIA S A I Y C",
+   "nombre_registro_destino": "FRIGORIFICO ONETO Y CIA S A I Y C",
+   "cuit": "30500983988",
+   "provincia": "CIUDAD AUTONOMA DE BUENOS AIRES",
+   "localidad": "VIRREY CEVALLOS 1201/2100",
+   "ciclo_senasa": "III",
+   "tipo_planta": "dador de frío",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "registro": "1101",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "sin separar",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
     }
    ]
   },
@@ -322,6 +734,54 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "1113",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "1113",
+     "estado": "vigente",
+     "desde": "2002-01-01",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "1113",
+     "estado": "vigente",
+     "desde": "2022-11-04",
+     "vence": "2028-07-12",
+     "consultado": "2026-12-16",
+     "destino": "Chile",
+     "especie": "bovina",
+     "organismo": "SAG (Servicio Agrícola y Ganadero de Chile)",
+     "fuente": "https://www.sag.gob.cl/ambitos-de-accion/establecimientos-pecuarios-habilitados-para-la-importacion/registros",
+     "fecha_listado": "2026-07-08"
+    },
+    {
+     "registro": "1113",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -378,6 +838,30 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "1237",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "1237",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -406,6 +890,30 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "1301",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "1301",
+     "estado": "vigente",
+     "desde": "2017-08-07",
+     "vence": "2028-07-12",
+     "consultado": "2026-12-16",
+     "destino": "Chile",
+     "especie": "bovina",
+     "organismo": "SAG (Servicio Agrícola y Ganadero de Chile)",
+     "fuente": "https://www.sag.gob.cl/ambitos-de-accion/establecimientos-pecuarios-habilitados-para-la-importacion/registros",
+     "fecha_listado": "2026-07-08"
     }
    ]
   },
@@ -579,6 +1087,18 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "1326",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
     }
    ]
   },
@@ -607,6 +1127,42 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "1352",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "1352",
+     "estado": "vigente",
+     "desde": "2021-10-19",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "1352",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -635,6 +1191,30 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "1373",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "1373",
+     "estado": "vigente",
+     "desde": "2020-10-02",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
     }
    ]
   },
@@ -663,6 +1243,112 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "1399",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "1399",
+     "estado": "vigente",
+     "desde": "2022-11-22",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "1399",
+     "estado": "vigente",
+     "desde": "2023-09-26",
+     "vence": "2028-07-12",
+     "consultado": "2026-12-16",
+     "destino": "Chile",
+     "especie": "bovina",
+     "organismo": "SAG (Servicio Agrícola y Ganadero de Chile)",
+     "fuente": "https://www.sag.gob.cl/ambitos-de-accion/establecimientos-pecuarios-habilitados-para-la-importacion/registros",
+     "fecha_listado": "2026-07-08"
+    },
+    {
+     "registro": "1399",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1401",
+   "titular_senasa": "INDUSTRIA CARNICA DEL OESTE S. R. L.",
+   "nombre_registro_destino": "INDUSTRIA CARNICA DEL OESTE S.R.L.",
+   "cuit": "30716286823",
+   "provincia": "BUENOS AIRES",
+   "localidad": "MORENO",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "registro": "1401",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "1408",
+   "titular_senasa": "COOPERATIVA DE TRABAJO SUBPGA DE LOS TRABAJADORES LTDA",
+   "nombre_registro_destino": "COOPERATIVA DE TRABAJO SUBPGA DE LOS TRABAJADORES LTDA.",
+   "cuit": "30709684317",
+   "provincia": "BUENOS AIRES",
+   "localidad": "BERAZATEGUI",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "registro": "1408",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -971,6 +1657,54 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "1838",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "sin separar",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "1838",
+     "estado": "vigente",
+     "desde": "2025-11-25",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "1838",
+     "estado": "vigente",
+     "desde": "2017-08-07",
+     "vence": "2028-07-12",
+     "consultado": "2026-12-16",
+     "destino": "Chile",
+     "especie": "bovina",
+     "organismo": "SAG (Servicio Agrícola y Ganadero de Chile)",
+     "fuente": "https://www.sag.gob.cl/ambitos-de-accion/establecimientos-pecuarios-habilitados-para-la-importacion/registros",
+     "fecha_listado": "2026-07-08"
+    },
+    {
+     "registro": "1838",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -999,6 +1733,42 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "1918",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "1918",
+     "estado": "vigente",
+     "desde": "2020-10-02",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "1918",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -1027,6 +1797,54 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "1920",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "1920",
+     "estado": "vigente",
+     "desde": "2002-01-01",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "1920",
+     "estado": "vigente",
+     "desde": "2018-04-02",
+     "vence": "2028-07-12",
+     "consultado": "2026-12-16",
+     "destino": "Chile",
+     "especie": "bovina",
+     "organismo": "SAG (Servicio Agrícola y Ganadero de Chile)",
+     "fuente": "https://www.sag.gob.cl/ambitos-de-accion/establecimientos-pecuarios-habilitados-para-la-importacion/registros",
+     "fecha_listado": "2026-07-08"
+    },
+    {
+     "registro": "1920",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -1055,6 +1873,18 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "1930",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -1083,6 +1913,54 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "1970",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "1970",
+     "estado": "vigente",
+     "desde": "2004-03-01",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "1970",
+     "estado": "vigente",
+     "desde": "2017-08-07",
+     "vence": "2028-07-12",
+     "consultado": "2026-12-16",
+     "destino": "Chile",
+     "especie": "bovina",
+     "organismo": "SAG (Servicio Agrícola y Ganadero de Chile)",
+     "fuente": "https://www.sag.gob.cl/ambitos-de-accion/establecimientos-pecuarios-habilitados-para-la-importacion/registros",
+     "fecha_listado": "2026-07-08"
+    },
+    {
+     "registro": "1970",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -1122,6 +2000,18 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "1974",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
     }
    ]
   },
@@ -1150,6 +2040,42 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "1989",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "1989",
+     "estado": "vigente",
+     "desde": "2025-11-25",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "1989",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -1181,6 +2107,54 @@
      "suspendida_desde": null,
      "motivo": "Fecha y motivo de la suspensión vigente sin confirmar.",
      "fuente_suspension": null
+    },
+    {
+     "registro": "2025",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "2025",
+     "estado": "vigente",
+     "desde": "2002-01-01",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "2025",
+     "estado": "vigente",
+     "desde": "2018-12-31",
+     "vence": "2028-07-12",
+     "consultado": "2026-12-16",
+     "destino": "Chile",
+     "especie": "bovina",
+     "organismo": "SAG (Servicio Agrícola y Ganadero de Chile)",
+     "fuente": "https://www.sag.gob.cl/ambitos-de-accion/establecimientos-pecuarios-habilitados-para-la-importacion/registros",
+     "fecha_listado": "2026-07-08"
+    },
+    {
+     "registro": "2025",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -1209,6 +2183,83 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "2035",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "2035",
+     "estado": "vigente",
+     "desde": "2023-11-02",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "2035",
+     "estado": "vigente",
+     "desde": "2022-12-16",
+     "vence": "2028-07-12",
+     "consultado": "2026-12-16",
+     "destino": "Chile",
+     "especie": "bovina",
+     "organismo": "SAG (Servicio Agrícola y Ganadero de Chile)",
+     "fuente": "https://www.sag.gob.cl/ambitos-de-accion/establecimientos-pecuarios-habilitados-para-la-importacion/registros",
+     "fecha_listado": "2026-07-08"
+    },
+    {
+     "registro": "2035",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "2043",
+   "titular_senasa": "PLANTA FAENADORA BANCALARI S.A.",
+   "nombre_registro_destino": "Planta Faenadora Bancalari S.A.",
+   "cuit": "30688400240",
+   "provincia": "BUENOS AIRES",
+   "localidad": "SAN FERNANDO",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "registro": "2043",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
     }
    ]
   },
@@ -1237,6 +2288,107 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "2062",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "2062",
+     "estado": "vigente",
+     "desde": "2020-12-10",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "2062",
+     "estado": "vigente",
+     "desde": "2017-08-07",
+     "vence": "2028-07-12",
+     "consultado": "2026-12-16",
+     "destino": "Chile",
+     "especie": "bovina",
+     "organismo": "SAG (Servicio Agrícola y Ganadero de Chile)",
+     "fuente": "https://www.sag.gob.cl/ambitos-de-accion/establecimientos-pecuarios-habilitados-para-la-importacion/registros",
+     "fecha_listado": "2026-07-08"
+    },
+    {
+     "registro": "2062",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "2064",
+   "titular_senasa": "FRIGORIFICO VILLA OLGA SOCIEDAD ANONIMA",
+   "nombre_registro_destino": "FRIGORIFICO VILLA OLGA SOCIEDAD ANONIMA",
+   "cuit": "30606054633",
+   "provincia": "BUENOS AIRES",
+   "localidad": "BAHIA BLANCA",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "registro": "2064",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "2064",
+     "estado": "vigente",
+     "desde": "2025-11-17",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "2064",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -1296,6 +2448,30 @@
      "suspendida_desde": null,
      "motivo": "Fecha y motivo de la suspensión vigente sin confirmar.",
      "fuente_suspension": null
+    },
+    {
+     "registro": "2075",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "2075",
+     "estado": "vigente",
+     "desde": "2025-12-11",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
     }
    ]
   },
@@ -1327,6 +2503,54 @@
      "suspendida_desde": "2026-03-19",
      "motivo": "Detección informada de cloranfenicol en un embarque; la empresa sostiene que fue un falso positivo.",
      "fuente_suspension": "https://www.apea.org.ar/tras-cinco-meses-de-suspension-un-frigorifico-argentino-confia-en-una-pronta-rehabilitacion-de-china/"
+    },
+    {
+     "registro": "2082",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "2082",
+     "estado": "vigente",
+     "desde": "2002-01-01",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "2082",
+     "estado": "vigente",
+     "desde": "2017-08-07",
+     "vence": "2028-07-12",
+     "consultado": "2026-12-16",
+     "destino": "Chile",
+     "especie": "bovina",
+     "organismo": "SAG (Servicio Agrícola y Ganadero de Chile)",
+     "fuente": "https://www.sag.gob.cl/ambitos-de-accion/establecimientos-pecuarios-habilitados-para-la-importacion/registros",
+     "fecha_listado": "2026-07-08"
+    },
+    {
+     "registro": "2082",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -1355,6 +2579,30 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "2083",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "2083",
+     "estado": "vigente",
+     "desde": "2024-07-18",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
     }
    ]
   },
@@ -1411,6 +2659,30 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "2090",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "2090",
+     "estado": "vigente",
+     "desde": "2022-12-20",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
     }
    ]
   },
@@ -1444,6 +2716,88 @@
    ]
   },
   {
+   "nro_oficial": "2517",
+   "titular_senasa": "GRUPO TRESNAL SRL",
+   "nombre_registro_destino": "GRUPO TRESNAL S.R.L.",
+   "cuit": "30710915969",
+   "provincia": "BUENOS AIRES",
+   "localidad": "NAVARRO",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "registro": "2517",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "2517",
+     "estado": "vigente",
+     "desde": "2026-07-21",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "2518",
+   "titular_senasa": "PILOTTI SOCIEDAD ANONIMA EMPRESA FRIGORIFICA S. A.",
+   "nombre_registro_destino": "PILOTTI SOCIEDAD ANONIMA EMPRESA FRIGORIFICA S. A.",
+   "cuit": "30583438412",
+   "provincia": "LA PAMPA",
+   "localidad": "LA ADELA",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "registro": "2518",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "2518",
+     "estado": "vigente",
+     "desde": "2026-11-03",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    }
+   ]
+  },
+  {
    "nro_oficial": "2520",
    "titular_senasa": "SOCIEDAD ANONIMA CARNES PAMPEANAS S. A.",
    "nombre_registro_destino": "SOCIEDAD ANONIMA CARNES PAMPEANAS S.A.",
@@ -1468,6 +2822,54 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "2520",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "2520",
+     "estado": "vigente",
+     "desde": "2014-04-15",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "2520",
+     "estado": "vigente",
+     "desde": "2017-08-07",
+     "vence": "2028-07-12",
+     "consultado": "2026-12-16",
+     "destino": "Chile",
+     "especie": "bovina",
+     "organismo": "SAG (Servicio Agrícola y Ganadero de Chile)",
+     "fuente": "https://www.sag.gob.cl/ambitos-de-accion/establecimientos-pecuarios-habilitados-para-la-importacion/registros",
+     "fecha_listado": "2026-07-08"
+    },
+    {
+     "registro": "2520",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -1496,6 +2898,42 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "2531",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "2531",
+     "estado": "vigente",
+     "desde": "2021-12-21",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "2531",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -1536,6 +2974,47 @@
      "fuente": "https://www.maff.go.jp/aqs/tetuzuki/facility/attach/pdf/seijo-building-1059.pdf",
      "fecha_listado": "2026-11-30",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "2534",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "2537",
+   "titular_senasa": "HERMOSO CARLOS ALBERTO",
+   "nombre_registro_destino": "Frigorifico Hermoso De Carlos Alberto Hermoso",
+   "cuit": null,
+   "provincia": "CHUBUT",
+   "localidad": "COMODORO RIVADAVIA",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "registro": "2537",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -1596,6 +3075,18 @@
      "fuente": "https://www.maff.go.jp/aqs/tetuzuki/facility/attach/pdf/seijo-building-1059.pdf",
      "fecha_listado": "2026-11-30",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "2553",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "ovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
     }
    ]
   },
@@ -1624,6 +3115,35 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "2581",
+   "titular_senasa": "FRIGORIFICO CORONEL MOLDES S.A.",
+   "nombre_registro_destino": "FRIGORIFICO CORONEL MOLDES S.A.",
+   "cuit": "30708465646",
+   "provincia": "CORDOBA",
+   "localidad": "RIO CUARTO",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "registro": "2581",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
     }
    ]
   },
@@ -1680,6 +3200,54 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "2595",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "2595",
+     "estado": "vigente",
+     "desde": "2019-09-11",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "2595",
+     "estado": "vigente",
+     "desde": "2018-12-31",
+     "vence": "2028-07-12",
+     "consultado": "2026-12-16",
+     "destino": "Chile",
+     "especie": "bovina",
+     "organismo": "SAG (Servicio Agrícola y Ganadero de Chile)",
+     "fuente": "https://www.sag.gob.cl/ambitos-de-accion/establecimientos-pecuarios-habilitados-para-la-importacion/registros",
+     "fecha_listado": "2026-07-08"
+    },
+    {
+     "registro": "2595",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -1708,6 +3276,18 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "2629",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
     }
    ]
   },
@@ -1736,6 +3316,42 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "2792",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "2792",
+     "estado": "vigente",
+     "desde": "2021-10-19",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "2792",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -1764,6 +3380,42 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "2830",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "2830",
+     "estado": "vigente",
+     "desde": "2024-10-17",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "2830",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -1792,6 +3444,54 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "2845",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "2845",
+     "estado": "vigente",
+     "desde": "2025-12-11",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "2845",
+     "estado": "vigente",
+     "desde": "2018-12-31",
+     "vence": "2028-07-12",
+     "consultado": "2026-12-16",
+     "destino": "Chile",
+     "especie": "bovina",
+     "organismo": "SAG (Servicio Agrícola y Ganadero de Chile)",
+     "fuente": "https://www.sag.gob.cl/ambitos-de-accion/establecimientos-pecuarios-habilitados-para-la-importacion/registros",
+     "fecha_listado": "2026-07-08"
+    },
+    {
+     "registro": "2845",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -1820,6 +3520,30 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "3008",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "3008",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -1876,6 +3600,42 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "3203",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "3203",
+     "estado": "vigente",
+     "desde": "2024-10-23",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "3203",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -1904,6 +3664,95 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "3270",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "3270",
+     "estado": "vigente",
+     "desde": "2021-10-19",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "3270",
+     "estado": "vigente",
+     "desde": "2018-01-29",
+     "vence": "2028-07-12",
+     "consultado": "2026-12-16",
+     "destino": "Chile",
+     "especie": "bovina",
+     "organismo": "SAG (Servicio Agrícola y Ganadero de Chile)",
+     "fuente": "https://www.sag.gob.cl/ambitos-de-accion/establecimientos-pecuarios-habilitados-para-la-importacion/registros",
+     "fecha_listado": "2026-07-08"
+    },
+    {
+     "registro": "3270",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "3271",
+   "titular_senasa": "JORGE LUIS TOLOSA S A",
+   "nombre_registro_destino": "JORGE LUIS TOLOSA S.A.",
+   "cuit": "33639585889",
+   "provincia": "BUENOS AIRES",
+   "localidad": "GENERAL LAS HERAS",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "registro": "3271",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "3271",
+     "estado": "vigente",
+     "desde": "2025-12-05",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
     }
    ]
   },
@@ -1932,6 +3781,35 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "3501",
+   "titular_senasa": "MATADERO Y FRIGORIFICO EL MERCEDINO SA",
+   "nombre_registro_destino": "MATADERO Y FRIGORIFICO EL MERCEDINO S.A.",
+   "cuit": "30663416975",
+   "provincia": "BUENOS AIRES",
+   "localidad": "MERCEDES",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "registro": "3501",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -1993,6 +3871,59 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "3540",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "sin separar",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "3540",
+     "estado": "vigente",
+     "desde": "2022-12-28",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "3548",
+   "titular_senasa": "FRIGORIFICO RICARDO BOVAY E HIJOS S A",
+   "nombre_registro_destino": "Frigorifico Ricardo Bovay Hijos SA",
+   "cuit": "30654477090",
+   "provincia": "CIUDAD AUTONOMA DE BUENOS AIRES",
+   "localidad": "CAPITAL FEDERAL",
+   "ciclo_senasa": "II",
+   "tipo_planta": "elaboración o despostada",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "registro": "3548",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -2021,6 +3952,18 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "3574",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -2049,6 +3992,30 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "3648",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "3648",
+     "estado": "vigente",
+     "desde": "2021-12-21",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
     }
    ]
   },
@@ -2133,6 +4100,18 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "3675",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
     }
    ]
   },
@@ -2161,6 +4140,54 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "3676",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "3676",
+     "estado": "vigente",
+     "desde": "2023-07-26",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "3676",
+     "estado": "vigente",
+     "desde": "2019-02-11",
+     "vence": "2028-07-12",
+     "consultado": "2026-12-16",
+     "destino": "Chile",
+     "especie": "bovina",
+     "organismo": "SAG (Servicio Agrícola y Ganadero de Chile)",
+     "fuente": "https://www.sag.gob.cl/ambitos-de-accion/establecimientos-pecuarios-habilitados-para-la-importacion/registros",
+     "fecha_listado": "2026-07-08"
+    },
+    {
+     "registro": "3676",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -2217,6 +4244,18 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "3745",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
     }
    ]
   },
@@ -2273,6 +4312,59 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "3879",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "3899",
+   "titular_senasa": "CENCOSUD S A",
+   "nombre_registro_destino": "Cencosud S.A.",
+   "cuit": "30590360763",
+   "provincia": "BUENOS AIRES",
+   "localidad": "MONTE GRANDE",
+   "ciclo_senasa": "II",
+   "tipo_planta": "elaboración o despostada",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "registro": "3899",
+     "estado": "vigente",
+     "desde": "2025-01-08",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "3899",
+     "estado": "vigente",
+     "desde": "2023-05-31",
+     "vence": "2028-07-12",
+     "consultado": "2026-12-16",
+     "destino": "Chile",
+     "especie": "bovina",
+     "organismo": "SAG (Servicio Agrícola y Ganadero de Chile)",
+     "fuente": "https://www.sag.gob.cl/ambitos-de-accion/establecimientos-pecuarios-habilitados-para-la-importacion/registros",
+     "fecha_listado": "2026-07-08"
     }
    ]
   },
@@ -2329,6 +4421,42 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "4069",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "4069",
+     "estado": "vigente",
+     "desde": "2019-09-11",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "4069",
+     "estado": "vigente",
+     "desde": "2018-12-31",
+     "vence": "2028-07-12",
+     "consultado": "2026-12-16",
+     "destino": "Chile",
+     "especie": "bovina",
+     "organismo": "SAG (Servicio Agrícola y Ganadero de Chile)",
+     "fuente": "https://www.sag.gob.cl/ambitos-de-accion/establecimientos-pecuarios-habilitados-para-la-importacion/registros",
+     "fecha_listado": "2026-07-08"
     }
    ]
   },
@@ -2385,6 +4513,30 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "4072",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "4072",
+     "estado": "vigente",
+     "desde": "2025-12-05",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
     }
    ]
   },
@@ -2413,6 +4565,18 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "4073",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
     }
    ]
   },
@@ -2452,6 +4616,71 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "4121",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "sin separar",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "4121",
+     "estado": "vigente",
+     "desde": "2025-10-29",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4255",
+   "titular_senasa": "FERRI REAL ESTATE SA",
+   "nombre_registro_destino": "FERRI REAL ESTATE S.A.",
+   "cuit": "30708572914",
+   "provincia": "CIUDAD AUTONOMA DE BUENOS AIRES",
+   "localidad": "SAN PEDRO 3601/4900",
+   "ciclo_senasa": "III",
+   "tipo_planta": "dador de frío",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "registro": "4255",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "4255",
+     "estado": "vigente",
+     "desde": "2025-03-12",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
     }
    ]
   },
@@ -2511,6 +4740,30 @@
      "suspendida_desde": "2025-03-03",
      "motivo": "Motivo no informado por la Aduana china.",
      "fuente_suspension": "https://www.boyar.cn/article/1222628.html"
+    },
+    {
+     "registro": "4325",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "sin separar",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "4325",
+     "estado": "vigente",
+     "desde": "2020-10-02",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
     }
    ]
   },
@@ -2539,6 +4792,30 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "4407",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "4407",
+     "estado": "vigente",
+     "desde": "2025-11-17",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
     }
    ]
   },
@@ -2579,6 +4856,18 @@
      "fuente": "https://www.maff.go.jp/aqs/tetuzuki/facility/attach/pdf/seijo-building-1059.pdf",
      "fecha_listado": "2026-11-30",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "4449",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "ovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
     }
    ]
   },
@@ -2608,6 +4897,18 @@
      "fuente": "https://www.maff.go.jp/aqs/tetuzuki/facility/attach/pdf/seijo-building-1059.pdf",
      "fecha_listado": "2026-11-30",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "4450",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "ovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
     }
    ]
   },
@@ -2640,6 +4941,35 @@
    ]
   },
   {
+   "nro_oficial": "4534",
+   "titular_senasa": "S P F ARGENTINA S. A.",
+   "nombre_registro_destino": "S.P.F. ARGENTINA S.A.",
+   "cuit": "30697998515",
+   "provincia": "BUENOS AIRES",
+   "localidad": "PILAR",
+   "ciclo_senasa": "II",
+   "tipo_planta": "elaboración o despostada",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "registro": "4534",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
+    }
+   ]
+  },
+  {
    "nro_oficial": "4555",
    "titular_senasa": "S A IMPORTADORA Y EXPORTADORA DE LA PATAGONIA",
    "nombre_registro_destino": "S A IMPORTADORA Y EXPORTADORA DE LA PATAGONIA",
@@ -2664,6 +4994,42 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "4555",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "4555",
+     "estado": "vigente",
+     "desde": "2016-05-11",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "4555",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -2724,6 +5090,71 @@
    ]
   },
   {
+   "nro_oficial": "4595",
+   "titular_senasa": "INLAND TRANSPORTES SOCIEDAD ANONIMA S. A.",
+   "nombre_registro_destino": "INLAND TRANSPORTES S.A.",
+   "cuit": "30710515642",
+   "provincia": "MENDOZA",
+   "localidad": "COQUIMBITO",
+   "ciclo_senasa": "III",
+   "tipo_planta": "dador de frío",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "registro": "4595",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "4595",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "ovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "4595",
+     "estado": "vigente",
+     "desde": "2023-12-27",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "4595",
+     "estado": "vigente",
+     "desde": "2023-05-31",
+     "vence": "2028-07-12",
+     "consultado": "2026-12-16",
+     "destino": "Chile",
+     "especie": "bovina",
+     "organismo": "SAG (Servicio Agrícola y Ganadero de Chile)",
+     "fuente": "https://www.sag.gob.cl/ambitos-de-accion/establecimientos-pecuarios-habilitados-para-la-importacion/registros",
+     "fecha_listado": "2026-07-08"
+    }
+   ]
+  },
+  {
    "nro_oficial": "4635",
    "titular_senasa": "PATAGONIA MEAT S.A. S. A.",
    "nombre_registro_destino": "PATAGONIA MEAT S.A.",
@@ -2748,6 +5179,30 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "4635",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "4635",
+     "estado": "vigente",
+     "desde": "2021-12-03",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
     }
    ]
   },
@@ -2776,6 +5231,47 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4693",
+   "titular_senasa": "PUERTO FRIO SA",
+   "nombre_registro_destino": "Puerto Frío S.A.",
+   "cuit": "30708595388",
+   "provincia": "BUENOS AIRES",
+   "localidad": "INGENIERO WHITE",
+   "ciclo_senasa": "III",
+   "tipo_planta": "dador de frío",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "registro": "4693",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "sin separar",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "4693",
+     "estado": "vigente",
+     "desde": "2025-03-12",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
     }
    ]
   },
@@ -2837,6 +5333,30 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "4704",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "sin separar",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "4704",
+     "estado": "vigente",
+     "desde": "2020-10-02",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
     }
    ]
   },
@@ -2865,6 +5385,83 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "4720",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "4720",
+     "estado": "vigente",
+     "desde": "2021-05-10",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "4720",
+     "estado": "vigente",
+     "desde": "2017-08-07",
+     "vence": "2028-07-12",
+     "consultado": "2026-12-16",
+     "destino": "Chile",
+     "especie": "bovina",
+     "organismo": "SAG (Servicio Agrícola y Ganadero de Chile)",
+     "fuente": "https://www.sag.gob.cl/ambitos-de-accion/establecimientos-pecuarios-habilitados-para-la-importacion/registros",
+     "fecha_listado": "2026-07-08"
+    },
+    {
+     "registro": "4720",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4725",
+   "titular_senasa": "SWIFT ARGENTINA S.A.",
+   "nombre_registro_destino": "SWIFT ARGENTINA S.A.",
+   "cuit": "30560378056",
+   "provincia": "BUENOS AIRES",
+   "localidad": "PILAR",
+   "ciclo_senasa": "II",
+   "tipo_planta": "elaboración o despostada",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "registro": "4725",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
     }
    ]
   },
@@ -2943,6 +5540,71 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "4770",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "sin separar",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "4770",
+     "estado": "vigente",
+     "desde": "2025-10-29",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "4775",
+   "titular_senasa": null,
+   "nombre_registro_destino": "GUILLERMO HUARTE S.A.",
+   "cuit": null,
+   "provincia": "ENTRE RIOS",
+   "localidad": "VICTORIA",
+   "ciclo_senasa": null,
+   "tipo_planta": "sin dato vigente en SENASA",
+   "faena_bovina": null,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": false,
+   "tiene_ficha_en_el_sitio": false,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "registro": "4775",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "4775",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -3060,6 +5722,30 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "4795",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "4795",
+     "estado": "vigente",
+     "desde": "2026-04-08",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
     }
    ]
   },
@@ -3176,6 +5862,47 @@
    ]
   },
   {
+   "nro_oficial": "4971",
+   "titular_senasa": "ALMACEN DE FRIO S.R.L.",
+   "nombre_registro_destino": "ALMACEN DE FRIO S.R.L.",
+   "cuit": "30710477341",
+   "provincia": "BUENOS AIRES",
+   "localidad": "CARLOS SPEGAZZINI",
+   "ciclo_senasa": "III",
+   "tipo_planta": "dador de frío",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "registro": "4971",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "4971",
+     "estado": "vigente",
+     "desde": "2025-03-12",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    }
+   ]
+  },
+  {
    "nro_oficial": "5029",
    "titular_senasa": null,
    "nombre_registro_destino": "QUE RICO S.A",
@@ -3228,6 +5955,54 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "5039",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "5039",
+     "estado": "vigente",
+     "desde": "2019-09-11",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "5039",
+     "estado": "vigente",
+     "desde": "2018-05-25",
+     "vence": "2028-07-12",
+     "consultado": "2026-12-16",
+     "destino": "Chile",
+     "especie": "bovina",
+     "organismo": "SAG (Servicio Agrícola y Ganadero de Chile)",
+     "fuente": "https://www.sag.gob.cl/ambitos-de-accion/establecimientos-pecuarios-habilitados-para-la-importacion/registros",
+     "fecha_listado": "2026-07-08"
+    },
+    {
+     "registro": "5039",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -3256,6 +6031,100 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "5209",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "5234",
+   "titular_senasa": "RUTA AUSTRAL S. A.",
+   "nombre_registro_destino": "RUTA AUSTRAL S.A.",
+   "cuit": "30708548088",
+   "provincia": "BUENOS AIRES",
+   "localidad": "EZEIZA",
+   "ciclo_senasa": "III",
+   "tipo_planta": "dador de frío",
+   "faena_bovina": false,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "registro": "5234",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "5234",
+     "estado": "vigente",
+     "desde": "2026-07-07",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    }
+   ]
+  },
+  {
+   "nro_oficial": "5258",
+   "titular_senasa": "AGROTRES S.A .",
+   "nombre_registro_destino": "AGROTRES S.A.",
+   "cuit": "30711679517",
+   "provincia": "CHUBUT",
+   "localidad": "DOLAVON",
+   "ciclo_senasa": "I",
+   "tipo_planta": "faena bovina",
+   "faena_bovina": true,
+   "estado_rubro_faena_bovina_oct2026": null,
+   "figura_en_senasa_2026_12_14": true,
+   "tiene_ficha_en_el_sitio": true,
+   "aclaracion": null,
+   "habilitaciones": [
+    {
+     "registro": "5258",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "5258",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "ovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
     }
    ]
   },
@@ -3284,6 +6153,30 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "5359",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "5359",
+     "estado": "vigente",
+     "desde": "2025-12-11",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
     }
    ]
   },
@@ -3312,6 +6205,42 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "5373",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "bovina",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "5373",
+     "estado": "vigente",
+     "desde": "2025-12-11",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "5373",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   },
@@ -3340,6 +6269,42 @@
      "organismo": "GACC (Aduana de China), registro CIFER",
      "fuente": "https://ciferquery.singlewindow.cn/",
      "consultado": "2026-12-14"
+    },
+    {
+     "registro": "5400",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Unión Europea",
+     "especie": "sin separar",
+     "organismo": "Comisión Europea (TRACES NT), carne de ungulados domésticos",
+     "fuente": "https://webgate.ec.europa.eu/tracesnt/directory/listing/establishment/publication/index#!/view/AR/MEAT_OF_DOMESTIC_UNGULATES",
+     "fecha_listado": "2026-12-11"
+    },
+    {
+     "registro": "5400",
+     "estado": "vigente",
+     "desde": "2023-11-02",
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Estados Unidos",
+     "especie": "sin separar",
+     "organismo": "USDA, Food Safety and Inspection Service (FSIS)",
+     "fuente": "https://www.fsis.usda.gov/sites/default/files/media_file/documents/EFE-Argentina.pdf",
+     "fecha_listado": "2026-11-16"
+    },
+    {
+     "registro": "5400",
+     "estado": "vigente",
+     "desde": null,
+     "vence": null,
+     "consultado": "2026-12-16",
+     "destino": "Arabia Saudita",
+     "especie": "bovina",
+     "organismo": "SFDA (Saudi Food & Drug Authority)",
+     "fuente": "https://www.sfda.gov.sa/sites/default/files/2026-03/%D9%85%D9%86%D8%B4%D8%A2%D8%AA%20%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D8%A3%D8%A8%D9%82%D8%A7%D8%B1%2022.pdf",
+     "fecha_listado": "2026-03-17"
     }
    ]
   }

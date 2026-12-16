@@ -7,6 +7,15 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.269.0] — 2026-12-16
+
+### Agregado
+- **Comercio Exterior: cuatro mercados más en la ficha del frigorífico.** A China y Japón se suman la Unión Europea (82 plantas, TRACES, lista del 11-12-2026), Estados Unidos (60, USDA FSIS, 16-11-2026), Arabia Saudita (42, SFDA, 17-03-2026) y Chile (24, SAG, 08-07-2026). Son 134 plantas en total, cruzadas con el padrón de SENASA por número oficial. Cada habilitación muestra su fuente y las dos fechas: la del listado y la de lectura. No se copiaron representantes, teléfonos, correos ni domicilios. Las cuatro plantas europeas de sólo equinos quedan afuera.
+
+### Corregido
+- **La ficha ya no dice «con perfil exportador» ni «exportador».** Ese dato salía de un relevamiento web sin fuente oficial. Ahora lo que se dice sobre exportación sale sólo de las listas oficiales.
+- **Se saca la capacidad de faena de Arre Beef (311.000 cabezas/mes) y Frigorífico General Pico (144.000).** Valores no creíbles como mensuales, del relevamiento web de marzo; quedan sin dato hasta tener una fuente.
+
 ## [1.268.8] — 2026-12-16
 
 ### Agregado

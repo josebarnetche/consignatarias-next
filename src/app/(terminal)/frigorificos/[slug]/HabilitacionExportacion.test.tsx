@@ -17,6 +17,9 @@ describe('bloque de habilitación para exportar en la ficha del frigorífico', (
     expect(t).toContain('Suspendida para China · carne vacuna')
     expect(t).toContain('Aduana de China (CIFER), leído el 14-12-2026')
     expect(t).toContain('cloranfenicol')
+    expect(t).toContain('Habilitada para la Unión Europea · carne vacuna')
+    expect(t).toContain('USDA (FSIS), listado del 16-11-2026, leído el 16-12-2026')
+    expect(t).toContain('Habilitada para Chile · carne vacuna')
     expect(t).not.toMatch(/\bexporta\b/i)
   })
 
@@ -42,7 +45,7 @@ describe('bloque de habilitación para exportar en la ficha del frigorífico', (
       <HabilitacionExportacion plantas={plantasDeFicha('30708126191', '1974')} nombreFicha="BREKAN" />,
     ))
     expect(t).toContain('Habilitada para China · carne vacuna')
-    expect(t).toContain('No compra hacienda en pie para China')
+    expect(t).toContain('No compra hacienda en pie: su rubro')
   })
 
   it('sin plantas en los registros, no se muestra nada', () => {

@@ -17,9 +17,9 @@ import {
   vigentesQueFaenanVacunos,
 } from './plantas-habilitadas'
 
-describe('base de plantas habilitadas (lectura del 14-12-2026)', () => {
-  it('es la lectura del 14-12-2026', () => {
-    expect(FECHA_BASE).toBe('2026-12-14')
+describe('base de plantas habilitadas (China y Japón 14-12-2026, resto 16-12-2026)', () => {
+  it('es la ampliación del 16-12-2026', () => {
+    expect(FECHA_BASE).toBe('2026-12-16')
   })
 
   it('China, carne vacuna: 71 registradas, 66 vigentes y 5 suspendidas; Japón: 5', () => {
@@ -30,6 +30,25 @@ describe('base de plantas habilitadas (lectura del 14-12-2026)', () => {
     expect(r.japon).toBe(5)
     expect(plantasHabilitadas({ destino: 'China', especie: 'bovina', estado: 'suspendida' }).map((p) => p.nro_oficial))
       .toEqual(['2025', '2075', '2082', '2550', '4325'])
+  })
+
+  it('otros mercados: Unión Europea 82, Estados Unidos 60, Chile 24 y Arabia Saudita 42', () => {
+    expect(plantasHabilitadas({ destino: 'Unión Europea' })).toHaveLength(82)
+    expect(plantasHabilitadas({ destino: 'Estados Unidos' })).toHaveLength(60)
+    expect(plantasHabilitadas({ destino: 'Chile' })).toHaveLength(24)
+    expect(plantasHabilitadas({ destino: 'Arabia Saudita' })).toHaveLength(42)
+    // Sólo equinos en la lista europea: quedan afuera.
+    for (const nro of ['1451', '1425', '2009', '3986']) {
+      const p = plantaPorNroOficial(nro)
+      expect(p ? habilitacion(p, 'Unión Europea') : null).toBeNull()
+    }
+  })
+
+  it('una planta no repite destino y especie', () => {
+    for (const p of todasLasPlantas()) {
+      const claves = p.habilitaciones.map((h) => `${h.destino}|${h.especie}|${h.registro}`)
+      expect(new Set(claves).size).toBe(claves.length)
+    }
   })
 
   it('39 vigentes para China faenan vacunos', () => {
@@ -98,7 +117,8 @@ describe('base de plantas habilitadas (lectura del 14-12-2026)', () => {
     for (const p of todasLasPlantas()) {
       for (const h of p.habilitaciones) {
         expect(h.fuente).toMatch(/^https:\/\//)
-        expect(h.consultado).toBe('2026-12-14')
+        expect(h.consultado).toBe(['China', 'Japón'].includes(h.destino) ? '2026-12-14' : '2026-12-16')
+        if (h.destino !== 'China') expect(h.fecha_listado).toMatch(/^2026-/)
       }
     }
     const fridevi = plantaPorNroOficial('2534')!
