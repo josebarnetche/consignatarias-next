@@ -14,6 +14,7 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ### Corregido
 - **La ficha ya no dice «con perfil exportador» ni «exportador».** Ese dato salía de un relevamiento web sin fuente oficial. Ahora lo que se dice sobre exportación sale sólo de las listas oficiales.
+- **Se saca la capacidad de faena de Arre Beef (311.000 cabezas/mes) y Frigorífico General Pico (144.000).** Valores no creíbles como mensuales, del relevamiento web de marzo; quedan sin dato hasta tener una fuente.
 
 ## [1.268.8] — 2026-12-16
 
