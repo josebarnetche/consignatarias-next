@@ -7,6 +7,15 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.270.0] — 2026-12-16
+
+### Agregado
+- **/mercado/comercio-exterior: qué pasa afuera y qué significa para la hacienda.** Página nueva, en el menú de Precios y en el sitemap, enlazada desde /mercado, /mercado/internacional, /frigorificos y la ficha de cada frigorífico con plantas habilitadas.
+  - **Plantas cerca del campo:** buscador por provincia y mercado sobre las plantas que faenan vacunos y están vigentes en al menos una de las seis listas. Si la provincia no tiene (todo el NEA), lo dice y muestra las más cercanas por límite provincial. Orden neutral, sin relación con planes pagos.
+  - **Cuánto se exporta:** toneladas y dólares por destino, último mes y acumulado contra el año anterior (INDEC, octubre de 2026). Lee la misma serie que El Corredor, así que se actualiza con ella. Lo que está bajo secreto estadístico va como «reservado» o «sin cifra», nunca como cero.
+  - **Cupos:** China (511.000 t en 2026 y 521.000 en 2027; 80 % alcanzado el 24-11-2026), Estados Unidos (20.000 t por año), Hilton (29.389 t) y Mercosur–Unión Europea (99.000 t para todo el bloque). Cada cifra, con su fuente y su fecha.
+  - **Novedades:** siete fichas con qué cambió, a quién le toca y qué conviene mirar. No se publican suspensiones de empresas con nombre.
+
 ## [1.269.4] — 2026-12-16
 
 ### Cambiado

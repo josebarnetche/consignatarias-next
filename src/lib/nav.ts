@@ -55,6 +55,7 @@ export function buildNavGroups(totales: { plantas: number; firmas: number }): Na
         { label: 'Maíz / Novillo', href: '/mercado/spread', hint: 'Relación de canje' },
         { label: 'Índice de Liquidación', href: '/mercado/liquidacion', hint: '% hembras · liquidación vs retención' },
         { label: 'Productividad por zona', href: '/productividad', hint: 'El rodeo de cada partido' },
+        { label: 'Comercio exterior', href: '/mercado/comercio-exterior', hint: 'Destinos, cupos y plantas habilitadas', tag: 'new' },
         { label: 'Internacional', href: '/mercado/internacional', hint: 'Chicago (CME) USD/kg' },
         { label: 'Metodología', href: '/metodologia/vr', hint: 'Cómo se calcula y qué no dice' },
       ],

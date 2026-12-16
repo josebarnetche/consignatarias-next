@@ -6,6 +6,7 @@
  * mismo CUIT. Dice «habilitada para», nunca «exporta»: no hay fuente pública de embarques por
  * planta. Si la empresa no tiene ninguna planta en los registros, el bloque no se muestra.
  */
+import Link from 'next/link'
 import {
   AVISO_HABILITADA,
   DESTINOS,
@@ -128,6 +129,11 @@ export default function HabilitacionExportacion({
         <p className="text-xxs font-terminal text-zinc-500 leading-relaxed">
           {AVISO_HABILITADA} Relevamos {DESTINOS.slice(0, -1).join(', ')} y {DESTINOS[DESTINOS.length - 1]}, y cruzamos
           cada lista oficial con el padrón de SENASA por número de planta. Los demás mercados todavía no los relevamos.
+        </p>
+        <p className="text-data">
+          <Link href="/mercado/comercio-exterior" className="text-accent hover:underline">
+            A dónde va la carne argentina, los cupos y todas las plantas por provincia
+          </Link>
         </p>
       </div>
     </div>

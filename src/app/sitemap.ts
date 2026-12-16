@@ -78,6 +78,7 @@ const MARKET_CATEGORY_SLUGS = ['terneros', 'novillos', 'novillitos', 'vaquillona
 const EDICION_BASE = '2026-09-25'
 const LAST_EDIT: Record<string, string> = {
   '/informes': '2026-10-03',
+  '/mercado/comercio-exterior': '2026-12-16',
   '/informes/canon-de-arrendamiento': '2026-10-03',
   '/informes/productivo-departamental': '2026-10-03',
   '/informes/parte-semanal': '2026-11-02',
@@ -521,6 +522,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: priceDate,
       changeFrequency: 'daily' as const,
       priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/mercado/comercio-exterior`,
+      lastModified: editado('/mercado/comercio-exterior'),
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
     },
     {
       url: `${baseUrl}/mercado/internacional`,
