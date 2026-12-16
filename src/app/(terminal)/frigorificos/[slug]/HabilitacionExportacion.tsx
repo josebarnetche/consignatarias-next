@@ -25,7 +25,7 @@ function FilaHabilitacion({ h, nroOficial }: { h: Habilitacion; nroOficial: stri
   return (
     <li className="py-1.5">
       <span
-        className={`text-xxs font-terminal px-1.5 py-0.5 border rounded-terminal ${
+        className={`inline-block text-xxs font-terminal px-1.5 py-0.5 border rounded-terminal ${
           vigente ? 'border-positive/30 text-positive' : 'border-negative/40 text-negative'
         }`}
       >
@@ -70,9 +70,9 @@ export default function HabilitacionExportacion({
   const destinos = destinosDe(plantas)
   return (
     <div className="terminal-panel" id="habilitacion-exportacion">
-      <div className="terminal-panel-header flex items-center justify-between">
+      <div className="terminal-panel-header flex items-center justify-between gap-4">
         <span className="text-zinc-200 text-label tracking-widest">HABILITACIÓN PARA EXPORTAR</span>
-        <span className="text-xxs font-terminal text-zinc-500">{destinos.join(' · ')}</span>
+        <span className="text-xxs font-terminal text-zinc-500 text-right">{destinos.join(' · ')}</span>
       </div>
       <div className="px-panel py-3 space-y-3">
         <p className="text-data font-terminal text-zinc-300 leading-relaxed">

@@ -219,7 +219,7 @@ export function etiquetaEspecie(h: Habilitacion): string {
     porcina: 'carne porcina',
     ovina: 'carne ovina',
     aviar: 'carne aviar',
-    'sin separar': 'carne (la lista no indica la especie)',
+    'sin separar': 'carne (especie sin indicar)',
   }
   return m[h.especie] ?? h.especie
 }
