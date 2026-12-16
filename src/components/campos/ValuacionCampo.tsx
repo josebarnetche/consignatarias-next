@@ -66,14 +66,21 @@ export default function ValuacionCampo({
     ? Math.max(0, Math.min(100, ((v.usdHa - comp.p25) / Math.max(1, comp.p75 - comp.p25)) * 100))
     : null
 
+  // «Por debajo» / «Por encima» solo cuando el valor sale del rango que se cita al lado;
+  // dentro del rango, el 20 % de cada punta es banda baja o alta (antes, un valor dentro
+  // del rango podía leerse «Por debajo del rango», que contradice el número mostrado).
   const lectura =
     !comp || posicion === null
       ? null
-      : posicion < 20
+      : v.usdHa < comp.p25
         ? { texto: 'Por debajo del rango de la zona', color: 'text-emerald-400' }
-        : posicion > 80
-          ? { texto: 'En la banda alta de la zona', color: 'text-amber-400' }
-          : { texto: 'Dentro del rango de la zona', color: 'text-zinc-300' }
+        : v.usdHa > comp.p75
+          ? { texto: 'Por encima del rango de la zona', color: 'text-amber-400' }
+          : posicion < 20
+            ? { texto: 'En la banda baja de la zona', color: 'text-emerald-400' }
+            : posicion > 80
+              ? { texto: 'En la banda alta de la zona', color: 'text-amber-400' }
+              : { texto: 'Dentro del rango de la zona', color: 'text-zinc-300' }
 
   return (
     <div className="border border-zinc-800 rounded-xl bg-gradient-to-b from-zinc-900/80 to-zinc-950 overflow-hidden">
