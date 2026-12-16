@@ -7,6 +7,14 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.269.4] — 2026-12-16
+
+### Cambiado
+- **/como-funciona-un-remate-ganadero: title y description orientados a «remate de hacienda».** La página está en posición ~4,2 con CTR 1,63 % (GSC, 28 días). El title (85 car. con la plantilla) se cortaba y la description (268 car.) se cortaba antes de la comisión y terminaba en un precio diario.
+  - Title: «Remate de hacienda: cómo funciona, comisión y gastos».
+  - Description (160 car.): los 6 pasos, comisión habitual del 3 % al 5 % más IVA, gastos y remate físico o televisado, sin precio diario. Open Graph alineado.
+  - H1, cuerpo, schema y canonical sin cambios. Corrida SEO 505.
+
 ## [1.269.3] — 2026-12-16
 
 ### Cambiado
