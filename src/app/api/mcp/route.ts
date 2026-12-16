@@ -22,7 +22,7 @@ import { getConsignatariaLogoMap } from '@/lib/dal/consignatarias'
 import frigorificosData from '@/lib/data/frigorificos.json'
 import { isValidCategory, categoryLabel, getCurrentPrice, CATEGORY_VALUES } from '@/lib/price-alerts'
 import {
-  SANIDAD_DISCLAIMER, PLANES, CALENDARIO_AFTOSA_2026, REQUISITOS_MOVIMIENTO,
+  SANIDAD_DISCLAIMER, PLANES, CALENDARIO_AFTOSA_2026, FECHAS_AFTOSA_2026, CAMPANA_2027, REQUISITOS_MOVIMIENTO,
   FUENTES, fuentesDe, planPorId, zonaAftosaDe, decodeRenspa, DTE_INFO,
 } from '@/lib/data/senasa-sanidad'
 import { BPG_TEMAS, BPG_FUENTE } from '@/lib/data/bpg-ganaderas'
@@ -1362,7 +1362,7 @@ const TOOLS: Tool[] = [
   {
     name: 'fmd_vaccination_calendar',
     description:
-      'Calendario de vacunación antiaftosa 2026 de SENASA (Res. 711/2025). Devuelve las ventanas de la 1ra campaña (todas las categorías) y de la 2da (solo terneros/terneras). Sin provincia devuelve sólo las dos campañas; con provincia suma si está en zona CON o SIN vacunación (Patagonia/Calingasta). El día exacto por distrito lo fija el Plan Local del Ente Sanitario: devuelve la ventana + la cita, nunca un día inventado. Para los requisitos de un movimiento usá livestock_movement_rules; para el plan sanitario completo, animal_health_plan. [EN] Foot-and-mouth disease vaccination calendar in Argentina.',
+      'Calendario de vacunación antiaftosa 2026 de SENASA (Res. 711/2025). Devuelve las ventanas de la 1ra campaña (todas las categorías) y de la 2da (solo terneros/terneras). Sin provincia devuelve sólo las dos campañas; con provincia suma si está en zona CON o SIN vacunación (Patagonia/Calingasta) y las fechas oficiales de inicio y cierre de cada campaña en esa provincia. Informa el estado del calendario 2027 sin inventar fechas. Para los requisitos de un movimiento usá livestock_movement_rules; para el plan sanitario completo, animal_health_plan. [EN] Foot-and-mouth disease vaccination calendar in Argentina.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -1378,15 +1378,19 @@ const TOOLS: Tool[] = [
         if (!z) zonaTxt = `Provincia "${prov}" no reconocida.\n\n`
         else {
           const estado = z.estado === 'sin_vacunacion' ? 'ZONA SIN VACUNACIÓN (no se vacuna aftosa)' : z.estado === 'mixta' ? 'ZONA MIXTA' : 'ZONA CON VACUNACIÓN'
-          zonaTxt = `${z.provincia}: ${estado}${z.nota ? ` — ${z.nota}` : ''}\n\n`
+          zonaTxt = `${z.provincia}: ${estado}${z.nota ? ` — ${z.nota}` : ''}\n`
+          for (const x of FECHAS_AFTOSA_2026.filter((r) => r.provincia === z.provincia)) {
+            zonaTxt += `${x.plan ? `${x.plan}: ` : ''}1ra campaña 2026 del ${x.primera}; 2da campaña 2026 ${x.segunda ? `del ${x.segunda}` : 'no figura en el calendario'}\n`
+          }
+          zonaTxt += '\n'
         }
       }
       const camp = CALENDARIO_AFTOSA_2026.map(
         (c) => `${c.campana} campaña — ${c.ventana}\nCategorías: ${c.categorias}\n${c.detalle}`,
       ).join('\n\n')
-      const f = fuentesDe(['aftosa_calendario_2026', 'aftosa_plan'])
+      const f = fuentesDe(['aftosa_calendario_2026_pdf', 'aftosa_calendario_2026', 'aftosa_plan'])
       return ok(
-        `Vacunación antiaftosa 2026\n\n${zonaTxt}${camp}\n\nFuentes:\n  ${f.map((x) => `${x.norma}: ${x.url}`).join('\n  ')}\n\n${SANIDAD_DISCLAIMER}`,
+        `Vacunación antiaftosa 2026\n\n${zonaTxt}${camp}\n\nCampaña 2027 (revisado el ${CAMPANA_2027.revisado}): ${CAMPANA_2027.estado} ${CAMPANA_2027.detalle}\n\nFuentes:\n  ${f.map((x) => `${x.norma}: ${x.url}`).join('\n  ')}\n\n${SANIDAD_DISCLAIMER}`,
       )
     },
   },
