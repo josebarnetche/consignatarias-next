@@ -71,6 +71,7 @@ export default function ProductividadPage() {
     .slice(0, 10)
 
   const fmt = (n: number) => n.toLocaleString('es-AR')
+  const ternerosPais = pais ? pais.terneros + pais.terneras : 0
   const variacionPais =
     pais && paisAntes && paisAntes.total ? (pais.total - paisAntes.total) / paisAntes.total : null
 
@@ -206,6 +207,11 @@ export default function ProductividadPage() {
           partidos con al menos {META.minUpPublicable} unidades productivas — abajo de esa
           escala el agregado dejaría de serlo.
         </p>
+        {ternerosPais > 0 && (
+          <p id="terneros" className="mt-2 text-xs leading-relaxed text-slate-500">
+            Terneros y terneras en el país al 31-12-{anio}: {fmt(ternerosPais)}.
+          </p>
+        )}
       </section>
     </div>
   )
