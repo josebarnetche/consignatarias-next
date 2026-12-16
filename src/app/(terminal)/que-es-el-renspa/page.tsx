@@ -40,9 +40,9 @@ const PASOS = [
       'Cargá los datos del campo donde tenés la hacienda: ubicación (provincia, partido/departamento), superficie en hectáreas y las especies que vas a producir (bovinos, ovinos, porcinos, etc.).',
   },
   {
-    name: 'Obtener el número RENSPA de 17 dígitos',
+    name: 'Obtener el número RENSPA de 13 dígitos',
     text:
-      'Confirmada la declaración, el sistema asigna el número RENSPA de 17 dígitos que identifica de forma única la relación entre el productor (CUIT) y ese establecimiento. Con ese código ya podés gestionar el movimiento de hacienda.',
+      'Confirmada la declaración, el sistema asigna el número RENSPA de 13 dígitos que identifica de forma única la relación entre el productor (CUIT) y ese establecimiento. Con ese código ya podés gestionar el movimiento de hacienda.',
   },
 ]
 
@@ -53,7 +53,7 @@ const TERMINOS = [
   {
     name: 'RENSPA',
     description:
-      'Registro Nacional Sanitario de Productores Agropecuarios. Código obligatorio de SENASA, de 17 dígitos, que vincula a un productor (CUIT) con un establecimiento rural determinado. Es la unidad sanitaria básica del sistema pecuario argentino: sin RENSPA no se puede mover ni vender hacienda. El trámite es gratuito.',
+      'Registro Nacional Sanitario de Productores Agropecuarios. Código obligatorio de SENASA, de 13 dígitos (17 caracteres con los puntos), que vincula a un productor (CUIT) con un establecimiento rural determinado. Es la unidad sanitaria básica del sistema pecuario argentino: sin RENSPA no se puede mover ni vender hacienda. El trámite es gratuito.',
     url: PAGE_URL,
   },
   {
@@ -97,7 +97,7 @@ const FAQ = [
   {
     question: '¿Cuánto tarda el trámite?',
     answer:
-      'El alta del RENSPA es en línea y el número de 17 dígitos se asigna al confirmar la declaración del establecimiento en AutoGestión de SENASA, por lo que en la práctica queda disponible en el momento. La demora depende de tener la Clave Fiscal nivel 3 y el servicio de SENASA habilitado en AFIP antes de empezar.',
+      'El alta del RENSPA es en línea y el número de 13 dígitos se asigna al confirmar la declaración del establecimiento en AutoGestión de SENASA, por lo que en la práctica queda disponible en el momento. La demora depende de tener la Clave Fiscal nivel 3 y el servicio de SENASA habilitado en AFIP antes de empezar.',
   },
   {
     question: '¿El RENSPA sirve para sacar el DT-e?',
@@ -112,9 +112,9 @@ const FAQ = [
 ]
 
 export const metadata: Metadata = {
-  title: 'RENSPA: qué es, número de 17 dígitos y cómo sacarlo',
+  title: 'RENSPA: qué es, número de 13 dígitos y cómo sacarlo',
   description:
-    'El RENSPA es el código de 17 dígitos de SENASA que vincula al productor con su campo. Qué es, para qué sirve, cómo darse de alta gratis paso a paso y en qué se diferencia del CUIG.',
+    'El RENSPA es el código de 13 dígitos de SENASA que vincula al productor con su campo. Qué es, para qué sirve, cómo darse de alta gratis paso a paso y en qué se diferencia del CUIG.',
   keywords: [
     'qué es el renspa',
     'qué es el renspa y cómo sacarlo',
@@ -153,7 +153,7 @@ export default function QueEsElRenspaPage() {
       <FAQPageSchema items={FAQ} />
       <HowToSchema
         name="Cómo darse de alta en el RENSPA (SENASA) paso a paso"
-        description="Alta del RENSPA en la oficina virtual de SENASA (AutoGestión): ingreso con CUIT y Clave Fiscal AFIP nivel 3, declaración del establecimiento y obtención del número de 17 dígitos. Trámite gratuito."
+        description="Alta del RENSPA en la oficina virtual de SENASA (AutoGestión): ingreso con CUIT y Clave Fiscal AFIP nivel 3, declaración del establecimiento y obtención del número de 13 dígitos. Trámite gratuito."
         steps={PASOS}
       />
       <SpeakableSchema
@@ -177,7 +177,7 @@ export default function QueEsElRenspaPage() {
         <MemolaBridge placement="guia" variant="inline" className="mb-4" />
 
         <p className="text-zinc-400 mb-8">
-          El número es de 17 dígitos y representa la relación entre un CUIT (el productor) y un
+          El número es de 13 dígitos (17 caracteres con los puntos: 00.000.0.00000.00) y representa la relación entre un CUIT (el productor) y un
           establecimiento pecuario determinado. Es la unidad sanitaria básica del sistema: sobre el
           RENSPA se apoyan la emisión del DT-e, la declaración de existencias y la trazabilidad de la
           hacienda. El alta se hace en línea, sin arancel, en la oficina virtual de SENASA. Esta

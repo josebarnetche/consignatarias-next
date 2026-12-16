@@ -34,7 +34,7 @@ const TERMINOS = [
   {
     name: 'RENSPA',
     description:
-      'Registro Nacional Sanitario de Productores Agropecuarios. Código de SENASA, de 17 dígitos, que vincula a un productor (CUIT) con un establecimiento rural. Es la unidad sanitaria básica del sistema: sin RENSPA vigente no se puede mover ni vender hacienda. El alta es gratuita.',
+      'Registro Nacional Sanitario de Productores Agropecuarios. Código de SENASA, de 13 dígitos, que vincula a un productor (CUIT) con un establecimiento rural. Es la unidad sanitaria básica del sistema: sin RENSPA vigente no se puede mover ni vender hacienda. El alta es gratuita.',
     url: `${BASE_URL}/que-es-el-renspa`,
   },
   {
@@ -80,7 +80,7 @@ const FAQ = [
   {
     question: '¿Cómo saco un RENSPA en SENASA?',
     answer:
-      'El RENSPA se tramita gratis y en línea en el sistema de AutoGestión de SENASA (senasa.gob.ar), ingresando con CUIT y Clave Fiscal de AFIP nivel 3 y declarando el establecimiento donde tenés la hacienda; el sistema asigna un número de 17 dígitos en el momento. Es la condición sanitaria de base: sin RENSPA no se emite el DT-e ni se puede mover ganado.',
+      'El RENSPA se tramita gratis y en línea en el sistema de AutoGestión de SENASA (senasa.gob.ar), ingresando con CUIT y Clave Fiscal de AFIP nivel 3 y declarando el establecimiento donde tenés la hacienda; el sistema asigna un número de 13 dígitos en el momento. Es la condición sanitaria de base: sin RENSPA no se emite el DT-e ni se puede mover ganado.',
   },
   {
     question: '¿Qué es la matrícula o habilitación de un frigorífico?',
@@ -218,7 +218,7 @@ export default function QueEsSenasaPage() {
         <ul className="text-zinc-400 mb-8 space-y-2 list-disc pl-5">
           <li>
             <span className="text-zinc-300">Primero el RENSPA:</span> el productor da de alta el
-            establecimiento y obtiene su número de 17 dígitos. Es gratuito y se hace en línea.
+            establecimiento y obtiene su número de 13 dígitos. Es gratuito y se hace en línea.
           </li>
           <li>
             <span className="text-zinc-300">Después el DT-e:</span> con el RENSPA vigente en origen y

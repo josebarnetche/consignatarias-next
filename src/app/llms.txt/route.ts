@@ -100,7 +100,7 @@ Available tools (${MCP_TOOL_COUNT}):
 - \`animal_health_plan\` — ficha de un plan sanitario SENASA (aftosa, brucelosis, tuberculosis, garrapata) con su resolución
 - \`fmd_vaccination_calendar\` — calendario de vacunación antiaftosa 2026 (Res. 711/2025) + zona con/sin vacunación por provincia
 - \`livestock_movement_rules\` — requisitos para mover hacienda (RENSPA, DT-e, serología brucelosis, zonas de garrapata Res. 655/2026) con fuente
-- \`renspa_lookup\` — valida y decodifica un código RENSPA (17 dígitos, 00.000.0.00000.00) en sus segmentos
+- \`renspa_lookup\` — valida y decodifica un código RENSPA (13 dígitos, 17 caracteres con los puntos: 00.000.0.00000.00) en sus segmentos
 - \`dte_lookup\` — explica el DT-e / número de tropa (qué ampara, requisitos para emitirlo) — referencia
 - \`good_farming_practices\` — Buenas Prácticas Ganaderas (14 temas de la Guía Red BPA): cómo implementar salud, bienestar, manejo de rodeo, alimentación, agua, etc.
 - \`price_dispersion_history\` — "¿se está abriendo o cerrando la dispersión?": serie de la banda P10–P90 por categoría, con cuánto se movió la amplitud y en qué dirección. Es lo que el precio puntual no puede contestar. Gratis y sin techo: la serie completa, a cualquier ventana. Página: https://www.consignatarias.com.ar/banda

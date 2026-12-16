@@ -1439,7 +1439,7 @@ const TOOLS: Tool[] = [
       if (!d.valido) {
         return ok(
           `RENSPA inválido: ${d.error}\n` +
-            `Formato oficial: 17 dígitos, 00.000.0.00000.00 (provincia · departamento · jurisdicción · establecimiento · productor).\n` +
+            `Formato oficial: 13 dígitos, 17 caracteres con los puntos, 00.000.0.00000.00 (provincia · departamento · jurisdicción · establecimiento · productor).\n` +
             `Fuente: ${FUENTES.renspa_formato.url}`,
         )
       }

@@ -7,6 +7,11 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.269.2] — 2026-12-16
+
+### Corregido
+- **RENSPA: son 13 dígitos, no 17.** `/que-es-el-renspa` (título y descripción incluidos), `/que-es-el-dte`, `/que-es-senasa`, `llms.txt` y el mensaje de `renspa_lookup` en el MCP decían «17 dígitos». Son 13 dígitos, que con los cuatro puntos forman 17 caracteres (00.000.0.00000.00); el validador ya lo aplicaba bien.
+
 ## [1.269.1] — 2026-12-16
 
 ### Corregido
