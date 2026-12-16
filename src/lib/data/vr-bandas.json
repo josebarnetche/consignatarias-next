@@ -1,71 +1,103 @@
 {
-  "generado": "2026-12-12T12:03:37.032Z",
+  "generado": "2026-12-16T10:07:10.721Z",
   "ventana_dias": 30,
   "ventana_origen_dias": 90,
   "rango_peso_kg": 50,
-  "fecha_dato_desde": "2026-11-12",
-  "fecha_dato_hasta": "2026-12-11",
+  "fecha_dato_desde": "2026-11-17",
+  "fecha_dato_hasta": "2026-12-15",
   "categorias": {
+    "NOVILLITO": {
+      "p10": 3500,
+      "mediana": 4400,
+      "p90": 4770,
+      "amplitud_pct": 36.3,
+      "lotes": 635,
+      "cabezas": 7103
+    },
     "VAQUILLONA": {
-      "p10": 3100,
+      "p10": 3200,
       "mediana": 4100,
       "p90": 4750,
-      "amplitud_pct": 53.2,
-      "lotes": 910,
-      "cabezas": 10276
+      "amplitud_pct": 48.4,
+      "lotes": 935,
+      "cabezas": 10776
     },
     "VACA": {
       "p10": 2400,
       "mediana": 2700,
       "p90": 3100,
       "amplitud_pct": 29.2,
-      "lotes": 1907,
-      "cabezas": 11525
+      "lotes": 1898,
+      "cabezas": 11592
+    },
+    "TORO": {
+      "p10": 2600,
+      "mediana": 3200,
+      "p90": 3582,
+      "amplitud_pct": 37.8,
+      "lotes": 580,
+      "cabezas": 1315
     },
     "NOVILLO": {
       "p10": 3300,
       "mediana": 4100,
       "p90": 4400,
       "amplitud_pct": 33.3,
-      "lotes": 496,
-      "cabezas": 5404
-    },
-    "TORO": {
-      "p10": 2650,
-      "mediana": 3200,
-      "p90": 3590,
-      "amplitud_pct": 35.5,
-      "lotes": 586,
-      "cabezas": 1338
+      "lotes": 502,
+      "cabezas": 5496
     },
     "MEJ": {
       "p10": 3000,
-      "mediana": 4000,
+      "mediana": 3960,
       "p90": 4300,
       "amplitud_pct": 43.3,
       "lotes": 110,
-      "cabezas": 560
-    },
-    "NOVILLITO": {
-      "p10": 3500,
-      "mediana": 4400,
-      "p90": 4775,
-      "amplitud_pct": 36.4,
-      "lotes": 596,
-      "cabezas": 6567
+      "cabezas": 561
     }
   },
   "por_peso": {
+    "NOVILLITO": [
+      {
+        "desde_kg": 300,
+        "hasta_kg": 349,
+        "p10": 3500,
+        "mediana": 4620,
+        "p90": 5000,
+        "amplitud_pct": 42.9,
+        "lotes": 111,
+        "cabezas": 1221
+      },
+      {
+        "desde_kg": 350,
+        "hasta_kg": 399,
+        "p10": 3680,
+        "mediana": 4500,
+        "p90": 4752,
+        "amplitud_pct": 29.1,
+        "lotes": 279,
+        "cabezas": 3162
+      },
+      {
+        "desde_kg": 400,
+        "hasta_kg": 449,
+        "p10": 3500,
+        "mediana": 4300,
+        "p90": 4550,
+        "amplitud_pct": 30,
+        "lotes": 218,
+        "cabezas": 2572
+      }
+    ],
     "VAQUILLONA": [
       {
         "desde_kg": 250,
         "hasta_kg": 299,
-        "p10": 3440,
+        "p10": 3500,
         "mediana": 4750,
-        "p90": 5100,
-        "amplitud_pct": 48.3,
-        "lotes": 99,
-        "cabezas": 1271
+        "p90": 5000,
+        "amplitud_pct": 42.9,
+        "lotes": 96,
+        "cabezas": 1221
       },
       {
         "desde_kg": 300,
@@ -74,38 +106,38 @@
         "mediana": 4400,
         "p90": 4800,
         "amplitud_pct": 33.3,
-        "lotes": 333,
-        "cabezas": 4248
+        "lotes": 340,
+        "cabezas": 4420
       },
       {
         "desde_kg": 350,
         "hasta_kg": 399,
-        "p10": 3220,
+        "p10": 3300,
         "mediana": 4100,
         "p90": 4400,
-        "amplitud_pct": 36.6,
-        "lotes": 263,
-        "cabezas": 3030
+        "amplitud_pct": 33.3,
+        "lotes": 287,
+        "cabezas": 3389
       },
       {
         "desde_kg": 400,
         "hasta_kg": 449,
-        "p10": 2900,
-        "mediana": 3600,
+        "p10": 3000,
+        "mediana": 3700,
         "p90": 4100,
-        "amplitud_pct": 41.4,
-        "lotes": 150,
-        "cabezas": 1200
+        "amplitud_pct": 36.7,
+        "lotes": 151,
+        "cabezas": 1301
       },
       {
         "desde_kg": 450,
         "hasta_kg": 499,
-        "p10": 2580,
+        "p10": 2540,
         "mediana": 3500,
         "p90": 3850,
-        "amplitud_pct": 49.2,
-        "lotes": 49,
-        "cabezas": 448
+        "amplitud_pct": 51.6,
+        "lotes": 45,
+        "cabezas": 367
       }
     ],
     "VACA": [
@@ -117,37 +149,37 @@
         "p90": 2570,
         "amplitud_pct": 15.8,
         "lotes": 37,
-        "cabezas": 101
+        "cabezas": 95
       },
       {
         "desde_kg": 300,
         "hasta_kg": 349,
-        "p10": 2170,
+        "p10": 2240,
         "mediana": 2500,
         "p90": 2600,
-        "amplitud_pct": 19.8,
+        "amplitud_pct": 16.1,
         "lotes": 98,
-        "cabezas": 430
+        "cabezas": 420
       },
       {
         "desde_kg": 350,
         "hasta_kg": 399,
         "p10": 2300,
-        "mediana": 2550,
+        "mediana": 2500,
         "p90": 2750,
         "amplitud_pct": 19.6,
-        "lotes": 186,
-        "cabezas": 946
+        "lotes": 189,
+        "cabezas": 1000
       },
       {
         "desde_kg": 400,
         "hasta_kg": 449,
-        "p10": 2355,
-        "mediana": 2650,
+        "p10": 2400,
+        "mediana": 2620,
         "p90": 3000,
-        "amplitud_pct": 27.4,
-        "lotes": 352,
-        "cabezas": 1961
+        "amplitud_pct": 25,
+        "lotes": 344,
+        "cabezas": 1894
       },
       {
         "desde_kg": 450,
@@ -156,8 +188,8 @@
         "mediana": 2800,
         "p90": 3100,
         "amplitud_pct": 29.2,
-        "lotes": 432,
-        "cabezas": 3122
+        "lotes": 433,
+        "cabezas": 3124
       },
       {
         "desde_kg": 500,
@@ -166,102 +198,60 @@
         "mediana": 2900,
         "p90": 3100,
         "amplitud_pct": 29.2,
-        "lotes": 350,
-        "cabezas": 2598
+        "lotes": 363,
+        "cabezas": 2706
       },
       {
         "desde_kg": 550,
         "hasta_kg": 599,
-        "p10": 2458,
+        "p10": 2450,
         "mediana": 2800,
         "p90": 3100,
-        "amplitud_pct": 26.1,
-        "lotes": 215,
-        "cabezas": 1357
+        "amplitud_pct": 26.5,
+        "lotes": 207,
+        "cabezas": 1327
       },
       {
         "desde_kg": 600,
         "hasta_kg": 649,
-        "p10": 2340,
-        "mediana": 2700,
-        "p90": 3050,
-        "amplitud_pct": 30.3,
-        "lotes": 115,
-        "cabezas": 525
+        "p10": 2300,
+        "mediana": 2650,
+        "p90": 3095,
+        "amplitud_pct": 34.6,
+        "lotes": 112,
+        "cabezas": 513
       },
       {
         "desde_kg": 650,
         "hasta_kg": 699,
-        "p10": 2510,
-        "mediana": 2750,
+        "p10": 2540,
+        "mediana": 2700,
         "p90": 2900,
-        "amplitud_pct": 15.5,
-        "lotes": 52,
-        "cabezas": 222
+        "amplitud_pct": 14.2,
+        "lotes": 45,
+        "cabezas": 188
       },
       {
         "desde_kg": 700,
         "hasta_kg": 749,
-        "p10": 2500,
+        "p10": 2608,
         "mediana": 2800,
-        "p90": 2900,
-        "amplitud_pct": 16,
+        "p90": 2995,
+        "amplitud_pct": 14.8,
         "lotes": 32,
-        "cabezas": 135
-      }
-    ],
-    "NOVILLO": [
-      {
-        "desde_kg": 400,
-        "hasta_kg": 449,
-        "p10": 3400,
-        "mediana": 4200,
-        "p90": 4432,
-        "amplitud_pct": 30.4,
-        "lotes": 88,
-        "cabezas": 1000
-      },
-      {
-        "desde_kg": 450,
-        "hasta_kg": 499,
-        "p10": 3400,
-        "mediana": 4200,
-        "p90": 4400,
-        "amplitud_pct": 29.4,
-        "lotes": 210,
-        "cabezas": 2479
-      },
-      {
-        "desde_kg": 500,
-        "hasta_kg": 549,
-        "p10": 3390,
-        "mediana": 4050,
-        "p90": 4355,
-        "amplitud_pct": 28.5,
-        "lotes": 100,
-        "cabezas": 1128
-      },
-      {
-        "desde_kg": 550,
-        "hasta_kg": 599,
-        "p10": 3200,
-        "mediana": 3900,
-        "p90": 4400,
-        "amplitud_pct": 37.5,
-        "lotes": 59,
-        "cabezas": 575
+        "cabezas": 163
       }
     ],
     "TORO": [
       {
         "desde_kg": 450,
         "hasta_kg": 499,
-        "p10": 2520,
+        "p10": 2500,
         "mediana": 3000,
-        "p90": 3316,
-        "amplitud_pct": 31.6,
-        "lotes": 33,
-        "cabezas": 106
+        "p90": 3300,
+        "amplitud_pct": 32,
+        "lotes": 31,
+        "cabezas": 94
       },
       {
         "desde_kg": 500,
@@ -271,250 +261,255 @@
         "p90": 3500,
         "amplitud_pct": 34.6,
         "lotes": 51,
-        "cabezas": 118
+        "cabezas": 113
       },
       {
         "desde_kg": 550,
         "hasta_kg": 599,
-        "p10": 2700,
+        "p10": 2675,
         "mediana": 3100,
         "p90": 3400,
-        "amplitud_pct": 25.9,
+        "amplitud_pct": 27.1,
         "lotes": 66,
-        "cabezas": 153
+        "cabezas": 151
       },
       {
         "desde_kg": 600,
         "hasta_kg": 649,
         "p10": 2700,
-        "mediana": 3200,
-        "p90": 3476,
-        "amplitud_pct": 28.7,
+        "mediana": 3100,
+        "p90": 3414,
+        "amplitud_pct": 26.4,
         "lotes": 99,
-        "cabezas": 228
+        "cabezas": 227
       },
       {
         "desde_kg": 650,
         "hasta_kg": 699,
         "p10": 2900,
         "mediana": 3300,
-        "p90": 3600,
-        "amplitud_pct": 24.1,
-        "lotes": 75,
-        "cabezas": 168
+        "p90": 3580,
+        "amplitud_pct": 23.4,
+        "lotes": 76,
+        "cabezas": 166
       },
       {
         "desde_kg": 700,
         "hasta_kg": 749,
-        "p10": 2840,
+        "p10": 2800,
         "mediana": 3300,
         "p90": 3600,
-        "amplitud_pct": 26.8,
-        "lotes": 85,
-        "cabezas": 229
+        "amplitud_pct": 28.6,
+        "lotes": 81,
+        "cabezas": 221
       },
       {
         "desde_kg": 750,
         "hasta_kg": 799,
-        "p10": 2800,
-        "mediana": 3370,
+        "p10": 2860,
+        "mediana": 3400,
         "p90": 3600,
-        "amplitud_pct": 28.6,
-        "lotes": 70,
-        "cabezas": 142
+        "amplitud_pct": 25.9,
+        "lotes": 67,
+        "cabezas": 139
+      }
+    ],
+    "NOVILLO": [
+      {
+        "desde_kg": 400,
+        "hasta_kg": 449,
+        "p10": 3400,
+        "mediana": 4200,
+        "p90": 4420,
+        "amplitud_pct": 30,
+        "lotes": 87,
+        "cabezas": 996
+      },
+      {
+        "desde_kg": 450,
+        "hasta_kg": 499,
+        "p10": 3400,
+        "mediana": 4200,
+        "p90": 4400,
+        "amplitud_pct": 29.4,
+        "lotes": 212,
+        "cabezas": 2511
+      },
+      {
+        "desde_kg": 500,
+        "hasta_kg": 549,
+        "p10": 3400,
+        "mediana": 4100,
+        "p90": 4350,
+        "amplitud_pct": 27.9,
+        "lotes": 102,
+        "cabezas": 1171
+      },
+      {
+        "desde_kg": 550,
+        "hasta_kg": 599,
+        "p10": 3200,
+        "mediana": 3900,
+        "p90": 4400,
+        "amplitud_pct": 37.5,
+        "lotes": 60,
+        "cabezas": 586
       }
     ],
     "MEJ": [
       {
         "desde_kg": 350,
         "hasta_kg": 399,
-        "p10": 3410,
-        "mediana": 4100,
-        "p90": 4500,
-        "amplitud_pct": 32,
-        "lotes": 38,
-        "cabezas": 164
-      }
-    ],
-    "NOVILLITO": [
-      {
-        "desde_kg": 300,
-        "hasta_kg": 349,
-        "p10": 3510,
-        "mediana": 4650,
-        "p90": 5000,
-        "amplitud_pct": 42.5,
-        "lotes": 112,
-        "cabezas": 1255
-      },
-      {
-        "desde_kg": 350,
-        "hasta_kg": 399,
-        "p10": 3620,
-        "mediana": 4500,
-        "p90": 4700,
-        "amplitud_pct": 29.8,
-        "lotes": 253,
-        "cabezas": 2842
-      },
-      {
-        "desde_kg": 400,
-        "hasta_kg": 449,
         "p10": 3500,
-        "mediana": 4300,
-        "p90": 4500,
-        "amplitud_pct": 28.6,
-        "lotes": 205,
-        "cabezas": 2336
+        "mediana": 4000,
+        "p90": 4400,
+        "amplitud_pct": 25.7,
+        "lotes": 41,
+        "cabezas": 179
       }
     ]
   },
   "origen": {
+    "NOVILLITO": [
+      {
+        "provincia": "BUE",
+        "factor": 0.9867,
+        "lotes": 1142
+      },
+      {
+        "provincia": "SFE",
+        "factor": 1.0222,
+        "lotes": 211
+      },
+      {
+        "provincia": "CBA",
+        "factor": 1.0444,
+        "lotes": 137
+      },
+      {
+        "provincia": "LPA",
+        "factor": 0.9778,
+        "lotes": 91
+      },
+      {
+        "provincia": "ERI",
+        "factor": 1.0222,
+        "lotes": 89
+      }
+    ],
     "VAQUILLONA": [
       {
         "provincia": "BUE",
-        "factor": 1,
-        "lotes": 1732
+        "factor": 0.981,
+        "lotes": 1686
       },
       {
         "provincia": "SFE",
         "factor": 1.0476,
-        "lotes": 311
+        "lotes": 302
       },
       {
         "provincia": "LPA",
-        "factor": 0.994,
-        "lotes": 142
+        "factor": 0.9881,
+        "lotes": 147
       },
       {
         "provincia": "CBA",
-        "factor": 1.0357,
-        "lotes": 130
+        "factor": 1.0238,
+        "lotes": 135
       },
       {
         "provincia": "ERI",
-        "factor": 1.0714,
-        "lotes": 85
+        "factor": 1.0476,
+        "lotes": 92
       }
     ],
     "VACA": [
       {
         "provincia": "BUE",
-        "factor": 0.993,
-        "lotes": 4637
+        "factor": 1,
+        "lotes": 4531
       },
       {
         "provincia": "SFE",
-        "factor": 1.0458,
-        "lotes": 277
+        "factor": 1.0714,
+        "lotes": 258
       },
       {
         "provincia": "LPA",
-        "factor": 0.9771,
-        "lotes": 222
-      },
-      {
-        "provincia": "CBA",
-        "factor": 1.0563,
-        "lotes": 115
-      },
-      {
-        "provincia": "ERI",
-        "factor": 1.0158,
-        "lotes": 72
-      }
-    ],
-    "NOVILLO": [
-      {
-        "provincia": "BUE",
-        "factor": 1,
-        "lotes": 942
-      },
-      {
-        "provincia": "LPA",
-        "factor": 1,
-        "lotes": 108
-      },
-      {
-        "provincia": "SFE",
-        "factor": 1.0238,
-        "lotes": 78
-      },
-      {
-        "provincia": "ERI",
-        "factor": 1.0238,
-        "lotes": 53
+        "factor": 0.9821,
+        "lotes": 221
       },
       {
         "provincia": "CBA",
         "factor": 1.0714,
-        "lotes": 45
+        "lotes": 110
+      },
+      {
+        "provincia": "ERI",
+        "factor": 1.025,
+        "lotes": 72
       }
     ],
     "TORO": [
       {
         "provincia": "BUE",
-        "factor": 1.0241,
-        "lotes": 1299
+        "factor": 1.0149,
+        "lotes": 1255
       },
       {
         "provincia": "LPA",
-        "factor": 0.9639,
-        "lotes": 89
+        "factor": 0.9552,
+        "lotes": 85
       },
       {
         "provincia": "SFE",
-        "factor": 1.0241,
-        "lotes": 74
+        "factor": 1.0299,
+        "lotes": 66
+      }
+    ],
+    "NOVILLO": [
+      {
+        "provincia": "BUE",
+        "factor": 0.9905,
+        "lotes": 907
+      },
+      {
+        "provincia": "LPA",
+        "factor": 1,
+        "lotes": 106
+      },
+      {
+        "provincia": "SFE",
+        "factor": 1.0405,
+        "lotes": 76
+      },
+      {
+        "provincia": "ERI",
+        "factor": 1.0238,
+        "lotes": 50
+      },
+      {
+        "provincia": "CBA",
+        "factor": 1.0714,
+        "lotes": 43
       }
     ],
     "MEJ": [
       {
         "provincia": "BUE",
         "factor": 1,
-        "lotes": 248
+        "lotes": 239
       },
       {
         "provincia": "SFE",
         "factor": 1.05,
-        "lotes": 53
-      }
-    ],
-    "NOVILLITO": [
-      {
-        "provincia": "BUE",
-        "factor": 0.9889,
-        "lotes": 1159
-      },
-      {
-        "provincia": "SFE",
-        "factor": 1.0222,
-        "lotes": 218
-      },
-      {
-        "provincia": "CBA",
-        "factor": 1.0456,
-        "lotes": 130
-      },
-      {
-        "provincia": "LPA",
-        "factor": 0.9667,
-        "lotes": 99
-      },
-      {
-        "provincia": "ERI",
-        "factor": 1.0222,
-        "lotes": 94
+        "lotes": 51
       }
     ]
   },
   "tendencia": {
     "VAQUILLONA": [
-      {
-        "date": "2026-11-06",
-        "amplitud": 41.2,
-        "mediana": 4270
-      },
       {
         "date": "2026-11-10",
         "amplitud": 39.1,
@@ -569,14 +564,14 @@
         "date": "2026-12-11",
         "amplitud": 53.2,
         "mediana": 4100
+      },
+      {
+        "date": "2026-12-15",
+        "amplitud": 48.4,
+        "mediana": 4100
       }
     ],
     "VACA": [
-      {
-        "date": "2026-11-06",
-        "amplitud": 36.4,
-        "mediana": 2900
-      },
       {
         "date": "2026-11-10",
         "amplitud": 37.4,
@@ -631,14 +626,14 @@
         "date": "2026-12-11",
         "amplitud": 29.2,
         "mediana": 2700
+      },
+      {
+        "date": "2026-12-15",
+        "amplitud": 29.2,
+        "mediana": 2700
       }
     ],
     "TORO": [
-      {
-        "date": "2026-11-06",
-        "amplitud": 35.7,
-        "mediana": 3475
-      },
       {
         "date": "2026-11-10",
         "amplitud": 35.7,
@@ -693,14 +688,14 @@
         "date": "2026-12-11",
         "amplitud": 35.5,
         "mediana": 3200
+      },
+      {
+        "date": "2026-12-15",
+        "amplitud": 37.8,
+        "mediana": 3200
       }
     ],
     "NOVILLO": [
-      {
-        "date": "2026-11-06",
-        "amplitud": 30,
-        "mediana": 4300
-      },
       {
         "date": "2026-11-10",
         "amplitud": 30,
@@ -755,14 +750,14 @@
         "date": "2026-12-11",
         "amplitud": 33.3,
         "mediana": 4100
+      },
+      {
+        "date": "2026-12-15",
+        "amplitud": 33.3,
+        "mediana": 4100
       }
     ],
     "NOVILLITO": [
-      {
-        "date": "2026-11-06",
-        "amplitud": 32.4,
-        "mediana": 4600
-      },
       {
         "date": "2026-11-10",
         "amplitud": 32.4,
@@ -817,14 +812,14 @@
         "date": "2026-12-11",
         "amplitud": 36.4,
         "mediana": 4400
+      },
+      {
+        "date": "2026-12-15",
+        "amplitud": 36.3,
+        "mediana": 4400
       }
     ],
     "MEJ": [
-      {
-        "date": "2026-11-06",
-        "amplitud": 39,
-        "mediana": 4100
-      },
       {
         "date": "2026-11-10",
         "amplitud": 38.9,
@@ -879,6 +874,11 @@
         "date": "2026-12-11",
         "amplitud": 43.3,
         "mediana": 4000
+      },
+      {
+        "date": "2026-12-15",
+        "amplitud": 43.3,
+        "mediana": 3960
       }
     ]
   }

@@ -16,6 +16,22 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
   - **Cupos:** China (511.000 t en 2026 y 521.000 en 2027; 80 % alcanzado el 24-11-2026), Estados Unidos (20.000 t por año), Hilton (29.389 t) y Mercosur–Unión Europea (99.000 t para todo el bloque). Cada cifra, con su fuente y su fecha.
   - **Novedades:** siete fichas con qué cambió, a quién le toca y qué conviene mirar. No se publican suspensiones de empresas con nombre.
 
+## [1.269.4] — 2026-12-16
+
+### Cambiado
+- **/como-funciona-un-remate-ganadero: title y description orientados a «remate de hacienda».** La página está en posición ~4,2 con CTR 1,63 % (GSC, 28 días). El title (85 car. con la plantilla) se cortaba y la description (268 car.) se cortaba antes de la comisión y terminaba en un precio diario.
+  - Title: «Remate de hacienda: cómo funciona, comisión y gastos».
+  - Description (160 car.): los 6 pasos, comisión habitual del 3 % al 5 % más IVA, gastos y remate físico o televisado, sin precio diario. Open Graph alineado.
+  - H1, cuerpo, schema y canonical sin cambios. Corrida SEO 505.
+
+## [1.269.3] — 2026-12-16
+
+### Cambiado
+- **/desbaste-de-la-hacienda: title y description orientados a «desbaste en ganadería».** La página está en posición ~4,2 con CTR 1,05 % (GSC, 28 días); las consultas «desbaste animal» y «que es el desbaste en ganaderia» no tienen clics. El title (85 car. con la plantilla) se cortaba antes de «cómo se calcula» y la description (275 car.) antes del ejemplo.
+  - Title: «Desbaste en ganadería: qué es y cómo se calcula (3–8%)».
+  - Description (159 car.): definición, rango habitual 3–8 % y ejemplo en kilos (450 kg con 5 % = 427,5 kg netos), sin precio diario. Open Graph alineado.
+  - H1, cuerpo, schema y canonical sin cambios. Corrida SEO 501.
+
 ## [1.269.2] — 2026-12-16
 
 ### Corregido
