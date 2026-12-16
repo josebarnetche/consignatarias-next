@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-16T17:20:30.742Z",
+  "generado": "2026-12-16T23:20:10.177Z",
   "leads_de_compra": 14,
   "matches": [
     {
@@ -477,6 +477,17 @@
       },
       "lotes": [
         {
+          "sku": "35296",
+          "titulo": "140 Novillitos Braford de 325kg",
+          "score": 50,
+          "motivos": [
+            "el lead no declaró categoría",
+            "misma provincia",
+            "el lote es grande (140 contra 11 pedidas)"
+          ],
+          "url": "https://www.decampoacampo.com/__dcac/140-Novillitos-325kg-invernada-35296"
+        },
+        {
           "sku": "35261",
           "titulo": "55 Novillos Brangus Negro y Colorado de 440kg",
           "score": 50,
@@ -519,17 +530,6 @@
             "el lote es grande (80 contra 11 pedidas)"
           ],
           "url": "https://www.decampoacampo.com/__dcac/80-Novillitos-285kg-invernada-35144"
-        },
-        {
-          "sku": "35236",
-          "titulo": "120 Terneros Brangus Colorado de 165kg",
-          "score": 50,
-          "motivos": [
-            "el lead no declaró categoría",
-            "misma provincia",
-            "el lote es grande (120 contra 11 pedidas)"
-          ],
-          "url": "https://www.decampoacampo.com/__dcac/120-Terneros-165kg-invernada-35236"
         }
       ]
     },

@@ -1847,41 +1847,41 @@
       "observado": true
     },
     "novillitos": {
-      "current": 4241.6,
+      "current": 4241.69,
       "prev": 4365.03,
       "change": -2.8,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
-      "latestVolume": 1847,
+      "latestVolume": 1848,
       "observedDate": "16/12/2026",
       "observado": true
     },
     "vaquillonas": {
-      "current": 4107.24,
+      "current": 4107.13,
       "prev": 4210.93,
       "change": -2.5,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
-      "latestVolume": 2756,
+      "latestVolume": 2755,
       "observedDate": "16/12/2026",
       "observado": true
     },
     "vacas": {
-      "current": 2676.65,
+      "current": 2675.27,
       "prev": 2722.92,
       "change": -1.7,
       "source": "mercadoagroganadero.com.ar (observed)",
-      "latestVolume": 2789,
+      "latestVolume": 2790,
       "observedDate": "16/12/2026",
       "observado": true
     },
     "toros": {
-      "current": 3199.29,
+      "current": 3196.85,
       "prev": 3217.59,
       "change": -0.6,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
-      "latestVolume": 229,
+      "latestVolume": 230,
       "observedDate": "16/12/2026",
       "observado": true
     },
@@ -1896,25 +1896,25 @@
     }
   },
   "corn": {
-    "current": 216.3,
+    "current": 214.5,
     "prev": 216.3,
-    "change": 0,
+    "change": -0.8,
     "unit": "USD/tn",
     "source": "MAGYP FOB API",
     "dia": "2026-12-16"
   },
   "usdBlue": {
-    "current": 1695,
+    "current": 1700,
     "prev": 1705,
-    "change": -0.6,
+    "change": -0.3,
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/blue",
     "dia": "2026-12-16"
   },
   "usdOficial": {
-    "current": 1650,
+    "current": 1645,
     "prev": 1655,
-    "change": -0.3,
+    "change": -0.6,
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/oficial",
     "dia": "2026-12-16"
@@ -1996,8 +1996,8 @@
         "category": "NOVILLITOS Esp. h 390",
         "minPrice": 3600,
         "maxPrice": 5100,
-        "avgPrice": 4489.64,
-        "cabezas": 759
+        "avgPrice": 4489.6,
+        "cabezas": 760
       },
       {
         "category": "NOVILLITOS Esp. + 390",
@@ -2017,8 +2017,8 @@
         "category": "VAQUILLONAS Esp. h 390",
         "minPrice": 2100,
         "maxPrice": 5100,
-        "avgPrice": 4243.57,
-        "cabezas": 2198
+        "avgPrice": 4243.48,
+        "cabezas": 2197
       },
       {
         "category": "VAQUILLONAS Esp. + 390",
@@ -2045,15 +2045,15 @@
         "category": "VACAS Esp.Joven + 430",
         "minPrice": 1900,
         "maxPrice": 3600,
-        "avgPrice": 2912.58,
+        "avgPrice": 2908.15,
         "cabezas": 763
       },
       {
         "category": "VACAS Regular",
         "minPrice": 2100,
         "maxPrice": 3800,
-        "avgPrice": 2650.75,
-        "cabezas": 1369
+        "avgPrice": 2650.6,
+        "cabezas": 1370
       },
       {
         "category": "VACAS Conserva Buena",
@@ -2080,8 +2080,8 @@
         "category": "TOROS Regular",
         "minPrice": 3300,
         "maxPrice": 3600,
-        "avgPrice": 3075.39,
-        "cabezas": 76
+        "avgPrice": 3069.21,
+        "cabezas": 77
       },
       {
         "category": "MEJ Esp. h 430",
@@ -2101,8 +2101,8 @@
         "category": "Totales",
         "minPrice": 0,
         "maxPrice": 0,
-        "avgPrice": 3512.44,
-        "cabezas": 8902
+        "avgPrice": 3511.69,
+        "cabezas": 8904
       }
     ]
   },
@@ -2259,12 +2259,12 @@
     "source": "Mercado Agroganadero — haciinfo000013 (índice sugerido para arrendamientos rurales)"
   },
   "soy": {
-    "current": 463,
+    "current": 462.5,
     "prev": 467,
-    "change": -0.9,
+    "change": -1,
     "unit": "USD/tn",
     "source": "MAGYP FOB API",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "dia": "2026-12-16"
   }
 }
