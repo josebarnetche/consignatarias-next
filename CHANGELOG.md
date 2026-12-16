@@ -7,6 +7,14 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.269.3] — 2026-12-16
+
+### Cambiado
+- **/desbaste-de-la-hacienda: title y description orientados a «desbaste en ganadería».** La página está en posición ~4,2 con CTR 1,05 % (GSC, 28 días); las consultas «desbaste animal» y «que es el desbaste en ganaderia» no tienen clics. El title (85 car. con la plantilla) se cortaba antes de «cómo se calcula» y la description (275 car.) antes del ejemplo.
+  - Title: «Desbaste en ganadería: qué es y cómo se calcula (3–8%)».
+  - Description (159 car.): definición, rango habitual 3–8 % y ejemplo en kilos (450 kg con 5 % = 427,5 kg netos), sin precio diario. Open Graph alineado.
+  - H1, cuerpo, schema y canonical sin cambios. Corrida SEO 501.
+
 ## [1.269.2] — 2026-12-16
 
 ### Corregido
