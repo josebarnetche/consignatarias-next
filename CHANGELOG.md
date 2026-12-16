@@ -7,10 +7,19 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
-## [1.268.7] — 2026-12-15
+## [1.268.8] — 2026-12-16
 
 ### Agregado
 - **/productividad: una línea en el pie con los terneros y terneras del país al 31-12-2025 (14.405.022, MAGyP sobre SIGSA/SENASA; ancla `#terneros`).** Calculado de `stock-departamental.json` en el render. Es el dato que cita el reel 25 de Instagram; el ritmo «por segundo» queda en redes, no en la web.
+
+## [1.268.7] — 2026-12-16
+
+### Corregido
+- **Calendario antiaftosa 2026: fechas oficiales por provincia, en la página y en el MCP.** La segunda campaña figuraba como «segundo semestre», con septiembre a noviembre marcados; el calendario definitivo de SENASA la fija del 8 de junio al 10 de julio en la mayor parte del país.
+  - /calendario-sanitario-bovino: tabla con las dos campañas por provincia y plan, vista de 12 meses corregida, y textos, preguntas y description alineados.
+  - Campaña 2027: SENASA todavía no publicó el calendario (revisado el 16/12/2026). El 15 de febrero va como dato informado en reuniones de La Pampa y San Luis, sin confirmación oficial.
+  - Elección de veterinario para 2027: el plazo figura como cerrado el 15/12/2026.
+  - MCP `fmd_vaccination_calendar`: con provincia, devuelve inicio y cierre de cada campaña; siempre informa el estado de 2027.
 
 ## [1.268.6] — 2026-12-15
 
