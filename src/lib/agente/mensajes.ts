@@ -264,6 +264,30 @@ export function seguimiento(o: { leadId: number; ofertaId: number; datos: DatosH
   }
 }
 
+/**
+ * Al productor, cuando el lote no llega al mínimo. El formulario le promete que lo
+ * contactamos: hasta el 17-12-2026 el agente lo descartaba sin escribirle.
+ */
+export function loteChico(o: { leadId: number; nombre: string | null; lado: Lado; datos: DatosHacienda; minimo: number }): Correo {
+  return {
+    asunto: `Sobre tu consulta · Ref. ${referencia(o.leadId)}`,
+    texto: [
+      saludo(o.nombre),
+      '',
+      `Gracias por escribirnos por ${resumenHacienda(o.datos)}. Trabajamos operaciones desde ${o.minimo} cabezas, así que esta no la vamos a poder mover y preferimos decírtelo para que no te quedes esperando.`,
+      '',
+      o.lado === 'vende'
+        ? 'Para un lote de este tamaño conviene mirar los remates feria de tu zona, donde se juntan lotes de varios productores:'
+        : 'Para comprar esta cantidad conviene mirar los remates feria de tu zona:',
+      '· Próximos remates: https://www.consignatarias.com.ar/remates',
+      '· Consignatarias: https://www.consignatarias.com.ar/consignatarias',
+      '',
+      'Si más adelante juntás un lote más grande, respondé este correo y lo vemos.',
+      FIRMA,
+    ].join('\n'),
+  }
+}
+
 /** Al productor, cuando se agotaron las contrapartes. */
 export function sinContraparte(o: { leadId: number; nombre: string | null; lado: Lado; datos: DatosHacienda; consultadas: number }): Correo {
   return {

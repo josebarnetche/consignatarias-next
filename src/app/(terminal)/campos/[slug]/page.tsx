@@ -56,6 +56,10 @@ export default async function CampoPage({ params }: { params: Promise<{ slug: st
   const arr = c.precio_kg_ha_mes ? canonEnPlata(c.hectareas, c.precio_kg_ha_mes) : null
   const val = valuarCampo({ hectareas: c.hectareas, provincia: c.provincia, zona: c.partido, kgHaMes: c.precio_kg_ha_mes })
   const vta = c.precio_usd_ha ? precioVenta(c.hectareas, c.precio_usd_ha) : null
+  // La estimación sale de campos de producción de la zona: no describe una finca chica
+  // ni un pedido a más del triple o a menos de un tercio. En esos casos no se muestra.
+  const razon = vta && val.usdHa > 0 ? vta.usdHa / val.usdHa : 1
+  const muestraValor = val.usdHa > 0 && c.hectareas >= 20 && razon <= 3 && razon >= 1 / 3
   const cap = capacidadEstimada(c)
 
   return (
@@ -107,7 +111,7 @@ export default async function CampoPage({ params }: { params: Promise<{ slug: st
       )}
 
       {/* Valuación: el número que interesa si se piensa en comprar */}
-      {val.usdHa > 0 && (
+      {muestraValor && (
         <section className="border border-zinc-800 rounded-lg bg-gradient-to-b from-zinc-900/80 to-zinc-950 p-5 mb-6">
           <p className="text-zinc-500 text-xs uppercase tracking-[0.16em] mb-2">Valor estimado del campo</p>
           <div className="flex items-end gap-3 flex-wrap mb-1">
@@ -149,7 +153,7 @@ export default async function CampoPage({ params }: { params: Promise<{ slug: st
             {fmtUsd(vta.usdHa)} <span className="text-base text-zinc-400">por hectárea</span>
           </p>
           <p className="text-accent text-lg font-mono">{fmtUsd(vta.totalUsd)} el campo entero</p>
-          {val.usdHa > 0 && (
+          {muestraValor && (
             <p className="text-zinc-500 text-xs mt-3 border-t border-zinc-800 pt-3">
               {vta.usdHa > val.usdHa * 1.15
                 ? `Pedido ${Math.round((vta.usdHa / val.usdHa - 1) * 100)}% por encima de nuestra estimación.`

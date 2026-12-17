@@ -139,7 +139,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: 'Consulta enviada. La consignataria te contactará pronto.'
+      message: 'Recibimos tu consulta. Te respondemos por el contacto que dejaste.'
     })
   } catch (error) {
     console.error('Lead API error:', error)

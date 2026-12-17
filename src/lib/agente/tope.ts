@@ -36,6 +36,7 @@ export const PLANTILLAS_EXENTAS: Readonly<Record<string, string>> = {
   presentacion_campo: 'presentación tras un ACEPTO escrito (campo, PR #110)',
   traslado_contraparte: 'respuesta a la pregunta que hizo la contraparte',
   traslado_productor: 'pregunta de la contraparte en curso: no tiene cola, diferirla la perdería',
+  lote_chico: 'respuesta única a un pedido recién hecho: el caso ya queda cerrado y no tiene cola',
   aviso_comision: 'aviso tras un cierre informado por escrito: no tiene cola, diferirlo lo perdería',
 }
 
