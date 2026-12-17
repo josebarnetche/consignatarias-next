@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-17T00:49:39.562Z",
+  "generado": "2026-12-17T01:45:24.939Z",
   "leads_de_compra": 14,
   "matches": [
     {
@@ -57,15 +57,15 @@
           "url": "https://www.decampoacampo.com/__dcac/70-Terneros-y-Terneras-200kg-invernada-35301"
         },
         {
-          "sku": "34926",
-          "titulo": "75 Terneros Holando Argentino de 195kg",
+          "sku": "35262",
+          "titulo": "70 Terneros y Terneras Braford de 135kg",
           "score": 70,
           "motivos": [
             "misma categoría",
-            "otra provincia (Buenos Aires)",
+            "otra provincia (Corrientes)",
             "cantidad compatible"
           ],
-          "url": "https://www.decampoacampo.com/__dcac/75-Terneros-195kg-invernada-34926"
+          "url": "https://www.decampoacampo.com/__dcac/70-Terneros-y-Terneras-135kg-invernada-35262"
         }
       ]
     },
@@ -79,6 +79,17 @@
         "estado": "new"
       },
       "lotes": [
+        {
+          "sku": "35262",
+          "titulo": "70 Terneros y Terneras Braford de 135kg",
+          "score": 100,
+          "motivos": [
+            "misma categoría",
+            "misma provincia",
+            "cantidad compatible"
+          ],
+          "url": "https://www.decampoacampo.com/__dcac/70-Terneros-y-Terneras-135kg-invernada-35262"
+        },
         {
           "sku": "35236",
           "titulo": "120 Terneros Brangus Colorado de 165kg",
@@ -122,17 +133,6 @@
             "cantidad compatible"
           ],
           "url": "https://www.decampoacampo.com/__dcac/65-Terneros-y-Terneras-200kg-invernada-35112"
-        },
-        {
-          "sku": "35085",
-          "titulo": "100 Terneros Braford de 225kg",
-          "score": 100,
-          "motivos": [
-            "misma categoría",
-            "misma provincia",
-            "cantidad compatible"
-          ],
-          "url": "https://www.decampoacampo.com/__dcac/100-Terneros-225kg-invernada-35085"
         }
       ]
     },
@@ -236,6 +236,17 @@
           "url": "https://www.decampoacampo.com/__dcac/140-Vacas-CUT-Prenadas-470kg-invernada-35087"
         },
         {
+          "sku": "35265",
+          "titulo": "55 Vacas con cría Aberdeen Angus Negro y Colorado de 500kg",
+          "score": 55,
+          "motivos": [
+            "misma categoría",
+            "otra provincia (Buenos Aires)",
+            "el lote es chico (55 contra 200 pedidas)"
+          ],
+          "url": "https://www.decampoacampo.com/__dcac/55-Vacas-con-cria-500kg-invernada-35265"
+        },
+        {
           "sku": "34969",
           "titulo": "50 Vacas CUT Preñadas Aberdeen Angus Negro y Colorado de 450kg",
           "score": 55,
@@ -256,17 +267,6 @@
             "el lote es chico (60 contra 200 pedidas)"
           ],
           "url": "https://www.decampoacampo.com/__dcac/60-Vacas-CUT-con-cria-440kg-invernada-35276"
-        },
-        {
-          "sku": "35180",
-          "titulo": "125 Vacas preñadas Brangus Negro y Colorado de 460kg",
-          "score": 55,
-          "motivos": [
-            "categoría equivalente",
-            "otra provincia (Tucumán)",
-            "cantidad compatible"
-          ],
-          "url": "https://www.decampoacampo.com/__dcac/125-Vacas-prenadas-460kg-invernada-35180"
         }
       ]
     },
@@ -478,6 +478,17 @@
           "url": "https://www.decampoacampo.com/__dcac/140-Novillitos-325kg-invernada-35296"
         },
         {
+          "sku": "35262",
+          "titulo": "70 Terneros y Terneras Braford de 135kg",
+          "score": 50,
+          "motivos": [
+            "el lead no declaró categoría",
+            "misma provincia",
+            "el lote es grande (70 contra 11 pedidas)"
+          ],
+          "url": "https://www.decampoacampo.com/__dcac/70-Terneros-y-Terneras-135kg-invernada-35262"
+        },
+        {
           "sku": "35261",
           "titulo": "55 Novillos Brangus Negro y Colorado de 440kg",
           "score": 50,
@@ -509,17 +520,6 @@
             "el lote es grande (60 contra 11 pedidas)"
           ],
           "url": "https://www.decampoacampo.com/__dcac/60-Terneras-220kg-invernada-35150"
-        },
-        {
-          "sku": "35144",
-          "titulo": "80 Novillitos Braford de 285kg",
-          "score": 50,
-          "motivos": [
-            "el lead no declaró categoría",
-            "misma provincia",
-            "el lote es grande (80 contra 11 pedidas)"
-          ],
-          "url": "https://www.decampoacampo.com/__dcac/80-Novillitos-285kg-invernada-35144"
         }
       ]
     },
