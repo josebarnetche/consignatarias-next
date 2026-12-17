@@ -7,6 +7,17 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.271.0] — 2026-12-17
+
+### Agregado
+- **El aviso de «zona de venta» queda encendido.** El formulario juntaba anotados desde septiembre y el aviso nunca había corrido. Ahora se revisa de lunes a viernes después del cierre del mercado. El registro público muestra solo cantidades.
+- **Respuesta a los lotes chicos.** A quien consulta por menos de 40 cabezas el agente le escribe que no lo puede tomar y le deja los remates y las consignatarias. Antes lo descartaba sin avisarle.
+- **Resumen diario de pedidos:** suma campos sin publicar, consultas a firmas sin responder y correos que rebotaron cuando hay un teléfono para llamar.
+
+### Cambiado
+- **Formularios que prometían de más.** Ya no dicen «lo publicamos en el día», «la consignataria te contactará» ni «le mandamos tu consulta a la firma».
+- **Ficha de un campo:** la estimación de valor no se muestra en superficies de menos de 20 ha ni cuando el precio pedido se aparta más de tres veces, porque ahí no describe el campo.
+
 ## [1.270.1] — 2026-12-16
 
 ### Cambiado

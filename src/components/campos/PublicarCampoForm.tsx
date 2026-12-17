@@ -89,8 +89,8 @@ export default function PublicarCampoForm({
         <p className="text-emerald-400 font-medium mb-2">✓ Recibimos tu campo</p>
         <p className="text-zinc-400 text-sm">
           {firma
-            ? `Lo revisamos y lo publicamos en el día, a nombre de ${firma.nombre} y con link a tu perfil. Las consultas te las derivamos a vos.`
-            : 'Lo revisamos y lo publicamos en el día. Si falta algún dato te escribimos. Cuando alguien consulte, te avisamos nosotros — tu contacto no se publica.'}
+            ? `Lo revisamos y lo publicamos a nombre de ${firma.nombre} y con link a tu perfil. Las consultas te las derivamos a vos.`
+            : 'Lo revisamos antes de publicarlo. Si falta algún dato te contactamos. Cuando alguien consulte, te avisamos nosotros — tu contacto no se publica.'}
         </p>
       </div>
     )

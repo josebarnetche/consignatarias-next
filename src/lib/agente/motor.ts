@@ -758,6 +758,10 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
       }
       await db.from('agente_casos').insert({ lead_id: l.id, lado: t.lado ?? (l.intent === 'comprar' ? 'compra' : 'vende'), estado, datos, motivo })
       await bitacora(l.id, sirve ? `El agente tomó el caso: ${motivo}` : `El agente lo descartó: ${motivo}`, sirve ? 'pendiente' : null)
+      // El formulario prometió contacto: al lote chico se le dice que no, no se lo deja esperando.
+      if (chico && t.es_operacion && t.lado && l.email) {
+        await mandar({ leadId: l.id, para: [l.email], correo: M.loteChico({ leadId: l.id, nombre: l.name, lado: t.lado, datos, minimo: CABEZAS_MINIMAS }), plantilla: 'lote_chico' })
+      }
     }
   }
 
@@ -841,6 +845,7 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
       if (falta.length === 0 && (caso.datos.cabezas ?? 0) < CABEZAS_MINIMAS) {
         await guardarCaso(lead.id, { estado: 'descartado', motivo: `chico: ${caso.datos.cabezas} cabezas, debajo del mínimo de ${CABEZAS_MINIMAS}` })
         await bitacora(lead.id, `No se ofrece: ${caso.datos.cabezas} cabezas, debajo del mínimo de ${CABEZAS_MINIMAS}`)
+        await mandar({ leadId: lead.id, para: [lead.email], correo: M.loteChico({ leadId: lead.id, nombre: lead.name, lado: caso.lado, datos: caso.datos, minimo: CABEZAS_MINIMAS }), plantilla: 'lote_chico' })
         continue
       }
       // Lo proactivo que no entra en el tope diario espera: se corre proximo_at (tope.ts).

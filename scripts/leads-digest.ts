@@ -42,6 +42,50 @@ type Fila = {
   phone: string | null
 }
 
+const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+/**
+ * Lo que también prometió una respuesta y no pasa por el ranking de leads: campos sin
+ * publicar, consultas a firmas y correos que rebotaron cuando hay un teléfono para llamar.
+ * Sin nombres ni datos de contacto: el log de Actions es público.
+ */
+async function promesasAbiertas(sb: any): Promise<{ titulo: string; items: string[] }[]> {
+  const dias = (iso: string) => Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000)
+  const leer = async (q: any, que: string): Promise<any[]> => {
+    const { data, error } = await q
+    if (error) throw new Error(`no se pudo leer ${que}: ${error.message}`)
+    return data ?? []
+  }
+  const desde = new Date(Date.now() - 30 * 86_400_000).toISOString()
+  const [campos, consultas, rebotes, leads] = await Promise.all([
+    leer(sb.from('campos').select('id,operacion,hectareas,provincia,created_at').eq('status', 'pendiente').order('created_at'), 'los campos'),
+    leer(
+      sb.from('consignataria_leads').select('id,consignataria_slug,created_at').eq('status', 'new').is('contacted_at', null).in('source', ['profile', 'remate']).order('created_at'),
+      'las consultas a firmas',
+    ),
+    leer(sb.from('email_events').select('recipient').eq('type', 'bounced').gte('occurred_at', desde).limit(1000), 'los rebotes'),
+    leer(
+      sb.from('producer_leads').select('id,intent,province,email').not('email', 'is', null).not('phone', 'is', null).is('contacted_at', null).in('status', ABIERTOS),
+      'los leads con teléfono',
+    ),
+  ])
+  const rebotados = new Set(rebotes.map((r) => String(r.recipient ?? '').toLowerCase()))
+  return [
+    {
+      titulo: 'REBOTÓ EL CORREO — llamar por teléfono',
+      items: leads.filter((l) => rebotados.has(String(l.email).toLowerCase())).map((l) => `Lead #${l.id} · ${[l.intent, l.province].filter(Boolean).join(' · ')}`),
+    },
+    {
+      titulo: 'CAMPOS SIN PUBLICAR',
+      items: campos.map((c) => `Campo #${c.id} · ${c.operacion} · ${Number(c.hectareas).toLocaleString('es-AR')} ha · ${c.provincia} — ${dias(c.created_at)} días esperando`),
+    },
+    {
+      titulo: 'CONSULTAS A FIRMAS SIN RESPONDER',
+      items: consultas.map((c) => `Consulta #${c.id} · ${c.consignataria_slug} — ${dias(c.created_at)} días esperando`),
+    },
+  ].filter((b) => b.items.length > 0)
+}
+
 const ETIQUETA: Record<NivelLead, string> = {
   pro: 'PRO — operación grande',
   trabajable: 'TRABAJABLES',
@@ -131,6 +175,14 @@ async function main() {
     })
     bloques.push(`<h3 style="margin:18px 0 6px">${ETIQUETA[nivel]} (${grupo.length})</h3><ul style="padding-left:18px;margin:0">${items.join('')}</ul>`)
     console.log('')
+  }
+
+  for (const b of await promesasAbiertas(sb)) {
+    console.log(`-- ${b.titulo} (${b.items.length})`)
+    for (const i of b.items) console.log(`   ${i}`)
+    console.log('')
+    const li = b.items.map((i) => `<li style="margin:0 0 6px">${escapeHtml(i)}</li>`).join('')
+    bloques.push(`<h3 style="margin:18px 0 6px">${b.titulo} (${b.items.length})</h3><ul style="padding-left:18px;margin:0">${li}</ul>`)
   }
 
   if (!ENVIAR) {

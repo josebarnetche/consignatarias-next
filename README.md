@@ -28,6 +28,10 @@ campo renta y lo que se paga en su zona— y publica el canon en **kg de novillo
 pacta, convertido a pesos con el índice del día. Dataset citable en
 [`/valor-tierra.json`](https://www.consignatarias.com.ar/valor-tierra.json) (CC-BY).
 
+**Promesas que se cumplen** (desde v1.271.0): el aviso de «zona de venta» corre de lunes a viernes, quien
+consulta por un lote de menos de 40 cabezas recibe respuesta, y el resumen diario interno
+(`scripts/leads-digest.ts`) lista campos sin publicar, consultas a firmas sin responder y correos rebotados.
+
 > **De agregador de remates a infraestructura de inteligencia.** El directorio y el calendario son
 > una superficie; la columna vertebral es la capa de datos e índices del mercado bovino argentino.
 > Tesis y posicionamiento completos en [`docs/strategy/POSITIONING-THESIS.md`](docs/strategy/POSITIONING-THESIS.md).
