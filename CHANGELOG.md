@@ -7,6 +7,14 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.271.2] — 2026-12-17
+
+### Cambiado
+- **/categorias-de-hacienda: title y description orientados a las categorías de hacienda bovina.** La página tiene 1.925 impresiones, CTR 0,94 % y posición ~7,4 (GSC, 19/11–16/12). El title (85 car. con la plantilla) se cortaba y la description (260 car.) mostraba precios del día y fechas.
+  - Title (64 car., sin sufijo de marca): «Categorías de hacienda bovina: ternero, novillito, novillo y más».
+  - Description (157 car.): lista las siete categorías y anticipa sexo, edad, peso y cuál vale más por kilo. Open Graph alineado.
+  - H1, cuerpo, schema y canonical sin cambios. Corrida SEO 512.
+
 ## [1.271.1] — 2026-12-17
 
 ### Cambiado
