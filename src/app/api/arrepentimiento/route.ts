@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { sendArrepentimientoRequest } from '@/lib/email'
+import { clientIp, enforceRateLimit } from '@/lib/rate-limit-db'
 
 export const dynamic = 'force-dynamic'
 
@@ -27,6 +28,11 @@ export async function POST(req: NextRequest) {
         { error: 'Datos inválidos', details: parsed.error.flatten().fieldErrors },
         { status: 400 },
       )
+    }
+    // Es un derecho del consumidor: el tope solo frena envíos automáticos y ofrece otra vía.
+    const tope = await enforceRateLimit({ action: 'arrepentimiento', identity: `ip:${clientIp(req)}`, limit: 10, windowSeconds: 3600 })
+    if (!tope.ok) {
+      return NextResponse.json({ error: 'Recibimos varias solicitudes seguidas. Escribinos a agro@memola.com.ar y la tomamos igual.' }, { status: 429 })
     }
     await sendArrepentimientoRequest(parsed.data)
     return NextResponse.json({ ok: true })
