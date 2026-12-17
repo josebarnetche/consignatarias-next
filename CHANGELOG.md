@@ -7,6 +7,11 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.271.3] — 2026-12-17
+
+### Cambiado
+- **Los avisos de campos en venta muestran solo el precio pedido.** Se sacó la estimación propia y la frase que comparaba el pedido contra ella («por encima» o «por debajo»): jugaba en contra de quien publica. En los campos que solo se arriendan la estimación sigue, y el tasador `/campos/valuar` no cambia.
+
 ## [1.271.2] — 2026-12-17
 
 ### Cambiado
