@@ -176,8 +176,10 @@ const FAQ = [
 ]
 
 export const metadata: Metadata = {
-  title: `Categorías de Hacienda Bovina en Argentina: Peso, Edad y Precio ${lastUpdate.slice(0, 4)}`,
-  description: `Las categorías de hacienda bovina son ternero, novillito, novillo, vaquillona, vaca, toro y MEJ, clasificadas por sexo, edad y peso. Precio de referencia por kilo vivo hoy (${INMAG_DATE}): desde $${fmt(vaca)}/kg (vaca) hasta $${fmt(ternero)}/kg ${terneroCalificador(T)} (ternero)${T.observado ? '' : ' según el INMAG'}.`,
+  // Sin « | Consignatarias»: el title entra entero en el SERP (64 car.). Corrida SEO 512.
+  title: { absolute: 'Categorías de hacienda bovina: ternero, novillito, novillo y más' },
+  description:
+    'Ternero, novillito, novillo, vaquillona, vaca, toro y MEJ: qué distingue a cada categoría de hacienda bovina por sexo, edad y peso, y cuál vale más por kilo.',
   keywords: [
     'categorias de hacienda',
     'categorias de hacienda ganado bovino',
@@ -191,8 +193,9 @@ export const metadata: Metadata = {
     'clasificacion de hacienda por edad y peso',
   ],
   openGraph: {
-    title: `Categorías de hacienda bovina en Argentina: peso, edad y precio`,
-    description: `Ternero, novillito, novillo, vaquillona, vaca, toro y MEJ — clasificadas por sexo, edad y peso, con precio de referencia por kilo vivo (${lastUpdate}).`,
+    title: 'Categorías de hacienda bovina: ternero, novillito, novillo y más',
+    description:
+      'Ternero, novillito, novillo, vaquillona, vaca, toro y MEJ: qué distingue a cada categoría de hacienda bovina por sexo, edad y peso, y cuál vale más por kilo.',
     url: PAGE_URL,
     type: 'article',
     images: [{ url: '/og-mercado.png', width: 1200, height: 630 }],
