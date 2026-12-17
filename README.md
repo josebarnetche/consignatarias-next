@@ -26,7 +26,8 @@ canon ganadero: la zona núcleo vale US$18.500/ha porque produce soja, no porque
 El tasador [`/campos/valuar`](https://www.consignatarias.com.ar/campos/valuar) cruza dos vías —lo que el
 campo renta y lo que se paga en su zona— y publica el canon en **kg de novillo por hectárea**, como se
 pacta, convertido a pesos con el índice del día. Dataset citable en
-[`/valor-tierra.json`](https://www.consignatarias.com.ar/valor-tierra.json) (CC-BY).
+[`/valor-tierra.json`](https://www.consignatarias.com.ar/valor-tierra.json) (CC-BY). En los avisos de venta se muestra
+solo el precio pedido, sin nuestra estimación al lado.
 
 **Promesas que se cumplen** (desde v1.271.0): el aviso de «zona de venta» corre de lunes a viernes, quien
 consulta por un lote de menos de 40 cabezas recibe respuesta, y el resumen diario interno
