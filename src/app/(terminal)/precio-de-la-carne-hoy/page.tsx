@@ -114,8 +114,10 @@ const FAQ = [
 ]
 
 export const metadata: Metadata = {
-  title: `Precio de la carne hoy: del animal en pie al mostrador (${lastUpdate})`,
-  description: `El precio de la carne al mostrador se forma en tres eslabones: animal en pie (INMAG) → gancho/media res → mostrador. Hoy (${INMAG_DATE}) el kilo vivo de referencia está en $${fmt(enPie)} y el animal en pie explica solo un cuarto a un tercio del precio de la góndola. Precios de referencia, no de góndola específica.`,
+  // Sin « | Consignatarias»: el title entra entero en el SERP (58 car.). Corrida SEO 510.
+  title: { absolute: 'Precio de la carne hoy en Argentina: kilo vivo y mostrador' },
+  description:
+    'Cuánto vale el kilo de carne hoy en Argentina: del animal en pie al gancho y al mostrador, y por qué el asado cuesta más que el kilo vivo.',
   keywords: [
     'precio de la carne hoy',
     'por que sube la carne',
@@ -129,8 +131,9 @@ export const metadata: Metadata = {
     'por que la carne esta tan cara',
   ],
   openGraph: {
-    title: `Precio de la carne hoy: del animal en pie al mostrador`,
-    description: `Tres eslabones forman el precio de la carne: animal en pie (INMAG, hoy $${fmt(enPie)}/kg vivo) → gancho/media res → mostrador. El precio en pie es el ancla. Precios de referencia (${INMAG_DATE}).`,
+    title: 'Precio de la carne hoy en Argentina: kilo vivo y mostrador',
+    description:
+      'Cuánto vale el kilo de carne hoy en Argentina: del animal en pie al gancho y al mostrador, y por qué el asado cuesta más que el kilo vivo.',
     url: PAGE_URL,
     type: 'article',
     images: [{ url: '/og-mercado.png', width: 1200, height: 630 }],

@@ -7,6 +7,14 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.271.1] — 2026-12-17
+
+### Cambiado
+- **/precio-de-la-carne-hoy: title y description orientados a «precio de la carne hoy en Argentina» y «kilo de carne».** La página tiene 530 impresiones, CTR 0,57 % y posición ~9 (GSC, 19/11–16/12). El title (84 car. con la plantilla) terminaba en una fecha ISO y la description (304 car.) se cortaba.
+  - Title (58 car., sin sufijo de marca): «Precio de la carne hoy en Argentina: kilo vivo y mostrador».
+  - Description (138 car.): responde cuánto vale el kilo de carne y anticipa por qué el asado cuesta más que el kilo vivo. Open Graph alineado.
+  - H1, cuerpo, schema y canonical sin cambios. Corrida SEO 510.
+
 ## [1.271.0] — 2026-12-17
 
 ### Agregado
