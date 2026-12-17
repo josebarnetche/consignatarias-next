@@ -1876,12 +1876,12 @@
       "observado": true
     },
     "toros": {
-      "current": 3196.85,
+      "current": 3199.29,
       "prev": 3217.59,
       "change": -0.6,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
-      "latestVolume": 230,
+      "latestVolume": 229,
       "observedDate": "16/12/2026",
       "observado": true
     },
@@ -1919,9 +1919,9 @@
     "source": "dolarapi.com/v1/dolares/oficial",
     "dia": "2026-12-16"
   },
-  "lastUpdate": "2026-12-16",
+  "lastUpdate": "2026-12-17",
   "provinceEntry": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "totalCabezas": 8933,
     "provinces": [
       {
@@ -1969,7 +1969,7 @@
     ]
   },
   "detailedCategories": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "categories": [
       {
         "category": "NOVILLOS Esp.Joven + 430",
@@ -2080,8 +2080,8 @@
         "category": "TOROS Regular",
         "minPrice": 3300,
         "maxPrice": 3600,
-        "avgPrice": 3069.21,
-        "cabezas": 77
+        "avgPrice": 3075.39,
+        "cabezas": 76
       },
       {
         "category": "MEJ Esp. h 430",
@@ -2101,8 +2101,8 @@
         "category": "Totales",
         "minPrice": 0,
         "maxPrice": 0,
-        "avgPrice": 3511.69,
-        "cabezas": 8904
+        "avgPrice": 3511.82,
+        "cabezas": 8903
       }
     ]
   },
