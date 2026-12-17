@@ -7,6 +7,14 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.270.1] — 2026-12-16
+
+### Cambiado
+- **/que-es-la-capitalizacion-de-hacienda: title y description orientados a «capitalización de hacienda».** La página está en posición ~4,3 con CTR 1,75 % (GSC, 28 días). El title (85 car. con la plantilla) se cortaba y la description (339 car.) se cortaba a mitad de la definición y terminaba en una fecha.
+  - Title: «Capitalización de hacienda: qué es, contrato y reparto».
+  - Description (154 car.): el reparto habitual 50/50 o 60/40 (ya en la FAQ), el contrato y la diferencia con el pastoreo. Open Graph alineado.
+  - H1, cuerpo, schema y canonical sin cambios. Corrida SEO 508.
+
 ## [1.270.0] — 2026-12-16
 
 ### Agregado
