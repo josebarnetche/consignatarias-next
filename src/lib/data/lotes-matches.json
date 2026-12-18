@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-18T20:57:04.588Z",
+  "generado": "2026-12-18T22:41:14.318Z",
   "leads_de_compra": 14,
   "matches": [
     {
@@ -236,6 +236,17 @@
           "url": "https://www.decampoacampo.com/__dcac/140-Vacas-CUT-Prenadas-470kg-invernada-35087"
         },
         {
+          "sku": "35359",
+          "titulo": "40 Vacas de invernada Hereford de 395kg",
+          "score": 55,
+          "motivos": [
+            "misma categoría",
+            "otra provincia (Entre Ríos)",
+            "el lote es chico (40 contra 200 pedidas)"
+          ],
+          "url": "https://www.decampoacampo.com/__dcac/40-Vacas-de-invernada-395kg-invernada-35359"
+        },
+        {
           "sku": "35342",
           "titulo": "40 Vacas con cría Aberdeen Angus Negro y Colorado de 450kg",
           "score": 55,
@@ -256,17 +267,6 @@
             "el lote es chico (80 contra 200 pedidas)"
           ],
           "url": "https://www.decampoacampo.com/__dcac/80-Vacas-con-cria-430kg-invernada-35319"
-        },
-        {
-          "sku": "35297",
-          "titulo": "45 Vacas CUT con cría Aberdeen Angus Negro de 440kg",
-          "score": 55,
-          "motivos": [
-            "misma categoría",
-            "otra provincia (Entre Ríos)",
-            "el lote es chico (45 contra 200 pedidas)"
-          ],
-          "url": "https://www.decampoacampo.com/__dcac/45-Vacas-CUT-con-cria-440kg-invernada-35297"
         }
       ]
     },
@@ -730,15 +730,15 @@
           "url": "https://www.decampoacampo.com/__dcac/80-Terneros-220kg-invernada-34884"
         },
         {
-          "sku": "35342",
-          "titulo": "40 Vacas con cría Aberdeen Angus Negro y Colorado de 450kg",
+          "sku": "35359",
+          "titulo": "40 Vacas de invernada Hereford de 395kg",
           "score": 35,
           "motivos": [
             "el lead no declaró categoría",
             "otra provincia (Entre Ríos)",
             "cantidad compatible"
           ],
-          "url": "https://www.decampoacampo.com/__dcac/40-Vacas-con-cria-450kg-invernada-35342"
+          "url": "https://www.decampoacampo.com/__dcac/40-Vacas-de-invernada-395kg-invernada-35359"
         }
       ]
     },
