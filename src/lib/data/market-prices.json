@@ -1857,9 +1857,9 @@
       "observado": true
     },
     "vaquillonas": {
-      "current": 4028.74,
+      "current": 3910.61,
       "prev": 4107.13,
-      "change": -1.9,
+      "change": -4.8,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
       "latestVolume": 2701,
@@ -2041,8 +2041,8 @@
       {
         "category": "VAQUILLONAS Esp. + 390",
         "minPrice": 2800,
-        "maxPrice": 31000,
-        "avgPrice": 4299.9,
+        "maxPrice": 4100,
+        "avgPrice": 3516.77,
         "cabezas": 344
       },
       {
@@ -2119,7 +2119,7 @@
         "category": "Totales",
         "minPrice": 0,
         "maxPrice": 0,
-        "avgPrice": 3574.78,
+        "avgPrice": 3545.47,
         "cabezas": 9366
       }
     ]

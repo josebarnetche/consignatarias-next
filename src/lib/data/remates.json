@@ -25743,27 +25743,6 @@
     "status": "completed"
   },
   {
-    "title": "211º Remate por Internet",
-    "consignatariaName": "VITTORI ERCAZTI S.A.",
-    "consignatariaSlug": "vittori-ercazti-s-a",
-    "date": "2026-12-17",
-    "time": "09:30",
-    "location": "BUENOS AIRES",
-    "province": "BUENOS AIRES",
-    "type": "general",
-    "mainCategory": "mixto",
-    "estimatedHeads": 1000,
-    "description": "Haciendas Generales\r\n",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "www.edgardovittori.com.ar",
-    "venue": null,
-    "firmWebsite": "https://www.edgardovittori.com.ar/",
-    "id": 1358,
-    "status": "completed"
-  },
-  {
     "title": "AFA | Cañada Rosquín | Gordos, conserva e invernada",
     "consignatariaName": "AFA",
     "consignatariaSlug": "afa",
@@ -25780,7 +25759,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1359
+    "id": 1358
   },
   {
     "title": ". Faena, Invernada, Cria y Reproductores 10.00 HS.",
@@ -25798,7 +25777,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1360,
+    "id": 1359,
     "status": "completed"
   },
   {
@@ -25819,7 +25798,7 @@
     "sourceUrl": "www.colomboymagliano.com.ar",
     "venue": "Rural de Saladillo",
     "firmWebsite": "https://www.colomboymagliano.com.ar/",
-    "id": 1361,
+    "id": 1360,
     "status": "completed"
   },
   {
@@ -25838,7 +25817,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1362,
+    "id": 1361,
     "status": "completed"
   },
   {
@@ -25857,7 +25836,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1363,
+    "id": 1362,
     "status": "completed"
   },
   {
@@ -25876,7 +25855,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1364,
+    "id": 1363,
     "status": "completed"
   },
   {
@@ -25897,7 +25876,7 @@
     "sourceUrl": "www.danielblancosa.com.ar",
     "venue": "Sociedad Rural de Lonquimay",
     "firmWebsite": "https://www.danielblancosa.com.ar/",
-    "id": 1365,
+    "id": 1364,
     "status": "completed"
   },
   {
@@ -25918,7 +25897,7 @@
     "sourceUrl": "https://cacg.org.ar/remates",
     "venue": null,
     "firmWebsite": null,
-    "id": 1366,
+    "id": 1365,
     "status": "completed"
   },
   {
@@ -25939,7 +25918,7 @@
     "sourceUrl": "www.vicar.com.ar",
     "venue": null,
     "firmWebsite": "https://www.vicar.com.ar/",
-    "id": 1367,
+    "id": 1366,
     "status": "completed"
   },
   {
@@ -25958,7 +25937,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1368,
+    "id": 1367,
     "status": "completed"
   },
   {
@@ -25977,7 +25956,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1369,
+    "id": 1368,
     "status": "completed"
   },
   {
@@ -25996,7 +25975,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6843-monasterio-tattersall-arandu-angus",
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1370,
+    "id": 1369,
     "status": "completed"
   },
   {
@@ -26015,7 +25994,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1371,
+    "id": 1370,
     "status": "completed"
   },
   {
@@ -26035,7 +26014,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1372
+    "id": 1371
   },
   {
     "title": "iNVERSIÓN FIN DE AÑO 500 Vientres Angus",
@@ -26055,7 +26034,7 @@
     "sourceUrl": "www.pazhnos.com",
     "venue": "Sociedad Rural",
     "firmWebsite": "https://www.pazhnos.com/",
-    "id": 1373,
+    "id": 1372,
     "status": "completed"
   },
   {
@@ -26076,7 +26055,7 @@
     "sourceUrl": "www.aguerresrl.com.ar",
     "venue": "Sociedad Rural de Mercedes",
     "firmWebsite": "https://www.aguerresrl.com.ar/",
-    "id": 1374,
+    "id": 1373,
     "status": "completed"
   },
   {
@@ -26097,7 +26076,7 @@
     "sourceUrl": "https://cacg.org.ar/remates",
     "venue": "Sociedad Rural de Mercedes",
     "firmWebsite": null,
-    "id": 1375,
+    "id": 1374,
     "status": "completed"
   },
   {
@@ -26117,7 +26096,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "completed",
-    "id": 1376
+    "id": 1375
   },
   {
     "title": "Remate Fin de Año por Pantalla e Internet FAENA, INVERNADA y CRÍA",
@@ -26137,7 +26116,7 @@
     "sourceUrl": "www.arzuagaycia.com",
     "venue": null,
     "firmWebsite": "https://www.arzuagaycia.com/",
-    "id": 1377,
+    "id": 1376,
     "status": "completed"
   },
   {
@@ -26158,7 +26137,7 @@
     "sourceUrl": "www.umcsa.net/",
     "venue": null,
     "firmWebsite": "https://www.umcsa.net/",
-    "id": 1378,
+    "id": 1377,
     "status": "live"
   },
   {
@@ -26179,7 +26158,7 @@
     "sourceUrl": "https://uriostecanessa.com/",
     "venue": "Sociedad Rural",
     "firmWebsite": "https://uriostecanessa.com/",
-    "id": 1379,
+    "id": 1378,
     "status": "live"
   },
   {
@@ -26198,7 +26177,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1380,
+    "id": 1379,
     "status": "live"
   },
   {
@@ -26219,7 +26198,7 @@
     "sourceUrl": "https://cacg.org.ar/remates",
     "venue": null,
     "firmWebsite": null,
-    "id": 1381,
+    "id": 1380,
     "status": "live"
   },
   {
@@ -26238,7 +26217,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1382,
+    "id": 1381,
     "status": "live"
   },
   {
@@ -26257,7 +26236,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1383,
+    "id": 1382,
     "status": "live"
   },
   {
@@ -26276,7 +26255,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1384,
+    "id": 1383,
     "status": "live"
   },
   {
@@ -26295,7 +26274,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1385,
+    "id": 1384,
     "status": "live"
   },
   {
@@ -26316,7 +26295,7 @@
     "sourceUrl": "www.saenz-valiente.com.ar",
     "venue": "Sociedad Rural",
     "firmWebsite": "https://www.saenz-valiente.com.ar/",
-    "id": 1386,
+    "id": 1385,
     "status": "live"
   },
   {
@@ -26337,7 +26316,7 @@
     "sourceUrl": "www.instagram.com/sucesoresdebrivio",
     "venue": "Sociedad Rural de Tandil",
     "firmWebsite": "https://www.instagram.com/sucesoresdebrivio",
-    "id": 1387,
+    "id": 1386,
     "status": "live"
   },
   {
@@ -26356,7 +26335,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1388,
+    "id": 1387,
     "status": "live"
   },
   {
@@ -26376,7 +26355,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "live",
-    "id": 1389
+    "id": 1388
   },
   {
     "title": "HACIENDAS GENERALES",
@@ -26396,7 +26375,7 @@
     "sourceUrl": "https://cacg.org.ar/remates",
     "venue": null,
     "firmWebsite": null,
-    "id": 1390,
+    "id": 1389,
     "status": "live"
   },
   {
@@ -26415,7 +26394,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://umchv.ar/auctions/view/1d3dcdf8-7f0c-47f6-8623-a2b2ec7af182",
-    "id": 1391,
+    "id": 1390,
     "status": "live"
   },
   {
@@ -26434,7 +26413,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1392,
+    "id": 1391,
     "status": "live"
   },
   {
@@ -26453,7 +26432,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1393,
+    "id": 1392,
     "status": "live"
   },
   {
@@ -26474,7 +26453,7 @@
     "sourceUrl": "www.chsrl.com.ar",
     "venue": "En Feria",
     "firmWebsite": "https://www.chsrl.com.ar/",
-    "id": 1394,
+    "id": 1393,
     "status": "live"
   },
   {
@@ -26493,7 +26472,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1395,
+    "id": 1394,
     "status": "live"
   },
   {
@@ -26513,7 +26492,7 @@
     "source": "web",
     "sourceUrl": "https://reggiycia.com/remate/32212",
     "status": "live",
-    "id": 1396
+    "id": 1395
   },
   {
     "title": "hacienda gorda",
@@ -26533,7 +26512,7 @@
     "sourceUrl": "www.facebook.com/TravagliayCiaSA/",
     "venue": "Predio Ferial Travaglia",
     "firmWebsite": "https://www.facebook.com/TravagliayCiaSA/",
-    "id": 1397,
+    "id": 1396,
     "status": "scheduled"
   },
   {
@@ -26552,7 +26531,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1398,
+    "id": 1397,
     "status": "scheduled"
   },
   {
@@ -26571,7 +26550,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.ivanofarrell.com.ar/remates",
-    "id": 1399,
+    "id": 1398,
     "status": "scheduled"
   },
   {
@@ -26592,7 +26571,7 @@
     "sourceUrl": "www.chsrl.com.ar",
     "venue": "Sociedad Rural de Nogoyá",
     "firmWebsite": "https://www.chsrl.com.ar/",
-    "id": 1400,
+    "id": 1399,
     "status": "scheduled"
   },
   {
@@ -26613,7 +26592,7 @@
     "sourceUrl": "https://www.darwash.com.ar/",
     "venue": "En nuestras instalaciones",
     "firmWebsite": "https://www.darwash.com.ar/",
-    "id": 1401,
+    "id": 1400,
     "status": "scheduled"
   },
   {
@@ -26632,7 +26611,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1402,
+    "id": 1401,
     "status": "scheduled"
   },
   {
@@ -26652,7 +26631,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "scheduled",
-    "id": 1403
+    "id": 1402
   },
   {
     "title": "Esteban Abelenda | Feria La Guampita",
@@ -26662,6 +26641,25 @@
     "time": "10:00",
     "location": "",
     "province": "",
+    "type": "general",
+    "mainCategory": "mixto",
+    "estimatedHeads": null,
+    "description": "Esteban Abelenda | Feria La Guampita",
+    "youtubeUrl": null,
+    "catalogUrl": "https://remates.elrural.com/remate/6847-esteban-abelenda-feria-la-guampita",
+    "source": "tv",
+    "sourceUrl": "https://remates.elrural.com/",
+    "status": "scheduled",
+    "id": 1403
+  },
+  {
+    "title": "Esteban Abelenda | Feria La Guampita",
+    "consignatariaName": "Esteban I. Abelenda",
+    "consignatariaSlug": "esteban-i-abelenda",
+    "date": "2026-12-22",
+    "time": "10:00",
+    "location": "",
+    "province": "SANTA FE",
     "type": "general",
     "mainCategory": "mixto",
     "estimatedHeads": null,
@@ -26695,25 +26693,6 @@
     "status": "scheduled"
   },
   {
-    "title": "Esteban Abelenda | Feria La Guampita",
-    "consignatariaName": "Esteban I. Abelenda",
-    "consignatariaSlug": "esteban-i-abelenda",
-    "date": "2026-12-22",
-    "time": "10:00",
-    "location": "",
-    "province": "SANTA FE",
-    "type": "general",
-    "mainCategory": "mixto",
-    "estimatedHeads": null,
-    "description": "Esteban Abelenda | Feria La Guampita",
-    "youtubeUrl": null,
-    "catalogUrl": "https://remates.elrural.com/remate/6847-esteban-abelenda-feria-la-guampita",
-    "source": "tv",
-    "sourceUrl": "https://remates.elrural.com/",
-    "status": "scheduled",
-    "id": 1406
-  },
-  {
     "title": "Remate por Internet - 10.30hs.",
     "consignatariaName": "Martin Y Alonso",
     "consignatariaSlug": "martin-y-alonso",
@@ -26729,7 +26708,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1407,
+    "id": 1406,
     "status": "scheduled"
   },
   {
@@ -26750,7 +26729,7 @@
     "sourceUrl": "facebook.com/siveroycia/?loc",
     "venue": null,
     "firmWebsite": "https://facebook.com/siveroycia/?loc",
-    "id": 1408,
+    "id": 1407,
     "status": "scheduled"
   },
   {
@@ -26771,7 +26750,7 @@
     "sourceUrl": "https://uriostecanessa.com/",
     "venue": "Sociedad Rural",
     "firmWebsite": "https://uriostecanessa.com/",
-    "id": 1409,
+    "id": 1408,
     "status": "scheduled"
   },
   {
@@ -26792,7 +26771,7 @@
     "sourceUrl": "www.chsrl.com.ar",
     "venue": "Sociedad Rural",
     "firmWebsite": "https://www.chsrl.com.ar/",
-    "id": 1410,
+    "id": 1409,
     "status": "scheduled"
   },
   {
@@ -26811,7 +26790,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1411,
+    "id": 1410,
     "status": "scheduled"
   },
   {
@@ -26832,7 +26811,7 @@
     "sourceUrl": "www.saenz-valiente.com.ar",
     "venue": null,
     "firmWebsite": "https://www.saenz-valiente.com.ar/",
-    "id": 1412,
+    "id": 1411,
     "status": "scheduled"
   },
   {
@@ -26853,7 +26832,7 @@
     "sourceUrl": "facebook.com/siveroycia/?loc",
     "venue": null,
     "firmWebsite": "https://facebook.com/siveroycia/?loc",
-    "id": 1413,
+    "id": 1412,
     "status": "scheduled"
   },
   {
@@ -26873,7 +26852,7 @@
     "source": "tv",
     "sourceUrl": "https://reggiycia.com/remate/32215",
     "status": "scheduled",
-    "id": 1414
+    "id": 1413
   },
   {
     "title": "GORDO, INVERNADA y CRÍA",
@@ -26893,7 +26872,7 @@
     "sourceUrl": "www.chsrl.com.ar",
     "venue": "Sociedad Rural",
     "firmWebsite": "https://www.chsrl.com.ar/",
-    "id": 1415,
+    "id": 1414,
     "status": "scheduled"
   },
   {
@@ -26914,7 +26893,7 @@
     "sourceUrl": "www.saenz-valiente.com.ar",
     "venue": "Sociedad Rural",
     "firmWebsite": "https://www.saenz-valiente.com.ar/",
-    "id": 1416,
+    "id": 1415,
     "status": "scheduled"
   },
   {
@@ -26933,7 +26912,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1417,
+    "id": 1416,
     "status": "scheduled"
   },
   {
@@ -26952,7 +26931,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1418,
+    "id": 1417,
     "status": "scheduled"
   },
   {
@@ -26973,7 +26952,7 @@
     "sourceUrl": "consignatariaserrano.com",
     "venue": "En sus propias instalaciones",
     "firmWebsite": "https://consignatariaserrano.com/",
-    "id": 1419,
+    "id": 1418,
     "status": "scheduled"
   },
   {
@@ -26992,7 +26971,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1420,
+    "id": 1419,
     "status": "scheduled"
   },
   {
@@ -27012,7 +26991,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "scheduled",
-    "id": 1421
+    "id": 1420
   },
   {
     "title": "HACIENDAS GENERALES",
@@ -27032,7 +27011,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL SRSL",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1422,
+    "id": 1421,
     "status": "scheduled"
   },
   {
@@ -27053,7 +27032,7 @@
     "sourceUrl": "www.saenz-valiente.com.ar",
     "venue": "Sociedad Rural",
     "firmWebsite": "https://www.saenz-valiente.com.ar/",
-    "id": 1423,
+    "id": 1422,
     "status": "scheduled"
   },
   {
@@ -27072,6 +27051,27 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
+    "id": 1423,
+    "status": "scheduled"
+  },
+  {
+    "title": "10:00 - Faena 13:00 - Invernada y Cría",
+    "consignatariaName": "VITTORI ERCAZTI S.A.",
+    "consignatariaSlug": "vittori-ercazti-s-a",
+    "date": "2027-01-07",
+    "time": "09:30",
+    "location": "BAHIA BLANCA, BUENOS AIRES",
+    "province": "BUENOS AIRES",
+    "type": "invernada",
+    "mainCategory": "mixto",
+    "estimatedHeads": null,
+    "description": "10:00 - Faena\r\n13:00 - Invernada y Cría",
+    "youtubeUrl": null,
+    "catalogUrl": null,
+    "source": "web",
+    "sourceUrl": "www.edgardovittori.com.ar",
+    "venue": "Sociedad Rural de Bahìa Blanca",
+    "firmWebsite": "https://www.edgardovittori.com.ar/",
     "id": 1424,
     "status": "scheduled"
   },
