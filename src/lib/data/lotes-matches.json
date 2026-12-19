@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-19T21:58:19.066Z",
+  "generado": "2026-12-19T23:48:48.712Z",
   "leads_de_compra": 14,
   "matches": [
     {
@@ -359,6 +359,17 @@
           "url": "https://www.decampoacampo.com/__dcac/150-Novillos-390kg-invernada-35095"
         },
         {
+          "sku": "35349",
+          "titulo": "195 Novillitos Aberdeen Angus Negro de 290kg",
+          "score": 85,
+          "motivos": [
+            "categoría equivalente",
+            "misma provincia",
+            "cantidad compatible"
+          ],
+          "url": "https://www.decampoacampo.com/__dcac/195-Novillitos-290kg-invernada-35349"
+        },
+        {
           "sku": "35330",
           "titulo": "185 Novillitos Aberdeen Angus Negro y Colorado de 335kg",
           "score": 85,
@@ -390,17 +401,6 @@
             "cantidad compatible"
           ],
           "url": "https://www.decampoacampo.com/__dcac/150-Novillitos-330kg-invernada-34934"
-        },
-        {
-          "sku": "35129",
-          "titulo": "100 Novillos Careta de 330kg",
-          "score": 85,
-          "motivos": [
-            "misma categoría",
-            "misma provincia",
-            "el lote es chico (100 contra 300 pedidas)"
-          ],
-          "url": "https://www.decampoacampo.com/__dcac/100-Novillos-330kg-invernada-35129"
         }
       ]
     },
@@ -621,6 +621,16 @@
           "url": "https://www.decampoacampo.com/__dcac/60-Terneras-230kg-invernada-35353"
         },
         {
+          "sku": "35349",
+          "titulo": "195 Novillitos Aberdeen Angus Negro de 290kg",
+          "score": 50,
+          "motivos": [
+            "el lead no declaró categoría",
+            "misma provincia"
+          ],
+          "url": "https://www.decampoacampo.com/__dcac/195-Novillitos-290kg-invernada-35349"
+        },
+        {
           "sku": "35337",
           "titulo": "70 Vacas preñadas Aberdeen Angus Colorado de 460kg",
           "score": 50,
@@ -639,16 +649,6 @@
             "misma provincia"
           ],
           "url": "https://www.decampoacampo.com/__dcac/185-Novillitos-335kg-invernada-35330"
-        },
-        {
-          "sku": "35327",
-          "titulo": "140 Novillitos Aberdeen Angus Negro y Colorado de 355kg",
-          "score": 50,
-          "motivos": [
-            "el lead no declaró categoría",
-            "misma provincia"
-          ],
-          "url": "https://www.decampoacampo.com/__dcac/140-Novillitos-355kg-invernada-35327"
         }
       ]
     },
