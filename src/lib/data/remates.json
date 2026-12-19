@@ -26138,7 +26138,7 @@
     "venue": null,
     "firmWebsite": "https://www.umcsa.net/",
     "id": 1377,
-    "status": "live"
+    "status": "completed"
   },
   {
     "title": "Haciendas Generales",
@@ -26159,7 +26159,7 @@
     "venue": "Sociedad Rural",
     "firmWebsite": "https://uriostecanessa.com/",
     "id": 1378,
-    "status": "live"
+    "status": "completed"
   },
   {
     "title": "321° Remate por Internet - 9.30hs.",
@@ -26178,7 +26178,7 @@
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
     "id": 1379,
-    "status": "live"
+    "status": "completed"
   },
   {
     "title": "HACIENDAS GENERALES",
@@ -26199,7 +26199,7 @@
     "venue": null,
     "firmWebsite": null,
     "id": 1380,
-    "status": "live"
+    "status": "completed"
   },
   {
     "title": "Faena, Invernada y Cria - 10.30hs.",
@@ -26218,7 +26218,7 @@
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
     "id": 1381,
-    "status": "live"
+    "status": "completed"
   },
   {
     "title": "Faena, Invernada y Cria - 11.00hs.",
@@ -26237,7 +26237,7 @@
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
     "id": 1382,
-    "status": "live"
+    "status": "completed"
   },
   {
     "title": "Faena, Invernada y Cria - 11.00HS.",
@@ -26256,7 +26256,7 @@
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
     "id": 1383,
-    "status": "live"
+    "status": "completed"
   },
   {
     "title": "Remate Fín de Año - Faena, Invernada y Cria - 11.00hs.",
@@ -26275,7 +26275,7 @@
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
     "id": 1384,
-    "status": "live"
+    "status": "completed"
   },
   {
     "title": "GORDO, INVERNADA y CRÍA",
@@ -26296,7 +26296,7 @@
     "venue": "Sociedad Rural",
     "firmWebsite": "https://www.saenz-valiente.com.ar/",
     "id": 1385,
-    "status": "live"
+    "status": "completed"
   },
   {
     "title": "Gordo, Invernada y Cría",
@@ -26317,7 +26317,7 @@
     "venue": "Sociedad Rural de Tandil",
     "firmWebsite": "https://www.instagram.com/sucesoresdebrivio",
     "id": 1386,
-    "status": "live"
+    "status": "completed"
   },
   {
     "title": "12.00hs Remate Físico - A continuación remate por Internet",
@@ -26336,7 +26336,7 @@
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
     "id": 1387,
-    "status": "live"
+    "status": "completed"
   },
   {
     "title": "UC - Urioste Canessa Consignatarios | Invernada y cría",
@@ -26354,7 +26354,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6821-uc-urioste-canessa-consignatarios-invernada-y-cria",
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
-    "status": "live",
+    "status": "completed",
     "id": 1388
   },
   {
@@ -26376,7 +26376,7 @@
     "venue": null,
     "firmWebsite": null,
     "id": 1389,
-    "status": "live"
+    "status": "completed"
   },
   {
     "title": "UMC HV — TV 220 - Villaguay - 18-12",
@@ -26395,7 +26395,7 @@
     "source": "web",
     "sourceUrl": "https://umchv.ar/auctions/view/1d3dcdf8-7f0c-47f6-8623-a2b2ec7af182",
     "id": 1390,
-    "status": "live"
+    "status": "completed"
   },
   {
     "title": "Faena, Invernada y Cria - 14.30hs.",
@@ -26414,7 +26414,7 @@
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
     "id": 1391,
-    "status": "live"
+    "status": "completed"
   },
   {
     "title": "Haciendas Generales - 15.00hs",
@@ -26433,7 +26433,7 @@
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
     "id": 1392,
-    "status": "live"
+    "status": "completed"
   },
   {
     "title": "GORDO, INVERNADA y CRÍA",
@@ -26454,7 +26454,7 @@
     "venue": "En Feria",
     "firmWebsite": "https://www.chsrl.com.ar/",
     "id": 1393,
-    "status": "live"
+    "status": "completed"
   },
   {
     "title": "Faena, Invernada y Cria - 15.30hs.",
@@ -26473,7 +26473,7 @@
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
     "id": 1394,
-    "status": "live"
+    "status": "completed"
   },
   {
     "title": "Remate especial de vientres y yeguarizos",
@@ -26491,7 +26491,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://reggiycia.com/remate/32212",
-    "status": "live",
+    "status": "completed",
     "id": 1395
   },
   {
@@ -26513,7 +26513,7 @@
     "venue": "Predio Ferial Travaglia",
     "firmWebsite": "https://www.facebook.com/TravagliayCiaSA/",
     "id": 1396,
-    "status": "scheduled"
+    "status": "live"
   },
   {
     "title": "Faena, Invernada y Cria - 11.00hs.",
