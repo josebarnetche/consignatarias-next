@@ -1897,27 +1897,27 @@
   },
   "corn": {
     "current": 216.9,
-    "prev": 215.7,
-    "change": 0.6,
+    "prev": 216.9,
+    "change": 0,
     "unit": "USD/tn",
     "source": "MAGYP FOB API",
-    "dia": "2026-12-18"
+    "dia": "2026-12-19"
   },
   "usdBlue": {
     "current": 1690,
-    "prev": 1695,
-    "change": -0.3,
+    "prev": 1690,
+    "change": 0,
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/blue",
-    "dia": "2026-12-18"
+    "dia": "2026-12-19"
   },
   "usdOficial": {
     "current": 1650,
-    "prev": 1645,
-    "change": 0.3,
+    "prev": 1650,
+    "change": 0,
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/oficial",
-    "dia": "2026-12-18"
+    "dia": "2026-12-19"
   },
   "lastUpdate": "2026-12-19",
   "provinceEntry": {
@@ -2278,11 +2278,11 @@
   },
   "soy": {
     "current": 474,
-    "prev": 470,
-    "change": 0.9,
+    "prev": 474,
+    "change": 0,
     "unit": "USD/tn",
     "source": "MAGYP FOB API",
     "date": "2026-12-18",
-    "dia": "2026-12-18"
+    "dia": "2026-12-19"
   }
 }
