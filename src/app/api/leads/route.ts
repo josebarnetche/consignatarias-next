@@ -5,6 +5,7 @@ import { enviarEnSegundoPlano } from '@/lib/ops'
 import { getConsignatariaPlanStatus } from '@/lib/features'
 import { z } from 'zod'
 import crypto from 'crypto'
+import { clientIp, enforceRateLimit } from '@/lib/rate-limit-db'
 
 const leadSchema = z.object({
   slug: z.string().min(1),
@@ -45,6 +46,13 @@ export async function POST(req: NextRequest) {
     }
 
     // Hash IP for rate limiting (privacy-preserving)
+    // El tope de abajo es por firma: cambiando el slug se evitaba y cada consulta manda un
+    // correo (a la firma o a nosotros). Este es por IP, para todas las firmas juntas.
+    const tope = await enforceRateLimit({ action: 'leads', identity: `ip:${clientIp(req)}`, limit: 15, windowSeconds: 3600 })
+    if (!tope.ok) {
+      return NextResponse.json({ error: 'Demasiadas consultas. Intentá de nuevo más tarde.' }, { status: 429 })
+    }
+
     const forwarded = req.headers.get('x-forwarded-for')
     const ip = forwarded?.split(',')[0] || 'unknown'
     const ipHash = crypto.createHash('sha256').update(ip + slug).digest('hex').slice(0, 16)

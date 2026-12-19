@@ -7,6 +7,18 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.271.4] — 2026-12-19
+
+### Seguridad
+- **Dependencias con fallas conocidas al día:** next 15.5.29, vite 8.4.4, protobufjs 7.6.6 y semver 7.8.6 / 6.3.2. `pnpm audit` sin fallas.
+- **Topes en la base para formularios públicos que mandan correo o crean cuentas.** Se suman a los límites en memoria, que no frenaban repartiendo pedidos entre instancias.
+  - Propuesta PRO: 10 por hora por IP y 3 por día por destinatario.
+  - Arrepentimiento: 10 por hora por IP; pasado el tope, ofrece escribir por correo.
+  - Altas por pago público (Enterprise y PRO): 15 por hora por IP.
+  - Consultas a firmas: 15 por hora por IP, para todas las firmas juntas.
+- **Las conversiones (`subscription_paid`, `guia_purchased`, `informe_purchased`) las registra solo el servidor.** `/api/track/event` las rechaza: desde el navegador inflaban las métricas y daban karma sin tope.
+- **El depósito `consignataria-assets` ya no acepta cargas con la clave pública.** Las cargas del sitio usan la clave del servidor. Migración aplicada el 17-12.
+
 ## [1.271.3] — 2026-12-17
 
 ### Cambiado

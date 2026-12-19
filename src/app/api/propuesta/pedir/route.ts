@@ -7,6 +7,7 @@ import { PRO_CONSIGNATARIA } from '@/lib/pro-consignataria'
 import { ALCANCE_GOOGLE } from '@/lib/data/alcance-google'
 import { sendPropuestaPro } from '@/lib/email'
 import { checkRateLimit, getClientId } from '@/lib/rate-limit'
+import { clientIp, enforceRateLimit } from '@/lib/rate-limit-db'
 import { logEvent } from '@/lib/ops'
 import { generarPresentacionPro } from '@/lib/pdf/propuesta/generar'
 
@@ -39,6 +40,16 @@ export async function POST(req: NextRequest) {
   const ip = getClientId(req)
   if (!checkRateLimit(`propuesta:${ip}`).success || !checkRateLimit(`propuesta:${email}`).success) {
     return NextResponse.json({ error: 'Ya te la mandamos. Si no llegó, revisá spam o probá en un minuto.' }, { status: 429 })
+  }
+
+  // El límite de arriba vive en la memoria de cada instancia. Esta ruta manda un mail con
+  // PDF a la dirección que le pasen: el tope real va en la base, por IP y por destinatario.
+  const topes = await Promise.all([
+    enforceRateLimit({ action: 'propuesta', identity: `ip:${clientIp(req)}`, limit: 10, windowSeconds: 3600 }),
+    enforceRateLimit({ action: 'propuesta', identity: `email:${email}`, limit: 3, windowSeconds: 86400 }),
+  ])
+  if (topes.some((t) => !t.ok)) {
+    return NextResponse.json({ error: 'Ya te la mandamos. Si no llegó, revisá spam o escribinos a agro@memola.com.ar.' }, { status: 429 })
   }
 
   const slug = getCanonicalSlug(parsed.data.slug.trim())
