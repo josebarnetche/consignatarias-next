@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-19T20:01:55.030Z",
+  "generado": "2026-12-19T21:58:19.066Z",
   "leads_de_compra": 14,
   "matches": [
     {
@@ -236,6 +236,17 @@
           "url": "https://www.decampoacampo.com/__dcac/140-Vacas-CUT-Prenadas-470kg-invernada-35087"
         },
         {
+          "sku": "35359",
+          "titulo": "40 Vacas de invernada Hereford de 395kg",
+          "score": 55,
+          "motivos": [
+            "misma categoría",
+            "otra provincia (Entre Ríos)",
+            "el lote es chico (40 contra 200 pedidas)"
+          ],
+          "url": "https://www.decampoacampo.com/__dcac/40-Vacas-de-invernada-395kg-invernada-35359"
+        },
+        {
           "sku": "35351",
           "titulo": "40 Vacas de invernada Brangus Negro y Colorado de 370kg",
           "score": 55,
@@ -256,17 +267,6 @@
             "el lote es chico (40 contra 200 pedidas)"
           ],
           "url": "https://www.decampoacampo.com/__dcac/40-Vacas-con-cria-450kg-invernada-35342"
-        },
-        {
-          "sku": "35319",
-          "titulo": "80 Vacas con cría Braford de 430kg",
-          "score": 55,
-          "motivos": [
-            "misma categoría",
-            "otra provincia (Córdoba)",
-            "el lote es chico (80 contra 200 pedidas)"
-          ],
-          "url": "https://www.decampoacampo.com/__dcac/80-Vacas-con-cria-430kg-invernada-35319"
         }
       ]
     },
@@ -730,15 +730,15 @@
           "url": "https://www.decampoacampo.com/__dcac/80-Terneros-220kg-invernada-34884"
         },
         {
-          "sku": "35353",
-          "titulo": "60 Terneras Aberdeen Angus Negro y Colorado de 230kg",
+          "sku": "35359",
+          "titulo": "40 Vacas de invernada Hereford de 395kg",
           "score": 35,
           "motivos": [
             "el lead no declaró categoría",
-            "otra provincia (Buenos Aires)",
+            "otra provincia (Entre Ríos)",
             "cantidad compatible"
           ],
-          "url": "https://www.decampoacampo.com/__dcac/60-Terneras-230kg-invernada-35353"
+          "url": "https://www.decampoacampo.com/__dcac/40-Vacas-de-invernada-395kg-invernada-35359"
         }
       ]
     },
