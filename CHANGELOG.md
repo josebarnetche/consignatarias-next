@@ -7,6 +7,11 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.271.5] — 2026-12-20
+
+### Cambiado
+- **Las visitas de un recorredor sin cookies ya no se cuentan.** Desde el 12-12 un robot pide una página por vez, sin guardar la cookie `cid` y diciendo venir de una página nuestra; cada página contaba como un visitante nuevo (1.402 el 13-12 contra ~150 reales) e inflaba las visitas a las fichas. `/api/track/visit` y `/api/profile-views` no registran una visita que viene del propio sitio desde un navegador sin visita previa (`src/lib/visita-robot.ts`). Con los datos del 20-11 al 11-12, eso deja afuera la primera visita de ~1,5 personas reales por día; cuando vuelven se cuentan. Si la base no responde, se cuenta igual.
+
 ## [1.271.4] — 2026-12-19
 
 ### Seguridad
