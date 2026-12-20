@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T00:14:10Z",
-  "trigger": "schedule",
-  "runId": "50416283377"
+  "updatedAt": "2026-12-20T17:17:42Z",
+  "trigger": "workflow_dispatch",
+  "runId": "50655474100"
 }

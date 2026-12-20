@@ -1833,7 +1833,7 @@
       }
     ],
     "latestVolume": 9333,
-    "periodVolume": 168913
+    "periodVolume": 157811
   },
   "categories": {
     "novillos": {
@@ -1909,7 +1909,7 @@
     "change": 0,
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/blue",
-    "dia": "2026-12-19"
+    "dia": "2026-12-20"
   },
   "usdOficial": {
     "current": 1650,
@@ -1917,9 +1917,9 @@
     "change": 0,
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/oficial",
-    "dia": "2026-12-19"
+    "dia": "2026-12-20"
   },
-  "lastUpdate": "2026-12-19",
+  "lastUpdate": "2026-12-20",
   "provinceEntry": {
     "date": "2026-12-19",
     "totalCabezas": 9333,
@@ -2271,9 +2271,9 @@
   "arrendamientoOficial": {
     "date": "2026-12-18",
     "index": 3924.437,
-    "periodStart": "2026-12-09",
+    "periodStart": "2026-12-10",
     "periodEnd": "2026-12-18",
-    "periodIndex": 4037.123,
+    "periodIndex": 4084.665,
     "source": "Mercado Agroganadero — haciinfo000013 (índice sugerido para arrendamientos rurales)"
   },
   "soy": {
@@ -2283,6 +2283,6 @@
     "unit": "USD/tn",
     "source": "MAGYP FOB API",
     "date": "2026-12-18",
-    "dia": "2026-12-19"
+    "dia": "2026-12-20"
   }
 }
