@@ -31,7 +31,7 @@ solo el precio pedido, sin nuestra estimación al lado.
 
 **Promesas que se cumplen** (desde v1.271.0): el aviso de «zona de venta» corre de lunes a viernes, quien
 consulta por un lote de menos de 40 cabezas recibe respuesta, y el resumen diario interno
-(`scripts/leads-digest.ts`) lista campos sin publicar, consultas a firmas sin responder y correos rebotados. Los formularios públicos que mandan correo o crean cuentas tienen tope en la base (`src/lib/rate-limit-db.ts`), no solo en memoria (desde v1.271.4).
+(`scripts/leads-digest.ts`) lista campos sin publicar, consultas a firmas sin responder y correos rebotados. Los formularios públicos que mandan correo o crean cuentas tienen tope en la base (`src/lib/rate-limit-db.ts`), no solo en memoria (desde v1.271.4). Las visitas de un navegador nuevo que dice venir del propio sitio no se cuentan: es la huella de un recorredor sin cookies (`src/lib/visita-robot.ts`, desde v1.271.5).
 
 > **De agregador de remates a infraestructura de inteligencia.** El directorio y el calendario son
 > una superficie; la columna vertebral es la capa de datos e índices del mercado bovino argentino.

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { createAdminClient } from '@/lib/supabase-server'
 import { getCurrentSession } from '@/lib/user-tier'
+import { vieneDelSitio, visitanteConocido } from '@/lib/visita-robot'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -26,6 +27,12 @@ export async function POST(req: NextRequest) {
   const body = (await req.json().catch(() => ({}))) as Record<string, unknown>
   const { user } = await getCurrentSession()
   const db = createAdminClient() as unknown as SupabaseClient
+
+  // Visitante nuevo que dice venir de una página nuestra: es el recorredor sin cookies
+  // (lib/visita-robot). No se registra; responde ok para que no reintente.
+  if (vieneDelSitio(body.referrer) && !(await visitanteConocido(db, cid))) {
+    return NextResponse.json({ ok: true, skipped: true })
+  }
 
   const { error } = await db.rpc('upsert_visitor', {
     p_cid: cid,
