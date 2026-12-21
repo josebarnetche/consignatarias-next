@@ -183,8 +183,11 @@ const FAQ = [
 ]
 
 export const metadata: Metadata = {
-  title: `Razas bovinas de Argentina: Angus, Hereford, Braford y Brangus (${lastUpdate.slice(0, 4)})`,
-  description: `Las razas bovinas dominantes en Argentina son Angus y Hereford (británicas, para el clima templado y la calidad de carne) y Braford y Brangus (sintéticas con sangre índica, para el norte por su resistencia al calor y la garrapata). Origen, aptitud, zona y uso de cada raza.`,
+  title: {
+    absolute: 'Razas de vacas en Argentina: Angus, Hereford, Braford y Brangus',
+  },
+  description:
+    'Qué razas de vacas y toros hay en Argentina: Angus, Hereford, Braford y Brangus. Origen, aptitud, zona y uso de cada raza bovina, con tabla comparativa.',
   keywords: [
     'razas bovinas de argentina',
     'razas de ganado en argentina',
@@ -201,8 +204,9 @@ export const metadata: Metadata = {
     'raza de ganado mas comun en argentina',
   ],
   openGraph: {
-    title: `Razas bovinas de Argentina: Angus, Hereford, Braford y Brangus`,
-    description: `Angus y Hereford (británicas, clima templado) y Braford y Brangus (sintéticas índicas, norte): origen, aptitud, zona y uso de las razas dominantes del rodeo argentino.`,
+    title: 'Razas de vacas en Argentina: Angus, Hereford, Braford y Brangus',
+    description:
+      'Qué razas de vacas y toros hay en Argentina: Angus, Hereford, Braford y Brangus. Origen, aptitud, zona y uso de cada raza bovina, con tabla comparativa.',
     url: PAGE_URL,
     type: 'article',
     images: [{ url: '/og-mercado.png', width: 1200, height: 630 }],
