@@ -26468,7 +26468,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6838-afa-providencia-gordos-conserva-e-invernada",
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
-    "status": "live",
+    "status": "completed",
     "id": 1394
   },
   {
@@ -26488,7 +26488,7 @@
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
     "id": 1395,
-    "status": "scheduled"
+    "status": "live"
   },
   {
     "title": "Remate Televisado O'Farrell",
@@ -26507,7 +26507,7 @@
     "source": "web",
     "sourceUrl": "https://www.ivanofarrell.com.ar/remates",
     "id": 1396,
-    "status": "scheduled"
+    "status": "live"
   },
   {
     "title": "GORDO, INVERNADA y CRÍA",
@@ -26528,7 +26528,7 @@
     "venue": "Sociedad Rural de Nogoyá",
     "firmWebsite": "https://www.chsrl.com.ar/",
     "id": 1397,
-    "status": "scheduled"
+    "status": "live"
   },
   {
     "title": "Remate Especial de Fin de Año",
