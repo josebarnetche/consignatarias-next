@@ -1,56 +1,57 @@
-# Reporte SEO/Tráfico — 2026-W50
+# Reporte SEO/Tráfico — 2026-W51
 
-GSC: 2026-12-06 → 2026-12-12. Generado 2026-12-15.
+GSC: 2026-12-12 → 2026-12-18. Generado 2026-12-21.
 
 ## Search Console
-- Clicks: 972 (-17.1%)
-- Impresiones: 71.594 (-15.8%)
-- CTR: 1.36% · Posición: 6.5
+- Clicks: 743 (-23.9%)
+- Impresiones: 54.367 (-25.8%)
+- CTR: 1.37% · Posición: 6.0
 
 ### Top queries
-- precio novillo arrendamiento mercado de cañuelas — 12 clicks, pos 7.0
-- precio novillo para arrendamiento hoy canal rural — 10 clicks, pos 4.2
-- precio novillo arrendamiento mensual — 8 clicks, pos 6.2
-- indice novillo arrendamiento — 6 clicks, pos 6.8
-- precio novillo arrendamiento — 5 clicks, pos 7.5
-- precio novillo arrendamiento mercado de liniers — 5 clicks, pos 7.0
-- sivero y cia — 5 clicks, pos 3.9
-- indice novillo arrendamiento mensual — 4 clicks, pos 7.2
-- precio del kg de novillo para arrendamiento diario la nacion — 4 clicks, pos 6.7
-- precio del novillo de arrendamiento de 401 a 420 kg en liniers — 4 clicks, pos 9.1
-- indice novillo arrendamiento mercado de cañuelas — 3 clicks, pos 6.7
-- novillo arrendamiento — 3 clicks, pos 8.3
+- precio novillo arrendamiento mercado de cañuelas — 12 clicks, pos 4.2
+- precio novillo para arrendamiento hoy — 9 clicks, pos 7.4
+- precio novillo para arrendamiento hoy canal rural — 6 clicks, pos 4.2
+- rosgan catalogo — 4 clicks, pos 5.5
+- agroindustrias quilmes — 3 clicks, pos 2.1
+- consignatarias — 3 clicks, pos 2.9
+- indice novillo arrendamiento hoy — 3 clicks, pos 7.8
+- indice novillo arrendamiento mercado de liniers — 3 clicks, pos 6.8
+- precio de novillo de arrendamiento — 3 clicks, pos 7.9
+- índice novillo arrendamiento mensual — 3 clicks, pos 6.1
+- índice novillo arrendamiento mercado de cañuelas — 3 clicks, pos 4.7
+- consignatario de hacienda — 2 clicks, pos 4.2
 
 ### Top páginas
-- /mercado/arrendamiento — 108 clicks
-- /mercado/arrendamiento/canuelas — 40 clicks
-- /mercado/arrendamiento/liniers — 40 clicks
-- /mercado/arrendamiento/mensual — 24 clicks
-- /frigorificos — 18 clicks
-- /cuanto-vale-una-vaca — 16 clicks
-- /consignatarias — 14 clicks
-- /precios/hacienda-en-pie — 12 clicks
-- /campos/valor-hectarea/buenos-aires — 10 clicks
-- /campos/valor-hectarea/chaco — 9 clicks
+- /mercado/arrendamiento — 78 clicks
+- /mercado/arrendamiento/canuelas — 33 clicks
+- /mercado/arrendamiento/liniers — 28 clicks
+- / — 17 clicks
+- /consignatarias/umc-villaguay — 14 clicks
+- /frigorificos — 14 clicks
+- /mercado/arrendamiento/mensual — 11 clicks
+- /consignatarias — 10 clicks
+- /cuanto-vale-una-vaca — 10 clicks
+- /cuanto-cuesta-el-flete-de-hacienda — 9 clicks
 
 ## Tráfico (últimos 7 días)
-- Visitantes: 3.559 · Desde IA: 28 · Vistas de perfil: 534
+- Visitantes: 3.606 · Desde IA: 22 · Vistas de perfil: 388
 
 ### Motores de IA
-- chatgpt: 24
-- gemini: 4
+- chatgpt: 19
+- gemini: 2
+- perplexity: 1
 
 ### Perfiles más visitados
-- lartirigoyen — 77
-- umc-villaguay — 61
-- travaglia — 46
-- afa — 44
-- monasterio-tattersall — 44
-- talano-hermanos — 42
-- hasenkamp — 31
-- j-s-russo — 23
-- ofarrell — 21
-- colombo-y-magliano — 16
-- mondino — 16
-- reggi — 16
+- umc-villaguay — 43
+- lartirigoyen — 40
+- colombo-y-magliano — 33
+- rosgan — 28
+- reggi — 20
+- hasenkamp — 19
+- sivero — 15
+- saenz-valiente-bullrich — 12
+- pedro-noel-irey — 10
+- vicar-ganadera — 10
+- consignataria-bh — 9
+- bressan-y-cia — 9
 
