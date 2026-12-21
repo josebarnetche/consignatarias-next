@@ -7,6 +7,12 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.271.6] — 2026-12-21
+
+### Corregido
+- **Remates de Rosgan.** Rosgan mudó su sitio a rosgan.app y la API vieja (`api.rosgannet.com.ar`) dejó de existir: desde principios de diciembre el fetch local del NEA traía 0 remates de Rosgan en cada corrida (35 seguidas). `scrapeRosgan()` ahora lee los dos puntos públicos que usa su propia web: la agenda de ferias (`/api/ferias/agenda?month=`, mes corriente y dos siguientes) y los remates propios de Rosgan (`/api/remates`, hora UTC pasada a hora argentina). Pruebas en `scripts/scrapers/rosgan.test.mjs`.
+- El enlace a Rosgan en los recursos para consignatarias apunta a `https://www.rosgan.app/`.
+
 ## [1.271.5] — 2026-12-20
 
 ### Cambiado
