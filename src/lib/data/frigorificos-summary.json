@@ -1,8 +1,8 @@
 {
-  "total": 1128,
-  "habilitados": 871,
+  "total": 1129,
+  "habilitados": 873,
   "provincias": 25,
-  "generadoEl": "2026-12-15",
+  "generadoEl": "2026-12-21",
   "byProvince": {
     "BUENOS AIRES": 401,
     "SANTA FE": 126,
@@ -24,7 +24,7 @@
     "SAN LUIS": 10,
     "CATAMARCA": 8,
     "FORMOSA": 7,
-    "JUJUY": 5,
+    "JUJUY": 6,
     "LA RIOJA": 4,
     "TIERRA DEL FUEGO": 4,
     "SIN DETERMINAR": 2,
@@ -33,7 +33,7 @@
   "byStage": {
     "1": 203,
     "2": 541,
-    "3": 384
+    "3": 385
   },
   "topProvinces": [
     {
@@ -59,7 +59,7 @@
     {
       "province": "ENTRE RIOS",
       "count": 66,
-      "pct": 5.9
+      "pct": 5.8
     },
     {
       "province": "CHACO",
@@ -94,7 +94,7 @@
     {
       "province": "RIO NEGRO",
       "count": 22,
-      "pct": 2
+      "pct": 1.9
     },
     {
       "province": "MISIONES",
@@ -138,8 +138,8 @@
     },
     {
       "province": "JUJUY",
-      "count": 5,
-      "pct": 0.4
+      "count": 6,
+      "pct": 0.5
     },
     {
       "province": "LA RIOJA",
