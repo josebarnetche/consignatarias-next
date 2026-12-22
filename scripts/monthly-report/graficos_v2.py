@@ -440,6 +440,9 @@ def hembras_franja(puntos: list[dict], ancho_mm: float = 180, alto_mm: float = 5
     for yr in sorted((y3 + 3, y(med) + 3, y1 + 3), key=lambda r: abs(r - yu)):
         if abs(yu - yr) < 10:
             yu = yr + 10 if yu >= yr else yr - 10
+    ocup = [y(med) + 3, y3 + 3, y1 + 3]
+    if any(abs(yu - q) < 8 for q in ocup):  # el rótulo del último mes, debajo de los de referencia
+        yu = max(ocup) + 11
     o.append(texto(W - R + 6, yu, f'{_fc(u["pct"])}% · {_mm_aa(u["ym"])}', 8, TINTA, 600))
     o.append(texto(L, T - 5, f"Franja gris: entre el cuartil 1 y el 3 de los {n} meses medidos", 7, TINTA_3, 400))
     o.append("</svg>")

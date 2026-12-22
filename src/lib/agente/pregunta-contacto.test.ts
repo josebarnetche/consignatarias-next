@@ -180,7 +180,7 @@ vi.mock('@/lib/featured', () => ({ getFeaturedSlugs: async () => new Set<string>
 
 type Fila = Record<string, unknown>
 /** Una base en memoria con lo que usa el motor: filtros reales, sin red. */
-function baseFalsa(tablas: Record<string, Fila[]>) {
+function baseFalsa(tablas: Record<string, Fila[]>, falla?: { tabla: string; op: string }) {
   const rows = (t: string) => (tablas[t] ??= [])
   const from = (t: string) => {
     const filtros: ((r: Fila) => boolean)[] = []
@@ -216,7 +216,8 @@ function baseFalsa(tablas: Record<string, Fila[]>) {
       limit: (n: number) => ((lim = n), q),
       maybeSingle: async () => ({ data: run()[0] ?? null, error: null }),
       single: async () => ({ data: run()[0] ?? null, error: null }),
-      then: (res: (v: { data: Fila[]; error: null; count: number }) => unknown) => {
+      then: (res: (v: { data: Fila[] | null; error: { message: string } | null; count: number }) => unknown) => {
+        if (falla?.tabla === t && falla.op === op.tipo) return Promise.resolve({ data: null, error: { message: 'base caída' }, count: 0 }).then(res)
         const data = run()
         return Promise.resolve({ data, error: null, count: data.length }).then(res)
       },
@@ -280,5 +281,32 @@ describe('motor: la firma pregunta (sábado 12 h: lee la bandeja, no ofrece)', (
     expect(alLead[0].texto).not.toMatch(/Hola Oferta/)
     expect(alLead[0].texto).toContain('Una consignataria que puede cubrir tu pedido pregunta:')
     expect(enviados.filter((e) => e.para.includes('ventas@firma-ejemplo.test'))).toHaveLength(0)
+  })
+
+  it.each([
+    ['la regla la reconoce', 'BAJA', 'otro'],
+    ['solo la reconoce el modelo', 'Por favor NO isistir', 'baja'],
+  ])('una baja se guarda y se confirma (%s)', async (_n, texto, tipo) => {
+    entrante = { texto, tipo }
+    const tablas = tablasCaso50()
+    await correrAgente(baseFalsa(tablas), { ahora })
+    expect(tablas.agente_bajas.map((b) => b.email)).toEqual(['ventas@firma-ejemplo.test'])
+    expect(enviados.map((e) => e.para)).toEqual([['ventas@firma-ejemplo.test']])
+    expect(tablas.agente_ofertas[0].estado).toBe('rechazo')
+  })
+
+  it.each([['BAJA', 'otro'], ['Por favor NO isistir', 'baja']])('si la baja no se puede guardar, el correo queda sin registrar para reintentarlo (%s)', async (texto, tipo) => {
+    entrante = { texto, tipo }
+    const tablas = tablasCaso50()
+    const inf = await correrAgente(baseFalsa(tablas, { tabla: 'agente_bajas', op: 'upsert' }), { ahora })
+    expect(inf.bandeja.errores.join()).toContain('no pude guardar la baja')
+    expect(tablas.agente_mensajes).toHaveLength(0)
+    expect(enviados).toHaveLength(0)
+  })
+
+  it('sin poder leer las bajas, la corrida se corta y no sale ningún correo', async () => {
+    entrante = { texto: 'Buenas, pasame un teléfono', tipo: 'pregunta' }
+    await expect(correrAgente(baseFalsa(tablasCaso50(), { tabla: 'agente_bajas', op: 'select' }), { ahora })).rejects.toThrow('no pude leer las bajas')
+    expect(enviados).toHaveLength(0)
   })
 })

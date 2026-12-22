@@ -18,9 +18,9 @@ interface Ctx {
  */
 const MESSAGES: Record<Ctx['segment'], { text: string; cta: string; href: string } | null> = {
   consignataria: {
-    text: 'Vimos que te interesa destacar tu firma en el mercado.',
-    cta: 'Ver Consignataria PRO',
-    href: '/planes#consignataria',
+    text: '¿Tenés una consignataria? Armamos el informe del mercado con la marca de tu firma.',
+    cta: 'Ver PRO Consignataria',
+    href: '/para-consignatarias',
   },
   'ai-curious': {
     text: 'Llegaste desde una IA. Tenemos el dato del mercado como servicio para tu asistente.',

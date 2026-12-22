@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { requireServiceClient } from '@/lib/supabase'
 import { checkRateLimit } from '@/lib/rate-limit'
 import { getAllCanonicalSlugs } from '@/lib/data/consignataria-slugs'
+import { vieneDelSitio, visitanteConocido } from '@/lib/visita-robot'
+import type { SupabaseClient } from '@supabase/supabase-js'
 
 const BOT_PATTERNS = [
   'bot', 'crawl', 'spider', 'slurp', 'mediapartners',
@@ -70,6 +72,12 @@ export async function POST(req: NextRequest) {
         ? referrerCliente.slice(0, 512)
         : null
     const service = requireServiceClient()
+
+    // Una visita a la ficha que viene de otra página nuestra, de un navegador sin visita
+    // registrada, es el recorredor sin cookies (lib/visita-robot): no se cuenta.
+    if (vieneDelSitio(referrer) && !(await visitanteConocido(service as unknown as SupabaseClient, req.cookies.get('cid')?.value))) {
+      return NextResponse.json({ ok: true })
+    }
 
     await service.from('profile_views').insert({
       entity_type: entityType,

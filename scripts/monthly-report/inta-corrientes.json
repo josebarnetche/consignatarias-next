@@ -1,0 +1,16 @@
+{
+  "_nota": "Mediciones del INTA en Corrientes. Cada dato lleva su cita; si se leyó a través de un medio, se dice.",
+  "datos": [
+    {
+      "desde": "2026-09",
+      "hasta": "2026-11",
+      "lugar": "Corrientes",
+      "organismo": "INTA EEA Corrientes",
+      "precipitacion_mm": 358,
+      "leido": "2026-12-14",
+      "url": "https://elmonterizo.com/el-inta-ya-sabe-que-temperatura-y-cuanta-lluvia-esperar-en-corrientes-los-numeros-del-proximo-trimestre",
+      "texto": "Entre septiembre y noviembre de 2026, Corrientes acumuló 358 mm, por encima de su referencia histórica.",
+      "cita": "INTA EEA Corrientes, según El Monterizo, diciembre de 2026"
+    }
+  ]
+}

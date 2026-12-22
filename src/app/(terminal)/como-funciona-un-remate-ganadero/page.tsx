@@ -145,8 +145,9 @@ const FAQ = [
 ]
 
 export const metadata: Metadata = {
-  title: `Cómo funciona un remate de hacienda: pujas, comisión y gastos (${lastUpdate.slice(0, 4)})`,
-  description: `Un remate de hacienda es la venta pública por pujas donde la consignataria ofrece los lotes y el mejor postor compra, cobrándose comisión sobre el precio. Pasos, comisión (3–5% habitual) y gastos, con precio de referencia por kilo vivo (novillo $${fmt(novillo)}/kg, ${lastUpdate}).`,
+  title: 'Remate de hacienda: cómo funciona, comisión y gastos',
+  description:
+    'Cómo funciona un remate de hacienda en 6 pasos, de la inscripción a la liquidación. Comisión habitual del 3% al 5% más IVA, gastos y remate físico o televisado.',
   keywords: [
     'como funciona un remate de hacienda ganadero',
     'como funciona un remate ganadero',
@@ -160,8 +161,9 @@ export const metadata: Metadata = {
     'rosgan remate televisado',
   ],
   openGraph: {
-    title: 'Cómo funciona un remate de hacienda: pujas, comisión y gastos',
-    description: `Venta pública por pujas: la consignataria ofrece los lotes y el mejor postor compra, con comisión sobre el precio. Pasos, gastos y precio de referencia (${lastUpdate}).`,
+    title: 'Remate de hacienda: cómo funciona, comisión y gastos',
+    description:
+      'Cómo funciona un remate de hacienda en 6 pasos, de la inscripción a la liquidación. Comisión habitual del 3% al 5% más IVA, gastos y remate físico o televisado.',
     url: PAGE_URL,
     type: 'article',
     images: [{ url: '/og-mercado.png', width: 1200, height: 630 }],

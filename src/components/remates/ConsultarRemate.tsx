@@ -34,7 +34,7 @@ export default function ConsultarRemate({
   if (listo) {
     return (
       <div className="rounded-xl border border-positive/30 bg-positive/10 px-5 py-4 text-sm text-positive">
-        Listo, le mandamos tu consulta a {firma}. Te van a escribir al número que dejaste.
+        Recibimos tu consulta para {firma}. Te respondemos al número que dejaste.
       </div>
     )
   }

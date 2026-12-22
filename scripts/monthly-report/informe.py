@@ -231,7 +231,7 @@ def p_oferta(p: D.Paquete) -> str:
     comp = G.barras_composicion(p.composicion.puntos)
     filas = "".join(
         f'<tr><td>{x["ym"]}</td><td class="num">{G._f(x["pct"])}%</td>'
-        f'<td class="num">{x["cabezas"]:,}</td><td class="num">{x["lotes"]:,}</td></tr>'.replace(",", ".")
+        f'<td class="num">{x["cabezas"]:,}</td><td class="num">{x["vacas"]:,}</td></tr>'.replace(",", ".")
         for x in p.liquidacion.puntos[-6:]
     )
     bloque_nac = ""
@@ -246,7 +246,7 @@ def p_oferta(p: D.Paquete) -> str:
         f'sobre todas las hembras del mes, no sobre una categoría.</p>'
         f'<figure>{g}{pie_figura(p.liquidacion)}</figure>'
         f'{bloque_nac}'
-        f'<div class="dos"><div><h3>Hembras por mes</h3><table><thead><tr><th>Mes</th><th>Hembras</th><th>Cabezas</th><th>Lotes</th></tr></thead>'
+        f'<div class="dos"><div><h3>Hembras por mes</h3><table><thead><tr><th>Mes</th><th>Hembras</th><th>Cabezas</th><th>Vacas</th></tr></thead>'
         f'<tbody>{filas}</tbody></table></div>'
         f'<div><h3>Composición del mes</h3>{comp}<div class="nota">Cabezas operadas por categoría.</div></div></div>'
     )

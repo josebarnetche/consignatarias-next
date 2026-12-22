@@ -85,7 +85,7 @@ const FAQ = [
 ]
 
 export const metadata: Metadata = {
-  title: 'Qué es la guía de hacienda (guía única de traslado)',
+  title: 'Guía de traslado de hacienda: qué es y cómo se tramita',
   description:
     'La guía de hacienda es el documento municipal o provincial que autoriza y acredita el traslado y la propiedad del ganado, distinto del DT-e sanitario de SENASA. Diferencia entre guía y DT-e, cuándo se necesita y cómo se tramita.',
   keywords: [

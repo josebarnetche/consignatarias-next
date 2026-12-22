@@ -1,19 +1,19 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Breadcrumb from '@/components/ui/Breadcrumb'
-import { ALCANCE_GOOGLE } from '@/lib/data/alcance-google'
+import { CONDICION_PRO_CONSIGNATARIA, PRECIO_PRO_CONSIGNATARIA_MES, PRO_CONSIGNATARIA, enlaceMuestraPro } from '@/lib/pro-consignataria'
 
 /**
  * Para empresas — la puerta única de lo que se paga (revisión de navegabilidad del
  * 17-10-2026). Antes había cinco páginas de venta sueltas (/pro, /para-consignatarias,
  * /enterprise, /mcp, /licencia-datos) sin un lugar que las ordenara. Esta las agrupa en
  * tres entradas según quién compra: la firma, quien usa el dato, y la institución.
- * Precios: los mismos de /planes (PRO Consignataria ARS 45.000/mes; API desde ARS 74.000).
+ * Precios: los mismos de /planes (PRO Consignataria sale de lib/pro-consignataria; API desde ARS 74.000).
  */
 export const metadata: Metadata = {
   title: 'Para empresas: consignatarias, datos por API y uso institucional',
   description:
-    'PRO Consignataria para firmas (ARS 45.000/mes), el dato del mercado ganadero por API y servidor MCP, e informes y licencia de datos para instituciones.',
+    `PRO Consignataria, el informe mensual con la marca de tu firma (${PRECIO_PRO_CONSIGNATARIA_MES}), el dato del mercado ganadero por API y servidor MCP, e informes y licencia de datos para instituciones.`,
   alternates: { canonical: 'https://www.consignatarias.com.ar/para-empresas' },
 }
 
@@ -22,11 +22,11 @@ const ENTRADAS = [
     id: 'firma',
     kicker: 'Para tu firma',
     titulo: 'PRO Consignataria',
-    texto: `Tu consignataria y tus remates, primero: tu firma primera en el directorio con el sello ★ PRO, remates resaltados en el calendario y primeros en el newsletter semanal y las consultas de productores con nombre y contacto. El sitio tuvo más de ${Math.floor(ALCANCE_GOOGLE.impresiones / 1_000_000)} millón de impresiones en Google desde marzo de 2026.`,
-    precio: 'ARS 45.000/mes · sin permanencia',
+    texto: `${PRO_CONSIGNATARIA.subtitulo}. ${PRO_CONSIGNATARIA.resumen}`,
+    precio: CONDICION_PRO_CONSIGNATARIA,
     cta: { label: 'Ver PRO Consignataria', href: '/para-consignatarias' },
     links: [
-      { label: 'Activar PRO', href: '/planes#consignataria' },
+      { label: 'Ver una muestra', href: enlaceMuestraPro() },
       { label: 'Guía: cómo abrir una consignataria', href: '/como-abrir-una-consignataria' },
     ],
   },

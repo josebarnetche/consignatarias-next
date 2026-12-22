@@ -11,7 +11,7 @@ const APP_URL = 'https://www.consignatarias.com.ar'
 const GUIA = getGuiaPremium('abrir-una-consignataria')!
 
 export const metadata: Metadata = {
-  title: 'Cómo Abrir una Consignataria de Hacienda — Guía 2026 Actualizada',
+  title: 'Cómo abrir una consignataria de hacienda: requisitos y pasos',
   description:
     'Qué hace falta para abrir una consignataria de hacienda: matrícula de martillero, inscripción en SIOCAL (ex RUCA), ARCA, habilitación SENASA del local de remate feria, capital de trabajo y clientela. El paso a paso, actualizado a 2026.',
   keywords: [
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     // Sin `images`: la ruta opengraph-image.tsx de esta misma carpeta genera la
     // tarjeta propia y Next la resuelve. Declararla acá la pisaría con la genérica.
-    title: 'Cómo Abrir una Consignataria de Hacienda — Guía 2026 Actualizada',
+    title: 'Cómo abrir una consignataria de hacienda: requisitos y pasos',
     description:
       'Matrícula, SIOCAL, ARCA, SENASA, capital y clientela: los seis frentes que hay que resolver para abrir una consignataria.',
     url: `${APP_URL}${GUIA.landing}`,

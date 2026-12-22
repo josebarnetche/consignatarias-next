@@ -132,9 +132,9 @@ const FAQ = [
 ]
 
 export const metadata: Metadata = {
-  title: 'Qué es el equivalente vaca (EV) y la receptividad',
+  title: 'Equivalente vaca (EV): qué es y tabla por categoría',
   description:
-    'El equivalente vaca (EV) es la unidad que mide el requerimiento de una vaca de cría de 400 kg y sirve para comparar el consumo de las categorías de un rodeo. Tabla de coeficientes por categoría (vaca=1,00, novillo, vaquillona, ternero, toro) y su uso en carga animal y receptividad.',
+    'El equivalente vaca (EV) es el requerimiento de una vaca de cría de 400 kg (1,00 EV). Tabla por categoría: toro 1,20, novillo 1,10, novillito 0,75, ternero 0,55.',
   keywords: [
     'que es el equivalente vaca',
     'equivalente vaca ev',
@@ -148,9 +148,9 @@ export const metadata: Metadata = {
     'receptividad ev por hectarea',
   ],
   openGraph: {
-    title: 'Qué es el equivalente vaca (EV) y la receptividad',
+    title: 'Equivalente vaca (EV): qué es y tabla por categoría',
     description:
-      'El equivalente vaca (EV) mide el requerimiento de una vaca de cría de 400 kg y permite comparar el consumo de cada categoría del rodeo. Coeficientes por categoría y uso en carga animal y receptividad.',
+      'El equivalente vaca (EV) es el requerimiento de una vaca de cría de 400 kg (1,00 EV). Tabla por categoría: toro 1,20, novillo 1,10, novillito 0,75, ternero 0,55.',
     url: PAGE_URL,
     type: 'article',
     images: ['https://www.consignatarias.com.ar/og-image.png'],

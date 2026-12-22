@@ -10,7 +10,7 @@ import type { OfertaRecibida, PreofertaFirma } from '@/lib/preofertas-firma'
 import { videoDelLote } from '@/lib/validators/preoferta-firma'
 import { diasHasta, lugaresHabituales, lunesDelMail, sinProvincia, tituloSugerido } from '@/lib/panel/remate-auto'
 import CompartirRemate from './CompartirRemate'
-import { BloqueFecha, BotonPrimario, BotonSecundario, Hoja, SoloPro, Vacio, fmt } from './PanelUi'
+import { BloqueFecha, BotonPrimario, BotonSecundario, Hoja, Vacio, fmt } from './PanelUi'
 
 /**
  * Los remates de la firma (18-10-2026): una tarjeta por remate con lo que se hace con
@@ -216,7 +216,8 @@ export default function RematesPanel({
         </div>
         <div className="flex shrink-0 flex-wrap gap-2">
           <BotonPrimario onClick={() => setHoja({ tipo: 'compartir', item: i })}>Compartir</BotonPrimario>
-          <BotonSecundario onClick={() => setHoja({ tipo: 'preofertas', item: i })}>Pre-ofertas</BotonSecundario>
+          {/* Las pre-ofertas traen el contacto de terceros: solo con suscripción vigente. */}
+          {esPro && <BotonSecundario onClick={() => setHoja({ tipo: 'preofertas', item: i })}>Pre-ofertas</BotonSecundario>}
           {!soloLectura && <BotonSecundario onClick={() => setHoja({ tipo: 'editar', item: i })}>{i.propio ? 'Editar' : 'Completar'}</BotonSecundario>}
         </div>
       </li>
@@ -587,11 +588,11 @@ function QuePasa({ fecha, esPro, alcanceMail }: { fecha: string; esPro: boolean;
             {lunesTxt
               ? esPro
                 ? `✓ Va primero en el mail del lunes ${lunesTxt} a ${fmt(alcanceMail)} productores.`
-                : `✓ Entra en el mail del lunes ${lunesTxt} a ${fmt(alcanceMail)} productores si queda lugar (los PRO van primero).`
+                : `✓ Entra en el mail del lunes ${lunesTxt} a ${fmt(alcanceMail)} productores si queda lugar.`
               : '· Ya no llega al mail semanal: compartilo por WhatsApp con la tarjeta y el QR.'}
           </li>
         )}
-        <li>✓ Después lo compartís y le abrís pre-ofertas desde la tarjeta.</li>
+        <li>✓ Después lo compartís desde la tarjeta{esPro ? ' y le abrís pre-ofertas' : ''}.</li>
       </ul>
     </div>
   )
@@ -626,15 +627,7 @@ function PreofertasRemate({
   const [compartir, setCompartir] = useState(false)
   const base = `/api/consignatarias/${encodeURIComponent(slug)}/preofertas`
 
-  if (!esPro) {
-    return (
-      <SoloPro
-        titulo="Recibí ofertas antes del martillo"
-        beneficio="Cargá los lotes de este remate con su video. El interesado deja su oferta y su contacto, y te llega por mail y a este panel."
-        desde="preofertas"
-      />
-    )
-  }
+  if (!esPro) return null
 
   async function correr<T extends { preoferta?: PreofertaFirma | null }>(method: string, url: string, body?: unknown) {
     setEnviando(true)

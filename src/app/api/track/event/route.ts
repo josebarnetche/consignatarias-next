@@ -24,6 +24,11 @@ export async function POST(req: NextRequest) {
     if (!isValueEvent(event)) {
       return NextResponse.json({ error: 'Unknown value event' }, { status: 400 })
     }
+    // Los pagos los registra el servidor al confirmarse (webhook de Rebill). Desde el
+    // navegador inflaban las conversiones y daban 100 de karma por llamada.
+    if (VALUE_EVENTS[event].group === 'conversion') {
+      return NextResponse.json({ error: 'Server-only value event' }, { status: 403 })
+    }
 
     const clip = (v: unknown, n: number) => (typeof v === 'string' ? v.slice(0, n) : null)
     const entityType = ALLOWED_ENTITY.has(body.entityType) ? body.entityType : null

@@ -37,6 +37,10 @@ export interface Auction {
   /** Enriquecido al leer (`conEnriq`): pin del lugar y logo de la firma. */
   pin?: PinRemate | null
   logoUrl?: string | null
+  /** Predio donde se hace el remate (CACG `building_name`), para pines de mapa a nivel predio. */
+  venue?: string | null
+  /** Web de la firma (CACG `www`), normalizada a https://. */
+  firmWebsite?: string | null
 }
 
 export interface FeaturedLink {

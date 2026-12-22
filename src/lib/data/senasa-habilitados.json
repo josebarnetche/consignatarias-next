@@ -1,13 +1,13 @@
 {
-  "scrapedAt": "2026-12-07T20:51:57.868Z",
+  "scrapedAt": "2026-12-21T16:57:32.403Z",
   "source": "https://aps2.senasa.gov.ar/registros/faces/publico/establecimientos/tc_frigorificospublico.jsp",
   "ciclos": [
     "CICLO I - MAT.FRIG.",
     "CICLO II - ELABORADOR",
     "CICLO III - DADOR DE FRIO"
   ],
-  "totalRowsScraped": 1009,
-  "distinctCuits": 870,
+  "totalRowsScraped": 1012,
+  "distinctCuits": 873,
   "unparsableCuits": 0,
   "byCuit": {
     "30710562942": {
@@ -479,6 +479,8 @@
         "XXXV - CAMARA P/DEPOSITO DE AVES, HUEVOS, ETC.",
         "LI A - MATADERO Y FRIGORIFICO C/FAENA, C/PROCESAMIENTO P/CORTES ESPECIALES",
         "LI E - MATADERO Y FRIGORIFICO C/FAENA, ELABORADOR MENUDENCIAS",
+        "LXII - IMPORTACION DE POLLOS",
+        "LXIV - IMPORTACION DE CARNE PORCINA",
         "XXVIII - 2. ACOPIO Y SALADERO DE CUEROS",
         "XXXIII - 12. CAMARA DEPOSITO DE CARNES OVINAS Y PORCINAS"
       ],
@@ -606,6 +608,7 @@
       "nroOficial": "4955",
       "actividades": [
         "I B - CABEZA DE PORCINO FAENADO",
+        "I C - CABEZA DE OVINO FAENADO",
         "I F - CABEZA DE LECHON FAENADO",
         "LI A - MATADERO Y FRIGORIFICO C/FAENA, C/PROCESAMIENTO P/CORTES ESPECIALES"
       ],
@@ -1286,6 +1289,7 @@
       "nroOficial": "4800",
       "actividades": [
         "I A - CABEZA DE BOVINO FAENADO",
+        "I B - CABEZA DE PORCINO FAENADO",
         "I C - CABEZA DE OVINO FAENADO",
         "I F - CABEZA DE LECHON FAENADO",
         "I G - CABEZA DE CABRITO FAENADO",
@@ -2546,6 +2550,27 @@
         "LI H - MATADERO Y FRIGORIFICO C/FAENA HARINA CARNE/HUESO",
         "I A - 1. SOLO BUBALINOS",
         "LI A - 12. CUARTEO BOVINO DE PROPIA FAENA"
+      ],
+      "ciclos": [
+        "CICLO I - MAT.FRIG."
+      ]
+    },
+    "30710697236": {
+      "cuit": "30710697236",
+      "tipo": "CICLO I - MAT.FRIG.",
+      "propietario": "GUILLERMO HUARTE S.A.",
+      "nombre": "GUILLERMO HUARTE S.A.",
+      "provincia": "ENTRE RIOS",
+      "partido": "VICTORIA",
+      "localidad": "VICTORIA",
+      "nroOficial": "4775",
+      "actividades": [
+        "I A - CABEZA DE BOVINO FAENADO",
+        "I B - CABEZA DE PORCINO FAENADO",
+        "LI A - MATADERO Y FRIGORIFICO C/FAENA, C/PROCESAMIENTO P/CORTES ESPECIALES",
+        "I A - 1. SOLO BUBALINOS",
+        "XXVIII - 3. DEPÓSITO/BARRACA DE CUERO/SALADERO",
+        "LI D - 3. ELABORACIÓN DE CHACINADOS FRESCOS Y HAMBURGUESAS"
       ],
       "ciclos": [
         "CICLO I - MAT.FRIG."
@@ -4719,6 +4744,7 @@
       "actividades": [
         "II - FABRICA DE CHACINADOS Y AFINES",
         "XXII - ELABORACION DE MENUDENCIAS",
+        "II - 11. ELABORACIÓN DE CHACINADOS CRUDOS, SECOS, COCIDOS Y HAMBURGUESAS",
         "XII - 2. DESPOSTADA BOVINA Y PORCINA",
         "XII - 7. DESPOSTADA OVINA"
       ],
@@ -5408,6 +5434,23 @@
         "CICLO II - ELABORADOR"
       ]
     },
+    "30716897601": {
+      "cuit": "30716897601",
+      "tipo": "CICLO II - ELABORADOR",
+      "propietario": "CER CON S.A.S.",
+      "nombre": "CER CON S.A.S.",
+      "provincia": "CHACO",
+      "partido": "2 DE ABRIL",
+      "localidad": "HERMOSO CAMPO",
+      "nroOficial": "5745",
+      "actividades": [
+        "II - FABRICA DE CHACINADOS Y AFINES",
+        "XII - 3. DESPOSTADA PORCINA"
+      ],
+      "ciclos": [
+        "CICLO II - ELABORADOR"
+      ]
+    },
     "30719403766": {
       "cuit": "30719403766",
       "tipo": "CICLO II - ELABORADOR",
@@ -6041,7 +6084,8 @@
         "LXII - IMPORTACION DE POLLOS",
         "LXIV - IMPORTACION DE CARNE PORCINA",
         "XXXIII - 1. SÓLO CÁMARA P/DEPÓSITO DE PESCADOS",
-        "XLVI - 4. FRACCIONAMIENTO DE PESCADOS Y MARISCOS"
+        "XLVI - 4. FRACCIONAMIENTO DE PESCADOS Y MARISCOS",
+        "LXVII - 1. IMPORTACIÓN DE MENUDENCIAS BOVINAS - CONSUMO HUMANO"
       ],
       "ciclos": [
         "CICLO II - ELABORADOR"
@@ -13022,6 +13066,23 @@
         "CICLO III - DADOR DE FRIO"
       ]
     },
+    "30707499997": {
+      "cuit": "30707499997",
+      "tipo": "CICLO III - DADOR DE FRIO",
+      "propietario": "AMEYSA S.A.",
+      "nombre": "AMEYSA S.A.",
+      "provincia": "JUJUY",
+      "partido": "LEDESMA",
+      "localidad": "LIBERTADOR GENERAL SAN MARTIN",
+      "nroOficial": "5742",
+      "actividades": [
+        "XXXV - CAMARA P/DEPOSITO DE AVES, HUEVOS, ETC.",
+        "LXII - IMPORTACION DE POLLOS"
+      ],
+      "ciclos": [
+        "CICLO III - DADOR DE FRIO"
+      ]
+    },
     "30708175346": {
       "cuit": "30708175346",
       "tipo": "CICLO III - DADOR DE FRIO",
@@ -15640,10 +15701,10 @@
       "tipo": "CICLO III - DADOR DE FRIO",
       "propietario": "MATTINA HNOS S.A.C.I.A.N.",
       "nombre": "MATTINA HERMANOS SOCIEDAD ANONIMA COMERCIAL",
-      "provincia": "SANTA CRUZ",
-      "partido": "DESEADO",
-      "localidad": "PUERTO DESEADO",
-      "nroOficial": "4041",
+      "provincia": "CHUBUT",
+      "partido": "BIEDMA",
+      "localidad": "PUERTO MADRYN",
+      "nroOficial": "5034",
       "actividades": [
         "XXXIII - CAMARA FRIGORIFICA PARA DEPOSITO DE CARNES , MENUDENCIAS, ETC."
       ],
@@ -15767,7 +15828,7 @@
       "provincia": "SANTA FE",
       "partido": "ROSARIO",
       "localidad": "ROSARIO",
-      "nroOficial": "5591",
+      "nroOficial": "4952",
       "actividades": [
         "XXXIII - CAMARA FRIGORIFICA PARA DEPOSITO DE CARNES , MENUDENCIAS, ETC."
       ],
@@ -15916,8 +15977,10 @@
       "localidad": "VILLA MARIA",
       "nroOficial": "5722",
       "actividades": [
+        "XXXIII - CAMARA FRIGORIFICA PARA DEPOSITO DE CARNES , MENUDENCIAS, ETC.",
         "XXXV - CAMARA P/DEPOSITO DE AVES, HUEVOS, ETC.",
-        "XXX -  DEPOSITO PRODUCTOS CARNEOS"
+        "XXX -  DEPOSITO PRODUCTOS CARNEOS",
+        "XXXIII - 8. CAMARA FRIGORIFICA PARA DEPOSITO A TERCEROS"
       ],
       "ciclos": [
         "CICLO III - DADOR DE FRIO"
@@ -16555,11 +16618,11 @@
       "propietario": "TRANSPORTES VESPRINI S A",
       "nombre": "TRANSPORTES VESPRINI S.A.",
       "provincia": "CHUBUT",
-      "partido": "BIEDMA",
-      "localidad": "PUERTO MADRYN",
-      "nroOficial": "4939",
+      "partido": "ESCALANTE",
+      "localidad": "COMODORO RIVADAVIA",
+      "nroOficial": "4411",
       "actividades": [
-        "XXXIII - CAMARA FRIGORIFICA PARA DEPOSITO DE CARNES , MENUDENCIAS, ETC."
+        "XXX - 3. TRANSBORDO Y EVENTUAL DEPÓSITO DE MERCADERÍAS"
       ],
       "ciclos": [
         "CICLO III - DADOR DE FRIO"

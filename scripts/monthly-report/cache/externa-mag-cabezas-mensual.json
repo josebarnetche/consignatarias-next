@@ -1,0 +1,110 @@
+{
+ "fuente": "MAG, informe mensual de precios por categoría (haciinfo000502)",
+ "unidad": "cabezas operadas en el mes, por categoría",
+ "meses": {
+  "2025-11": {
+   "NOVILLO": 10991,
+   "NOVILLITO": 19154,
+   "VAQUILLONA": 25600,
+   "VACA": 31105,
+   "TORO": 3029,
+   "MEJ": 1299
+  },
+  "2025-12": {
+   "NOVILLO": 10947,
+   "NOVILLITO": 21619,
+   "VAQUILLONA": 25973,
+   "VACA": 25115,
+   "TORO": 2513,
+   "MEJ": 1871
+  },
+  "2026-01": {
+   "NOVILLO": 11490,
+   "NOVILLITO": 17285,
+   "VAQUILLONA": 20841,
+   "VACA": 27579,
+   "TORO": 3026,
+   "MEJ": 1606
+  },
+  "2026-02": {
+   "NOVILLO": 11096,
+   "NOVILLITO": 14339,
+   "VAQUILLONA": 18903,
+   "VACA": 25899,
+   "TORO": 2385,
+   "MEJ": 1581
+  },
+  "2026-03": {
+   "NOVILLO": 11412,
+   "NOVILLITO": 15999,
+   "VAQUILLONA": 22168,
+   "VACA": 32874,
+   "TORO": 2148,
+   "MEJ": 1390
+  },
+  "2026-04": {
+   "NOVILLO": 10717,
+   "NOVILLITO": 13369,
+   "VAQUILLONA": 17164,
+   "VACA": 34214,
+   "TORO": 2110,
+   "MEJ": 1073
+  },
+  "2026-05": {
+   "NOVILLO": 12068,
+   "NOVILLITO": 14001,
+   "VAQUILLONA": 17445,
+   "VACA": 42819,
+   "TORO": 2842,
+   "MEJ": 967
+  },
+  "2026-06": {
+   "NOVILLO": 13045,
+   "NOVILLITO": 14341,
+   "VAQUILLONA": 17110,
+   "VACA": 34172,
+   "TORO": 2866,
+   "MEJ": 1245
+  },
+  "2026-07": {
+   "NOVILLO": 15762,
+   "NOVILLITO": 14547,
+   "VAQUILLONA": 19779,
+   "VACA": 30041,
+   "TORO": 2798,
+   "MEJ": 1271
+  },
+  "2026-08": {
+   "NOVILLO": 10356,
+   "NOVILLITO": 12625,
+   "VAQUILLONA": 16347,
+   "VACA": 24692,
+   "TORO": 2375,
+   "MEJ": 1203
+  },
+  "2026-09": {
+   "NOVILLO": 12780,
+   "NOVILLITO": 14402,
+   "VAQUILLONA": 20212,
+   "VACA": 25287,
+   "TORO": 3008,
+   "MEJ": 1741
+  },
+  "2026-10": {
+   "NOVILLO": 11794,
+   "NOVILLITO": 16634,
+   "VAQUILLONA": 20289,
+   "VACA": 27007,
+   "TORO": 2757,
+   "MEJ": 1352
+  },
+  "2026-11": {
+   "NOVILLO": 10999,
+   "NOVILLITO": 17182,
+   "VAQUILLONA": 21958,
+   "VACA": 24266,
+   "TORO": 2520,
+   "MEJ": 1393
+  }
+ }
+}

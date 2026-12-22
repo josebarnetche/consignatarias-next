@@ -162,7 +162,10 @@ export default async function InternacionalPage() {
           </div>
         </div>
 
-        <div>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <Link href="/mercado/comercio-exterior" className="text-sm text-accent hover:underline">
+            Exportación de carne: destinos, cupos y plantas habilitadas
+          </Link>
           <Link
             href="/mercado"
             className="text-xxs font-terminal uppercase tracking-wider text-accent hover:text-accent-bright transition-colors"

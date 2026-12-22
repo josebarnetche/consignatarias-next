@@ -153,7 +153,7 @@ export async function provinceMetadata(provincia: string) {
   const count = consignatariasInProvince.length
 
   return {
-    title: `Consignatarias en ${provinceDisplay}: ${count} Activas con Remates 2026`,
+    title: `Consignatarias en ${provinceDisplay}: ${count} Activas con Remates`,
     description: `${count} consignatarias de hacienda con remates en ${provinceDisplay}. Perfiles, datos de contacto y próximos remates por consignataria. Directorio actualizado a diario.`,
     keywords: [
       `consignatarias ${provinceDisplay.toLowerCase()}`,
@@ -215,9 +215,7 @@ export async function ProvinceView({ provincia }: { provincia: string }) {
   const auctions = rematesData as Auction[]
   const profiles = getAllProfiles()
   const today = new Date().toISOString().slice(0, 10)
-  // Firmas PRO (featured o suscripción vigente) — misma fuente única que el
-  // directorio nacional. 17-10-2026: la promesa "primera en el directorio"
-  // tiene que valer también en el directorio de cada provincia.
+  // Firmas con suscripción PRO vigente: misma fuente única que el directorio nacional.
   const featured = await getFeaturedSlugs()
 
   const porActividad = profiles

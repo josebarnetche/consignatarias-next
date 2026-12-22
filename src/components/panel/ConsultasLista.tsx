@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import { whatsappLink } from '@/lib/leads/routing'
 import { origenConsulta } from '@/lib/leads/pipeline'
 import { Vacio } from './PanelUi'
@@ -35,8 +34,9 @@ function hace(iso: string): string {
  * (nueva → contactada → ganada); con una consulta por mes era burocracia: lo que la
  * firma necesita es ver quién escribió y contestarle en un toque.
  *
- * En FREE la consulta se ve (cuándo, por dónde, qué escribió) pero el teléfono y el
- * email no llegan al navegador: el server los borra antes.
+ * Sin suscripción vigente la consulta se ve (cuándo, por dónde, qué escribió) pero el
+ * teléfono y el email no llegan al navegador: el server los borra antes. Ese contacto no
+ * se ofrece como parte de ningún plan (14-12-2026).
  */
 export default function ConsultasLista({ consultas, esPro, max }: { consultas: Consulta[]; esPro: boolean; max?: number }) {
   if (consultas.length === 0) {
@@ -87,11 +87,7 @@ export default function ConsultasLista({ consultas, esPro, max }: { consultas: C
                     </a>
                   )}
                 </>
-              ) : (
-                <Link href="/planes?audience=consignataria&from=consultas" className="rounded-full bg-accent/10 px-4 py-2 text-sm font-semibold text-accent hover:bg-accent/20">
-                  Ver contacto
-                </Link>
-              )}
+              ) : null}
             </div>
           </li>
         )

@@ -5,7 +5,7 @@ import { MemolaBridge, MemolaBridgeGuiaMedio } from '@/components/MemolaBridge'
 const APP_URL = 'https://www.consignatarias.com.ar'
 
 export const metadata: Metadata = {
-  title: 'Cómo Elegir una Consignataria de Hacienda — Guía 2026',
+  title: 'Cómo Elegir una Consignataria de Hacienda',
   description:
     'Cómo elegir consignataria de hacienda en Argentina: matrícula y habilitación, plaza y zona, comisión y días de cobro, medios de pago, frecuencia de remates y reputación. Guía paso a paso con los 7 criterios que importan.',
   keywords: [
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     images: [{ url: '/og-image.png', width: 1200, height: 630 }],
-    title: 'Cómo Elegir una Consignataria de Hacienda — Guía 2026',
+    title: 'Cómo Elegir una Consignataria de Hacienda',
     description: 'Los 7 criterios para elegir consignataria: matrícula, plaza, comisión, días de cobro, medios de pago, frecuencia y reputación.',
     url: `${APP_URL}/como-elegir-consignataria`,
     type: 'article',

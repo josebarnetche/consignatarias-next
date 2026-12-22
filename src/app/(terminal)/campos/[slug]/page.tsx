@@ -56,6 +56,9 @@ export default async function CampoPage({ params }: { params: Promise<{ slug: st
   const arr = c.precio_kg_ha_mes ? canonEnPlata(c.hectareas, c.precio_kg_ha_mes) : null
   const val = valuarCampo({ hectareas: c.hectareas, provincia: c.provincia, zona: c.partido, kgHaMes: c.precio_kg_ha_mes })
   const vta = c.precio_usd_ha ? precioVenta(c.hectareas, c.precio_usd_ha) : null
+  // Con precio de venta pedido no va la estimación: puesta al lado, compara contra el
+  // dueño en su propio aviso. Tampoco describe una finca chica (menos de 20 ha).
+  const muestraValor = !vta && val.usdHa > 0 && c.hectareas >= 20
   const cap = capacidadEstimada(c)
 
   return (
@@ -107,7 +110,7 @@ export default async function CampoPage({ params }: { params: Promise<{ slug: st
       )}
 
       {/* Valuación: el número que interesa si se piensa en comprar */}
-      {val.usdHa > 0 && (
+      {muestraValor && (
         <section className="border border-zinc-800 rounded-lg bg-gradient-to-b from-zinc-900/80 to-zinc-950 p-5 mb-6">
           <p className="text-zinc-500 text-xs uppercase tracking-[0.16em] mb-2">Valor estimado del campo</p>
           <div className="flex items-end gap-3 flex-wrap mb-1">
@@ -149,15 +152,6 @@ export default async function CampoPage({ params }: { params: Promise<{ slug: st
             {fmtUsd(vta.usdHa)} <span className="text-base text-zinc-400">por hectárea</span>
           </p>
           <p className="text-accent text-lg font-mono">{fmtUsd(vta.totalUsd)} el campo entero</p>
-          {val.usdHa > 0 && (
-            <p className="text-zinc-500 text-xs mt-3 border-t border-zinc-800 pt-3">
-              {vta.usdHa > val.usdHa * 1.15
-                ? `Pedido ${Math.round((vta.usdHa / val.usdHa - 1) * 100)}% por encima de nuestra estimación.`
-                : vta.usdHa < val.usdHa * 0.85
-                  ? `Pedido ${Math.round((1 - vta.usdHa / val.usdHa) * 100)}% por debajo de nuestra estimación.`
-                  : 'En línea con nuestra estimación.'}
-            </p>
-          )}
         </section>
       )}
 

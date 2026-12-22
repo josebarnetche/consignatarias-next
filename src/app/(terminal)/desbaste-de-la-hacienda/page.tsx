@@ -121,8 +121,8 @@ const FAQ = [
 ]
 
 export const metadata: Metadata = {
-  title: `Qué es el desbaste (o merma) de la hacienda y cómo se calcula (${lastUpdate.slice(0, 4)})`,
-  description: `El desbaste o merma es el porcentaje que se descuenta del peso vivo de la hacienda por ayuno y viaje: pasa del kilo de balanza al kilo neto que se factura. Rango habitual 3–8%. Un novillo de ${pesoVivoTipo} kg con 5% = ${fmt(kgNetosTipo)} kg netos a $${fmt(novillo)}/kg vivo (${lastUpdate}, referencia de mercado).`,
+  title: 'Desbaste en ganadería: qué es y cómo se calcula (3–8%)',
+  description: `El desbaste o merma es el porcentaje que se descuenta del peso vivo del animal por ayuno y viaje. Rango habitual 3–8%. Ejemplo: ${pesoVivoTipo} kg con ${desbastePctTipo}% = ${fmt(kgNetosTipo)} kg netos.`,
   keywords: [
     'qué es el desbaste',
     'desbaste de hacienda',
@@ -136,8 +136,8 @@ export const metadata: Metadata = {
     'porcentaje de desbaste normal',
   ],
   openGraph: {
-    title: 'Qué es el desbaste (o merma) de la hacienda y cómo se calcula',
-    description: `Porcentaje que se descuenta del peso vivo por ayuno y viaje (kilo de balanza vs. kilo neto). Rango 3–8%, con ejemplo y precio de referencia por kilo vivo (${lastUpdate}).`,
+    title: 'Desbaste en ganadería: qué es y cómo se calcula (3–8%)',
+    description: `El desbaste o merma es el porcentaje que se descuenta del peso vivo del animal por ayuno y viaje. Rango habitual 3–8%. Ejemplo: ${pesoVivoTipo} kg con ${desbastePctTipo}% = ${fmt(kgNetosTipo)} kg netos.`,
     url: PAGE_URL,
     type: 'article',
     images: [{ url: '/og-mercado.png', width: 1200, height: 630 }],

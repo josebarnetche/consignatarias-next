@@ -29,6 +29,7 @@ import * as M from './mensajes'
 import { ordenarCola } from './cola'
 import { puedeCorrer, soltarCandado, tomarCandado } from './candado'
 import { cobroCorto, ofertaHacienda, respuestaPideContacto } from './mensajes-contacto'
+import { precioReferencia } from './precio-referencia'
 import { tomable } from './verificacion'
 import { TIPOS_CAMPO_ACTIVOS, esCasoDeHacienda, ofrecerCampos, trabajarCampos } from './campos-agente'
 import { presentacionCampo, type DatosCampo } from './mensajes-tipos'
@@ -54,6 +55,7 @@ import {
   debeEscalar,
   enDias,
   esAutomatica,
+  avisaCambioDeFirma,
   esRemitenteSistema,
   faltantes,
   filtraContacto,
@@ -89,6 +91,8 @@ interface Lead {
   source: string | null
   desired_price_ars: number | null
   status: string
+  /** Para el recordatorio sin precio: cuántos días lleva abierto el caso. */
+  created_at?: string | null
 }
 
 interface Caso {
@@ -128,7 +132,7 @@ export interface Informe {
   notas: string[]
 }
 
-const LEAD_COLS = 'id,intent,category,head_count,province,zona,name,email,phone,message,source,desired_price_ars,status'
+const LEAD_COLS = 'id,intent,category,head_count,province,zona,name,email,phone,message,source,desired_price_ars,status,created_at'
 
 /**
  * Una corrida, con candado: si otra corrida está viva, esta sale sin leer ni
@@ -185,7 +189,9 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
 
   const bajas = new Set<string>()
   {
-    const { data } = await db.from('agente_bajas').select('email')
+    // Sin esta lista no se sabe a quién NO escribirle: la corrida se corta y no sale nada.
+    const { data, error } = await db.from('agente_bajas').select('email')
+    if (error) throw new Error(`no pude leer las bajas, no mando nada: ${error.message}`)
     for (const r of data ?? []) bajas.add(String(r.email).toLowerCase())
   }
 
@@ -340,7 +346,15 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
       })
     }
 
-    if (esAutomatica(m.asunto, m.texto, m.headers)) {
+    // Va antes de `registrar`: si no se guarda, el correo queda sin leer y sin registrar,
+    // y la próxima corrida lo procesa de nuevo. Al revés, la baja se perdía.
+    // A `bajas` se suma después de la confirmación: `mandar` no le escribe a quien está ahí.
+    const guardarBaja = async (caso: number) => {
+      const { error } = await db.from('agente_bajas').upsert({ email: m.de, motivo: `respondió BAJA (caso ${caso})` })
+      if (error) throw new Error(`no pude guardar la baja: ${error.message}`)
+    }
+
+    if (esAutomatica(m.asunto, m.texto, m.headers) && !avisaCambioDeFirma(`${m.asunto}\n${m.texto}`)) {
       await registrar({ tipo: 'automatica' })
       return
     }
@@ -381,8 +395,8 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
       const esFirma = !!ofCampo && ofCampo.lead_id === lead.id && ofCampo.email.toLowerCase() === m.de && lead.email?.toLowerCase() !== m.de
       const esDuenio = !!lead.email && lead.email.toLowerCase() === m.de
       if (esDuenio && pareceBaja(texto)) {
+        await guardarBaja(lead.id)
         await registrar({ tipo: 'baja' })
-        await db.from('agente_bajas').upsert({ email: m.de, motivo: `respondió BAJA (caso ${lead.id})` })
         await mandar({ leadId: lead.id, para: [m.de], correo: M.bajaConfirmada(), plantilla: 'baja', enRespuestaA: m.messageId })
         bajas.add(m.de)
         await guardarCaso(lead.id, { estado: 'retirado', motivo: 'el dueño pidió la baja' })
@@ -390,8 +404,8 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
         return
       }
       if (esFirma && ofCampo && pareceBaja(texto)) {
+        await guardarBaja(lead.id)
         await registrar({ tipo: 'baja' })
-        await db.from('agente_bajas').upsert({ email: m.de, motivo: `respondió BAJA (caso ${lead.id})` })
         await mandar({ leadId: lead.id, para: [m.de], correo: M.bajaConfirmada(), plantilla: 'baja', enRespuestaA: m.messageId })
         bajas.add(m.de)
         await guardarOferta(ofCampo.id, { estado: 'rechazo', respondida_at: new Date().toISOString() })
@@ -463,7 +477,6 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
 
     // La baja se respeta siempre, con o sin modelo.
     const darDeBaja = async () => {
-      await db.from('agente_bajas').upsert({ email: m.de, motivo: `respondió BAJA (caso ${lead.id})` })
       await mandar({ leadId: lead.id, para: [m.de], correo: M.bajaConfirmada(), plantilla: 'baja', enRespuestaA: m.messageId })
       bajas.add(m.de)
       if (quien === 'contraparte' && of) await guardarOferta(of.id, { estado: 'rechazo', respondida_at: new Date().toISOString() })
@@ -473,6 +486,7 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
       await bitacora(lead.id, `${m.de} pidió la baja`, 'no_interesa')
     }
     if (pareceBaja(texto)) {
+      await guardarBaja(lead.id)
       await registrar({ tipo: 'baja' })
       await darDeBaja()
       return
@@ -489,6 +503,7 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
     let intencion: Intencion
     if (leida) intencion = { tipo: leida.tipo, escalar: leida.escalar, motivo: leida.motivo }
     else intencion = pareceAceptacion(texto) && quien === 'contraparte' ? { tipo: 'acepta' } : { tipo: 'otro', motivo: 'sin modelo' }
+    if (intencion.tipo === 'baja') await guardarBaja(lead.id)
     await registrar({ ...intencion, quien, datos: leida?.datos ?? null, cierre: leida?.cierre ?? null, ...(quien === 'contraparte' && of && respondeContactoDirecto(intencion, texto) ? { pide_contacto: true } : {}) })
     // Cualquier respuesta de la contraparte pausa el recordatorio genérico de esa oferta
     // (tocaRecordatorioOferta): "les reenvío la consulta" no va a quien ya contestó.
@@ -529,7 +544,7 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
     }
 
     // El productor respondiendo a un traslado: su respuesta va a la contraparte.
-    if (quien === 'productor' && plantillaPrevia === 'traslado_productor' && of && !debeEscalar(intencion, texto) && intencion.tipo !== 'retira') {
+    if (quien === 'productor' && plantillaPrevia === 'traslado_productor' && of && !debeEscalar(intencion, texto, m.asunto) && intencion.tipo !== 'retira') {
       const bloqueo = filtraContacto(texto, lead)
       if (bloqueo) {
         await escalar(`Respuesta del productor #${lead.id} sin trasladar`, `No la trasladé a ${of.nombre} porque ${bloqueo}.\n\n${texto}`, m.de)
@@ -540,7 +555,7 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
       return
     }
 
-    if (debeEscalar(intencion, texto)) {
+    if (debeEscalar(intencion, texto, m.asunto)) {
       await escalar(
         `${quien === 'productor' ? 'El productor' : of?.nombre ?? m.de} escribió algo para vos · caso #${lead.id}`,
         `Caso #${lead.id}: ${M.resumenHacienda(caso.datos)} (${caso.estado}).\nLo leí como "${intencion.tipo}": ${intencion.motivo ?? ''}\n\nDe: ${m.de}\nAsunto: ${m.asunto}\n\n${texto}\n\nSi respondés este correo, le llega directo a ${m.de}.`,
@@ -743,6 +758,10 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
       }
       await db.from('agente_casos').insert({ lead_id: l.id, lado: t.lado ?? (l.intent === 'comprar' ? 'compra' : 'vende'), estado, datos, motivo })
       await bitacora(l.id, sirve ? `El agente tomó el caso: ${motivo}` : `El agente lo descartó: ${motivo}`, sirve ? 'pendiente' : null)
+      // El formulario prometió contacto: al lote chico se le dice que no, no se lo deja esperando.
+      if (chico && t.es_operacion && t.lado && l.email) {
+        await mandar({ leadId: l.id, para: [l.email], correo: M.loteChico({ leadId: l.id, nombre: l.name, lado: t.lado, datos, minimo: CABEZAS_MINIMAS }), plantilla: 'lote_chico' })
+      }
     }
   }
 
@@ -826,6 +845,7 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
       if (falta.length === 0 && (caso.datos.cabezas ?? 0) < CABEZAS_MINIMAS) {
         await guardarCaso(lead.id, { estado: 'descartado', motivo: `chico: ${caso.datos.cabezas} cabezas, debajo del mínimo de ${CABEZAS_MINIMAS}` })
         await bitacora(lead.id, `No se ofrece: ${caso.datos.cabezas} cabezas, debajo del mínimo de ${CABEZAS_MINIMAS}`)
+        await mandar({ leadId: lead.id, para: [lead.email], correo: M.loteChico({ leadId: lead.id, nombre: lead.name, lado: caso.lado, datos: caso.datos, minimo: CABEZAS_MINIMAS }), plantilla: 'lote_chico' })
         continue
       }
       // Lo proactivo que no entra en el tope diario espera: se corre proximo_at (tope.ts).
@@ -861,7 +881,7 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
     const { data: ofs } = await db.from('agente_ofertas').select('*').eq('lead_id', lead.id)
     const ofertas = (ofs ?? []) as Oferta[]
     if (ofertas.some((o) => ['acepto', 'presentada'].includes(o.estado))) continue
-    // Una oferta vive DIAS_OFERTA_VIVA (17) días: recordatorios a los 3, 7 y 14 (reglas.ts).
+    // Una oferta vive DIAS_OFERTA_VIVA (17) días, con UN recordatorio el día 7 (CADENCIA_CONTRAPARTE_DIAS, reglas.ts).
     // La tanda siguiente no espera a eso: sale cuando ninguna oferta tiene menos de
     // DIAS_ESPERA_CONTRAPARTE (4) días, como antes.
     const muerta = enDias(ahora, -DIAS_OFERTA_VIVA).toISOString()
@@ -870,8 +890,9 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
     const limite = enDias(ahora, -DIAS_ESPERA_CONTRAPARTE).toISOString()
     const esperando = vivas.filter((o) => o.enviada_at >= limite)
 
-    // Recordatorios en el mismo hilo según la cadencia 0/3/7/14.
+    // El recordatorio va en el mismo hilo, según CADENCIA_CONTRAPARTE_DIAS (hoy 0/7).
     // Una oferta que la contraparte ya contestó (pregunta, pedido de contacto) no recibe el genérico.
+    const diasDesde = (iso: string) => (ahora.getTime() - new Date(iso).getTime()) / 86_400_000
     for (const o of vivas.filter((x) => tocaRecordatorioOferta(x, ahora) && !bajas.has(x.email))) {
       // proximo_at de una oferta enviada solo lo usa el tope diario: el recordatorio espera hasta ahí.
       if (o.proximo_at && new Date(o.proximo_at) > ahora) continue
@@ -882,7 +903,7 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
         continue
       }
       const { data: orig } = await db.from('agente_mensajes').select('message_id').eq('oferta_id', o.id).eq('dir', 'out').order('creado_at').limit(1)
-      const id = await mandar({ leadId: lead.id, ofertaId: o.id, para: [o.email], correo: M.recordatorioOferta({ leadId: lead.id, ofertaId: o.id, lado: caso.lado, datos: caso.datos, cobro: cobroCorto() }), plantilla: 'recordatorio_oferta', enRespuestaA: orig?.[0]?.message_id ?? null, conBaja: true })
+      const id = await mandar({ leadId: lead.id, ofertaId: o.id, para: [o.email], correo: M.recordatorioOferta({ leadId: lead.id, ofertaId: o.id, lado: caso.lado, datos: caso.datos, cobro: cobroCorto(), precio: precioReferencia(caso.datos.categoria), diasAbierto: lead.created_at ? diasDesde(lead.created_at) : null }), plantilla: 'recordatorio_oferta', enRespuestaA: orig?.[0]?.message_id ?? null, conBaja: true })
       if (id) {
         await guardarOferta(o.id, { seguimientos: o.seguimientos + 1 })
         await bitacora(lead.id, `Recordatorio ${o.seguimientos + 1} a ${o.nombre}`, 'pendiente', { oferta_id: o.id })

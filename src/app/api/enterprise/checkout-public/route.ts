@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { createAdminClient } from '@/lib/supabase-server'
 import { createEnterpriseStarterLink } from '@/lib/rebill'
 import { checkRateLimit, getClientId } from '@/lib/rate-limit'
+import { clientIp, enforceRateLimit } from '@/lib/rate-limit-db'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -29,6 +30,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ message: 'Email inválido.' }, { status: 400 })
   }
   const email = parsed.data.email.trim().toLowerCase()
+
+  // Crea una cuenta por cada email nuevo: tope en la base, común a todas las instancias.
+  const tope = await enforceRateLimit({ action: 'checkout-public', identity: `ip:${clientIp(req)}`, limit: 15, windowSeconds: 3600 })
+  if (!tope.ok) {
+    return NextResponse.json({ message: 'Demasiados intentos. Probá más tarde.' }, { status: 429 })
+  }
 
   try {
     const admin = createAdminClient()

@@ -66,7 +66,7 @@
     "telefono": "+54 3329 492063",
     "email": null,
     "web": "arrebeef.com",
-    "volumenFaena": 311000,
+    "volumenFaena": null,
     "notas": "Of. Comercio Ext: Lola Mora 421 T1 Of.902 Puerto Madero. +100 años. Planta biogás",
     "enrichedAt": "2026-03-10",
     "enrichmentSource": "csv"
@@ -606,7 +606,7 @@
     "telefono": "+54 2302 430271",
     "email": "info@frigopico.com",
     "web": "frigopico.com",
-    "volumenFaena": 144000,
+    "volumenFaena": null,
     "notas": "2 plantas (Gral Pico y Trenel). 12000-14000 cab/mes. +850 clientes",
     "enrichedAt": "2026-03-10",
     "enrichmentSource": "csv"

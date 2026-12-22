@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * outreach-pro-consignataria.mjs — LOCAL PREVIEW of the PRO Consignataria conversion
- * outreach ("tu perfil fue visto N veces → activá PRO").
+ * outreach ("tu perfil fue visto N veces", con la muestra de PRO).
  *
  * Read-only: shows which firms the cron route would email this run, with their REAL
  * profile_views (30d) and the 30-day cooldown applied — so you can eyeball the first
@@ -93,7 +93,7 @@ if (toSend.length) {
   for (const t of toSend) {
     console.log(`\n— ${t.firm.display_name || t.slug} <${t.firm.email}> · ${t.views} vistas`)
     console.log(`  Asunto: Tu perfil en consignatarias.com.ar fue visto ${t.views} veces este mes`)
-    console.log(`  Link:   ${APP_URL}/consignatarias/${t.slug}/activar`)
+    console.log(`  Link:   pedir una muestra por correo (sin pago online)`)
   }
 }
 if (cooled.length) {

@@ -1,6 +1,5 @@
 "use client";
 
-import { ImagenTema } from '@/components/ui/ImagenTema'
 import Link from "next/link";
 import { useCallback, useEffect, useRef } from "react";
 import ProBadge from "@/components/badges/ProBadge";
@@ -259,33 +258,32 @@ function Tile({ item, nameIndex }: { item: ShowcaseItem; nameIndex: number }) {
   );
 }
 
-export default function ConsignatariasShowcase({ items }: { items: ShowcaseItem[] }) {
+/**
+ * El muro de firmas. Desde el 15-12-2026 vuelve a ser lo primero de la portada: la red
+ * de consignatarias es lo que no se copia (un informe en PDF, sí). `soloMuro` deja afuera
+ * el encabezado propio, para que la portada ponga el suyo arriba.
+ */
+export default function ConsignatariasShowcase({ items, soloMuro = false }: { items: ShowcaseItem[]; soloMuro?: boolean }) {
   if (items.length === 0) return null;
+  const muro = (
+    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-px bg-white/5 claro:bg-zinc-900 border border-ink/5 claro:border-zinc-800 rounded-lg overflow-hidden">
+      {items.map((item, i) => (
+        <Tile key={item.slug} item={item} nameIndex={i} />
+      ))}
+    </div>
+  );
+  if (soloMuro) return muro;
   return (
     <section id="consignatarias" className="relative max-w-7xl mx-auto px-6 py-24">
       <div className="text-center mb-10">
-        <div className="flex items-center justify-center gap-2.5">
-          <span className="inline-flex w-8 h-8 rounded bg-zinc-100 claro:bg-terminal-panel claro:border claro:border-zinc-800 items-center justify-center select-none shrink-0" aria-hidden="true">
-                        <ImagenTema src="/marca/iconos-color/casa-remates.png" alt="" className="w-5 h-5" />
-          </span>
-          <span className="inline-flex items-center px-3 py-1 text-xs font-medium rounded-full bg-zinc-900 border border-ink/10 text-zinc-400">
-            El directorio
-          </span>
-        </div>
         <h2 className="mt-4 text-2xl md:text-3xl font-semibold tracking-tight text-zinc-100">
           Las consignatarias más activas del mercado
         </h2>
         <p className="mt-2 text-sm text-zinc-500 max-w-xl mx-auto">
-          Casas de remate con actividad reciente: es el directorio. Las marcadas ★ PRO van primero.
-          Pasá el mouse y tocá cualquiera para ver su calendario y perfil.
+          Casas de remate con actividad reciente. Tocá cualquiera para ver su calendario y su ficha.
         </p>
       </div>
-
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-px bg-white/5 claro:bg-zinc-900 border border-ink/5 claro:border-zinc-800 rounded-lg overflow-hidden">
-        {items.map((item, i) => (
-          <Tile key={item.slug} item={item} nameIndex={i} />
-        ))}
-      </div>
+      {muro}
     </section>
   );
 }

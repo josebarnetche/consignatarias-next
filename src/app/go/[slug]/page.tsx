@@ -171,7 +171,7 @@ export default async function GoLandingPage({ params }: Props) {
         <div className="relative max-w-2xl mx-auto px-4 pt-12 pb-8">
           {/* Logo + Name */}
           <div className="text-center mb-8">
-            {profile.logoUrl && isPro && (
+            {profile.logoUrl && (
               <div className="w-24 h-24 mx-auto mb-4 rounded-xl border-2 border-amber-500/30 bg-zinc-800/50 overflow-hidden shadow-lg shadow-amber-500/10 relative">
                 <Image src={profile.logoUrl} alt={profile.displayName} className="object-contain" fill unoptimized />
               </div>

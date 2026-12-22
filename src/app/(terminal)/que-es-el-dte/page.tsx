@@ -70,7 +70,7 @@ const TERMINOS = [
   {
     name: 'RENSPA',
     description:
-      'Registro Nacional Sanitario de Productores Agropecuarios. Código de 17 dígitos de SENASA que vincula a un productor (CUIT) con un establecimiento. Es requisito del DT-e: tanto el origen como el destino deben tener RENSPA vigente para que SENASA autorice la guía de traslado.',
+      'Registro Nacional Sanitario de Productores Agropecuarios. Código de 13 dígitos de SENASA que vincula a un productor (CUIT) con un establecimiento. Es requisito del DT-e: tanto el origen como el destino deben tener RENSPA vigente para que SENASA autorice la guía de traslado.',
     url: `${BASE_URL}/que-es-el-renspa`,
   },
   {
@@ -118,7 +118,7 @@ const FAQ = [
 ]
 
 export const metadata: Metadata = {
-  title: 'Qué es el DT-e: documento de tránsito electrónico para mover hacienda (SENASA)',
+  title: 'DTE: qué es, qué significa y cómo sacarlo en SENASA',
   description:
     'El DT-e es el documento obligatorio de SENASA para trasladar hacienda entre establecimientos, vinculado al RENSPA de origen y destino y a la marca del productor. Qué es, para qué sirve, cómo sacarlo paso a paso en SIGSA, cuánto cuesta y su relación con el RENSPA.',
   keywords: [

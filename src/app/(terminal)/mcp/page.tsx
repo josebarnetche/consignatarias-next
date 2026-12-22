@@ -81,7 +81,7 @@ const TOOLS = [
   { name: 'market_match', desc: '"¿Hay compradores para mis 80 terneros en Entre Ríos?" → contraparte abierta en la mesa, agregada por región y anónima. Con permiso de la persona deja el pedido para que alguien arme la operación. Gratis: la tool para OPERAR, no solo para saber el precio', auth: false },
   { name: 'cattle_buying_request', desc: 'Publicá qué hacienda buscás → remates que matchean + aviso de cada remate nuevo', auth: false },
   { name: 'create_price_alert', desc: 'Alerta cuando un precio cruza un umbral → email o webhook (gratis: 3 activas por origen)', auth: false },
-  { name: 'subscribe_broker_pro', desc: 'Cotizá y activá PRO Consignataria pagando en USDC (x402), sin formularios', auth: false },
+  { name: 'subscribe_broker_pro', desc: 'Qué es PRO Consignataria, cuánto sale y cómo se pide. No cobra', auth: false },
 ]
 
 const fmt = (n: number) => Math.round(n).toLocaleString('es-AR')

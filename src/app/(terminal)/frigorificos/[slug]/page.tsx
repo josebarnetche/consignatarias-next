@@ -23,6 +23,8 @@ import {
   getSenasaScrapedDate,
 } from '@/lib/data/senasa-habilitados'
 import OcultarSiPremium from './OcultarSiPremium'
+import HabilitacionExportacion from './HabilitacionExportacion'
+import { plantasDeFicha } from '@/lib/comercio-exterior/plantas-habilitadas'
 import { tituloFicha, descripcionFicha, estadoSenasaCorto } from '@/lib/frigorificos/metadata-ficha'
 import {
   getFichaFrigorifico,
@@ -70,10 +72,8 @@ const CICLO_NOUN: Record<number, string> = {
   3: 'depósito frigorífico de Ciclo III',
 }
 const TIPO_FRASE: Record<string, string> = {
-  exportador: 'con perfil exportador',
   consumo_interno: 'orientado al consumo interno',
   consumo_local: 'orientado al consumo local',
-  ambos: 'que abastece exportación y consumo interno',
 }
 function frigorificoSummary(f: {
   name: string; matricula: string; stage: number; localidad: string | null
@@ -336,7 +336,6 @@ export default async function FrigorificoDetailPage({
   const habilitacionNivel = profile?.habilitacionNivel || null
   const habilitacionVerificada = profile?.habilitacionVerificada || false
   const grupoEmpresario = profile?.grupoEmpresario || null
-  const tipo = profile?.tipo || null
   const direccion = profile?.direccion || null
   /* ¿La planta sigue operando? El padrón SENASA NO alcanza para responder esto: Vicentin
      Faenas figura "vigente" en el scrape y está cerrada desde diciembre de 2017. Cuando el
@@ -362,6 +361,13 @@ export default async function FrigorificoDetailPage({
   // decidiendo lo que es de la ficha reclamada (no ofrecer "reclamar" de nuevo).
   const selloVerificado = verified && senasaVigente
   const senasaScrapedDate = getSenasaScrapedDate()
+  // Habilitación por destino (China, Japón): por número oficial de planta, nunca colapsada por
+  // CUIT — una empresa puede tener una planta vigente y otra suspendida (Arre Beef 1301 / 2082).
+  const plantasExportadoras = plantasDeFicha(cuit, senasaRecord?.nroOficial ?? null)
+  // El perfil exportador sale sólo de las listas oficiales (bloque de habilitación), no del
+  // relevamiento web de frigorificos-enriched.json, que no tiene fuente oficial.
+  const tipoWeb = profile?.tipo || null
+  const tipo = tipoWeb === 'exportador' || tipoWeb === 'ambos' || plantasExportadoras.length > 0 ? null : tipoWeb
 
   // Vitrina de carne: el gate es el plan del DUEÑO del frigorífico (no el del
   // visitante). Sólo se muestra el catálogo + RFQ si el frigorífico es PRO y
@@ -785,6 +791,8 @@ export default async function FrigorificoDetailPage({
         </div>
       </div>
 
+      <HabilitacionExportacion plantas={plantasExportadoras} nombreFicha={name} />
+
       {/* Contact info */}
       {hasContact && (
         <div className="terminal-panel">
@@ -951,11 +959,11 @@ export default async function FrigorificoDetailPage({
                     {' '}y{' '}
                     <strong className="text-accent">
                       {demanda.consultas === 1 ? 'una dejó una consulta' : `${demanda.consultas} dejaron una consulta`}
-                    </strong>{' '}
-                    que no pudimos derivarte porque no tenemos tu contacto.
+                    </strong>
+                    {hasContact ? '.' : ' que no pudimos derivarte porque no tenemos tu contacto.'}
                   </>
                 ) : (
-                  <> y no encontraron un teléfono al que llamarte.</>
+                  <>{phone || whatsapp ? '.' : ' y no encontraron un teléfono al que llamarte.'}</>
                 )}
               </p>
             ) : null}

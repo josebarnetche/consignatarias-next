@@ -3,7 +3,7 @@
 > **For AI agents and new contributors.** This file is the *single one-screen briefing*. For depth, read in order:
 > [`README.md`](./README.md) → [`CHANGELOG.md`](./CHANGELOG.md) → [`ROADMAP.md`](./ROADMAP.md).
 
-**Current version:** v1.264.11 (2026-12-03). See [CHANGELOG.md](CHANGELOG.md) for the full history. Brand system v2.0 (desde v1.88): **identidad v2.0 aplicada a todo el sitio** — isotipo/favicons/OGs (helper `src/lib/og/brand.tsx`), consolidación de acentos (cielo único acento de marca; emerald/amber solo semánticos — doctrina de `src/lib/ui/tokens.ts`), El Corredor manifest-driven, universo gráfico dentro de las páginas (`public/marca/`: glifos e íconos COLOR en chips hueso, martillazo animado, hero-pampa) y terminal/overview bajo el manual. El sistema de marca fuente vive en `marca/` (gitignorado; manual navegable en `marca/manual/index.html`). Versioning policy: [docs/VERSIONING.md](docs/VERSIONING.md) — the Enterprise API contract (still v1.0.0) is the MAJOR boundary, so the product stays on 1.x.
+**Current version:** v1.271.7 (2026-12-22). See [CHANGELOG.md](CHANGELOG.md) for the full history. Brand system v2.0 (desde v1.88): **identidad v2.0 aplicada a todo el sitio** — isotipo/favicons/OGs (helper `src/lib/og/brand.tsx`), consolidación de acentos (cielo único acento de marca; emerald/amber solo semánticos — doctrina de `src/lib/ui/tokens.ts`), El Corredor manifest-driven, universo gráfico dentro de las páginas (`public/marca/`: glifos e íconos COLOR en chips hueso, martillazo animado, hero-pampa) y terminal/overview bajo el manual. El sistema de marca fuente vive en `marca/` (gitignorado; manual navegable en `marca/manual/index.html`). Versioning policy: [docs/VERSIONING.md](docs/VERSIONING.md) — the Enterprise API contract (still v1.0.0) is the MAJOR boundary, so the product stays on 1.x.
 
 > **Tema claro (desde v1.217.0, Fases 1-2 de [docs/PLAN-TEMA-WHITE.md](docs/PLAN-TEMA-WHITE.md)):**
 > el sitio abre en **claro** (blanco puro, acento `blue-700`), con un botón en el header
@@ -75,9 +75,13 @@ neto en mano, comparador, spread, seasonality, INMAG history) are free. The prod
    Rebill factura en ARS), MCP server (`ar.com.consignatarias/cattle-market`). Institutions pay for
    **access + service** (maintained USD-normalized feed, bulk delivery, support, our derived
    indices) — *not* a license/redistribution of MAG's public series
-2. **PRO Consignataria** (sales-led B2B, **ARS 45.000/mes**) — featured listings, claimed profile,
-   leads, email reach. Producto DISTINTO del API (en /planes va en ámbar, el color de su badge;
-   el API va en cielo) — no mezclar precios ni copy entre ambos
+2. **PRO Consignataria: El Corredor con tu marca** (B2B, **ARS 150.000 + IVA/mes**, sin permanencia,
+   desde el 14-12-2026) — dos hojas por mes con la marca de la firma para sus propios clientes.
+   Fuente única: `src/lib/pro-consignataria.ts`. NO se paga online (`VENTA_ONLINE_PRO_CONSIGNATARIA`,
+   410 en las rutas de alta). No prometer consultas, clientes ni lugar en las IA; el contacto del
+   productor no es parte del plan. El sello ★ PRO y el orden salen SOLO de una suscripción vigente
+   (`src/lib/featured.ts`), nunca de `consignatarias.featured`. Distinto del API y del PRO abierto
+   de ARS 9.900 — no mezclar precios ni copy
 3. **Guías premium** (one-time, **ARS 100.000**) — *Cómo abrir tu consignataria de hacienda*,
    PDF de 53 páginas. NO es suscripción: el entitlement es una fila en `guia_purchases`
    anclada al EMAIL del comprador, el maestro vive en `private/guias/` (jamás en `/public`)
@@ -120,14 +124,14 @@ neto en mano, comparador, spread, seasonality, INMAG history) are free. The prod
 | API endpoints | 137 under `src/app/api/` | route handlers |
 | Public Enterprise endpoints (auth-gated) | 2 — `/api/precios`, `/api/lots` | |
 | Consignatarias (canonical) | 107 | `src/lib/data/consignataria-slugs.ts` (`getAllProfiles().length` — the public count) |
-| Consignatarias (DB row count) | 111 | `consignatarias` table |
-| Frigorificos | 1.110 | SENASA/MAGYP data (870 activos · 240 sin verificación, refresh 17-ago-2026) |
-| Remates indexed | 918 total · 263 upcoming | `src/lib/data/remates.json` (daily scrape) |
+| Consignatarias (DB row count) | 130 | `consignatarias` table |
+| Frigorificos | 1.127 | SENASA/MAGYP data (870 activos · 257 sin verificación, refresh 17-ago-2026) |
+| Remates indexed | 1.510 total · 183 upcoming (14-12-2026) | `src/lib/data/remates.json` (daily scrape) |
 | Provincias | 12 | |
 | MAG consignatarias (master list) | 44 | `mag_consignatarias` table |
-| INMAG daily series | 2237 rows (2015→today) | `mag_inmag_history` table |
+| INMAG daily series | 2335 rows (2015→today) | `mag_inmag_history` table |
 | MAG sub-categorías diarias | 16 | `mag_prices_detailed` table |
-| USD blue series | 5609 rows (2011→today) | `usd_blue_history` table |
+| USD blue series | 5754 rows (2011→today) | `usd_blue_history` table |
 
 ---
 

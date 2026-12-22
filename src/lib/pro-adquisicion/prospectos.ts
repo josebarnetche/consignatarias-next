@@ -13,8 +13,8 @@
  *    pedidos, qué categorías, qué provincias).
  */
 import { distanciaProvincia } from '@/lib/agente/contrapartes'
+import { CONDICION_PRO_CONSIGNATARIA, CONTACTO_PRO_CONSIGNATARIA, PRO_CONSIGNATARIA } from '@/lib/pro-consignataria'
 
-export const PRECIO_PRO_ARS = 45_000
 /** Días entre dos correos de este tipo a la misma firma. */
 export const COOLDOWN_DIAS = 30
 /** Tipo con el que se registra el envío en outreach_log. */
@@ -162,26 +162,19 @@ export function ordenar(ps: Prospecto[]): Prospecto[] {
 
 const nf = (n: number) => n.toLocaleString('es-AR')
 
-function resumenPedido(p: PedidoZona): string {
-  const cab = p.cabezas ? `${nf(p.cabezas)} ` : ''
-  const cat = (p.categoria ?? 'hacienda').toLowerCase()
-  const donde = p.provincia ? ` en ${p.provincia}` : ''
-  return `${p.lado === 'compra' ? 'compra de' : 'venta de'} ${cab}${cat}${donde}`
-}
-
 export interface InformeRedactado {
   asunto: string
   /** Párrafos de texto plano; el HTML lo arma email.ts. */
   parrafos: string[]
   /** Viñetas con los números del mes. */
   numeros: string[]
-  enlaceActivar: string
   enlacePropuesta: string | null
 }
 
 /**
  * El informe que se le manda a la firma: sus números, la demanda de su zona y lo
- * que PRO le habría dado. Voz de José, sin adjetivos sobre los números.
+ * que es PRO hoy (lib/pro-consignataria), sin adjetivos sobre los números.
+ * No ofrece operaciones ni contactos de productores: no son parte del plan (14-12-2026).
  */
 export function redactarInforme(p: Prospecto, ctx: { appUrl: string; urlPropuesta: string | null; hoy: string }): InformeRedactado {
   const { m, zona } = p
@@ -207,22 +200,11 @@ export function redactarInforme(p: Prospecto, ctx: { appUrl: string; urlPropuest
   parrafos.push(`Hola, equipo de ${m.nombre}:`)
   parrafos.push('Les escribo de consignatarias.com.ar con los números de su ficha en los últimos 30 días. Salen de nuestra base, no son estimaciones:')
 
-  const agente =
-    zona.casosVivos.length > 0
-      ? `Hoy hay ${zona.casosVivos.length === 1 ? 'una operación abierta' : `${zona.casosVivos.length} operaciones abiertas`} en su zona buscando contraparte (${zona.casosVivos
-          .slice(0, 3)
-          .map(resumenPedido)
-          .join('; ')}). Esas operaciones se les ofrecen primero a las firmas PRO.`
-      : 'Desde octubre, las operaciones de hacienda que entran por el sitio se les ofrecen primero a las firmas PRO de la zona.'
   parrafos.push(
-    `${agente} Si la firma acepta el contacto y la operación se concreta, cobramos el 1%; si no, nada. ${m.nombre} hoy no las recibe porque no es PRO.`,
-  )
-  parrafos.push(
-    `PRO cuesta ARS ${nf(PRECIO_PRO_ARS)} por mes y se cancela cuando quieran. Además de las operaciones, la firma va primera en el directorio y en el calendario, sus remates salen primeros en el newsletter semanal y las consultas de productores le llegan con nombre y contacto.`,
+    `Desde diciembre, ${PRO_CONSIGNATARIA.nombre} es otra cosa. ${PRO_CONSIGNATARIA.resumen} Nosotros juntamos los datos y armamos las hojas; la lista de clientes sigue siendo de la firma. ${CONDICION_PRO_CONSIGNATARIA}.`,
   )
   if (ctx.urlPropuesta) parrafos.push(`Armamos la propuesta con los datos de ${m.nombre}: ${ctx.urlPropuesta}`)
-  parrafos.push(`Para activarlo: ${ctx.appUrl}/consignatarias/${m.slug}/activar`)
-  parrafos.push('Si prefieren hablarlo, respondan este correo y los llamo.')
+  parrafos.push(`Si quieren ver una muestra, escriban a ${CONTACTO_PRO_CONSIGNATARIA} o respondan este correo.`)
   parrafos.push('Saludos,\nJosé Barnetche — consignatarias.com.ar')
 
   const asunto =
@@ -234,7 +216,6 @@ export function redactarInforme(p: Prospecto, ctx: { appUrl: string; urlPropuest
     asunto,
     parrafos,
     numeros,
-    enlaceActivar: `${ctx.appUrl}/consignatarias/${m.slug}/activar`,
     enlacePropuesta: ctx.urlPropuesta,
   }
 }
@@ -249,7 +230,7 @@ export function informeTexto(i: InformeRedactado): string {
 export function guionWhatsapp(p: Prospecto): string {
   const partes = [`Hola, les escribo de consignatarias.com.ar.`]
   if (p.m.vistas30) partes.push(`La ficha de ${p.m.nombre} tuvo ${nf(p.m.vistas30)} visitas en los últimos 30 días.`)
-  if (p.zona.casosVivos.length) partes.push(`Hoy hay ${p.zona.casosVivos.length} operaciones de hacienda abiertas en su zona que se les ofrecen a las firmas PRO.`)
-  partes.push('¿Les puedo contar en 5 minutos cómo funciona?')
+  partes.push(PRO_CONSIGNATARIA.resumen)
+  partes.push('¿Les mando una muestra?')
   return partes.join(' ')
 }

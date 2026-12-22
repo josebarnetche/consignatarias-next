@@ -169,7 +169,7 @@ def brecha(p, x, tam):
     return _p(titulo, lienzo(p, tam, titulo,
                              G2.barras_ordenadas(filas, ancho_mm=120, fila_h=56 if wa else 46, L=150, R=150,
                                                  destacar="Argentina", barra=30 if wa else 24, letra=11),
-                             "USDA AMS, INAC, MLA; Argentina: Índice Novillo del MAG al dólar blue; cálculo propio. "
+                             "USDA AMS e INAC; Argentina: Índice Novillo del MAG al dólar blue; cálculo propio. "
                              "Peso vivo en todos los países", bajada=bajada), bajada)
 
 

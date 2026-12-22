@@ -1,17 +1,19 @@
 import { createServiceClient } from '@/lib/supabase'
 
 /**
- * Unified source of truth for PRO consignatarias.
+ * Firmas con PRO vigente: de acá salen el sello ★ PRO y el orden preferente en todo el
+ * sitio (directorio, provincias, muro, calendario, newsletter, ficha, /go).
  *
- * A firm is PRO if `consignatarias.featured = true` (destaque manual, permanente)
- * OR tiene una suscripción con acceso vigente: `status='active'` con período
- * vigente/null, o `status='cancelled'` aún DENTRO del período pagado (gracia hasta
- * fin de mes — Rebill cancela inmediato y sin gracia nativa, la resolvemos acá).
+ * La ÚNICA condición es una suscripción con acceso vigente: `status='active'` con
+ * período vigente o sin período, o `status='cancelled'` aún DENTRO del período pagado
+ * (gracia hasta fin de mes — Rebill cancela inmediato y sin gracia nativa).
  *
- * Misma regla que la fuente única `getConsignatariaPlanStatus` (features.ts),
- * en versión batch para el directorio. Returns the set of canonical_slug values
- * for PRO firms. Soft-fails to an empty Set if the service client is unavailable
- * or the query errors, so callers (server pages, /api/featured-slugs) never throw.
+ * `consignatarias.featured` NO cuenta desde el 14-12-2026: era un destaque manual que le
+ * ponía el sello a firmas que no pagan. La columna sigue en la base, pero no da sello,
+ * ni orden, ni funciones. Misma regla que `getConsignatariaPlanStatus` (features.ts).
+ *
+ * Devuelve los canonical_slug. Ante cualquier error devuelve un Set vacío: las páginas
+ * que la llaman nunca fallan por esto.
  */
 // Memo SÓLO durante el build (17-10-2026): desde que el calendario, las fichas de
 // remate y las provincias marcan a las firmas PRO, el build estático llama esto en
@@ -25,33 +27,35 @@ export function getFeaturedSlugs(): Promise<Set<string>> {
   if (!EN_BUILD) return leerFeaturedSlugs()
   const ahora = Date.now()
   if (memo && memo.hasta > ahora) return memo.valor.then((s) => new Set(s))
-  const valor = leerFeaturedSlugs()
+  // Un fallo no se memoriza: devuelve vacío esta vez y reintenta en la próxima. Un
+  // "cero firmas PRO" leído bien SÍ se memoriza: es un estado normal.
+  const lectura = consultarVigentes()
+  const valor = lectura.then((s) => s ?? new Set<string>())
   memo = { hasta: ahora + 60_000, valor }
-  // Un fallo no se memoriza: devuelve vacío esta vez y reintenta en la próxima.
-  valor.then((s) => { if (s.size === 0 && memo?.valor === valor) memo = null })
+  lectura.then((s) => { if (s === null && memo?.valor === valor) memo = null })
   return valor.then((s) => new Set(s))
 }
 
 async function leerFeaturedSlugs(): Promise<Set<string>> {
+  return (await consultarVigentes()) ?? new Set()
+}
+
+/** Las firmas con suscripción vigente, o null si no se pudo leer. */
+async function consultarVigentes(): Promise<Set<string> | null> {
   try {
     const supabase = createServiceClient()
-    if (!supabase) return new Set()
+    if (!supabase) return null
 
-    const [featuredRes, subsRes] = await Promise.all([
-      supabase
-        .from('consignatarias')
-        .select('canonical_slug')
-        .eq('featured', true),
-      supabase
-        .from('subscriptions')
-        .select('entity_slug, status, current_period_end')
-        .eq('entity_type', 'consignataria')
-        .in('status', ['active', 'cancelled']),
-    ])
+    const { data, error } = await supabase
+      .from('subscriptions')
+      .select('entity_slug, status, current_period_end')
+      .eq('entity_type', 'consignataria')
+      .in('status', ['active', 'cancelled'])
+
+    if (error) return null
 
     const now = Date.now()
-    const fromFeatured = (featuredRes.data || []).map(d => d.canonical_slug)
-    const fromSubs = (subsRes.data || [])
+    const vigentes = (data || [])
       .filter(d => {
         const periodValid = !!d.current_period_end && new Date(d.current_period_end).getTime() > now
         // active: vigente o sin período. cancelled: solo en gracia (período vigente).
@@ -59,8 +63,8 @@ async function leerFeaturedSlugs(): Promise<Set<string>> {
       })
       .map(d => d.entity_slug)
 
-    return new Set([...fromFeatured, ...fromSubs])
+    return new Set(vigentes)
   } catch {
-    return new Set()
+    return null
   }
 }

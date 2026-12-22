@@ -250,6 +250,13 @@ export default function FrigorificosPage() {
           enlaces internos, con el mismo encabezado y el mismo texto: solo cambia
           dónde aparecen. */}
       <section className="px-4 pb-2 text-zinc-400 text-sm leading-relaxed max-w-4xl">
+        <p className="mt-4">
+          ¿Vendés para exportación?{' '}
+          <Link href="/mercado/comercio-exterior#plantas" className="text-accent hover:underline">
+            Mirá qué plantas habilitadas tenés cerca de tu campo
+          </Link>
+          .
+        </p>
         {/* Listados provinciales — completa el cluster /frigorificos/{provincia} */}
         <nav aria-label="Frigoríficos por provincia" className="mt-4">
           <h2 className="text-zinc-300 text-sm font-medium mb-2">Frigoríficos indexados por provincia</h2>

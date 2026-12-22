@@ -107,7 +107,7 @@ export async function POST(req: NextRequest) {
       ok: true,
       id: data.id,
       slug,
-      mensaje: 'Recibimos tu campo. Lo revisamos y lo publicamos en el día; si falta algún dato te escribimos.',
+      mensaje: 'Recibimos tu campo. Lo revisamos antes de publicarlo; si falta algún dato te contactamos.',
     })
   } catch (e) {
     console.error('[api/campos]', e)

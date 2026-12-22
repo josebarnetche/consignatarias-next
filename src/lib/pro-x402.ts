@@ -1,6 +1,7 @@
 /**
- * PRO Consignataria pagado con USDC vía x402 — camino cripto del mismo producto
- * que vende Rebill en ARS (45.000/mes, env REBILL_CONSIGNATARIA_PRO_AMOUNT).
+ * PRO Consignataria pagado con USDC vía x402. CERRADO desde el 14-12-2026: la ruta
+ * /api/x402/pro responde 410 (ver VENTA_ONLINE_PRO_CONSIGNATARIA). Cobraba la PRO
+ * anterior (ARS 45.000/mes, env REBILL_CONSIGNATARIA_PRO_AMOUNT).
  * La cotización en centavos de USD sale del dólar blue del scrape diario, así el
  * monto del 402 es estable dentro del día (si cambiara entre quote y pago, el
  * facilitator rechaza por monto exacto y el agente re-cotiza).

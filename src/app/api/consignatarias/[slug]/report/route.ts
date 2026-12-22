@@ -66,7 +66,7 @@ export async function GET(req: NextRequest, { params }: Props) {
   const types = [...new Set(profileAuctions.map(a => a.type))]
   const totalCabezas = profileAuctions.reduce((sum, a) => sum + (a.estimatedHeads || 0), 0)
 
-  // Estado PRO desde la fuente única (honra featured=true y valida el período).
+  // Estado PRO desde la fuente única (suscripción vigente).
   const { isPro } = await getConsignatariaPlanStatus(canonical)
 
   // Performance del mes (Epic E): lo que convierte este PDF de ficha institucional

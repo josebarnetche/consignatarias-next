@@ -122,7 +122,7 @@ const FAQ = [
 ]
 
 export const metadata: Metadata = {
-  title: `Relación Maíz/Novillo Argentina 2026: ${ratioStr}:1 | Rentabilidad Feedlot`,
+  title: `Relación Maíz/Novillo Argentina: ${ratioStr}:1 | Rentabilidad Feedlot`,
   description: `La relación maíz/novillo mide la rentabilidad del feedlot: hoy (${lastUpdate}) es de ${ratioStr}:1 con el novillo a $${fmt(novillo)}/kg (INMAG) y el maíz a US$${corn}/tn (MAGyP FOB). Umbral de referencia 12:1, actualizado a diario.`,
   keywords: [
     'relacion maiz novillo rentabilidad feedlot',

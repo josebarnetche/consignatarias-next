@@ -34,17 +34,24 @@ export const MAX_TANDAS = 3
 export const DIAS_ESPERA_CONTRAPARTE = 4
 /** Recordatorios al productor que no completó los datos antes de dormir el caso. */
 export const MAX_RECORDATORIOS = 2
-/** Días sin respuesta tras los que se manda UN recordatorio a la contraparte (antes de darla por perdida). */
 /**
- * Recordatorios a una contraparte que no contestó, en días desde la oferta: 1 inicial
- * + 3 seguimientos en 14 días. Del cuarto en adelante se disparan bajas y denuncias de
- * spam (docs/agente/investigacion-cierre-broker.md). Unificado el 22-10-2026; antes
- * era un solo recordatorio a los 2 días.
+ * Recordatorios a una contraparte que no contestó, en días desde la oferta: el correo
+ * inicial (día 0) y UN solo recordatorio el día 7.
+ *
+ * Hasta v1.260.1 era [0, 3, 7, 14] (1 inicial + 3 seguimientos). Medido el 13-11-2026:
+ * de 171 correos salientes, 77 fueron `recordatorio_oferta` y no trajeron ninguna
+ * respuesta positiva; el único ACEPTO llegó a la hora del primer correo, y las dos
+ * respuestas a recordatorios fueron negativas (una, "no insistir", terminó en baja).
+ * Para volver atrás alcanza con restaurar este arreglo: el motor y `tocaRecordatorio`
+ * leen solo de acá.
  */
-export const CADENCIA_CONTRAPARTE_DIAS = [0, 3, 7, 14] as const
-/** Una oferta sin respuesta se da por perdida 3 días después del último recordatorio. */
+export const CADENCIA_CONTRAPARTE_DIAS = [0, 7] as const
+/**
+ * Una oferta sin respuesta se da por perdida a los 17 días. Se dejó igual al pasar a un
+ * solo recordatorio: marcarla perdida antes no ahorra correos y cambiaría otra cosa.
+ */
 export const DIAS_OFERTA_VIVA = 17
-/** Primer recordatorio (compatibilidad con lo que lo importe). */
+/** El recordatorio (compatibilidad con lo que lo importe). */
 export const RECORDATORIO_CONTRAPARTE_DIAS = CADENCIA_CONTRAPARTE_DIAS[1]
 
 /** ¿Toca otro recordatorio a esta oferta? `seguimientos` = recordatorios ya enviados. */
@@ -161,13 +168,32 @@ export interface Intencion {
  *  · alguien pide negociar precio o condiciones de la comisión;
  *  · un "otro" que no es un mensaje automático.
  */
-export function debeEscalar(i: Intencion, texto: string): boolean {
+export function debeEscalar(i: Intencion, texto: string, asunto = ''): boolean {
   if (i.escalar) return true
   if (i.tipo === 'otro') return true
   const t = texto.toLowerCase()
   if (/abogad|denuncia|carta documento|estafa|fraude|demanda judicial/.test(t)) return true
   if (i.tipo === 'pregunta' && /(comisi[oó]n|el 1 ?%|uno por ciento)/.test(t)) return true
+  // El aviso puede venir solo en el asunto («Nuevo CBU», cuerpo «ver adjunto»).
+  if (avisaCambioDeFirma(`${asunto}\n${texto}`)) return true
   return false
+}
+
+/**
+ * Aviso de que la firma cambió de razón social, CUIT, correos, domicilio o cuenta
+ * bancaria. Parece un envío masivo y el modelo lo leía como «automatica» sin escalar,
+ * pero es un dato que hay que pasar al directorio (y un cambio de cuenta bancaria es
+ * además el patrón típico de fraude). Caso real: 04-12-2026, Haciendas Villaguay SRL →
+ * Urioste Canessa SRL con correos nuevos; quedó en la base y nadie lo vio.
+ */
+export function avisaCambioDeFirma(texto: string): boolean {
+  const t = texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ')
+  return [
+    /\b(cambi\w*|modific\w*|nueva|actualiz\w*)\b.{0,30}\brazon social\b/,
+    /\brazon social\b.{0,40}\b(cambi\w*|modific\w*|nueva|ahora es|pasa a ser|paso a ser)\b/,
+    /\bnuev[oa]s? (vias de comunicacion|direcciones de (correo|mail)|direccion de (correo|mail)|correos?( electronicos?)?|mails?|casillas?|cuit|domicilio|cbu|alias|cuenta bancaria|datos bancarios)\b/,
+    /\bcambio de (domicilio|cuit|correo|mail|cbu|alias|cuenta bancaria|datos bancarios)\b/,
+  ].some((re) => re.test(t))
 }
 
 /**

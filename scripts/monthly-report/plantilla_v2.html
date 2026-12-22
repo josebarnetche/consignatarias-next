@@ -89,7 +89,7 @@ th {
   font-size: 7.5pt; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
   color: #52525b; text-align: right; padding: 1.5mm 1.5mm 1mm; border-bottom: 1px solid #a1a1aa;
 }
-th:first-child, td:first-child { text-align: left; }
+th:first-child, td:first-child, th.izq { text-align: left; }
 td { padding: 1.2mm 1.5mm; border-bottom: 1px solid #d4d4d8; }
 tr:last-child td { border-bottom: none; }
 td.num { text-align: right; }
@@ -173,6 +173,11 @@ table.apretada td { padding: 0.5mm 1.4mm; line-height: 9.5pt; white-space: nowra
 table.apretada td:nth-child(1) { white-space: normal; }
 h2 { font-size: 14pt; line-height: 17.5pt; }
 h3 { margin-top: 1mm; }
+/* Título fijo arriba; el dato del mes, en una línea, pegado abajo. */
+h2:has(+ .hallazgo) { margin-bottom: 1mm; }
+h3:has(+ .hallazgo) { margin-bottom: 0.5mm; }
+.hallazgo { font-size: 9.5pt; line-height: 13pt; color: #52525b; max-width: 180mm; margin: 0 0 3mm; break-after: avoid; }
+h3 + .hallazgo { font-size: 9pt; line-height: 12pt; margin-bottom: 1.5mm; }
 figure svg { display: block; }
 </style>
 </head>

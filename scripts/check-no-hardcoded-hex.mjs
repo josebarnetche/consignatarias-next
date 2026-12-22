@@ -42,6 +42,7 @@ const TOKEN_HEXES = [
 // <html data-theme>, o son de un tercero): mails, imágenes OG/favicons,
 // badges/widgets embebibles, y el archivo que define los pares hex↔token.
 const EXEMPT_PATHS = [
+  'src/components/landing/ConsignatariasShowcase.tsx', // brillo de píxeles en <canvas>: el canvas no lee variables CSS
   'src/lib/email.ts', // Resend — un mail no tiene tema
   'src/lib/agente/mensajes.ts', // HTML de los mails del agente — un mail no tiene tema
   'src/lib/pdf/', // PDF generados en el server — un PDF no tiene tema

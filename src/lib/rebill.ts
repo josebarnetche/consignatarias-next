@@ -1,3 +1,5 @@
+import { MENSAJE_SIN_VENTA_ONLINE, VENTA_ONLINE_PRO_CONSIGNATARIA } from '@/lib/pro-consignataria'
+
 const REBILL_API = 'https://api.rebill.com/v3'
 
 export async function createPaymentLink(
@@ -6,6 +8,10 @@ export async function createPaymentLink(
   entitySlug: string,
   entityType: 'consignataria' | 'frigorifico'
 ) {
+  if (entityType === 'consignataria' && !VENTA_ONLINE_PRO_CONSIGNATARIA) {
+    throw new Error(MENSAJE_SIN_VENTA_ONLINE)
+  }
+
   const secretKey = process.env.REBILL_SECRET_KEY
 
   if (!secretKey) {
@@ -53,11 +59,15 @@ export async function createPaymentLink(
  * which upserts subscriptions(status='active') → getEntityTier() returns 'pro' → the
  * public profile shows the PRO badge. ARS 45.000/mes (override REBILL_CONSIGNATARIA_PRO_AMOUNT).
  * Unlike the legacy createPaymentLink (isSingleUse:true), this is a recurring subscription.
+ * CERRADA desde el 14-12-2026 (VENTA_ONLINE_PRO_CONSIGNATARIA): el monto es el de la PRO
+ * anterior; hay que actualizarlo antes de volver a abrir.
  */
 export async function createConsignatariaSubscriptionLink(
   entitySlug: string,
   customerEmail: string,
 ) {
+  if (!VENTA_ONLINE_PRO_CONSIGNATARIA) throw new Error(MENSAJE_SIN_VENTA_ONLINE)
+
   const secretKey = process.env.REBILL_SECRET_KEY
   if (!secretKey) {
     throw new Error('REBILL_SECRET_KEY is not configured')

@@ -160,8 +160,9 @@ const FAQ = [
 ]
 
 export const metadata: Metadata = {
-  title: 'Qué es la capitalización de hacienda: contrato de pastoreo y engorde',
-  description: `La capitalización de hacienda es el acuerdo donde el dueño del campo recibe animales de un tercero para engordarlos y reparten el aumento de kilos por un porcentaje: el capitalizador pone la hacienda, el campo el pasto y el manejo. Cómo se estructura el reparto, quién pone qué y diferencia con pastoreo y aparcería. Referencia ${lastUpdate}.`,
+  title: 'Capitalización de hacienda: qué es, contrato y reparto',
+  description:
+    'El campo engorda hacienda de un tercero y se reparten los kilos ganados, habitualmente 50/50 o 60/40. Cómo es el contrato y la diferencia con el pastoreo.',
   keywords: [
     'que es la capitalizacion de hacienda',
     'que es la capitalizacion de hacienda contrato de pastoreo',
@@ -175,9 +176,9 @@ export const metadata: Metadata = {
     'invernada a capitalizacion',
   ],
   openGraph: {
-    title: 'Qué es la capitalización de hacienda: contrato de pastoreo y engorde',
+    title: 'Capitalización de hacienda: qué es, contrato y reparto',
     description:
-      'El dueño del campo recibe hacienda de un tercero para engordarla y reparten el aumento de kilos por porcentaje. Quién pone qué, cómo se estructura el reparto y diferencia con pastoreo y aparcería.',
+      'El campo engorda hacienda de un tercero y se reparten los kilos ganados, habitualmente 50/50 o 60/40. Cómo es el contrato y la diferencia con el pastoreo.',
     url: PAGE_URL,
     type: 'article',
     images: [{ url: '/og-mercado.png', width: 1200, height: 630 }],

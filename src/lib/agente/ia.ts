@@ -103,6 +103,7 @@ Clasificá la respuesta según quién la escribe y en qué etapa está el caso:
 - retira: el productor ya no quiere vender/comprar o ya lo hizo por otro lado.
 - baja: pide que no le escriban más.
 - automatica: respuesta automática, fuera de oficina, rebote.
+  Un aviso de cambio de razón social, CUIT, correos, domicilio o cuenta bancaria NO es automatica aunque sea un envío masivo: es otro con escalar=true.
 - otro: nada de lo anterior.
 Una aceptación con condiciones ("acepto pero al 0,5%") NO es acepta: es pregunta con escalar=true.
 No inventes datos. Respondé en castellano.`

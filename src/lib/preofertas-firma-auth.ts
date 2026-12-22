@@ -14,14 +14,15 @@ import { urlPreofertaFirma } from '@/lib/preofertas-firma'
  * `mismoEmail`), más los admins, que pueden operar cualquier firma — Memola arma la
  * primera pre-oferta con la firma al lado.
  *
- * El gate de plan: la pre-oferta es función de PRO Consignataria. Sin PRO se puede
+ * El gate: la pre-oferta trae el contacto de terceros y queda para firmas con
+ * suscripción vigente; no se ofrece como parte de PRO (14-12-2026). Sin ella se puede
  * cerrar o borrar lo que ya existe (una firma que dejó de pagar no queda con un remate
  * abierto que no puede apagar), pero no crear, editar ni publicar. El admin no pasa por
  * el gate: si Memola decide publicar por una firma, es decisión comercial suya.
  */
 
 export const MENSAJE_SOLO_PRO =
-  'Las pre-ofertas son parte de PRO Consignataria. Activá el plan para cargar lotes y recibir ofertas: /planes#consignataria'
+  'Las pre-ofertas no están abiertas para tu firma. Si querés usarlas en un remate, escribinos desde la página de contacto.'
 
 export type ContextoFirma =
   | { ok: false; response: Response }

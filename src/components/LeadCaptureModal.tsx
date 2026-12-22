@@ -100,7 +100,7 @@ export default function LeadCaptureModal({
                 ¡Consulta enviada!
               </h3>
               <p className="text-zinc-400 mb-4">
-                {consignatariaName} recibirá tus datos y te contactará.
+                Recibimos tu consulta para {consignatariaName}. Seguila por WhatsApp.
               </p>
               <p className="text-sm text-zinc-500">
                 Redirigiendo a WhatsApp...
@@ -115,7 +115,7 @@ export default function LeadCaptureModal({
                   Contactar a {consignatariaName}
                 </h3>
                 <p className="text-sm text-zinc-400">
-                  Dejá tus datos para que te contacten directamente
+                  Dejá tus datos y seguí la consulta por WhatsApp
                 </p>
               </div>
 

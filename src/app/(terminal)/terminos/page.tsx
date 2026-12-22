@@ -1,3 +1,4 @@
+import { CONDICION_PRO_CONSIGNATARIA, PRO_CONSIGNATARIA, CONTACTO_PRO_CONSIGNATARIA } from '@/lib/pro-consignataria'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
@@ -204,8 +205,9 @@ export default function TerminosPage() {
             El acceso del productor al observatorio —índices, precios, calendario de remates, directorio,
             calculadoras, alertas y &ldquo;Mi Ganado&rdquo;— es libre y gratuito. Ciertas funcionalidades para
             consignatarias, desarrolladores e instituciones requieren suscripción paga:{' '}
-            <strong className="text-zinc-200">PRO Consignataria</strong> (ARS 45.000/mes, sin permanencia) y
-            los planes <strong className="text-zinc-200">Enterprise</strong> de API/MCP (Starter, Growth y
+            <strong className="text-zinc-200">PRO Consignataria</strong> ({PRO_CONSIGNATARIA.subtitulo}: dos hojas
+            por mes del mercado con la marca de la firma; {CONDICION_PRO_CONSIGNATARIA}; se contrata por correo a{' '}
+            {CONTACTO_PRO_CONSIGNATARIA} y no se paga por internet) y los planes <strong className="text-zinc-200">Enterprise</strong> de API/MCP (Starter, Growth y
             Scale). Los precios vigentes de cada plan figuran en{' '}
             <Link href="/planes" className="text-sky-400 hover:underline">/planes</Link> y{' '}
             <Link href="/enterprise" className="text-sky-400 hover:underline">/enterprise</Link>. Los pagos en

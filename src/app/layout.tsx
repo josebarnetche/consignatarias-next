@@ -38,7 +38,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.consignatarias.com.ar'),
   title: {
-    default: 'Remates Ganaderos Argentina 2026 | Consignatarias.com.ar',
+    default: 'Remates Ganaderos Argentina | Consignatarias.com.ar',
     // Sufijo corto: Google corta el title cerca de los 60 caracteres y la marca
     // larga se comía 25. Un hijo que ya trae la marca usa `title.absolute`.
     template: '%s | Consignatarias',

@@ -10,6 +10,7 @@
  * encabezados del hilo.
  */
 import { COMISION_PCT, referencia, type DatosHacienda, type Lado } from './reglas'
+import type { PrecioReferencia } from './precio-referencia'
 
 export interface Correo {
   asunto: string
@@ -206,17 +207,38 @@ export function presentacion(o: {
 }
 
 /**
- * Un solo recordatorio a la contraparte que no contestó la oferta, en el mismo hilo.
+ * El único recordatorio a la contraparte que no contestó la oferta (día 7, en el mismo hilo).
  * `cobro` repite en corto lo que dijo la oferta (`cobroCorto` de mensajes-contacto.ts):
  * hasta v1.252 decía "comisión del 1%" aunque la oferta ya era servicio de contacto.
+ *
+ * Desde v1.260.2 no reenvía la consulta: trae UN dato nuevo. Con `precio` (referencia
+ * observada de la categoría, `precioReferencia()`), ese precio; sin precio, cuántos días
+ * lleva el caso abierto (`diasAbierto`). Es una referencia de mercado: el agente nunca
+ * propone ni acuerda precio.
  */
-export function recordatorioOferta(o: { leadId: number; ofertaId: number; lado: Lado; datos: DatosHacienda; cobro?: string }): Correo {
+export function recordatorioOferta(o: {
+  leadId: number
+  ofertaId: number
+  lado: Lado
+  datos: DatosHacienda
+  cobro?: string
+  precio?: PrecioReferencia | null
+  diasAbierto?: number | null
+}): Correo {
+  const vende = o.lado === 'vende'
+  const sigue = vende ? 'la hacienda sigue disponible' : 'el comprador sigue buscando'
+  const dias = o.diasAbierto != null && Number.isFinite(o.diasAbierto) && o.diasAbierto >= 1 ? Math.floor(o.diasAbierto) : null
+  const dato = o.precio
+    ? `Un dato para la consulta por ${resumenHacienda(o.datos)}: esta semana los ${o.precio.categoria} se pagaron en promedio ${ars(o.precio.precioKg)}/kg vivo en el Mercado Agroganadero${o.precio.fecha ? ` (observación del ${o.precio.fecha})` : ''}. Es una referencia de mercado; el precio lo acuerdan las partes. ${sigue.charAt(0).toUpperCase() + sigue.slice(1)}.`
+    : dias
+      ? `Sobre la consulta por ${resumenHacienda(o.datos)}: ${vende ? `la hacienda lleva ${dias} días ofrecida y sigue disponible` : `el comprador lleva ${dias} días buscando y todavía no cerró`}.`
+      : `Sobre la consulta por ${resumenHacienda(o.datos)}: ${sigue}.`
   return {
-    asunto: `Re: ${o.lado === 'vende' ? 'Hacienda disponible' : 'Comprador buscando'}: ${resumenHacienda(o.datos)} · Ref. ${referencia(o.leadId, o.ofertaId)}`,
+    asunto: `Re: ${vende ? 'Hacienda disponible' : 'Comprador buscando'}: ${resumenHacienda(o.datos)} · Ref. ${referencia(o.leadId, o.ofertaId)}`,
     texto: [
       'Buenas,',
       '',
-      `Les reenvío la consulta de hace unos días por ${resumenHacienda(o.datos)}: ${o.lado === 'vende' ? 'la hacienda sigue disponible' : 'el comprador sigue buscando'}.`,
+      dato,
       '',
       `Si les interesa, respondan ACEPTO y les pasamos el contacto directo (${o.cobro ?? `servicio de contacto: ${COMISION_PCT}% del bruto solo si la operación se concreta`}). Si no es para ustedes, con un "no" alcanza y no insistimos.`,
       FIRMA,
@@ -237,6 +259,30 @@ export function seguimiento(o: { leadId: number; ofertaId: number; datos: DatosH
       '· "Cerramos X cabezas a $Y/kg" (o el total de la operación)',
       '· "Seguimos hablando"',
       '· "No se dio"',
+      FIRMA,
+    ].join('\n'),
+  }
+}
+
+/**
+ * Al productor, cuando el lote no llega al mínimo. El formulario le promete que lo
+ * contactamos: hasta el 17-12-2026 el agente lo descartaba sin escribirle.
+ */
+export function loteChico(o: { leadId: number; nombre: string | null; lado: Lado; datos: DatosHacienda; minimo: number }): Correo {
+  return {
+    asunto: `Sobre tu consulta · Ref. ${referencia(o.leadId)}`,
+    texto: [
+      saludo(o.nombre),
+      '',
+      `Gracias por escribirnos por ${resumenHacienda(o.datos)}. Trabajamos operaciones desde ${o.minimo} cabezas, así que esta no la vamos a poder mover y preferimos decírtelo para que no te quedes esperando.`,
+      '',
+      o.lado === 'vende'
+        ? 'Para un lote de este tamaño conviene mirar los remates feria de tu zona, donde se juntan lotes de varios productores:'
+        : 'Para comprar esta cantidad conviene mirar los remates feria de tu zona:',
+      '· Próximos remates: https://www.consignatarias.com.ar/remates',
+      '· Consignatarias: https://www.consignatarias.com.ar/consignatarias',
+      '',
+      'Si más adelante juntás un lote más grande, respondé este correo y lo vemos.',
       FIRMA,
     ].join('\n'),
   }

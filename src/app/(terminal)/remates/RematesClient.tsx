@@ -361,8 +361,8 @@ export default function RematesPage({ remates }: RematesClientProps) {
     if (q) setSearchQuery(q)
   }, [])
 
-  // Fetch featured consignataria slugs from Supabase (unifica featured=true
-  // OR subscription activa vía /api/featured-slugs). Dispara el render dorado.
+  // Fetch featured consignataria slugs from Supabase (suscripción PRO
+  // vigente, vía /api/featured-slugs). Dispara el render dorado.
   useEffect(() => {
     fetch('/api/featured-slugs')
       .then(r => r.json())

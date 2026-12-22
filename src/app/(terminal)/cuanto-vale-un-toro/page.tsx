@@ -130,7 +130,7 @@ const FAQ = [
 ]
 
 export const metadata: Metadata = {
-  title: `Cuánto Vale un Toro en Argentina 2026: Reproductor y de Faena`,
+  title: `Cuánto vale un toro hoy: precio del reproductor y de faena`,
   description: `Un toro reproductor PC/pedigrí (Angus, Hereford) ronda USD ${fmt(REPRO_USD_MIN)}–${fmt(REPRO_USD_MAX)} por cabeza en remate de cabaña; un toro de faena vale ~$${fmt(toroKg)}/kg vivo (Mercado Agroganadero, ${lastUpdate}). Dos mercados distintos, con tabla de precios de referencia.`,
   keywords: [
     'cuanto vale un toro reproductor argentina',
@@ -146,7 +146,7 @@ export const metadata: Metadata = {
     'toro por kilo vivo',
   ],
   openGraph: {
-    title: `Cuánto vale un toro en Argentina 2026: reproductor y de faena`,
+    title: `Cuánto vale un toro hoy: precio del reproductor y de faena`,
     description: `Toro reproductor PC/pedigrí desde USD ${fmt(REPRO_USD_MIN)} por cabeza; toro de faena ~$${fmt(toroKg)}/kg vivo (MAG, ${lastUpdate}). Dos mercados, precios de referencia.`,
     url: PAGE_URL,
     type: 'article',
@@ -170,7 +170,7 @@ export default function CuantoValeUnToroPage() {
       <FAQPageSchema items={FAQ} />
       <SpeakableSchema
         url={PAGE_URL}
-        headline={`Cuánto vale un toro en Argentina 2026: reproductor y de faena`}
+        headline={`Cuánto vale un toro hoy: precio del reproductor y de faena`}
       />
       <DatasetSchema
         name="Precio del toro de faena en el Mercado Agroganadero"
@@ -193,7 +193,7 @@ export default function CuantoValeUnToroPage() {
         </nav>
 
         <h1 className="text-zinc-100 text-2xl font-medium mb-3">
-          Cuánto vale un toro en Argentina en 2026
+          Cuánto vale un toro hoy en Argentina
         </h1>
 
         {/* Answer-first: primera oración autocontenida y citable, con los dos rangos */}

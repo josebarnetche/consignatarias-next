@@ -639,9 +639,7 @@ export default async function DashboardPage({
   //
   // Lo mismo vale para los bloques del Mercado: la cartera trae nombres de los
   // productores que le consignan a esa casa —datos de terceros— y es justo lo que se
-  // cobra. Al FREE se le muestra la FORMA del bloque con datos de ejemplo
-  // (`lib/reports/muestras.ts`), así que el dato verdadero directamente no sale de
-  // acá. `hayDatosMag` le dice al cliente si la firma opera en Cañuelas, para saber
+  // cobra. Sin suscripción vigente esos bloques no se mandan ni se ofrecen. `hayDatosMag` le dice al cliente si la firma opera en Cañuelas, para saber
   // si tiene sentido ofrecerle la muestra o no mostrar nada.
   let hayDatosMag = false
   // EL PLAN SE DECIDE ACÁ Y SÓLO ACÁ (revisión del 17-10-2026). Antes el cliente
@@ -664,9 +662,8 @@ export default async function DashboardPage({
       benchmark = null
       participacion = null
       territorio = null
-      origenVisitas = null
-      resultadosVR = null
-      busquedasGoogle = null
+      // origenVisitas, resultadosVR y busquedasGoogle NO se borran (14-12-2026): son los
+      // números de la propia firma, sin terceros, y van con la ficha gratuita.
       // La bandeja se rearma sin las señales del MAG: sus entradas citan nombres de
       // remitentes y cifras de la cartera.
       bandeja = construirBandeja({
@@ -710,30 +707,6 @@ export default async function DashboardPage({
   if (consignataria) {
     const { data: subs } = await service.from('newsletter_subscribers').select('source').eq('status', 'active').limit(10000)
     alcanceMail = (subs ?? []).filter((x) => isWeeklyRecipient(x.source)).length
-  }
-
-  // Get DTE count for this user
-  let dteCount = 0
-  const { count: userDteCount } = await service
-    .from('user_dtes')
-    .select('*', { count: 'exact', head: true })
-    .eq('user_id', user.id)
-
-  dteCount = userDteCount ?? 0
-
-  // Check if user has already redeemed points for PRO
-  let alreadyRedeemed = false
-  try {
-    const { data: pointRedemption } = await service
-      .from('point_redemptions')
-      .select('id')
-      .eq('user_id', user.id)
-      .single()
-
-    alreadyRedeemed = !!pointRedemption
-  } catch {
-    // Table may not exist yet - default to false
-    alreadyRedeemed = false
   }
 
   // Frigorífico PRO — catálogo de carne + pedidos mayoristas (RFQ) para el panel.
@@ -813,8 +786,6 @@ export default async function DashboardPage({
       agenda={agenda}
       distribucion={distribucion}
       alcanceMail={alcanceMail}
-      dteCount={dteCount}
-      alreadyRedeemed={alreadyRedeemed}
     />
   )
 }

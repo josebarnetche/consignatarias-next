@@ -1,3 +1,4 @@
+import { CONDICION_PRO_CONSIGNATARIA, PRO_CONSIGNATARIA } from '@/lib/pro-consignataria'
 import { jsonLd } from '@/lib/seo/json-ld'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -115,7 +116,7 @@ export default function ProPage() {
             },
             {
               q: '¿Es lo mismo que PRO Consignataria?',
-              a: 'No. Aquél cuesta ARS 45.000 por mes, va sobre una firma con perfil reclamado y da leads, listado destacado y alcance por email. Éste es personal, va sobre tu cuenta y es para los datos. Se pueden tener los dos o ninguno.',
+              a: `No. Aquél es para consignatarias: ${PRO_CONSIGNATARIA.subtitulo}, dos hojas por mes con la marca de la firma, ${CONDICION_PRO_CONSIGNATARIA}. Éste es personal, va sobre tu cuenta y es para los datos. Se pueden tener los dos o ninguno.`,
             },
             {
               q: '¿Se cancela fácil?',

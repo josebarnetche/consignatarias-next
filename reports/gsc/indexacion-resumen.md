@@ -1,17 +1,17 @@
-# Indexación — 2026-12-11
+# Indexación — 2026-12-21
 
-Inspeccionadas 4258 de 2992 URLs del sitemap.
+Inspeccionadas 4367 de 2929 URLs del sitemap.
 
 | Sección | Inspeccionadas | Indexadas | NO indexadas | % |
 |---|---:|---:|---:|---:|
-| /remates | 2090 | 1583 | 507 | 24% |
+| /remates | 2197 | 1662 | 535 | 24% |
 | /productividad | 479 | 168 | 311 | 65% |
 | /consignatarias | 95 | 73 | 22 | 23% |
-| /frigorificos | 1152 | 1140 | 12 | 1% |
+| /frigorificos | 1153 | 1141 | 12 | 1% |
 | /calendario | 81 | 74 | 7 | 9% |
 | /precios | 117 | 114 | 3 | 3% |
 | /vr | 7 | 5 | 2 | 29% |
-| /mercado | 40 | 39 | 1 | 3% |
+| /mercado | 41 | 40 | 1 | 2% |
 | /campos | 71 | 70 | 1 | 1% |
 | /informes | 5 | 4 | 1 | 20% |
 | /como-se-tasa-un-campo | 1 | 0 | 1 | 100% |
@@ -114,10 +114,10 @@ Inspeccionadas 4258 de 2992 URLs del sitemap.
 
 | Motivo | URLs |
 |---|---:|
-| Enviada e indexada | 3382 |
-| Descubierta: actualmente sin indexar | 509 |
-| Google no reconoce esta URL | 282 |
-| Rastreada: actualmente sin indexar | 43 |
+| Enviada e indexada | 3463 |
+| Descubierta: actualmente sin indexar | 518 |
+| Google no reconoce esta URL | 299 |
+| Rastreada: actualmente sin indexar | 45 |
 | Excluida por una etiqueta "noindex" | 22 |
 | No se ha encontrado (404) | 8 |
 | Soft 404 | 8 |

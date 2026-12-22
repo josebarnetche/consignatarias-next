@@ -1,15 +1,15 @@
 {
-  "total": 1127,
-  "habilitados": 870,
+  "total": 1129,
+  "habilitados": 873,
   "provincias": 25,
-  "generadoEl": "2026-12-07",
+  "generadoEl": "2026-12-21",
   "byProvince": {
     "BUENOS AIRES": 401,
     "SANTA FE": 126,
     "CORDOBA": 86,
     "CIUDAD AUTONOMA DE BUENOS AIRES": 85,
     "ENTRE RIOS": 66,
-    "CHACO": 59,
+    "CHACO": 60,
     "CORRIENTES": 42,
     "CHUBUT": 32,
     "SALTA": 31,
@@ -24,22 +24,22 @@
     "SAN LUIS": 10,
     "CATAMARCA": 8,
     "FORMOSA": 7,
-    "JUJUY": 5,
+    "JUJUY": 6,
     "LA RIOJA": 4,
     "TIERRA DEL FUEGO": 4,
     "SIN DETERMINAR": 2,
     "SAN JUAN": 1
   },
   "byStage": {
-    "1": 187,
-    "2": 538,
-    "3": 402
+    "1": 203,
+    "2": 541,
+    "3": 385
   },
   "topProvinces": [
     {
       "province": "BUENOS AIRES",
       "count": 401,
-      "pct": 35.6
+      "pct": 35.5
     },
     {
       "province": "SANTA FE",
@@ -59,12 +59,12 @@
     {
       "province": "ENTRE RIOS",
       "count": 66,
-      "pct": 5.9
+      "pct": 5.8
     },
     {
       "province": "CHACO",
-      "count": 59,
-      "pct": 5.2
+      "count": 60,
+      "pct": 5.3
     },
     {
       "province": "CORRIENTES",
@@ -79,7 +79,7 @@
     {
       "province": "SALTA",
       "count": 31,
-      "pct": 2.8
+      "pct": 2.7
     },
     {
       "province": "LA PAMPA",
@@ -94,7 +94,7 @@
     {
       "province": "RIO NEGRO",
       "count": 22,
-      "pct": 2
+      "pct": 1.9
     },
     {
       "province": "MISIONES",
@@ -138,8 +138,8 @@
     },
     {
       "province": "JUJUY",
-      "count": 5,
-      "pct": 0.4
+      "count": 6,
+      "pct": 0.5
     },
     {
       "province": "LA RIOJA",

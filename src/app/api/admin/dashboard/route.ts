@@ -89,23 +89,17 @@ export async function GET() {
   const activeSubs = subscriptions.filter((s: { status: string }) => s.status === 'active')
   const paidSubs = activeSubs.filter((s: { plan_name: string }) => !s.plan_name.toLowerCase().includes('bonificad'))
 
-  // Bonified = subscriptions marked bonificad + admin-featured without any subscription
+  // Bonificadas = suscripciones marcadas así. El destaque manual (`featured`) no es PRO.
   const bonifiedSubSlugs = activeSubs
     .filter((s: { plan_name: string }) => s.plan_name.toLowerCase().includes('bonificad'))
     .map((s: { entity_slug: string }) => s.entity_slug)
-  const activeSubSlugs = new Set(activeSubs.map((s: { entity_slug: string }) => s.entity_slug))
-  const adminOnlyFeatured = consignatarias
-    .filter((c: { featured: boolean; canonical_slug: string }) => c.featured && !activeSubSlugs.has(c.canonical_slug))
-    .map((c: { canonical_slug: string }) => c.canonical_slug)
-  const totalBonified = bonifiedSubSlugs.length + adminOnlyFeatured.length
+  const totalBonified = bonifiedSubSlugs.length
 
-  // Total PRO = paid subs + bonified subs + admin-featured without sub
-  const totalProSlugs = new Set([
-    ...activeSubs.map((s: { entity_slug: string }) => s.entity_slug),
-    ...consignatarias.filter((c: { featured: boolean }) => c.featured).map((c: { canonical_slug: string }) => c.canonical_slug),
-  ])
+  // Total PRO = suscripciones activas (pagas + bonificadas)
+  const totalProSlugs = new Set(activeSubs.map((s: { entity_slug: string }) => s.entity_slug))
 
-  // B2B MRR (tabla `subscriptions`) — PRO Consignataria 45000, Frigo 35000
+  // B2B MRR (tabla `subscriptions`): las suscripciones por Rebill que pueda haber son de la
+  // PRO anterior (45000), no del plan actual (lib/pro-consignataria.ts), que no se cobra online.
   const PRO_PRICE = 45000
   const FRIGO_PRICE = 35000
   const b2bMrr = paidSubs.reduce((acc: number, s: { entity_type: string }) => {

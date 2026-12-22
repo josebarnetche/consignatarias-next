@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { formatVigencia } from './welcome-utils'
 import { CheckCircle2, Circle } from 'lucide-react'
-import { BENEFICIOS_PRO_CONSIGNATARIA } from '@/lib/pro-consignataria-beneficios'
+import { PRO_CONSIGNATARIA } from '@/lib/pro-consignataria'
 
 type Tier = 'PRO' | 'ENTERPRISE'
 
@@ -45,9 +45,7 @@ export default function ProActivatedModule({
   const doneCount = steps.filter(s => s.done).length
   const total = steps.length
 
-  // Capacidades reales que desbloquea PRO Consignataria: la lista verificada, no una
-  // propia (decía "toda nuestra base de productores", que nunca fue cierto).
-  const unlocked = BENEFICIOS_PRO_CONSIGNATARIA
+  const unlocked = PRO_CONSIGNATARIA.incluye
 
   return (
     <div
@@ -95,7 +93,7 @@ export default function ProActivatedModule({
             {/* Lo que desbloqueaste */}
             <div className="space-y-1.5 pt-1">
               <p className="text-xxs font-terminal text-zinc-500 uppercase tracking-wider">
-                Esto desbloqueaste
+                Qué trae tu plan
               </p>
               <ul className="space-y-1">
                 {unlocked.map((u, i) => (

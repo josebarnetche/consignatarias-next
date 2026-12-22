@@ -2,16 +2,18 @@
 
 import { ImagenTema } from '@/components/ui/ImagenTema'
 import Link from 'next/link'
+import { BotonMuestra } from '@/components/pro/CorredorConMarca'
+import { FICHA_GRATUITA, PRECIO_PRO_CONSIGNATARIA, PRO_CONSIGNATARIA } from '@/lib/pro-consignataria'
 
 /* ============================================================
    Pricing API-first (todo en ARS — Rebill factura en ARS).
    Dos productos DISTINTOS, visualmente separados:
    - API/MCP (cielo): el dato como servicio, para devs/instituciones.
-   - PRO Consignataria (ámbar, el color del badge dorado): alcance.
+   - PRO Consignataria: el informe mensual con la marca de la firma. Se pide por
+     correo, no se paga acá (lib/pro-consignataria.ts).
    - El observatorio del productor es GRATIS (moat + autoridad).
    - La caja es la API/MCP para instituciones (frigoríficos, traders,
      agtech, fondos, bancos). Starter barato para land-and-expand.
-   - Consignataria: alcance con prueba, no "pagá por aparecer".
    ============================================================ */
 
 interface ApiTier {
@@ -150,75 +152,42 @@ export default function PlanesToggle() {
         </Link>
       </div>
 
-      {/* PRO Consignataria — NUESTRO PRODUCTO #1: primero de los pagos, a todo el
-          ancho y destacado. id="consignataria" (+scroll-mt) para que los CTAs
-          (banner SmartWelcome, ConsignatariaShowcase, /planes#consignataria) caigan ACÁ. */}
-      <div id="consignataria" className="scroll-mt-24 mb-3 flex flex-wrap items-baseline justify-between gap-2">
-        <p className="text-label tracking-widest text-amber-300">
-          <span className="inline-flex w-9 h-9 rounded bg-zinc-100 items-center justify-center align-middle mr-2" aria-hidden="true">
-            <ImagenTema src="/marca/iconos-color/casa-remates.png" alt="" className="w-6 h-6" />
-          </span>
-          ¿Sos consignataria? Que más productores vean tus remates
-        </p>
-        <span className="text-xxs font-terminal text-zinc-500">Facturación mensual en ARS vía Rebill</span>
-      </div>
-      <div
-        className="terminal-panel mb-10"
-        style={{ borderColor: 'rgba(251,191,36,0.5)', boxShadow: '0 0 24px rgba(251,191,36,0.1)' }}
-      >
-        <div
-          className="terminal-panel-header"
-          style={{ color: '#fbbf24', borderBottomColor: 'rgba(251,191,36,0.25)' }}
-        >
-          PRO Consignataria
-        </div>
-        <div className="px-panel py-5 flex flex-col md:flex-row md:items-center gap-6">
-          <div className="flex-1">
-            {/* El titular cambió: antes vendía alcance ("le avisamos a la base"), que
-                con una lista de 90 suscriptores no sostiene una reunión. Ahora
-                encabeza lo que su propio sistema no puede darle — el cruce contra las
-                otras 21 casas de Cañuelas. */}
-            <p className="text-zinc-200 text-base leading-snug mb-1">
-              Tu sistema sabe a quién le facturaste. No sabe qué hizo el resto del mercado.
-            </p>
-            <p className="text-zinc-400 text-sm leading-relaxed mb-4">
-              Si operás en el Mercado Agroganadero de Cañuelas, cruzamos las operaciones que
-              publica lote por lote —las 22 casas, todos los días de remate— contra las tuyas.
-            </p>
-            {/* Verificado contra el código el 17-10-2026: los tres ítems de Cañuelas
-                aplican solo a firmas que operan ahí; el lead trae teléfono O email. */}
-            <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2">
-              {[
-                'Si operás en el Mercado de Cañuelas: qué remitentes dejaron de consignarte, y cuáles están operando en otra casa',
-                'Si operás en el Mercado de Cañuelas: si vendés arriba o abajo del promedio de las 22 casas, categoría por categoría',
-                'Si operás en el Mercado de Cañuelas: tu cuota sobre las cabezas operadas y tu puesto entre las 22 casas',
-                'Los productores que te consultan desde tu perfil y tu página, con nombre y contacto',
-                'Tus remates primero en el newsletter semanal y resaltados en el calendario; tu firma primera en el directorio, con el sello ★ PRO',
-                'Tu página con logo, sello y código QR para tus catálogos, y el widget de remates para tu web',
-              ].map((f) => (
-                <li key={f} className="flex items-start gap-2 text-data text-zinc-300">
-                  <span style={{ color: '#fbbf24' }} className="mt-0.5">+</span>
-                  <span>{f}</span>
-                </li>
+      {/* PRO Consignataria, primero de los pagos. id="consignataria" (+scroll-mt) para que
+          los enlaces a /planes#consignataria caigan ACÁ. */}
+      <div id="consignataria" className="scroll-mt-24 terminal-panel mb-10 border-accent/40 font-sans">
+        <div className="grid gap-8 px-5 py-6 sm:px-7 md:grid-cols-[1fr_16rem]">
+          <div>
+            <p className="text-sm font-medium text-accent">{PRO_CONSIGNATARIA.nombre}</p>
+            <h2 className="mt-1 text-2xl font-semibold tracking-tight text-ink">{PRO_CONSIGNATARIA.subtitulo}</h2>
+            <p className="mt-2 text-base leading-relaxed text-zinc-400">{PRO_CONSIGNATARIA.resumen}</p>
+            <p className="mt-6 text-sm font-semibold text-ink">Qué trae</p>
+            <ul className="mt-2 divide-y divide-terminal-border border-y border-terminal-border text-sm text-zinc-300">
+              {PRO_CONSIGNATARIA.incluye.map((f) => (
+                <li key={f} className="py-2">{f}</li>
+              ))}
+            </ul>
+            <p className="mt-6 text-sm font-semibold text-ink">Qué no trae</p>
+            <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-zinc-500">
+              {PRO_CONSIGNATARIA.noIncluye.map((f) => (
+                <li key={f}>{f}.</li>
               ))}
             </ul>
           </div>
-          <div className="md:w-60 shrink-0 md:border-l md:border-terminal-border md:pl-6 flex flex-col items-start">
-            <div className="mb-1">
-              <span className="text-3xl font-terminal tabular-nums" style={{ color: '#fbbf24' }}>
-                ARS 45.000
-              </span>
-              <span className="text-zinc-500 text-data ml-1">/mes</span>
-            </div>
-            <p className="text-zinc-500 text-xxs mb-4">ARS 45.000/mes · cancelás cuando quieras.</p>
-            <Link
-              href="/consignatarias/activar"
-              className="terminal-btn w-full text-center"
-              style={{ borderColor: 'rgba(251,191,36,0.6)', color: '#fbbf24' }}
-            >
-              Activar PRO →
+          <div className="border-t border-terminal-border pt-6 md:border-l md:border-t-0 md:pl-7 md:pt-0">
+            <p className="text-3xl font-semibold tracking-tight tabular-nums text-ink">{PRECIO_PRO_CONSIGNATARIA}</p>
+            <p className="mt-1 text-sm text-zinc-400">+ IVA por mes, sin permanencia</p>
+            <BotonMuestra className="mt-5 w-full" />
+            <p className="mt-3 text-sm text-zinc-500">
+              No se paga por internet: te mostramos una edición terminada y lo conversamos.
+            </p>
+            <Link href="/para-consignatarias" className="mt-3 inline-block text-sm font-medium text-accent hover:underline">
+              Cómo funciona
             </Link>
           </div>
+        </div>
+        <div className="border-t border-terminal-border px-5 py-5 sm:px-7">
+          <p className="text-sm font-semibold text-ink">La ficha de tu firma es gratis, con o sin PRO</p>
+          <p className="mt-1 text-sm leading-relaxed text-zinc-400">{FICHA_GRATUITA.join(' · ')}.</p>
         </div>
       </div>
 

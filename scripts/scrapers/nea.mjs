@@ -9,7 +9,7 @@
  *   - Reggi & Cía S.R.L  (clicrural white-label home, server-rendered HTML)
  *   - Aguerre SRL        (WordPress / The Events Calendar Tribe REST JSON)
  *   - HRE                (almoby Django REST JSON — proximos + detail)
- *   - Rosgan / RosganNet (public JSON API behind app.rosgannet.com.ar)
+ *   - Rosgan (agenda pública y remates propios de rosgan.app; ver scrapeRosgan)
  *   - ClicRural cartelera (national server-rendered aggregator, filtered to NEA)
  *
  * NOTE on Arzuaga (Wix, JS-rendered): NOT implemented here. It needs a headless
@@ -431,77 +431,137 @@ async function scrapeHRE() {
 }
 
 // ---------------------------------------------------------------------------
-// Source: Rosgan / RosganNet (public JSON API). Pull all, filter to future +
-// provinces we can resolve from the location suffix. NEA-relevant rows kept.
+// Source: Rosgan (rosgan.app). En dic-2026 Rosgan mudó todo a rosgan.app y la
+// vieja API (api.rosgannet.com.ar) dejó de resolver DNS: el lector devolvió 0
+// remates desde el ~4-12. Ahora hay dos puntos públicos que usa su propia web:
+//   1. /api/ferias/agenda?month=AAAA-MM → las ferias de las consignatarias que
+//      transmiten por Rosgan (mismos campos que la API vieja: nombre_cuenta,
+//      fecha_remate, hora_remate, ubicacion_remate, url_streaming...).
+//   2. /api/remates → los remates propios de Rosgan (Habitual, Especial, Faena),
+//      con fecha en UTC que se pasa a hora argentina.
+// Se piden el mes corriente y los dos siguientes; quedan solo los futuros.
 // ---------------------------------------------------------------------------
+const ROSGAN_BASE = "https://www.rosgan.app";
+
+function rosganMeses(n = 3) {
+  const out = [];
+  const d = new Date();
+  for (let i = 0; i < n; i++) {
+    const x = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + i, 1));
+    out.push(`${x.getUTCFullYear()}-${String(x.getUTCMonth() + 1).padStart(2, "0")}`);
+  }
+  return out;
+}
+
+// "2027-01-20T16:30:00Z" → { date: "2027-01-20", time: "13:30" } en hora argentina (UTC-3, sin horario de verano).
+function rosganFechaAR(iso) {
+  const t = Date.parse(iso || "");
+  if (Number.isNaN(t)) return { date: null, time: null };
+  const ar = new Date(t - 3 * 3600 * 1000).toISOString();
+  return { date: ar.slice(0, 10), time: ar.slice(11, 16) };
+}
+
+function rosganProvincia(nombre) {
+  const p = normalizeProvince(nombre);
+  return PROV_ABBR[p] || p || null;
+}
+
+function rosganYoutube(url) {
+  const s = (url || "").trim();
+  return /youtu/i.test(s) ? s.replace(/[?&]feature=share$/, "") : null;
+}
+
+export function mapRosganFeria(r, today = todayISO()) {
+  const date = (r.fecha || r.fecha_remate || "").slice(0, 10);
+  if (!isValidDate(date) || date < today) return null;
+  const province = rosganProvincia(r.provincia);
+  if (!province) return null;
+  const city = (r.localidad || (r.ubicacion_remate || "").split(",")[0] || "").trim();
+  const title = unescapeHtml(r.nombre_remate || "Feria");
+  const tipo = (r.nombre_tipo || "").toLowerCase();
+  const youtubeUrl = rosganYoutube(r.url_streaming);
+  const hora = (r.hora_remate || "").slice(0, 5);
+  const cuenta = (r.nombre_cuenta || "").trim() || "Rosgan";
+  return {
+    title,
+    consignatariaName: cuenta,
+    consignatariaSlug: slugify(cuenta),
+    date,
+    time: hora && hora !== "00:00" ? hora : null,
+    location: city ? `${city}, ${province}` : province,
+    province,
+    type: inferType(`${title} ${tipo}`),
+    mainCategory: inferMainCategory(`${title} ${tipo}`),
+    estimatedHeads: r.cabezas && r.cabezas > 0 ? r.cabezas : null,
+    description: [r.nombre_tipo, title].filter(Boolean).join(" — "),
+    youtubeUrl,
+    catalogUrl: null,
+    source: youtubeUrl ? "tv" : "web",
+    sourceUrl: `${ROSGAN_BASE}/`,
+    status: statusForDate(date),
+  };
+}
+
+export function mapRosganPropio(r, today = todayISO()) {
+  if (r.activo === false) return null;
+  const { date, time } = rosganFechaAR(r.fechaHoraRemate);
+  if (!date || !isValidDate(date) || date < today) return null;
+  const province = rosganProvincia(r.provincia);
+  if (!province) return null;
+  const title = unescapeHtml(r.titulo || "Remate Rosgan");
+  const tipo = (r.tipoRemate || "").toLowerCase();
+  const youtubeUrl = rosganYoutube(r.urlStream);
+  const city = (r.localidad || "").trim();
+  return {
+    title,
+    consignatariaName: "Rosgan",
+    consignatariaSlug: "rosgan",
+    date,
+    time,
+    location: city ? `${city}, ${province}` : province,
+    province,
+    type: inferType(`${title} ${tipo}`),
+    mainCategory: inferMainCategory(`${title} ${tipo}`),
+    estimatedHeads: r.cabezas && r.cabezas > 0 ? r.cabezas : null,
+    description: [r.tipoRemate, title, r.lugar].filter(Boolean).join(" — "),
+    youtubeUrl,
+    catalogUrl: null,
+    source: "tv",
+    sourceUrl: `${ROSGAN_BASE}/`,
+    status: statusForDate(date),
+  };
+}
+
 export async function scrapeRosgan() {
   const SRC = "Rosgan";
-  try {
-    const data = await fetchJSON(
-      "https://api.rosgannet.com.ar/api/db/rosgan/app/public/remates_api_qry.xml?_limit=5000"
-    );
-    const rows = data?.data || [];
-    const today = todayISO();
-    const out = [];
-
-    for (const r of rows) {
-      const date = r.fecha_remate;
-      if (!isValidDate(date) || date < today) continue;
-
-      const ubic = (r.ubicacion_remate || "").trim();
-      // Province only reliable from the comma-suffix abbreviation.
-      let province = null;
-      let city = ubic;
-      const commaIdx = ubic.lastIndexOf(",");
-      if (commaIdx !== -1) {
-        city = ubic.slice(0, commaIdx).trim();
-        const abbr = normalizeProvince(ubic.slice(commaIdx + 1));
-        province = PROV_ABBR[abbr] || null;
+  const today = todayISO();
+  const out = [];
+  let fallas = 0;
+  for (const mes of rosganMeses(3)) {
+    try {
+      const data = await fetchJSON(`${ROSGAN_BASE}/api/ferias/agenda?month=${mes}`);
+      for (const r of data?.items || []) {
+        const m = mapRosganFeria(r, today);
+        if (m) out.push(m);
       }
-      const title = unescapeHtml(r.web_nombre || r.nombre_remate || "Remate");
-      const tipo = (r.nombre_tipo || "").toLowerCase();
-      let stream = (r.url_streaming || "").trim();
-      // Normalize youtube.com/live and /embed forms; drop non-youtube.
-      let youtubeUrl = null;
-      if (/youtu/i.test(stream)) {
-        youtubeUrl = stream.replace(/[?&]feature=share$/, "");
-      }
-
-      // No comma-province: only rescue rows that carry a real per-event YouTube
-      // live link AND whose venue keyword maps to a known province (don't guess).
-      if (!province) {
-        if (youtubeUrl) province = provinceFromVenue(ubic);
-        if (!province) continue;
-      }
-      const isStream = !!youtubeUrl || /pantalla|streaming|televis|faena/i.test(`${title} ${tipo}`);
-      const hora = (r.hora_remate || "").slice(0, 5);
-      const time = hora && hora !== "00:00" ? hora : null;
-
-      out.push({
-        title,
-        consignatariaName: r.nombre_cuenta || "Rosgan",
-        consignatariaSlug: slugify(r.nombre_cuenta || "rosgan"),
-        date,
-        time,
-        location: `${city}, ${province}`,
-        province,
-        type: inferType(`${title} ${tipo}`),
-        mainCategory: inferMainCategory(`${title} ${tipo}`),
-        estimatedHeads: r.web_cabezas && r.web_cabezas > 0 ? r.web_cabezas : null,
-        description: [r.nombre_tipo, title].filter(Boolean).join(" — "),
-        youtubeUrl,
-        catalogUrl: null,
-        source: isStream ? "tv" : "web",
-        sourceUrl: "https://app.rosgannet.com.ar/results-remates",
-        status: statusForDate(date),
-      });
+    } catch (err) {
+      fallas++;
+      console.warn(`  [WARN] ${SRC} agenda ${mes}: ${err.message}`);
     }
-    console.log(`  [Rosgan] ${out.length} remates (province-resolvable, future)`);
-    return out;
-  } catch (err) {
-    console.warn(`  [WARN] ${SRC}: ${err.message}`);
-    return [];
   }
+  try {
+    const propios = await fetchJSON(`${ROSGAN_BASE}/api/remates`);
+    for (const r of Array.isArray(propios) ? propios : []) {
+      const m = mapRosganPropio(r, today);
+      if (m) out.push(m);
+    }
+  } catch (err) {
+    fallas++;
+    console.warn(`  [WARN] ${SRC} remates propios: ${err.message}`);
+  }
+  if (fallas === 4) console.warn(`  [WARN] ${SRC}: fetch failed (ninguna fuente respondió)`);
+  console.log(`  [Rosgan] ${out.length} remates (futuros, con provincia)`);
+  return out;
 }
 
 // ---------------------------------------------------------------------------

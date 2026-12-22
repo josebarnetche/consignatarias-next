@@ -57,19 +57,30 @@ export function plantaSenasa(matricula: string | number | null | undefined): Pla
 }
 
 /**
- * `true` habilitada, `false` relevada y NO habilitada, `null` sin dato.
+ * Estados de trámite del rubro, que no dicen que la planta haya dejado de faenar.
+ *
+ * El 16-12-2026 se contrastaron contra el padrón vigente de SENASA por planta y la lista de
+ * mataderos habilitados de la Unión Europea (TRACES): Carnes Pampeanas, Mercobeef, Black Bamboo,
+ * General Pico e Industria Cárnica del Oeste figuran «TRANSFERIDO», y Rafaela, Azul Natural Beef y
+ * Tresnal «REPOSICION», y las ocho están activas como matadero de bovinos. Decir «no faena» era falso.
+ */
+const ESTADOS_NO_CONCLUYENTES = new Set(['TRANSFERIDO', 'REPOSICION'])
+
+/**
+ * `true` habilitada, `false` relevada y NO habilitada, `null` sin dato o estado no concluyente.
  * El null es importante: no lo colapses a false.
  */
 export function puedeFaenarBovinos(matricula: string | number | null | undefined): boolean | null {
   const p = plantaSenasa(matricula)
   if (!p) return null
+  if (p.estadoFaenaBovina && ESTADOS_NO_CONCLUYENTES.has(p.estadoFaenaBovina)) return null
   return p.faenaBovinaHabilitada
 }
 
 /** Frase corta para explicarle a una persona por qué no la ofrecemos. */
 export function motivoNoFaena(matricula: string | number | null | undefined): string | null {
   const p = plantaSenasa(matricula)
-  if (!p || p.faenaBovinaHabilitada) return null
+  if (!p || puedeFaenarBovinos(matricula) !== false) return null
   if (p.estadoFaenaBovina) {
     return `el rubro de faena bovina figura ${p.estadoFaenaBovina.toLowerCase()} en el registro de SENASA`
   }

@@ -6,6 +6,6 @@
   "license": "ISC",
   "private": true,
   "dependencies": {
-    "minimatch-11": "npm:minimatch@^11.0.4"
+    "minimatch-11": "npm:minimatch@^11.0.8"
   }
 }

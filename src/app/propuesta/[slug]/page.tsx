@@ -1,15 +1,12 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getCanonicalSlug, getProfile } from '@/lib/data/consignataria-slugs'
-import { ALCANCE_GOOGLE } from '@/lib/data/alcance-google'
-import { BENEFICIOS_PRO_CONSIGNATARIA } from '@/lib/pro-consignataria-beneficios'
+import { CONTACTO_PRO_CONSIGNATARIA, CONDICION_PRO_CONSIGNATARIA, PRECIO_PRO_CONSIGNATARIA, PRO_CONSIGNATARIA, enlaceMuestraPro } from '@/lib/pro-consignataria'
 import { ISO_RING } from '@/lib/og/brand'
 import { tokenPropuestaValido } from '@/lib/propuesta/token'
-import { getDatosFirma, getDatosSitio } from '@/lib/propuesta/datos'
+import { getDatosFirma } from '@/lib/propuesta/datos'
 import IdentityMark from '@/components/consignataria/IdentityMark'
 import BotonPdf from './BotonPdf'
-import Funciones from './Funciones'
-import { getDatosFunciones } from '@/lib/propuesta/funciones'
 import { esAdmin } from '@/lib/propuesta/admin'
 
 /**
@@ -32,11 +29,15 @@ export const metadata: Metadata = {
 }
 
 const RESERVAR_REUNION = 'https://calendar.app.google/gr2BXY1ooDMki8TK7'
-const CONTACTO_EMAIL = 'agro@memola.com.ar'
 const SITIO = 'https://www.consignatarias.com.ar'
-const PRECIO_MENSUAL = 45_000
 const NOTA_MAX = 600
 const CONTACTO_MAX = 80
+const PASOS = [
+  `Escribinos a ${CONTACTO_PRO_CONSIGNATARIA} y te mostramos una edición terminada, de una firma inventada.`,
+  'Mandanos el logo, los colores y el contacto que querés que salgan en las hojas.',
+  'Aprobás la primera edición. Nada sale con tu marca antes de eso.',
+  'Cada mes te pasamos el PDF y tu firma lo manda por WhatsApp o por correo a su propia lista.',
+]
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -44,15 +45,6 @@ type Props = {
 }
 
 const num = (n: number) => n.toLocaleString('es-AR')
-
-function fechaLarga(iso: string): string {
-  return new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString('es-AR', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  })
-}
 
 function fechaCorta(iso: string): string {
   return new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString('es-AR', {
@@ -143,7 +135,7 @@ export default async function PropuestaPage({ params, searchParams }: Props) {
   const contacto = textoPlano(sp.contacto, CONTACTO_MAX)
   const nota = textoPlano(sp.nota, NOTA_MAX)
 
-  const [firma, sitio, funciones] = await Promise.all([getDatosFirma(profile), getDatosSitio(), getDatosFunciones(profile)])
+  const firma = await getDatosFirma(profile)
   const generado = new Date()
   const hoyTexto = generado.toLocaleDateString('es-AR', {
     day: 'numeric',
@@ -166,8 +158,6 @@ export default async function PropuestaPage({ params, searchParams }: Props) {
   if (sp.t) qPdf.set('t', sp.t)
   if (contacto) qPdf.set('contacto', contacto)
   const linkPdf = `/api/propuesta/${profile.canonicalSlug}/pdf${qPdf.toString() ? `?${qPdf}` : ''}`
-  const activar = `${ficha}/activar`
-  const beneficios = [...BENEFICIOS_PRO_CONSIGNATARIA]
 
   const proximosVisibles = firma.proximos.slice(0, 6)
 
@@ -192,7 +182,6 @@ export default async function PropuestaPage({ params, searchParams }: Props) {
               .propuesta-hoja { box-shadow: none !important; border: 0 !important; padding: 0 !important; max-width: none !important; margin: 0 !important; }
               .propuesta-seccion { break-inside: auto; }
               .propuesta-seccion table, .propuesta-seccion li, .propuesta-bloque { break-inside: avoid; }
-              .propuesta-funcion figure { break-inside: avoid; }
               .propuesta-portada { min-height: 245mm !important; }
               a { text-decoration: none !important; }
               * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -215,8 +204,8 @@ export default async function PropuestaPage({ params, searchParams }: Props) {
           <Marca />
 
           <div className="space-y-6">
-            <p className="text-xs font-semibold uppercase tracking-widest text-accent">Propuesta comercial</p>
-            <h1 className="text-4xl font-semibold leading-tight text-ink sm:text-5xl">Propuesta PRO Consignataria</h1>
+            <p className="text-xs font-semibold uppercase tracking-widest text-accent">Propuesta · {PRO_CONSIGNATARIA.nombre}</p>
+            <h1 className="text-4xl font-semibold leading-tight text-ink sm:text-5xl">{PRO_CONSIGNATARIA.subtitulo}</h1>
             <div className="flex items-center gap-5">
               {/* IdentityMark resuelve los logos blancos (van sobre el color de marca de
                   la firma, no sobre papel, donde desaparecerían). */}
@@ -244,7 +233,7 @@ export default async function PropuestaPage({ params, searchParams }: Props) {
 
         {/* 2 · LA FIRMA HOY */}
         {/* Con nota, el salto de página va antes de la nota y la sección 01 la sigue en la misma hoja. */}
-        <Seccion numero="01" titulo="Su firma hoy en consignatarias.com.ar" saltoAntes={!nota}>
+        <Seccion numero="01" titulo="Tu firma hoy en consignatarias.com.ar" saltoAntes={!nota}>
           <p className="mb-4 text-sm leading-relaxed text-zinc-400">
             Lo que el sitio registra hoy sobre {profile.displayName}. Cada cifra indica su período y de dónde
             sale.
@@ -263,14 +252,14 @@ export default async function PropuestaPage({ params, searchParams }: Props) {
               />
               {firma.vistas30 !== null && (
                 <Fila
-                  dato="Vistas de su ficha"
+                  dato="Visitas a tu ficha"
                   valor={num(firma.vistas30)}
                   detalle="Últimos 30 días · registro propio de visitas a la ficha"
                 />
               )}
               {firma.ia90 !== null && (
                 <Fila
-                  dato="Visitas a su ficha que llegaron desde asistentes de IA"
+                  dato="Visitas a tu ficha que llegaron desde asistentes de IA"
                   valor={num(firma.ia90.total)}
                   detalle={`Últimos 90 días${
                     firma.ia90.porMotor.length > 0
@@ -327,125 +316,54 @@ export default async function PropuestaPage({ params, searchParams }: Props) {
           )}
         </Seccion>
 
-        {/* 3 · LO QUE VA A VER Y USAR — una función por hoja, con su captura. */}
-        <Seccion numero="02" titulo="Lo que va a ver y usar">
-          <p className="text-sm leading-relaxed text-zinc-400">
-            Cada función de PRO, con la captura de cómo queda dentro del sitio. Donde dice «datos de ejemplo» la
-            información es inventada para mostrar el formato; el resto son datos reales de {profile.displayName}.
-          </p>
-          <ol className="mt-5 grid gap-x-6 gap-y-2 text-sm text-zinc-300 sm:grid-cols-2">
-            {beneficios.map((b, i) => (
-              <li key={b} className="flex gap-3">
-                <span className="w-5 shrink-0 text-xs font-semibold tabular-nums text-accent">{String(i + 1).padStart(2, '0')}</span>
-                <span>{b}</span>
-              </li>
+        {/* 3 · EL PRODUCTO */}
+        <Seccion numero="02" titulo="Qué recibe tu cliente">
+          <p className="text-base leading-relaxed text-zinc-300">{PRO_CONSIGNATARIA.resumen}</p>
+          <ul className="mt-5 divide-y divide-terminal-border border-y border-terminal-border text-sm text-zinc-200">
+            {PRO_CONSIGNATARIA.incluye.map((b) => (
+              <li key={b} className="py-3">{b}</li>
             ))}
-          </ol>
-          <Funciones profile={profile} f={funciones} firma={firma} />
+          </ul>
+          <p className="mb-2 mt-8 text-xs font-semibold uppercase tracking-wider text-zinc-500">Para que no haya sorpresas</p>
+          <ul className="space-y-2 text-sm text-zinc-400">
+            {PRO_CONSIGNATARIA.noIncluye.map((b) => (
+              <li key={b}>{b}</li>
+            ))}
+          </ul>
         </Seccion>
 
-        {/* 4 · EL ALCANCE DEL SITIO */}
-        <Seccion numero="03" titulo="El alcance del sitio">
-          <p className="mb-4 text-sm leading-relaxed text-zinc-400">
-            Dónde aparecen hoy las firmas del directorio. Son cifras del sitio entero, no de una firma en particular.
-          </p>
-          <table className="w-full border-collapse">
-            <tbody>
-              <Fila
-                dato="Veces que el sitio apareció en una búsqueda de Google"
-                valor={num(ALCANCE_GOOGLE.impresiones)}
-                detalle={`Del ${fechaLarga(ALCANCE_GOOGLE.desde)} al ${fechaLarga(ALCANCE_GOOGLE.hasta)} · Google Search Console`}
-              />
-              <Fila
-                dato="Clics desde Google al sitio"
-                valor={num(ALCANCE_GOOGLE.clics)}
-                detalle={`Mismo período · Google Search Console`}
-              />
-              {sitio.iaMesAnterior && (
-                <Fila
-                  dato="Visitas que llegaron desde ChatGPT, Copilot, Gemini y otros asistentes de IA"
-                  valor={num(sitio.iaMesAnterior.visitas)}
-                  detalle={`${sitio.iaMesAnterior.mes} · registro propio de origen de la visita`}
-                />
-              )}
-              {sitio.ia90 !== null && (
-                <Fila
-                  dato="Visitas desde asistentes de IA"
-                  valor={num(sitio.ia90)}
-                  detalle="Últimos 90 días · registro propio de origen de la visita"
-                />
-              )}
-              <Fila dato="Consignatarias en el directorio" valor={num(sitio.firmas)} detalle="A hoy · directorio del sitio" />
-              <Fila
-                dato="Próximos remates en el calendario"
-                valor={num(sitio.proximosCalendario)}
-                detalle="Desde hoy · todas las firmas"
-              />
-            </tbody>
-          </table>
-        </Seccion>
-
-        {/* 5 · INVERSIÓN + 6 · CÓMO EMPEZAMOS (misma hoja al imprimir) */}
-        <Seccion numero="04" titulo="Inversión">
+        {/* 4 · PRECIO + 5 · CÓMO EMPEZAMOS (misma hoja al imprimir) */}
+        <Seccion numero="03" titulo="Precio">
           <div className="propuesta-bloque rounded-lg border border-terminal-border p-6">
             <p className="text-3xl font-semibold tabular-nums text-ink">
-              ARS {num(PRECIO_MENSUAL)} <span className="text-base font-normal text-zinc-400">por mes</span>
+              {PRECIO_PRO_CONSIGNATARIA} <span className="text-base font-normal text-zinc-400">+ IVA por mes</span>
             </p>
-            <ul className="mt-4 space-y-1 text-sm text-zinc-300">
-              <li>Facturación mensual en pesos, a través de Rebill.</li>
-              <li>Sin permanencia: se cancela desde el panel de la firma, sin pedirlo a nadie.</li>
-            </ul>
-            <p className="mt-5 text-sm text-zinc-400">
-              Activación:{' '}
-              <a href={activar} className="break-words font-medium text-accent">
-                {activar.replace('https://', '')}
-              </a>
+            <p className="mt-4 text-sm text-zinc-300">
+              {CONDICION_PRO_CONSIGNATARIA}. No se paga por internet: se pide por correo.
             </p>
           </div>
         </Seccion>
 
-        <Seccion numero="05" titulo="Cómo empezamos" saltoAntes={false}>
+        <Seccion numero="04" titulo="Cómo empezamos" saltoAntes={false}>
           <ol className="space-y-4 text-sm leading-relaxed text-zinc-200">
-            <li className="propuesta-bloque flex gap-4">
-              <span className="w-6 shrink-0 font-semibold tabular-nums text-accent">1</span>
-              <span>
-                Reclamar la ficha de la firma: en{' '}
-                <a href={ficha} className="break-words text-accent">
-                  {ficha.replace('https://', '')}
-                </a>
-                , botón «Reclamar». Verificamos que quien la reclama pertenece a la firma.
-              </span>
-            </li>
-            <li className="propuesta-bloque flex gap-4">
-              <span className="w-6 shrink-0 font-semibold tabular-nums text-accent">2</span>
-              <span>
-                Ingresar con su email en{' '}
-                <a href={`${SITIO}/login`} className="text-accent">
-                  consignatarias.com.ar/login
-                </a>
-                . Llega un enlace al correo; no hay contraseña.
-              </span>
-            </li>
-            <li className="propuesta-bloque flex gap-4">
-              <span className="w-6 shrink-0 font-semibold tabular-nums text-accent">3</span>
-              <span>Activar PRO desde el enlace de activación de la sección anterior.</span>
-            </li>
-            <li className="propuesta-bloque flex gap-4">
-              <span className="w-6 shrink-0 font-semibold tabular-nums text-accent">4</span>
-              <span>Cargar remates y lotes desde el panel.</span>
-            </li>
+            {PASOS.map((paso, i) => (
+              <li key={paso} className="propuesta-bloque flex gap-4">
+                <span className="w-6 shrink-0 font-semibold tabular-nums text-accent">{i + 1}</span>
+                <span>{paso}</span>
+              </li>
+            ))}
           </ol>
 
           <div className="propuesta-bloque mt-8 flex flex-col gap-2 rounded-lg bg-terminal-bg p-5 text-sm text-zinc-300 print:border print:border-terminal-border">
             <p>
-              Para cualquier consulta, escribimos y respondemos desde{' '}
-              <a href={`mailto:${CONTACTO_EMAIL}`} className="font-medium text-accent">
-                {CONTACTO_EMAIL}
+              Para ver una muestra o hacer una consulta:{' '}
+              <a href={enlaceMuestraPro(profile.displayName)} className="font-medium text-accent">
+                {CONTACTO_PRO_CONSIGNATARIA}
               </a>
               .
             </p>
             <p>
-              Si prefieren verlo juntos:{' '}
+              Si preferís verlo en una charla:{' '}
               <a href={RESERVAR_REUNION} className="font-medium text-accent">
                 reservar una reunión
               </a>
@@ -459,8 +377,7 @@ export default async function PropuestaPage({ params, searchParams }: Props) {
           <p className="mb-1 font-semibold text-zinc-400">Fuentes</p>
           <p>
             Remates: calendario de consignatarias.com.ar, armado con lo que publica cada firma. Vistas, consultas,
-            seguidores y visitas desde asistentes de IA: registros propios del sitio. Búsquedas de Google: Google Search
-            Console, propiedad consignatarias.com.ar.
+            seguidores y visitas desde asistentes de IA: registros propios del sitio.
             {firma.mag ? ' Cañuelas: lotes publicados por el Mercado Agroganadero (MAG), agregados por casa.' : ''}
           </p>
           <p className="mt-2">Datos generados el {generadoHora} (hora de Argentina).</p>

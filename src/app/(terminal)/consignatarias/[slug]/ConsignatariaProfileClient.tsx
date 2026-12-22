@@ -1,5 +1,6 @@
 'use client'
 
+import { CONDICION_PRO_CONSIGNATARIA, PRO_CONSIGNATARIA, enlaceMuestraPro } from '@/lib/pro-consignataria'
 import { useMemo, useEffect, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -1270,21 +1271,19 @@ export default function ConsignatariaProfileClient({ profile, auctions, tier, au
                       <Badge tone="pro">PRO CONSIGNATARIA</Badge>
                     </div>
                     <p className="text-xs text-zinc-300 font-terminal font-medium mb-1">
-                      Para tu firma · tu remate va primero en el newsletter semanal
+                      ¿Es tu firma? {PRO_CONSIGNATARIA.subtitulo}
                     </p>
                     <p className="text-xxs text-zinc-500 font-terminal">
-                      Con PRO, tu firma va primera en el directorio con el sello ★ PRO, tus remates se resaltan en el calendario y las consultas te llegan con nombre y contacto. En tu panel ves quién te mira.
+                      {PRO_CONSIGNATARIA.resumen} {CONDICION_PRO_CONSIGNATARIA}.
                     </p>
                   </div>
                 </div>
-                <Link
-                  href={`/planes?audience=consignataria&from=profile-${profile.canonicalSlug}`}
-                  rel="nofollow"
+                <a
+                  href={enlaceMuestraPro(profile.displayName)}
                   className="flex-shrink-0 inline-flex items-center gap-2 px-4 py-2.5 text-xxs font-terminal uppercase tracking-wider rounded-[2px] border border-amber-400/60 text-amber-300 bg-gradient-to-r from-amber-500/15 to-amber-500/10 motion-hover hover:shadow-lg hover:shadow-warning/20"
                 >
-                  <span aria-hidden>★</span>
-                  Activar PRO — $45.000/mes
-                </Link>
+                  Ver una muestra
+                </a>
               </div>
             </div>
           }

@@ -237,7 +237,9 @@ def internacional(cierre_usd: float | None) -> dict:
         a = D._json_repo("precios-internacionales.json")
     except D.FaltaDato:
         return {}
-    paises = a.get("paises") or []
+    # Australia queda afuera: los términos de MLA (16-06-2023, punto 2.2) prohíben compartir
+    # o comercializar sus datos sin permiso escrito.
+    paises = [q for q in a.get("paises") or [] if q.get("pais") != "Australia"]
     if not paises or not cierre_usd:
         return {}
     def periodo(p: dict) -> str:
@@ -629,6 +631,27 @@ def exportacion(expo, dest) -> dict:
     return out
 
 
+def lluvia_corrientes(ym: str) -> str:
+    """
+    Lo que mide el INTA en Corrientes, aparte del gráfico. El INTA tiene observatorio
+    en Corrientes y en Mercedes y publica un informe mensual de cada uno, pero esas
+    estaciones no están en la red CLIMAT de la que sale el gráfico, con su normal
+    1991-2020. Los datos se cargan a mano en `inta-corrientes.json`, con su cita, y
+    se imprimen solo si terminan en los tres meses previos a la edición.
+    """
+    base = ("El gráfico usa la red del SMN, con la normal 1991–2020. El INTA mide además en Corrientes y en "
+            "Mercedes (Corrientes), con referencias propias que no se mezclan con las del gráfico.")
+    try:
+        datos = json.loads((D.AQUI / "inta-corrientes.json").read_text(encoding="utf-8"))["datos"]
+    except (OSError, ValueError, KeyError):
+        return base
+    vigentes = [d for d in datos if _ym_menos(ym, 3) <= d["hasta"] <= ym]
+    if not vigentes:
+        return base
+    d = max(vigentes, key=lambda q: q["hasta"])
+    return f'{base} {d["texto"]} Fuente: {d["cita"]}.'
+
+
 def clima(enso, lluvias) -> dict:
     """ENSO con el índice que clasifica el CPC (RONI desde el 01-02-2026) y la lluvia contra la normal."""
     out: dict = {}
@@ -746,8 +769,8 @@ def maiz_vigente(p: D.Paquete) -> bool:
 def composicion(p: D.Paquete) -> list[dict]:
     """
     Qué entró al mercado, sobre la MISMA base que la tabla de hembras (todas las
-    cabezas del mes): las categorías con menos de 10 lotes se juntan en "otras",
-    así las partes suman el total que la tabla imprime.
+    cabezas del mes, del informe mensual del MAG): si alguna categoría queda afuera
+    de las seis primeras va a "otras", así las partes suman el total de la tabla.
     """
     liq = next((q for q in p.liquidacion.puntos if q["ym"] == p.mes.ym), None)
     filas = list(p.composicion.puntos)

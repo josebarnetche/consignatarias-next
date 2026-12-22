@@ -54,8 +54,10 @@ const CONSIGNATARIAS_FAQ = [
 export const revalidate = false // Cost optimization: static at build time
 
 export const metadata: Metadata = {
-  title: `Consignatarias de Hacienda Argentina 2026 | Directorio Completo (${totalConsignatarias})`,
-  description: `Directorio de ${totalConsignatarias} consignatarias de hacienda en Argentina. Calendario de remates ganaderos, provincias de operación, tipos de remate. Datos actualizados 2026.`,
+  // Corrida 460 (12/12/2026): sin año fijo para que no quede viejo el 1/1 (GSC 15/11–10/12: 852 impr.,
+  // CTR 2,46 %, pos. 4,9). La consulta se escribe «consignataria(s) de hacienda», en minúscula.
+  title: `Consignatarias de hacienda en Argentina: las ${totalConsignatarias}, con sus remates`,
+  description: `Directorio de ${totalConsignatarias} consignatarias de hacienda en Argentina. Calendario de remates ganaderos, provincias de operación y tipos de remate de cada una.`,
   keywords: [
     'consignatarias argentina',
     'consignatarias de hacienda',
@@ -114,7 +116,7 @@ export default async function ConsignatariasDirectoryPage() {
   const auctions = rematesData as Auction[]
   const today = new Date().toISOString().slice(0, 10)
 
-  // PRO firms (featured=true OR active subscription) — single source of truth.
+  // Firmas con suscripción PRO vigente (lib/featured). `featured` a mano no cuenta.
   const featured = await getFeaturedSlugs()
 
   const entries = profiles.map(p => {

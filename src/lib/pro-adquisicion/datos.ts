@@ -110,6 +110,7 @@ export async function getDatosProspectos(): Promise<DatosProspectos> {
   if (leadsQ.error) fallas.push('producer_leads')
   if (ofertasQ.error || casosQ.error) fallas.push('agente')
   if (outreachQ.error) fallas.push('outreach_log')
+  if (bajasNlQ.error || bajasAgQ.error) fallas.push('bajas')
   if (gscQ.error) fallas.push('gsc_fichas')
 
   // --- Vistas por firma canónica (todas las variantes del slug) ---

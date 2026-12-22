@@ -15,7 +15,7 @@ import { trackCron } from '@/lib/ops'
  * Selección (todas las condiciones, en orden):
  *   1. ≥ min vistas de perfil en 30d (tabla profile_views, default min=10).
  *   2. email no-null.
- *   3. NO sea ya PRO (getFeaturedSlugs: featured=true O subscription activa).
+ *   3. NO sea ya PRO (getFeaturedSlugs: suscripción vigente).
  *   4. NO se haya dado de baja (newsletter_subscribers status='unsubscribed' por ese email).
  *   5. outreach_log: 1 vez por slug + cooldown 30d (no re-pitchear el mismo inbox/slug).
  *
@@ -84,7 +84,7 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // 2) firmas con email · NO ya PRO (featured=true O subscription activa)
+    // 2) firmas con email · NO ya PRO (suscripción vigente)
     const [firmsRes, featured] = await Promise.all([
       supabase
         .from('consignatarias')
