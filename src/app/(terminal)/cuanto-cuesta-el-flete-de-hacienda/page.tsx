@@ -113,8 +113,11 @@ const FAQ = [
 ]
 
 export const metadata: Metadata = {
-  title: `Cuánto cuesta el flete de hacienda: precio de la jaula por km y por piso (${lastUpdate.slice(0, 4)})`,
-  description: `El flete de hacienda se cobra por kilómetro y por piso de jaula, con mínimo por viaje en tramos cortos. Cómo se calcula, cuántos animales entran por piso y cómo incide en el precio de tranquera, con valor de referencia del novillo ($${fmt(novillo)}/kg vivo, ${lastUpdate}).`,
+  title: {
+    absolute: 'Cuánto cuesta el flete de hacienda: tarifa de jaula por km',
+  },
+  description:
+    'Cómo se cobra el flete de hacienda por km y piso de jaula, cuántos novillos o terneros entran en jaula simple o doble y cómo incide en el precio neto.',
   keywords: [
     'cuánto cuesta el flete de hacienda',
     'precio de la jaula ganado',
@@ -128,8 +131,9 @@ export const metadata: Metadata = {
     'flete de hacienda por piso de jaula',
   ],
   openGraph: {
-    title: 'Cuánto cuesta el flete de hacienda: precio de la jaula por km y por piso',
-    description: `Cómo se cobra el flete ganadero (por km, por piso, por cabeza), cuántos animales entran por piso y cómo incide en el precio de tranquera. Valores de referencia (${lastUpdate}).`,
+    title: 'Cuánto cuesta el flete de hacienda: tarifa de jaula por km',
+    description:
+      'Cómo se cobra el flete de hacienda por km y piso de jaula, cuántos novillos o terneros entran en jaula simple o doble y cómo incide en el precio neto.',
     url: PAGE_URL,
     type: 'article',
     images: [{ url: '/og-mercado.png', width: 1200, height: 630 }],
