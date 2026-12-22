@@ -21,7 +21,7 @@ Encoding: **latin-1** (no UTF-8). HTML de tablas `<TR>/<TD>` parseable por regex
 | `haciinfo000007` | hacienda1 | Analítico de ventas por consignatario (**lote-level**) | `mag-lots-pipeline.yml` → `mag_consignataria_sales_lots` → `/api/lots` ✅ pipeline revivido en v1.106.0 (cosechando) |
 | `haciinfo000011` | hacienda2 | **Totales de cabezas, importes e I.N.M.A.G.** en un período | `scrape-auctions.mjs` (fuente del INMAG diario) → `market-prices.json.inmag` + `mag_inmag_history` |
 | `haciinfo000013` | hacienda2 | **Índice Sugerido para Arrendamientos Rurales** (INMAG/ROFEX por día) | ✅ **v1.104.0**: `scrapeArrendamientoOficial()` → `market-prices.json.arrendamientoOficial` → MCP `calcular_arrendamiento` + `get_contexto_macro` + `/api/precios.indice_arrendamiento_oficial` |
-| `haciinfo000502` | hacienda1 | Precios por Categoría **RESOL-2018-32-APN-SGA#MPYT** (16 subcategorías) | `mag-detailed-prices.yml` → `mag_prices_detailed` → `/api/precios?detallado=true` + MCP `get_precios_detallados` |
+| `haciinfo000502` | hacienda1 | Precios por Categoría **RESOL-2018-32-APN-SGA#MPYT** (18 subcategorías; se leían 11 hasta la v1.271.6) | `mag-detailed-prices.yml` → `mag_prices_detailed` → `/api/precios?detallado=true` + MCP `get_precios_detallados` |
 
 ## Los que NO consumimos (oportunidades)
 
