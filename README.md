@@ -16,6 +16,138 @@ El núcleo es el **Valor de Referencia** ([`/vr`](https://www.consignatarias.com
 P10 / mediana / P90 por categoría y por rango de peso, calculada con los lotes vendidos en el
 Mercado Agroganadero. Con **Mi Ganado** el productor ve su rodeo valuado contra esa banda.
 
+---
+
+## MCP server: Argentine cattle market data for AI agents
+
+> *En castellano, abajo:* [Servidor MCP, en castellano](#servidor-mcp-en-castellano).
+
+**Registry name:** `ar.com.consignatarias/cattle-market` (official MCP Registry, namespace verified by DNS on `consignatarias.com.ar`).
+
+### Audience and scope
+
+For AI agents and the people behind them who need **Argentine cattle market data**: producers,
+buyers, livestock brokers, meat packers, lenders, analysts and foreign investors. Scope is
+Argentina only: the daily steer index (INMAG) since 2015 in ARS and USD, prices by category and
+sub-category, price dispersion, seasonality, the auction calendar, broker and meat-plant
+directories, farmland values and rents by zone, and SENASA animal-health and movement rules.
+Every answer carries its source and date, and ends with a ready-made citation line.
+It does not cover other countries' markets, except as a comparison (`international_price_gap`).
+
+### How to connect
+
+| | |
+|---|---|
+| Endpoint | `https://www.consignatarias.com.ar/api/mcp` |
+| Transport | Streamable HTTP (JSON-RPC 2.0 over `POST`; stateless) |
+| Protocol versions | `2026-07-28`, `2025-06-18`, `2025-03-26` (negotiated in `initialize`) |
+| Authentication | None for the 30 tools |
+| Docs and live demo | [`/mcp`](https://www.consignatarias.com.ar/mcp) |
+
+Claude Desktop, Cursor, VS Code or any client that reads an `mcpServers` block:
+
+```json
+{
+  "mcpServers": {
+    "consignatarias": {
+      "type": "http",
+      "url": "https://www.consignatarias.com.ar/api/mcp"
+    }
+  }
+}
+```
+
+Claude Code:
+
+```bash
+claude mcp add --transport http consignatarias https://www.consignatarias.com.ar/api/mcp
+```
+
+Raw check with `curl`:
+
+```bash
+curl -s https://www.consignatarias.com.ar/api/mcp \
+  -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+
+### Authentication, free tier and limits
+
+- **All 30 tools are free, with no key and no query quota.** Historical series come complete.
+- **Daily limits apply only to tools that write something**, per origin IP:
+  - `market_match`: 30 queries per day, and 5 registered requests per day;
+  - `cattle_buying_request`: 5 per day;
+  - `create_price_alert`: 10 per day.
+  
+  An Enterprise API key removes these limits.
+- **What is paid** is bulk download and redistribution, not the query:
+  - **Enterprise API** (Bearer key, `GET /api/precios` and `GET /api/lots`): Starter ARS 74,000/month, Growth ARS 451,000/month, Scale on request. Pricing at [`/enterprise`](https://www.consignatarias.com.ar/enterprise).
+  - **x402** pay-per-call, in USDC:
+    - full INMAG series row by row: US$0.25 (`/api/x402/inmag-historico`);
+    - cattle lot valuation: US$0.05 (`/api/x402/valuar-tropa`);
+    - farmland rent valuation: US$0.10 (`/api/x402/valuar-arrendamiento`).
+  - Redistribution terms: [`/licencia-datos`](https://www.consignatarias.com.ar/licencia-datos). Attribution is the condition of free use.
+
+### Tools
+
+Names are in English; Spanish legacy names still resolve as aliases. Descriptions are bilingual.
+
+| Tool | What it returns |
+|---|---|
+| **Market** | |
+| `cattle_price_index` | Today's INMAG: the daily volume-weighted steer index of the reference market (Cañuelas). |
+| `inmag_history` | INMAG history since 2015-01-05, in ARS or USD, any window. |
+| `livestock_prices` | Prices by category (steer, young steer, heifer, cow, bull, calf), ARS per live kg. |
+| `livestock_prices_detailed` | Prices by sub-category, with min/avg/max and head count. |
+| `consignatarias_band` | Weekly P10–P90 price spread by category (our own indicator). |
+| `price_dispersion_history` | Whether that spread is widening or tightening, as a series. |
+| `price_seasonality` | Seasonal index of the steer price in USD, by month, since 2015. |
+| `herd_liquidation_index` | Share of females in slaughter: herd liquidation vs rebuilding. |
+| `macro_context` | Parallel and official USD, FOB corn and the steer/corn spread. |
+| `international_price_gap` | Argentine steer vs US, Uruguay and Australia, USD per live kg. |
+| `broker_activity_ranking` | Brokers ranked by head traded at the reference market, with average price. |
+| **Valuation and land** | |
+| `value_cattle_lot` | Value a lot: observed P10 / median / P90 band by category and weight. |
+| `value_farmland` | Farmland value per hectare, by province and zone. |
+| `farmland_yield` | Farmland yield by zone: USD/ha, rental yield, payback years. |
+| `value_farmland_rent` | Farmland rent in ARS and USD from kg of steer per ha per year. |
+| `calculate_farmland_rent` | Convert a rent in kg of steer per ha into ARS at today's price. |
+| **Auctions and directories** | |
+| `upcoming_auctions` | Upcoming auctions by province, with place, time and stream link. |
+| `live_auctions` | Auctions live right now, with the stream link. |
+| `find_livestock_broker` | Brokers and auction houses by name, province or tax ID (CUIT). |
+| `find_meat_plant` | Licensed meat plants by name, tax ID or province. |
+| **Animal health (SENASA)** | |
+| `animal_health_plan` | Animal-health requirements, with the regulation cited. |
+| `fmd_vaccination_calendar` | Foot-and-mouth vaccination calendar by province. |
+| `livestock_movement_rules` | Requirements to move cattle, with the regulation cited. |
+| `renspa_lookup` | Validate and decode a RENSPA farm registration number. |
+| `dte_lookup` | Decode a DT-e (electronic transit document) or herd movement number. |
+| `good_farming_practices` | Good Livestock Farming Practices (Red BPA guide), 14 topics. |
+| **Acting on the market** | |
+| `market_match` | Whether there are open buyers or sellers for a request, in anonymous ranges; optional consented registration. |
+| `cattle_buying_request` | Post a buying request and get matching upcoming auctions, plus alerts. |
+| `create_price_alert` | One-shot price threshold alert, by email or webhook. |
+| `subscribe_broker_pro` | Explains the PRO plan for brokers (monthly co-branded market report). No online payment. |
+
+### Example prompts
+
+- *"How much is a 380 kg steer worth today in Argentina? Give me the price range, not a single number."* → `value_cattle_lot`
+- *"Is December usually a cheap or an expensive month to buy cattle in Argentina, measured in dollars?"* → `price_seasonality`
+- *"Which cattle auctions are live right now in Corrientes, and where can I watch them?"* → `live_auctions`
+- *"With USD 1 million, how many hectares of grazing land can I buy in Corrientes and what rental yield would they give?"* → `farmland_yield`
+
+### Servidor MCP, en castellano
+
+Endpoint `https://www.consignatarias.com.ar/api/mcp`, Streamable HTTP, sin clave. Las 30 tools son
+gratis y sin cupo. Solo las que escriben algo tienen tope diario por IP:
+- `market_match`: 30 consultas y 5 pedidos registrados;
+- `cattle_buying_request`: 5;
+- `create_price_alert`: 10.
+
+Se cobra la descarga masiva (Enterprise o x402) y la redistribución. La tabla de tools y la
+configuración de arriba valen igual. Demo con los datos del día en [`/mcp`](https://www.consignatarias.com.ar/mcp).
+
 ### Campos: el valor de la tierra, medido
 
 Relevamiento propio del **valor de la hectárea en 15 provincias y 53 zonas**, cruzando tasadores con
