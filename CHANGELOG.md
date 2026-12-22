@@ -7,7 +7,7 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
-## [Sin versión: se pone al mergear] — 2026-12-22
+## [1.271.9] — 2026-12-22
 
 ### Documentación
 - **README: sección propia del servidor MCP, en inglés y en castellano.** Lo pidió el equipo del GitHub MCP Registry (pedido 179827, 22-12) antes de aprobar `ar.com.consignatarias/cattle-market`: el README hablaba de la plataforma y el MCP ocupaba un párrafo.
