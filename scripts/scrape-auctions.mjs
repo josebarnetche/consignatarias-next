@@ -12,7 +12,7 @@
  *   6. dolarapi.com — USD blue/oficial exchange rates
  *   7. ganaderiaynegocios.com — MAG cattle prices ($/kg vivo)
  *   8. magyp.gob.ar — Corn FOB prices (USD/tn)
- *   9. UMC Haciendas Villaguay (umchv.ar/auctions/get-list) — Entre Rios, Corrientes, Buenos Aires
+ *   9. Urioste Canessa, ex UMC Haciendas Villaguay (umchv.ar/auctions/get-list) — Entre Rios, Corrientes, Buenos Aires
  */
 
 import { readFileSync, writeFileSync } from "node:fs";
@@ -861,11 +861,12 @@ async function scrapeHKAgro() {
 }
 
 // ---------------------------------------------------------------------------
-// Source 9: UMC Haciendas Villaguay (umchv.ar)
+// Source 9: Urioste Canessa SRL, ex Haciendas Villaguay SRL (umchv.ar).
+// La razón social cambió el 04-12-2026 (mismo CUIT); el slug queda igual.
 // ---------------------------------------------------------------------------
 
 async function scrapeUMCHV() {
-  console.log("[9/9] Scraping UMC Haciendas Villaguay...");
+  console.log("[9/9] Scraping Urioste Canessa (umchv.ar)...");
   const year = new Date().getFullYear();
   const html = await fetchHTML(`https://umchv.ar/auctions/get-list?year=${year}`);
   if (!html) return [];
@@ -930,8 +931,8 @@ async function scrapeUMCHV() {
     const isTv = /\btv\b/i.test(title);
 
     auctions.push({
-      title: `UMC HV — ${title}`,
-      consignatariaName: "UMC SA - Haciendas Villaguay SRL",
+      title: `Urioste Canessa — ${title}`,
+      consignatariaName: "Urioste Canessa SRL",
       consignatariaSlug: "umc-haciendas-villaguay",
       date,
       time: time || null,
@@ -941,8 +942,8 @@ async function scrapeUMCHV() {
       mainCategory: "mixto",
       estimatedHeads: null,
       description: isTv
-        ? "Remate televisado UMC Haciendas Villaguay"
-        : "Remate feria UMC Haciendas Villaguay",
+        ? "Remate televisado Urioste Canessa"
+        : "Remate feria Urioste Canessa",
       youtubeUrl: null,
       catalogUrl: null,
       source: "web",

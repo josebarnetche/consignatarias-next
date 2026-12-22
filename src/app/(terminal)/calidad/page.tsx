@@ -75,7 +75,7 @@ export default function CalidadPage() {
             </p>
           </div>
           <div className="border border-zinc-800 rounded p-3">
-            <p className="text-zinc-200 font-medium text-xs mb-1">UMC Haciendas Villaguay</p>
+            <p className="text-zinc-200 font-medium text-xs mb-1">Urioste Canessa (ex UMC Haciendas Villaguay)</p>
             <p className="text-zinc-500 text-xs">
               Scraping del calendario web. Remates de hacienda en Entre Rios.
             </p>
