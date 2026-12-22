@@ -1867,11 +1867,11 @@
       "observado": true
     },
     "vacas": {
-      "current": 2518.43,
+      "current": 2517.65,
       "prev": 2508.68,
       "change": 0.4,
       "source": "mercadoagroganadero.com.ar (observed)",
-      "latestVolume": 1525,
+      "latestVolume": 1527,
       "observedDate": "22/12/2026",
       "observado": true
     },
@@ -2053,8 +2053,8 @@
         "category": "VACAS Conserva Buena",
         "minPrice": 2000,
         "maxPrice": 2600,
-        "avgPrice": 2259.77,
-        "cabezas": 160
+        "avgPrice": 2254.93,
+        "cabezas": 162
       },
       {
         "category": "VACAS Conserva Inferior",
@@ -2095,8 +2095,8 @@
         "category": "Totales",
         "minPrice": 0,
         "maxPrice": 0,
-        "avgPrice": 3745.87,
-        "cabezas": 7847
+        "avgPrice": 3745.37,
+        "cabezas": 7849
       }
     ]
   },
