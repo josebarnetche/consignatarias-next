@@ -7,7 +7,7 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
-## [Sin versión: se pone al mergear] — 2026-12-22
+## [1.271.8] — 2026-12-22
 
 ### Corregido
 - **Urioste Canessa SRL, ex Haciendas Villaguay SRL.** La firma cambió de razón social el 04-12-2026 (mismo CUIT) y lo avisó por correo. La ficha ya mostraba el nombre nuevo, pero el scraper de `umchv.ar` seguía poniendo «UMC SA - Haciendas Villaguay SRL» en cada remate.
