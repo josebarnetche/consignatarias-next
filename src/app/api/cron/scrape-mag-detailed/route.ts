@@ -178,7 +178,7 @@ export async function POST(req: NextRequest) {
   // 2. Precios detallados (haciinfo000502), uno por cada rueda de la ventana que en la
   //    base esté incompleta. Los días de rueda salen del INMAG del paso 1, no de un día
   //    de la semana fijo. Volver a pedir es inocuo (upsert por date+subcategory), así
-  //    que una corrida tardía o fallida se repara sola en las siguientes 10 días.
+  //    que una corrida tardía o fallida se repara sola en los 10 días siguientes.
   if (inmagOk) {
     try {
       const ruedas = ruedasDeLaVentana(inmagRows, windowStartIso, targetDateIso)
