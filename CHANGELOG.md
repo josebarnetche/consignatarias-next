@@ -7,6 +7,14 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.271.10] — 2026-12-22
+
+### Corregido
+- **Logo de Urioste Canessa SRL.** El perfil y los remates de la firma seguían con el logo de UMC Haciendas Villaguay (el yacaré entre los dos óvalos). Ahora usan el logo oficial nuevo, tomado de uriostecanessa.com:
+  - `public/logos/urioste-canessa.png` (versión apilada) para el perfil y la grilla de la portada, con el azul de la marca (`#123b61`) en `logo-map.ts`;
+  - el logo horizontal en `remates-enriq.json` para las tarjetas de remate, y la web de la firma pasa a uriostecanessa.com.
+  - `umc-villaguay.png` queda en el repositorio sin uso.
+
 ## [1.271.9] — 2026-12-22
 
 ### Documentación
