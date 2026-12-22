@@ -7,6 +7,15 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [Sin versión: se pone al mergear] — 2026-12-22
+
+### Documentación
+- **README: sección propia del servidor MCP, en inglés y en castellano.** Lo pidió el equipo del GitHub MCP Registry (pedido 179827, 22-12) antes de aprobar `ar.com.consignatarias/cattle-market`: el README hablaba de la plataforma y el MCP ocupaba un párrafo.
+  - Cómo conectarse: endpoint, transporte, versiones de protocolo y configuración de ejemplo para clientes con `mcpServers`, Claude Code y `curl`.
+  - Qué es gratis y qué se cobra: las 30 tools sin clave ni cupo; topes diarios por IP solo en las que escriben; descarga masiva por Enterprise o x402, con los precios del código.
+  - Tabla de las 30 tools por tema, cuatro preguntas de ejemplo, público y alcance.
+  - Verificado contra el servidor en vivo: `tools/list` devuelve 30 tools e `initialize` negocia `2026-07-28`.
+
 ## [1.271.8] — 2026-12-22
 
 ### Corregido
