@@ -7,6 +7,17 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [Sin versión: se pone al mergear] — rama `fix/leads-relleno-y-provincia`
+
+### Corregido
+- **El parte de El Ovejero ya no cruza consultas con datos de relleno.** El 21-12 armó cruces con consultas cargadas con `aaa@aaa.aaa`, `1@memo.com` y el teléfono `1111111111`. Ahora `contactoDeRelleno()` (`src/lib/leads/triage.ts`) las detecta con señales estrechas: teléfono de un solo dígito repetido o correlativo, usuario o dominio de email de un solo carácter repetido. Un error de tipeo como `hotmal.com` no cuenta.
+  - Al entrar (formulario general, MCP y formulario de campos) van a `needs_review` con el motivo en `notes`. Nunca se descartan solas.
+  - El Ovejero las deja fuera de cruces, ranking y consultas, y cuenta cuántas quedaron afuera en `totales.rellenoIgnorados`.
+- **El formulario de campos valida la zona contra la provincia.** El 21-12 una consulta de Saladas (Corrientes) llegó desde la página de Corrientes con la provincia «BUENOS AIRES», y la tasación automática salió con el valor de Buenos Aires: US$ 3.400/ha en lugar de unos US$ 1.900. `controlarProvincia()` (`src/lib/provincia-de-zona.ts`) busca la zona en un padrón de 571 nombres: los departamentos de la serie oficial de MAGyP más las localidades de Corrientes. El padrón vive en `src/lib/data/departamentos-provincia.json` y se genera con `scripts/departamentos-provincia.mjs`.
+  - Si la zona figura en una sola provincia, distinta de la declarada, y la consulta llegó desde la página de esa provincia, se corrige la provincia y se deja la nota.
+  - Si no hay forma de confirmarlo, la consulta va a revisión y no sale ningún correo automático con un valor.
+  - Si la zona figura en varias provincias (Mercedes) o en ninguna, manda la provincia declarada.
+
 ## [1.271.10] — 2026-12-22
 
 ### Corregido

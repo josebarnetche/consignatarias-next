@@ -61,6 +61,45 @@ export interface TriageInput {
   hectareas?: number | null
   message?: string | null
   name?: string | null
+  email?: string | null
+  phone?: string | null
+}
+
+/**
+ * ¿El contacto es de relleno? Devuelve el motivo, o null si parece real.
+ *
+ * Nació el 22-12-2026: el parte de El Ovejero del 21-12 armó cruces con consultas
+ * cargadas con `aaa@aaa.aaa`, `1@memo.com` y el teléfono `1111111111`. Son pruebas
+ * o gente que no quiere dejar sus datos: con ese contacto no se puede llamar a
+ * nadie, y cruzarlas con una consulta real hace perder tiempo.
+ *
+ * Señales deliberadamente estrechas (las que ya vimos), para no marcar a nadie
+ * real: un dominio como `hotmal.com` es un error de tipeo, no relleno.
+ *  · Teléfono con un solo dígito repetido (1111111111) o la escalera 1234567890.
+ *  · Email cuyo usuario es un único carácter repetido (`aaa`, `1`, `xx`).
+ *  · Email con un dominio hecho de un solo carácter repetido (`aaa.aaa`).
+ *
+ * Si hay un email de relleno pero el teléfono es real, igual se marca: la
+ * revisión lo devuelve a `new` en un clic, y nunca se descarta solo.
+ */
+export function contactoDeRelleno(email?: string | null, phone?: string | null): string | null {
+  const digitos = (phone || '').replace(/\D/g, '')
+  if (digitos.length >= 6) {
+    if (/^(\d)\1+$/.test(digitos)) return `teléfono de relleno (${digitos.slice(0, 4)}…)`
+    if ('01234567890'.includes(digitos) || '9876543210'.includes(digitos)) {
+      return 'teléfono de relleno (números correlativos)'
+    }
+  }
+
+  const e = norm(email)
+  if (e.includes('@')) {
+    const [usuario, dominio = ''] = e.split('@')
+    const usuarioPlano = usuario.replace(/[._-]/g, '')
+    if (usuarioPlano.length > 0 && /^(.)\1*$/.test(usuarioPlano)) return 'email de relleno (usuario de un solo carácter)'
+    const dominioPlano = dominio.replace(/\./g, '')
+    if (dominioPlano.length > 0 && /^(.)\1*$/.test(dominioPlano)) return 'email de relleno (dominio inventado)'
+  }
+  return null
 }
 
 /**
@@ -71,8 +110,12 @@ export interface TriageInput {
  *     Sin eso ninguna firma sabe de dónde le hablan (es el mismo criterio que el
  *     Ovejero ya aplica en `leadConsultable()` para no salir a preguntar al vacío).
  *  2. El mensaje nombra un rubro de proveedor.
+ *  3. El contacto es de relleno (ver `contactoDeRelleno`).
  */
 export function triageLead(input: TriageInput): TriageResult {
+  const relleno = contactoDeRelleno(input.email, input.phone)
+  if (relleno) return { status: 'needs_review', motivo: relleno }
+
   const texto = `${norm(input.message)} ${norm(input.name)}`
 
   const rubro = RUBROS_PROVEEDOR.find((r) => texto.includes(r))

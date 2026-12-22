@@ -52,7 +52,16 @@ export function consultaALead(
   const province = q.provincia?.slice(0, 60) ?? null
   const est = esCampo ? { estimatedValueArs: null, feeArs: null, feePct: 1 } : estimateOperation({ headCount, category })
   const message = 'Consulta desde un agente de IA (MCP, market_match) con consentimiento explícito para ser contactado.'
-  const triage = triageLead({ intent: q.quiere, province, headCount, hectareas, message, name: contacto.nombre })
+  const triage = triageLead({
+    intent: q.quiere,
+    province,
+    headCount,
+    hectareas,
+    message,
+    name: contacto.nombre,
+    email: contacto.email,
+    phone: contacto.telefono,
+  })
   return {
     intent: q.quiere,
     category,
