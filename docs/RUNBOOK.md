@@ -44,7 +44,7 @@
 | Workflow | Schedule (UTC) | Hace | Auth | Loguea a cron_runs |
 |---|---|---|---|---|
 | scrape-auctions | diario 14 ART | scrapea remates + precios → commit | (script, no route) | ✅ cron-hook |
-| mag-detailed-prices | 15:30 ART L-V | 16 subcategorías MAG | CRON_SECRET | ✅ cron-hook |
+| mag-detailed-prices | 15:30 ART L-V (antes del mediodía lee el día anterior) | 18 subcategorías MAG, ventana de 10 días | CRON_SECRET | ✅ cron-hook |
 | mag-lots-pipeline | Mar/Mié/Vie | datos lote-level | CRON_SECRET | ✅ cron-hook |
 | backfill-inmag / backfill-usd | bajo demanda | rellena series | CRON_SECRET | ✅ cron-hook |
 | scrape-senasa-habilitados | mensual | padrón SENASA | (script) | ✅ cron-hook |

@@ -59,7 +59,7 @@ Every day at 14:00 ART (17:00 UTC), 7 days a week, the scraper:
 | Workflow | Cadence (ART) | What it does |
 |---|---|---|
 | `scrape-auctions` | daily 14:00 | Main auction + market-prices scrape |
-| `mag-detailed-prices` | Lun–Vie 19:37 | MAG 16 sub-categorías + INMAG daily, USD blue |
+| `mag-detailed-prices` | Lun–Vie 19:37 | MAG 18 sub-categorías (ruedas incompletas de 10 días) + INMAG daily, USD blue |
 | `mag-lots-pipeline` | Mar/Mié/Vie 19:42 | Lote-level scraper, refreshes `mag_consignatarias` master + populates `mag_consignataria_sales_lots` |
 | `scrape-senasa-habilitados` | monthly, 1st 04:23 | SENASA registry snapshot (Ciclo I/II/III) + merge into `frigorificos.json` |
 | `quota-alerts` | Mon 10:00 | API consumers at ≥ 80% monthly quota |

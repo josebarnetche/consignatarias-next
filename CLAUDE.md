@@ -3,7 +3,7 @@
 > **For AI agents and new contributors.** This file is the *single one-screen briefing*. For depth, read in order:
 > [`README.md`](./README.md) → [`CHANGELOG.md`](./CHANGELOG.md) → [`ROADMAP.md`](./ROADMAP.md).
 
-**Current version:** v1.271.6 (2026-12-21). See [CHANGELOG.md](CHANGELOG.md) for the full history. Brand system v2.0 (desde v1.88): **identidad v2.0 aplicada a todo el sitio** — isotipo/favicons/OGs (helper `src/lib/og/brand.tsx`), consolidación de acentos (cielo único acento de marca; emerald/amber solo semánticos — doctrina de `src/lib/ui/tokens.ts`), El Corredor manifest-driven, universo gráfico dentro de las páginas (`public/marca/`: glifos e íconos COLOR en chips hueso, martillazo animado, hero-pampa) y terminal/overview bajo el manual. El sistema de marca fuente vive en `marca/` (gitignorado; manual navegable en `marca/manual/index.html`). Versioning policy: [docs/VERSIONING.md](docs/VERSIONING.md) — the Enterprise API contract (still v1.0.0) is the MAJOR boundary, so the product stays on 1.x.
+**Current version:** v1.271.7 (2026-12-22). See [CHANGELOG.md](CHANGELOG.md) for the full history. Brand system v2.0 (desde v1.88): **identidad v2.0 aplicada a todo el sitio** — isotipo/favicons/OGs (helper `src/lib/og/brand.tsx`), consolidación de acentos (cielo único acento de marca; emerald/amber solo semánticos — doctrina de `src/lib/ui/tokens.ts`), El Corredor manifest-driven, universo gráfico dentro de las páginas (`public/marca/`: glifos e íconos COLOR en chips hueso, martillazo animado, hero-pampa) y terminal/overview bajo el manual. El sistema de marca fuente vive en `marca/` (gitignorado; manual navegable en `marca/manual/index.html`). Versioning policy: [docs/VERSIONING.md](docs/VERSIONING.md) — the Enterprise API contract (still v1.0.0) is the MAJOR boundary, so the product stays on 1.x.
 
 > **Tema claro (desde v1.217.0, Fases 1-2 de [docs/PLAN-TEMA-WHITE.md](docs/PLAN-TEMA-WHITE.md)):**
 > el sitio abre en **claro** (blanco puro, acento `blue-700`), con un botón en el header
@@ -130,7 +130,7 @@ neto en mano, comparador, spread, seasonality, INMAG history) are free. The prod
 | Provincias | 12 | |
 | MAG consignatarias (master list) | 44 | `mag_consignatarias` table |
 | INMAG daily series | 2335 rows (2015→today) | `mag_inmag_history` table |
-| MAG sub-categorías diarias | 16 | `mag_prices_detailed` table |
+| MAG sub-categorías diarias | 18 (hasta la v1.271.6 se guardaban 11) | `mag_prices_detailed` table |
 | USD blue series | 5754 rows (2011→today) | `usd_blue_history` table |
 
 ---
@@ -139,7 +139,7 @@ neto en mano, comparador, spread, seasonality, INMAG history) are free. The prod
 
 ```
 14:00 ART  scrape-auctions.yml         → remates.json + market-prices.json + lotes-dcac.json + lotes-matches.json (git commit → Vercel rebuild)
-15:30 ART  mag-detailed-prices.yml     → mag_prices_detailed (16 sub-cats per day, Lun-Vie)
+15:30 ART  mag-detailed-prices.yml     → mag_prices_detailed (18 sub-cats; rehace las ruedas incompletas de los últimos 10 días; días de rueda según el INMAG)
 16:00 ART  mag-lots-pipeline.yml       → mag_consignataria_sales_lots (lote-level, Mar/Mié/Vie)
 + hourly   post-remate-outreach.yml    → outreach to consignatarias after their auction (rate-limit 30d per recipient)
 Mon 10 ART quota-alerts.yml            → email at 80%+ usage

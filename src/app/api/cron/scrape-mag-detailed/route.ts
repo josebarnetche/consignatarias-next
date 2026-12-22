@@ -1,6 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireServiceClient } from '@/lib/supabase'
 import { authorizeCron } from '@/lib/cron-auth'
+import {
+  fechaObjetivoArg,
+  hayRuedaReciente,
+  isoMenosDias,
+  parseDetallado,
+  parseInteger,
+  parseNumber,
+  ruedasAPedir,
+  ruedasDeLaVentana,
+} from '@/lib/mag-detallado'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -15,52 +25,15 @@ export const maxDuration = 60
  * after the one-shot backfill.
  *
  * Auth: x-cron-secret header or ?secret= query param.
- * Optional ?date=YYYY-MM-DD to backfill a specific date (default: today).
+ * Optional ?date=YYYY-MM-DD to backfill a specific date (default: hoy en Buenos Aires,
+ * o ayer si corre antes del mediodía — ver fechaObjetivoArg en src/lib/mag-detallado.ts).
  */
 
 const USER_AGENT = 'consignatarias.com.ar scraper (contact: agro@memola.com.ar)'
 const URL_BASE_DETAILED = 'https://www.mercadoagroganadero.com.ar/dll/hacienda1.dll/haciinfo000502'
-/**
- * El MAG opera martes, miércoles y viernes. Un scrape vacío un jueves es normal; un
- * scrape vacío un miércoles significa que algo se rompió.
- */
-function esDiaDeRueda(iso: string): boolean {
-  const dia = new Date(`${iso}T12:00:00Z`).getUTCDay() // 0=domingo
-  return dia === 2 || dia === 3 || dia === 5
-}
-
 const URL_BASE_INMAG = 'https://www.mercadoagroganadero.com.ar/dll/hacienda2.dll/haciinfo000011'
 const URL_DOLAR_BLUE = 'https://dolarapi.com/v1/dolares/blue'
 const URL_DOLAR_OFICIAL = 'https://dolarapi.com/v1/dolares/oficial'
-
-/**
- * Subcategory → { group, threshold } mapping. group is the canonical
- * category our public API speaks; threshold encodes the weight bucket.
- */
-const SUBCAT_MAP: Record<string, { group: string; threshold: string | null }> = {
-  'NOVILLOS Esp.Joven + 430': { group: 'novillos', threshold: 'esp_joven_plus_430' },
-  'NOVILLOS Regular h 430': { group: 'novillos', threshold: 'regular_h_430' },
-  'NOVILLOS Regular + 430': { group: 'novillos', threshold: 'regular_plus_430' },
-  'NOVILLITOS Esp. h 390': { group: 'novillitos', threshold: 'esp_h_390' },
-  'NOVILLITOS Esp. + 390': { group: 'novillitos', threshold: 'esp_plus_390' },
-  'NOVILLITOS Regular': { group: 'novillitos', threshold: 'regular' },
-  'VAQUILLONAS Esp. h 390': { group: 'vaquillonas', threshold: 'esp_h_390' },
-  'VAQUILLONAS Esp. + 390': { group: 'vaquillonas', threshold: 'esp_plus_390' },
-  'VAQUILLONAS Regular': { group: 'vaquillonas', threshold: 'regular' },
-  'VACAS Esp.Joven h 430': { group: 'vacas', threshold: 'esp_joven_h_430' },
-  'VACAS Esp.Joven + 430': { group: 'vacas', threshold: 'esp_joven_plus_430' },
-  'VACAS Regular': { group: 'vacas', threshold: 'regular' },
-  'VACAS Conserva Buena': { group: 'vacas', threshold: 'conserva_buena' },
-  'VACAS Conserva Inferior': { group: 'vacas', threshold: 'conserva_inferior' },
-  'TOROS Esp.': { group: 'toros', threshold: 'esp' },
-  'TOROS Regular': { group: 'toros', threshold: 'regular' },
-  'MEJ Esp. h 430': { group: 'mej', threshold: 'esp_h_430' },
-  'MEJ Regular': { group: 'mej', threshold: 'regular' },
-}
-
-function normalizeSubcat(raw: string): string {
-  return raw.replace(/\s+/g, ' ').trim()
-}
 
 function ddmmyyyy(iso: string): string {
   const [y, m, d] = iso.split('-')
@@ -80,39 +53,6 @@ function ddmmyyyy(iso: string): string {
  * Diez días cubren un fin de semana largo más un par de corridas fallidas.
  */
 const LOOKBACK_DAYS = 10
-
-function isoMinusDays(iso: string, days: number): string {
-  const d = new Date(`${iso}T12:00:00Z`)
-  d.setUTCDate(d.getUTCDate() - days)
-  return d.toISOString().slice(0, 10)
-}
-
-function parseNumber(s: string): number | null {
-  const cleaned = s.replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(/,/g, '.')
-  const v = parseFloat(cleaned)
-  return Number.isFinite(v) ? v : null
-}
-
-function parseInteger(s: string): number | null {
-  const cleaned = s.replace(/[^\d-]/g, '')
-  const v = parseInt(cleaned, 10)
-  return Number.isFinite(v) ? v : null
-}
-
-interface ParsedRow {
-  date: string
-  subcategory: string
-  category_group: string
-  weight_threshold: string | null
-  price_min: number | null
-  price_max: number | null
-  price_avg: number | null
-  price_median: number | null
-  head_count: number | null
-  total_amount: number | null
-  total_kgs: number | null
-  kg_avg: number | null
-}
 
 interface InmagRow {
   date: string
@@ -157,49 +97,6 @@ function parseInmag(html: string): InmagRow[] {
   return rows
 }
 
-function parsePage(html: string, isoDate: string): ParsedRow[] {
-  // Capture rows where first TD is a subcat label and the next 8 TDs are numeric
-  const rowRegex =
-    /<TR[^>]*>\s*<TD[^>]*>\s*([^<]+?)\s*<\/TD>\s*<TD[^>]*>([^<]+)<\/TD>\s*<TD[^>]*>([^<]+)<\/TD>\s*<TD[^>]*>([^<]+)<\/TD>\s*<TD[^>]*>([^<]+)<\/TD>\s*<TD[^>]*>([^<]+)<\/TD>\s*<TD[^>]*>([^<]+)<\/TD>\s*<TD[^>]*>([^<]+)<\/TD>\s*<TD[^>]*>([^<]+)<\/TD>/gi
-
-  const rows: ParsedRow[] = []
-  let match: RegExpExecArray | null
-  while ((match = rowRegex.exec(html)) !== null) {
-    const [
-      ,
-      label,
-      minS,
-      maxS,
-      avgS,
-      medS,
-      headS,
-      importeS,
-      kgsS,
-      kgAvgS,
-    ] = match
-
-    const subcategory = normalizeSubcat(label)
-    const map = SUBCAT_MAP[subcategory]
-    if (!map) continue // skip header/footer/unknown rows
-
-    rows.push({
-      date: isoDate,
-      subcategory,
-      category_group: map.group,
-      weight_threshold: map.threshold,
-      price_min: parseNumber(minS),
-      price_max: parseNumber(maxS),
-      price_avg: parseNumber(avgS),
-      price_median: parseNumber(medS),
-      head_count: parseInteger(headS),
-      total_amount: parseNumber(importeS),
-      total_kgs: parseNumber(kgsS),
-      kg_avg: parseNumber(kgAvgS),
-    })
-  }
-  return rows
-}
-
 export async function POST(req: NextRequest) {
   // Fail CLOSED in every environment (was only enforced when NODE_ENV==='production').
   if (!authorizeCron(req)) {
@@ -219,26 +116,16 @@ export async function POST(req: NextRequest) {
     const [y, m, d] = dateParam.split('-')
     targetDateMag = `${d}/${m}/${y}`
   } else {
-    // La fecha va en hora de BUENOS AIRES, no en UTC.
-    //
-    // El cron está agendado 22:37 UTC (19:37 ART), pero GitHub Actions lo retrasa seguido
-    // y desde el 27-ago-2026 viene ejecutando entre las 00:30 y las 06:18 UTC. Con
-    // `toISOString()` eso significaba pedirle al MAG el día SIGUIENTE al que corresponde
-    // en Argentina — una fecha en la que todavía no hubo rueda—, así que el scrape volvía
-    // vacío. Ocho días sin INMAG, incluidas las dos últimas ruedas de agosto.
-    //
-    // Los runs hasta el 25-ago corrían 22:56-22:59 UTC y funcionaban; el bug estuvo
-    // latente todo ese tiempo esperando que Actions se demorara media hora.
-    const hoyArg = new Date().toLocaleDateString('en-CA', {
-      timeZone: 'America/Argentina/Buenos_Aires',
-    })
-    targetDateIso = hoyArg
-    const [y, m, d] = hoyArg.split('-')
-    targetDateMag = `${d}/${m}/${y}`
+    // La fecha va en hora de BUENOS AIRES, no en UTC (agosto 2026: con toISOString()
+    // una corrida demorada pedía el día siguiente). Y antes del mediodía argentino se
+    // toma el día ANTERIOR: el 22-12-2026 la corrida del lunes salió 00:28 ART del
+    // martes, pidió la rueda del martes, que no había pasado, y devolvió 500.
+    targetDateIso = fechaObjetivoArg(new Date())
+    targetDateMag = ddmmyyyy(targetDateIso)
   }
 
   // La ventana que se vuelve a barrer en cada corrida (ver LOOKBACK_DAYS).
-  const windowStartIso = isoMinusDays(targetDateIso, LOOKBACK_DAYS)
+  const windowStartIso = isoMenosDias(targetDateIso, LOOKBACK_DAYS)
   const windowStartMag = ddmmyyyy(windowStartIso)
 
   const supabase = requireServiceClient()
@@ -246,37 +133,17 @@ export async function POST(req: NextRequest) {
     date: targetDateIso,
     window: `${windowStartIso}..${targetDateIso}`,
     detailed_upserted: 0,
+    detailed_days: [] as string[],
     inmag_upserted: 0,
     novillito_upserted: 0,
     usd_upserted: 0,
     errors: [] as string[],
   }
 
-  // 1. Detailed 16 sub-categories (haciinfo000502)
-  try {
-    const urlDetailed =
-      `${URL_BASE_DETAILED}?txtFECHAINI=${encodeURIComponent(targetDateMag)}` +
-      `&txtFECHAFIN=${encodeURIComponent(targetDateMag)}&LISTADO=SI`
-    const res = await fetch(urlDetailed, { headers: { 'User-Agent': USER_AGENT } })
-    if (!res.ok) throw new Error(`HTTP ${res.status}`)
-    const html = await res.text()
-    const rows = parsePage(html, targetDateIso)
-
-    if (rows.length > 0) {
-      const { error } = await supabase
-        .from('mag_prices_detailed')
-        .upsert(rows, { onConflict: 'date,subcategory' })
-      if (error) result.errors.push(`detailed upsert: ${error.message}`)
-      else result.detailed_upserted = rows.length
-    }
-  } catch (err) {
-    result.errors.push(
-      `detailed fetch: ${err instanceof Error ? err.message : 'unknown'}`,
-    )
-  }
-
-  // 2. Headline INMAG row (haciinfo000011) for the same date — keeps
-  //    mag_inmag_history current going forward after the one-shot backfill.
+  // 1. INMAG (haciinfo000011) de toda la ventana. Va PRIMERO: sus filas dicen qué días
+  //    hubo rueda, y con eso se piden los precios detallados del paso 2.
+  let inmagRows: ReturnType<typeof parseInmag> = []
+  let inmagOk = false
   try {
     const urlInmag =
       `${URL_BASE_INMAG}?txtFECHAINI=${encodeURIComponent(windowStartMag)}` +
@@ -284,7 +151,8 @@ export async function POST(req: NextRequest) {
     const res = await fetch(urlInmag, { headers: { 'User-Agent': USER_AGENT } })
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
     const html = await res.text()
-    const inmagRows = parseInmag(html)
+    inmagRows = parseInmag(html)
+    inmagOk = true
     if (inmagRows.length > 0) {
       const { error } = await supabase
         .from('mag_inmag_history')
@@ -292,18 +160,73 @@ export async function POST(req: NextRequest) {
       if (error) result.errors.push(`inmag upsert: ${error.message}`)
       else result.inmag_upserted = inmagRows.length
     }
-    if (esDiaDeRueda(targetDateIso) && !inmagRows.some((r) => r.date === targetDateIso)) {
-      // Que falte la rueda del propio día en un día de rueda ES un error. Sin esto el
-      // cron devolvía `{ok:true, inmag_upserted:0, errors:[]}` y el tablero daba verde
-      // mientras la serie se congelaba: ocho días sin que nadie se enterara.
+    const ruedas = ruedasDeLaVentana(inmagRows, windowStartIso, targetDateIso)
+    if (!hayRuedaReciente(ruedas, targetDateIso)) {
+      // Cinco días sin ninguna rueda en la serie solo pasan si el MAG dejó de publicar o
+      // cambió el DLL. Reemplaza el chequeo por día fijo (martes, miércoles y viernes):
+      // el MAG también opera otros días y antes no se sabía qué día era rueda.
       result.errors.push(
-        `inmag: la ventana ${windowStartMag}..${targetDateMag} no trajo la rueda de ${targetDateMag}, que es día de rueda — ¿publicó tarde el MAG o cambió el DLL?`,
+        `inmag: la ventana ${windowStartMag}..${targetDateMag} no trajo ninguna rueda en los últimos 5 días — ¿cambió el DLL del MAG?`,
       )
     }
   } catch (err) {
     result.errors.push(
       `inmag fetch: ${err instanceof Error ? err.message : 'unknown'}`,
     )
+  }
+
+  // 2. Precios detallados (haciinfo000502), uno por cada rueda de la ventana que en la
+  //    base esté incompleta. Los días de rueda salen del INMAG del paso 1, no de un día
+  //    de la semana fijo. Volver a pedir es inocuo (upsert por date+subcategory), así
+  //    que una corrida tardía o fallida se repara sola en los 10 días siguientes.
+  if (inmagOk) {
+    try {
+      const ruedas = ruedasDeLaVentana(inmagRows, windowStartIso, targetDateIso)
+      const filasEnBase = new Map<string, number>()
+      if (ruedas.length > 0) {
+        const { data, error } = await supabase
+          .from('mag_prices_detailed')
+          .select('date')
+          .gte('date', windowStartIso)
+          .lte('date', targetDateIso)
+        if (error) throw new Error(`lectura de la base: ${error.message}`)
+        for (const r of data ?? []) {
+          const d = String((r as { date: string }).date).slice(0, 10)
+          filasEnBase.set(d, (filasEnBase.get(d) ?? 0) + 1)
+        }
+      }
+      for (const dia of ruedasAPedir(ruedas, filasEnBase)) {
+        const diaMag = ddmmyyyy(dia)
+        const urlDetailed =
+          `${URL_BASE_DETAILED}?txtFECHAINI=${encodeURIComponent(diaMag)}` +
+          `&txtFECHAFIN=${encodeURIComponent(diaMag)}&LISTADO=SI`
+        const res = await fetch(urlDetailed, { headers: { 'User-Agent': USER_AGENT } })
+        if (!res.ok) {
+          result.errors.push(`detailed ${dia}: HTTP ${res.status}`)
+          continue
+        }
+        const rows = parseDetallado(await res.text(), dia)
+        const inmagDelDia = inmagRows.find((r) => r.date === dia)
+        if (rows.length === 0) {
+          // Rueda con INMAG calculado y tablero vacío = el formato cambió o el MAG no
+          // publicó el detalle. Una rueda chica sin INMAG calculado puede no tenerlo.
+          if (inmagDelDia?.inmag_calculated) {
+            result.errors.push(`detailed ${dia}: el MAG no devolvió subcategorías para una rueda con INMAG`)
+          }
+          continue
+        }
+        const { error } = await supabase
+          .from('mag_prices_detailed')
+          .upsert(rows, { onConflict: 'date,subcategory' })
+        if (error) result.errors.push(`detailed upsert ${dia}: ${error.message}`)
+        else {
+          result.detailed_upserted += rows.length
+          result.detailed_days.push(dia)
+        }
+      }
+    } catch (err) {
+      result.errors.push(`detailed fetch: ${err instanceof Error ? err.message : 'unknown'}`)
+    }
   }
 
   // 2b. Serie Novillitos 401/420 (haciinfo000307) para la misma fecha —
@@ -429,7 +352,7 @@ export async function POST(req: NextRequest) {
     ok: result.errors.length === 0,
     ...result,
     ...(allEmpty
-      ? { note: 'No data — likely a non-trading day (MAG operates martes/miércoles/viernes).' }
+      ? { note: 'Sin datos nuevos: la ventana ya estaba completa o no hubo rueda.' }
       : {}),
   }, { status: result.errors.length > 0 ? 500 : 200 })
 }

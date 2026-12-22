@@ -7,6 +7,17 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.271.7] — 2026-12-22
+
+### Corregido
+- **Precios detallados del MAG (`mag-detailed-prices`): fecha, huecos y lectura.**
+  - **Fecha.** GitHub largó la corrida del lunes 21-12 a las 00:28 ART del martes. La ruta pidió la rueda del martes, que todavía no había pasado, y devolvió 500. Ahora, antes del mediodía argentino, lee el día anterior (`fechaObjetivoArg`).
+  - **Huecos.** Cada corrida vuelve a pedir las ruedas de los últimos 10 días que están incompletas en `mag_prices_detailed`, como ya hacía el INMAG. Al 22-12 faltaban el 9, 10, 14 y 21 de diciembre, y del 20 al 27 de noviembre.
+  - **Días de rueda.** Salen del INMAG (días con hacienda vendida), en lugar de martes, miércoles y viernes fijos: el MAG también operó el lunes 14 y el jueves 10 de diciembre. El aviso de error pasa a ser «cinco días sin ninguna rueda».
+  - **Lectura.** El regex viejo perdía la primera fila de cada grupo (`<TD><BR>NOVILLOS…`) y las celdas sin cerrar, así que leía 11 de las 18 subcategorías. El lector nuevo va celda por celda (`parseDetallado`) y lee las 18.
+  - La lógica pasó a `src/lib/mag-detallado.ts`. Pruebas en `src/lib/mag-detallado.test.ts`, con el HTML real del 01-12 y del 15-12 en `src/lib/__fixtures__/mag-detallado/`.
+  - Fuera de la ventana de 10 días, el historial sigue con 11 subcategorías por día. Completarlo requiere una recarga aparte.
+
 ## [1.271.6] — 2026-12-21
 
 ### Corregido

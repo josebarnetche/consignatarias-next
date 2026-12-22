@@ -1,17 +1,20 @@
 name: MAG Detailed Prices (16 sub-categories)
 
-# Daily fetch of MAG haciinfo000502. MAG operates Mar/Mié/Vie (2/3/5).
+# Daily fetch of MAG haciinfo000502. Los días de rueda salen del INMAG (el MAG también
+# opera lunes y jueves); cada corrida rehace las ruedas incompletas de los últimos 10 días.
+# Si Actions la larga antes del mediodía ART, la ruta lee el día anterior (22-12-2026:
+# la corrida del lunes salió 00:28 ART del martes y pidió una rueda que no había pasado).
 # Cron at 22:37 UTC (19:37 ART), post-MAG publish window. Minute 37 (not :00
 # or :30) avoids GH Actions schedule-throttling for round-time crons — empirical
 # 2026-05-18 miss observed at :30.
-# The route is a no-op on non-trading days (returns rows_parsed: 0).
+# Sin ruedas nuevas la ruta no escribe precios detallados.
 on:
   schedule:
     - cron: '37 22 * * 1-5'
   workflow_dispatch:
     inputs:
       date:
-        description: 'Optional date YYYY-MM-DD (default: today)'
+        description: 'Optional date YYYY-MM-DD (default: hoy ART, o ayer antes del mediodía)'
         required: false
 
 jobs:
