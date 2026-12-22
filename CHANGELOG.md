@@ -7,6 +7,15 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.271.8] — 2026-12-22
+
+### Corregido
+- **Urioste Canessa SRL, ex Haciendas Villaguay SRL.** La firma cambió de razón social el 04-12-2026 (mismo CUIT) y lo avisó por correo. La ficha ya mostraba el nombre nuevo, pero el scraper de `umchv.ar` seguía poniendo «UMC SA - Haciendas Villaguay SRL» en cada remate.
+  - `scripts/scrape-auctions.mjs` (fuente 9) pasa a «Urioste Canessa SRL». El slug `umc-haciendas-villaguay` no cambia, así que los enlaces y el mapeo a `umc-villaguay` siguen iguales.
+  - Se corrigieron los 72 remates de `src/lib/data/remates.json` (nombre, título y descripción).
+  - También se corrigieron la reseña de la firma (`consignataria-persona-seed.json`), las páginas de remates de Entre Ríos y Corrientes y `/calidad`.
+  - El remate de la Expo Mercedes del 04-09 queda con el nombre de ese momento.
+
 ## [1.271.7] — 2026-12-22
 
 ### Corregido

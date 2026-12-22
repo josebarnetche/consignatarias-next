@@ -279,6 +279,12 @@ semánticos, `ink`), nunca con un hex nuevo: `scripts/check-no-hardcoded-hex.mjs
 `pnpm check`) lo controla. Las imágenes de `public/marca/` tienen su variante `-claro`
 (`scripts/marca-variantes-claro.sh`) y se usan con `<ImagenTema>`. Detalle en [`CLAUDE.md`](./CLAUDE.md).
 
+Cambio de razón social de una firma: el nombre que se muestra sale de `displayName` en
+`src/lib/data/consignataria-slugs.ts`, pero los remates guardan el nombre que pone el scraper
+(`scripts/scrape-auctions.mjs`) y algunos textos lo repiten a mano. Hay que cambiar los tres, más
+`src/lib/data/remates.json`. El slug no se toca, así no se rompen los enlaces. Ejemplo: Haciendas
+Villaguay SRL → Urioste Canessa SRL (22-12-2026).
+
 API contract: [**/api-docs**](https://www.consignatarias.com.ar/api-docs).
 
 ---
