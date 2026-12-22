@@ -17,7 +17,6 @@ import CierreMensualSubscribe from '@/components/CierreMensualSubscribe'
 import SellZoneAlertSignup from '@/components/SellZoneAlertSignup'
 import SellZoneBadge from '@/components/SellZoneBadge'
 import { InmagDecadaCompleta } from '@/components/market/InmagDecadaCompleta'
-import LoginGate from '@/components/LoginGate'
 import { MarketHero, type MarketHeroStat } from '@/components/market'
 import { Delta, DataTable, PriceCell, type DataColumn } from '@/components/ui'
 import { signedTone, SEMANTIC_HEX } from '@/lib/ui/tokens'
@@ -523,7 +522,7 @@ export default function InmagPage() {
           </div>
         </section>
 
-        {/* La década completa — histórico + estacionalidad (z-score mes×año) + CSV.
+        {/* La década completa — histórico + estacionalidad (INMAG en dólares, mes×año) + CSV.
             Gancho gratis (heatmap reciente + mejor/peor mes histórico + lectura
             del mes en curso) visible para todos; la década completa, el ranking
             mes a mes y la descarga CSV viven gated en <ProReveal>. */}
@@ -531,12 +530,14 @@ export default function InmagPage() {
           <h2 className="text-xl font-semibold text-ink mb-2">La década completa</h2>
           <p className="text-sm text-zinc-500 mb-6 max-w-2xl">
             ¿Qué mes históricamente conviene vender el novillo? El INMAG desde 2015,
-            mes contra mes, sin el ruido de la inflación — más la serie completa en CSV.
+            medido en dólares para sacar la inflación — más la serie completa en CSV.
           </p>
           <Suspense fallback={<div className="h-[420px] bg-zinc-900/30 rounded-2xl animate-pulse" />}>
-            <LoginGate feature="La década completa del INMAG" minHeight={360}>
+            {/* Sin <LoginGate> desde el 22-12-2026: el MCP (price_seasonality) y el
+                video «La vuelta del año» mandan acá, y quien llegaba sin cuenta veía
+                el cartel de ingreso en lugar del mejor y el peor mes. El ranking y la
+                descarga siguen con su propio gate adentro. */}
             <InmagDecadaCompleta />
-            </LoginGate>
           </Suspense>
         </section>
 

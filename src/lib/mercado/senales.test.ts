@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import {
-  aMensual, estacionalidad, rentaCampo, posicionHistorica, MIN_ANIOS_ESTACIONAL,
+  aMensual, dolarizarInmag, estacionalidad, rentaCampo, posicionHistorica, MIN_ANIOS_ESTACIONAL,
   type ZonaTierra,
 } from './senales'
 
@@ -167,5 +167,51 @@ describe('posición histórica', () => {
 
   it('no llama movimiento al ruido', () => {
     expect(posicionHistorica(Array(24).fill(100), 101)!.lectura).toBe('en_promedio')
+  })
+})
+
+describe('dolarizarInmag', () => {
+  it('cuelga la rueda del lunes del dólar del viernes', () => {
+    const blue = [
+      { date: '2026-03-06', venta: 1000 }, // viernes
+      { date: '2026-03-10', venta: 1100 }, // martes
+    ]
+    const inmag = [
+      { date: '2026-03-06', valor: 2000 },
+      { date: '2026-03-09', valor: 2200 }, // lunes sin blue
+      { date: '2026-03-10', valor: 2200 },
+    ]
+    const s = dolarizarInmag(inmag, blue)
+    expect(s.map((p) => p.valor)).toEqual([2, 2.2, 2])
+  })
+
+  it('descarta las ruedas anteriores al primer blue y las que no tienen valor', () => {
+    const s = dolarizarInmag(
+      [
+        { date: '2010-01-04', valor: 500 },
+        { date: '2026-03-06', valor: null },
+        { date: '2026-03-09', valor: 3000 },
+      ],
+      [{ date: '2026-03-06', venta: 1000 }],
+    )
+    expect(s).toEqual([{ date: '2026-03-09', valor: 3 }])
+  })
+})
+
+describe('estacionalidad: razones por mes', () => {
+  it('no pinta diciembre como el mes más caro solo por la inflación', () => {
+    // Serie en "pesos" que se duplica cada año, con el pico real en junio. El
+    // z-score contra el propio año (la cuenta vieja de /mercado/inmag) elegía
+    // diciembre; la razón contra la media móvil centrada tiene que dar junio.
+    const e = estacionalidad(aMensual(serieConTendenciaYCiclo(6, 2)))
+    const porMes = new Map<number, number[]>()
+    for (const r of e.razones) {
+      const m = Number(r.ym.slice(5, 7))
+      if (!porMes.has(m)) porMes.set(m, [])
+      porMes.get(m)!.push(r.razon)
+    }
+    const prom = (m: number) => porMes.get(m)!.reduce((s, x) => s + x, 0) / porMes.get(m)!.length
+    expect(prom(6)).toBeGreaterThan(prom(12))
+    expect(e.razones.every((r) => r.razon > 0)).toBe(true)
   })
 })

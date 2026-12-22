@@ -1,29 +1,20 @@
-import { fetchInmagSeries, aggregateMonthly, withYearZScores } from '@/lib/charts/data'
+import { estacionalidadInmagUsd } from '@/lib/charts/estacionalidad-usd'
 import { heatmapSvg } from '@/lib/charts/svg'
 import SeasonalityView from './SeasonalityView'
 
 const RECENT_YEARS = 3 // free window — enough to read the seasonal pattern
 
 /**
- * Seasonality heatmap: mes × año, color por z-score per year.
+ * Seasonality heatmap: mes × año del INMAG en dólares, color por la razón de cada
+ * mes contra su media móvil centrada (la cuenta de `estacionalidad()`, la misma
+ * del MCP). En pesos, la inflación pintaba siempre diciembre arriba y enero abajo.
  * Server-rendered SVG, SSG-friendly. Free users see the recent years; PRO
  * unlocks the full decade (gate handled client-side in SeasonalityView).
  */
 export async function SeasonalityHeatmap() {
-  const today = new Date().toISOString().slice(0, 10)
-  const fromIso = '2015-01-01'
-
-  const rows = await fetchInmagSeries(fromIso, today)
-  if (rows.length === 0) return null
-
-  const monthly = aggregateMonthly(rows, (r) => r.inmag)
-  const withZ = withYearZScores(monthly)
-  const cells = withZ.map((m) => ({
-    year: m.year,
-    month: m.month,
-    value: m.value,
-    zScore: m.zScore,
-  }))
+  const datos = await estacionalidadInmagUsd()
+  if (!datos) return null
+  const cells = datos.celdas
 
   const allYears = Array.from(new Set(cells.map((c) => c.year))).sort((a, b) => a - b)
   const recentYears = allYears.slice(-RECENT_YEARS)
@@ -36,7 +27,7 @@ export async function SeasonalityHeatmap() {
   return (
     <div className="terminal-panel relative overflow-hidden">
       <div className="terminal-panel-header">
-        Estacionalidad — INMAG mes × año (z-score)
+        Estacionalidad — INMAG en dólares, mes × año
       </div>
       <SeasonalityView
         recentSvg={recentSvg}
@@ -45,8 +36,9 @@ export async function SeasonalityHeatmap() {
         fullFromYear={allYears[0]}
       />
       <div className="px-panel pb-3 text-zinc-500 text-xxs">
-        Z-score por año (azul = sobre promedio anual, rosa = bajo). Sin el
-        ruido de la inflación, el patrón estacional emerge.
+        Cada mes en dólares contra los doce meses centrados en él (azul = más caro
+        que su entorno, rosa = más barato). En dólares, porque en pesos se ve la
+        inflación y no la época del año. Los últimos seis meses todavía no tienen lectura.
       </div>
     </div>
   )

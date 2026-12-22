@@ -39,6 +39,33 @@ export function aMensual(puntos: PuntoDiario[]): PuntoMensual[] {
     .sort((a, b) => a.ym.localeCompare(b.ym))
 }
 
+/**
+ * El INMAG en pesos dividido por el dólar blue del mismo día.
+ *
+ * El blue se rellena hacia adelante: el dólar no cotiza fines de semana ni
+ * feriados y la rueda del lunes se cuelga del viernes. Sin ese relleno se pierde
+ * un tercio de las ruedas y la estacionalidad se calcula sobre una serie con
+ * agujeros. Las ruedas anteriores al primer dato del blue quedan afuera.
+ */
+export function dolarizarInmag(
+  inmag: { date: string; valor: number | null }[],
+  blue: { date: string; venta: number | null }[],
+): PuntoDiario[] {
+  const porFecha = new Map(
+    blue.filter((b) => b.venta && Number(b.venta) > 0).map((b) => [b.date, Number(b.venta)]),
+  )
+  const fechas = [...new Set([...blue.map((b) => b.date), ...inmag.map((i) => i.date)])].sort()
+  const lleno = new Map<string, number>()
+  let ultimo: number | null = null
+  for (const f of fechas) {
+    if (porFecha.has(f)) ultimo = porFecha.get(f)!
+    if (ultimo) lleno.set(f, ultimo)
+  }
+  return inmag
+    .filter((r) => r.valor && lleno.get(r.date))
+    .map((r) => ({ date: r.date, valor: Number(r.valor) / lleno.get(r.date)! }))
+}
+
 const mediana = (xs: number[]): number => {
   const s = [...xs].sort((a, b) => a - b)
   const m = Math.floor(s.length / 2)
@@ -63,6 +90,8 @@ export interface Estacionalidad {
     lectura: 'barata' | 'cara' | 'en_su_nivel'
   } | null
   aniosBase: number
+  /** La razón de cada mes de la serie contra su media móvil centrada, normalizada. */
+  razones: { ym: string; razon: number }[]
   nota: string
 }
 
@@ -142,10 +171,16 @@ export function estacionalidad(mensual: PuntoMensual[], ymConsultado?: string): 
     }
   }
 
+  const razones = [...razonPorYm.entries()].map(([ym, r]) => ({
+    ym,
+    razon: Number((r / (escala || 1)).toFixed(4)),
+  }))
+
   return {
     indicePorMes,
     mesConsultado,
     aniosBase,
+    razones,
     nota:
       `Índice estacional sobre el INMAG en dólares, ${aniosBase} años. Razón sobre media ` +
       'móvil centrada de 12 meses, mediana entre años, normalizado a 1,00. Por encima de ' +

@@ -7,6 +7,16 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [Sin versión: se pone al mergear] — 2026-12-22
+
+### Corregido
+- **Estacionalidad del INMAG en dólares (`/mercado/inmag` y `/mercado`).** La página daba diciembre como el mejor mes para vender y enero como el peor: comparaba cada mes con el promedio de su año en pesos, y con inflación el precio en pesos sube todo el año. Ahora usa la misma cuenta que el MCP (`price_seasonality`): el INMAG en dólares al blue, cada mes contra su media móvil centrada de 12 meses, mediana entre años. En dólares, los meses más caros son febrero y marzo, y los más baratos septiembre y octubre.
+  - `dolarizarInmag()` pasa a `src/lib/mercado/senales.ts` (el MCP la usa desde ahí) y `estacionalidad()` devuelve también la razón de cada mes (`razones`) para pintar el mapa de calor.
+  - Nuevo `src/lib/charts/estacionalidad-usd.ts`: arma el índice y las celdas para `InmagDecadaCompleta` y `SeasonalityHeatmap`.
+  - Textos de la sección corregidos: ya no dicen «z-score» ni que la inflación «se cancela».
+  - «La década completa» deja de estar detrás de `<LoginGate>`: el MCP y el video «La vuelta del año» mandan a esa página, y quien llegaba sin cuenta veía el cartel de ingreso. El ranking de los doce meses y la descarga CSV siguen con su propio gate.
+  - Pruebas nuevas en `src/lib/mercado/senales.test.ts` (dólar del viernes para la rueda del lunes; una serie que se duplica cada año no da diciembre como pico) y `src/lib/charts/estacionalidad-usd.test.ts`.
+
 ## [1.271.10] — 2026-12-22
 
 ### Corregido

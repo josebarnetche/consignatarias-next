@@ -24,7 +24,7 @@ interface Props {
  *   recientes + el titular de la decisión (mejor/peor mes histórico + lectura
  *   del mes en curso). Data pública, valor por sí solo.
  * - CAPA PRO (dentro de <ProReveal>): el ranking mes a mes de la década completa
- *   con el z-score promedio de cada mes — la lectura fina que decide retener vs.
+ *   con el índice estacional en dólares de cada mes — la lectura fina que decide retener vs.
  *   vender. El no-PRO ve la FORMA borrosa (el skeleton neutro de <ProReveal>),
  *   nunca los números del ranking.
  */
@@ -100,7 +100,7 @@ export default function InmagSeasonalityGate({
         <PremiumGate
           from="historico-profundo"
           titulo={`La década completa — ranking mes a mes (${fullFromYear}–${toYear})`}
-          beneficio={`El z-score promedio de los 12 meses sobre ${toYear - fullFromYear + 1} años: cuánto suele estar cada mes por encima o por debajo de su propio año. Es la lectura que decide retener o vender.`}
+          beneficio={`El índice estacional en dólares de los 12 meses sobre ${toYear - fullFromYear + 1} años: cuánto suele estar cada mes por encima o por debajo de su época. Es la lectura que decide retener o vender.`}
           preview={fullPanel}
         >
           {fullPanel}
