@@ -8,9 +8,9 @@ const BASE_URL = 'https://www.consignatarias.com.ar'
 const PAGE_URL = `${BASE_URL}/impuestos-por-la-venta-de-un-campo`
 
 export const metadata: Metadata = {
-  title: 'Impuestos por la venta de un campo — qué se paga y qué no',
+  title: { absolute: 'Impuestos por la venta de un campo: Ganancias, ITI y sellos' },
   description:
-    'Qué impuestos afectan la venta de un inmueble rural en Argentina: el ITI derogado, el impuesto cedular del 15%, la exención vigente desde 2026, sellos, Bienes Personales y la diferencia entre un campo arrendado y uno explotado.',
+    'Qué impuestos se pagan al vender un campo en Argentina: ITI derogado, cedular del 15%, sellos, Bienes Personales y campo arrendado vs. explotado.',
   keywords: [
     'impuestos venta de campo',
     'impuestos que afectan la venta de inmuebles rurales',
@@ -20,7 +20,14 @@ export const metadata: Metadata = {
     'ITI campo',
     'ganancias venta de campo',
   ],
-  openGraph: { title: 'Impuestos por la venta de un campo', url: PAGE_URL, type: 'article' },
+  openGraph: {
+    title: 'Impuestos por la venta de un campo: Ganancias, ITI y sellos',
+    description:
+      'Qué impuestos se pagan al vender un campo en Argentina: ITI derogado, cedular del 15%, sellos, Bienes Personales y campo arrendado vs. explotado.',
+    url: PAGE_URL,
+    type: 'article',
+    images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+  },
   alternates: { canonical: PAGE_URL },
 }
 
