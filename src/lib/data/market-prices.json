@@ -1847,12 +1847,12 @@
       "observado": true
     },
     "novillitos": {
-      "current": 4345.54,
+      "current": 4345.41,
       "prev": 4217.09,
       "change": 3,
       "source": "mercadoagroganadero.com.ar (observed)",
       "sioWeek": "Sem 9",
-      "latestVolume": 2447,
+      "latestVolume": 2446,
       "observedDate": "22/12/2026",
       "observado": true
     },
@@ -1896,12 +1896,12 @@
     }
   },
   "corn": {
-    "current": 220.17,
-    "prev": 216.9,
-    "change": 1.5,
+    "current": 218.3,
+    "prev": 220.17,
+    "change": -0.8,
     "unit": "USD/tn",
     "source": "MAGYP FOB API",
-    "dia": "2026-12-21"
+    "dia": "2026-12-22"
   },
   "usdBlue": {
     "current": 1705,
@@ -1990,8 +1990,8 @@
         "category": "NOVILLITOS Esp. h 390",
         "minPrice": 3600,
         "maxPrice": 5000,
-        "avgPrice": 4531.47,
-        "cabezas": 1217
+        "avgPrice": 4531.35,
+        "cabezas": 1216
       },
       {
         "category": "NOVILLITOS Esp. + 390",
@@ -2081,7 +2081,7 @@
         "category": "MEJ Esp. h 430",
         "minPrice": 3900,
         "maxPrice": 4700,
-        "avgPrice": 4236.91,
+        "avgPrice": 4241.13,
         "cabezas": 178
       },
       {
@@ -2095,8 +2095,8 @@
         "category": "Totales",
         "minPrice": 0,
         "maxPrice": 0,
-        "avgPrice": 3746.01,
-        "cabezas": 7848
+        "avgPrice": 3745.87,
+        "cabezas": 7847
       }
     ]
   },
@@ -2253,12 +2253,12 @@
     "source": "Mercado Agroganadero — haciinfo000013 (índice sugerido para arrendamientos rurales)"
   },
   "soy": {
-    "current": 470,
+    "current": 471,
     "prev": 482,
-    "change": -2.5,
+    "change": -2.3,
     "unit": "USD/tn",
     "source": "MAGYP FOB API",
-    "date": "2026-12-17",
+    "date": "2026-12-22",
     "dia": "2026-12-22"
   }
 }
