@@ -1919,7 +1919,7 @@
     "source": "dolarapi.com/v1/dolares/oficial",
     "dia": "2026-12-21"
   },
-  "lastUpdate": "2026-12-21",
+  "lastUpdate": "2026-12-22",
   "provinceEntry": {
     "date": "2026-12-19",
     "totalCabezas": 9333,
@@ -1987,7 +1987,7 @@
     ]
   },
   "detailedCategories": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "categories": [
       {
         "category": "NOVILLOS Esp.Joven + 430",
@@ -2187,9 +2187,9 @@
   "arrendamientoOficial": {
     "date": "2026-12-18",
     "index": 3924.437,
-    "periodStart": "2026-12-11",
+    "periodStart": "2026-12-14",
     "periodEnd": "2026-12-18",
-    "periodIndex": 4077.327,
+    "periodIndex": 4083.646,
     "source": "Mercado Agroganadero — haciinfo000013 (índice sugerido para arrendamientos rurales)"
   },
   "soy": {
