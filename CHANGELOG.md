@@ -7,6 +7,15 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [Sin versión: se pone al mergear] — rama `feat/embudo-formulario-corto`
+
+### Cambiado
+- **La ficha de cada consignataria lleva a nuestro formulario.** En la tarjeta «Seguir / contactar» (`#contacto`), arriba del contacto de la firma y fuera del `LoginGate`, hay un enlace a `#vendo-hacienda`: «¿Tenés hacienda para vender o comprar? Te buscamos la contraparte en toda la zona →». El botón de WhatsApp de la firma no se mueve ni se saca. Motivo: en 30 días hubo 18 clics al WhatsApp de las firmas y ningún envío de nuestro formulario, que estaba más abajo («el lead es nuestro»).
+
+### Agregado
+- **Medición de errores por campo en el formulario corto (`lead_capture_error`).** Desde el 21-10 el formulario corto se abrió 84 veces y se envió 4, y no se sabía dónde se caía. Ahora cada validación que frena el envío registra el campo (`categoria`, `cabezas`, `ubicacion`, `nombre`, `email`, `cuit` o `envio`). Evento nuevo en `src/lib/value-events.ts`, con peso 0.
+- Sin cambios en lo que se pide: el email sigue obligatorio, porque el agente trabaja por correo y descarta solo las consultas sin email (`src/lib/agente/motor.ts`). Aceptar solo WhatsApp queda como decisión pendiente.
+
 ## [1.271.10] — 2026-12-22
 
 ### Corregido

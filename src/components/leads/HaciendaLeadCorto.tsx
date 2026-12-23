@@ -14,8 +14,11 @@ import { CATEGORIAS_FORM, PROVINCIAS_FORM } from '@/lib/leads/contexto-pagina'
  * agente (`src/lib/agente/`) necesita para ofrecer sin volver a escribirle al
  * productor: lado, categoría, cabezas, zona, un email y el CUIT. El email es
  * obligatorio porque el agente trabaja por correo — un lead sin email se descarta
- * solo. El CUIT también (José, 22-10): la operación se trabaja a nombre de alguien
- * y sin CUIT no se verifica a nadie. /api/producer-leads lo exige para estos `source`.
+ * solo (`src/lib/agente/motor.ts`, «sin email para trabajarlo»). El CUIT también
+ * (José, 22-10): la operación se trabaja a nombre de alguien y sin CUIT no se
+ * verifica a nadie. /api/producer-leads lo exige para estos `source`.
+ * Cada validación que frena el envío se mide como `lead_capture_error` con el campo
+ * (23-12): de 84 aperturas salieron 4 envíos y hace falta saber dónde se caen.
  *
  * Diferencias a propósito con `LeadCapture`:
  *  · No pide precio ni razón social.
@@ -42,6 +45,8 @@ const LADOS = [
   { value: 'vender', label: 'Vendo hacienda' },
   { value: 'comprar', label: 'Busco hacienda' },
 ] as const
+
+type CampoError = 'categoria' | 'cabezas' | 'ubicacion' | 'nombre' | 'email' | 'cuit' | 'envio'
 
 export default function HaciendaLeadCorto({
   source,
@@ -78,13 +83,16 @@ export default function HaciendaLeadCorto({
     e.preventDefault()
     setErrMsg('')
     const n = Number(cabezas)
-    if (!category) return fallar('Elegí la categoría.')
-    if (!n || n <= 0) return fallar('Decinos cuántas cabezas, aunque sea aproximado.')
-    if (!province && !zona.trim()) return fallar('Decinos dónde está la hacienda.')
-    if (name.trim().length < 2) return fallar('Decinos tu nombre.')
-    if (!/^\S+@\S+\.\S+$/.test(email.trim())) return fallar('Necesitamos un email: por ahí te escribimos.')
+    if (!category) return fallar('Elegí la categoría.', 'categoria')
+    if (!n || n <= 0) return fallar('Decinos cuántas cabezas, aunque sea aproximado.', 'cabezas')
+    if (!province && !zona.trim()) return fallar('Decinos dónde está la hacienda.', 'ubicacion')
+    if (name.trim().length < 2) return fallar('Decinos tu nombre.', 'nombre')
+    if (!/^\S+@\S+\.\S+$/.test(email.trim())) return fallar('Necesitamos un email: por ahí te escribimos.', 'email')
     if (!cuitValido(cuit)) {
-      return fallar(soloDigitos(cuit).length === 11 ? 'Ese CUIT no es válido: revisá el número.' : 'Necesitamos el CUIT completo, con sus 11 dígitos.')
+      return fallar(
+        soloDigitos(cuit).length === 11 ? 'Ese CUIT no es válido: revisá el número.' : 'Necesitamos el CUIT completo, con sus 11 dígitos.',
+        'cuit',
+      )
     }
     setState('loading')
     try {
@@ -109,16 +117,17 @@ export default function HaciendaLeadCorto({
         trackValueEvent('lead_capture_submit', { meta: { source, intent, form: 'corto' } })
       } else {
         const j = await res.json().catch(() => ({}))
-        fallar(j.error || 'No pudimos enviarlo. Probá de nuevo.')
+        fallar(j.error || 'No pudimos enviarlo. Probá de nuevo.', 'envio')
       }
     } catch {
-      fallar('Error de conexión. Probá de nuevo.')
+      fallar('Error de conexión. Probá de nuevo.', 'envio')
     }
   }
 
-  function fallar(msg: string) {
+  function fallar(msg: string, campo: CampoError) {
     setState('error')
     setErrMsg(msg)
+    trackValueEvent('lead_capture_error', { meta: { source, form: 'corto', campo } })
   }
 
   if (state === 'ok') {
