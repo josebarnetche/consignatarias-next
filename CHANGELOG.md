@@ -7,6 +7,17 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [Sin versión: se pone al mergear] — rama `feat/leads-errores-formulario-largo`
+
+Va después de `feat/embudo-formulario-corto`, de la que sale: usa el evento `lead_capture_error` que esa rama declara.
+
+### Cambiado
+- **El formulario largo dice qué corregir y lleva el foco al campo.** `LeadCapture` (el de las herramientas, los remates, la página de precios y la consulta a un frigorífico) mostraba «Datos inválidos» al pie cuando el servidor rechazaba un campo, por ejemplo un email sin dominio, y el productor no sabía qué arreglar. Ahora `src/lib/leads/errores-formulario.ts` traduce cada respuesta de error a un mensaje llano y al campo afectado, el email mal escrito se frena antes de enviar y el foco va al campo que hay que corregir. El mensaje se anuncia a los lectores de pantalla (`role="alert"`). El límite de envíos (429) se explica sin jerga.
+
+### Agregado
+- **Medición de errores en el formulario largo.** Cada validación que frena el envío registra `lead_capture_error` con `form: 'largo'`, el campo (`nombre`, `contacto`, `email`, `razon_social`, `cuit` o `envio`) y la intención. Motivo: del 21 al 23-12 hubo cuatro aperturas de formulario sin ningún envío y no había forma de saber si alguna se cayó en una validación. Pruebas en `src/lib/leads/errores-formulario.test.ts`.
+- Sin cambios en lo que se pide: este formulario sigue aceptando teléfono o email, como hasta ahora. Exigir el email acá queda en la decisión pendiente sobre las consultas solo con WhatsApp.
+
 ## [Sin versión: se pone al mergear] — rama `feat/embudo-formulario-corto`
 
 ### Cambiado
