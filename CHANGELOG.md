@@ -7,6 +7,11 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [Sin versión: se pone al mergear] — rama `fix/test-mcp-doctrina-crlf`
+
+### Corregido
+- **Las pruebas de nombres del servidor MCP fallaban en Windows.** `src/app/api/mcp/mcp-doctrina.test.ts` lee `route.ts` como texto y busca patrones con `\n`; en una PC con Windows git deja el archivo con CRLF y las dos pruebas («toda tool tiene título humano…» y «cada tool declara también qué hace en inglés…») encontraban 0 tools y fallaban, aunque el servidor estaba bien. Ahora el texto se normaliza a `\n` antes de buscar: 22 de 22 pruebas pasan. En Linux (CI) no cambia nada.
+
 ## [1.271.10] — 2026-12-22
 
 ### Corregido
