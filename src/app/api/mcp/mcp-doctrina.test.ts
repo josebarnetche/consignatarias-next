@@ -2,7 +2,9 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-const ROUTE = readFileSync(join(process.cwd(), 'src/app/api/mcp/route.ts'), 'utf8')
+// En Windows, git (core.autocrlf) deja el archivo con CRLF y los patrones de abajo usan `\n`:
+// sin normalizar, las dos pruebas de nombres fallaban solo en las PC con Windows (23-12-2026).
+const ROUTE = readFileSync(join(process.cwd(), 'src/app/api/mcp/route.ts'), 'utf8').replace(/\r\n/g, '\n')
 
 /**
  * La doctrina del MCP, sostenida por tests.

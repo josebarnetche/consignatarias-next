@@ -419,6 +419,10 @@ Cambio de razón social de una firma: el nombre que se muestra sale de `displayN
 `src/lib/data/remates.json`. El slug no se toca, así no se rompen los enlaces. Ejemplo: Haciendas
 Villaguay SRL → Urioste Canessa SRL (22-12-2026).
 
+Pruebas en Windows: git convierte los finales de línea a CRLF (`core.autocrlf`). Una prueba que lea
+código fuente como texto y busque patrones con `\n` tiene que normalizarlo antes
+(`.replace(/\r\n/g, '\n')`), como hace `src/app/api/mcp/mcp-doctrina.test.ts`.
+
 API contract: [**/api-docs**](https://www.consignatarias.com.ar/api-docs).
 
 ---
