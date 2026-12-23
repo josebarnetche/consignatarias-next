@@ -5,6 +5,7 @@ import { cuitValido, formatearCuit, soloDigitos } from '@/lib/cuit'
 import { trackValueEvent } from '@/lib/analytics'
 import { PROVINCIAS_FORM } from '@/lib/leads/contexto-pagina'
 import { emailConForma, errorDeRespuesta, type CampoError } from '@/lib/leads/errores-formulario'
+import { useMedirAbandono } from '@/lib/leads/abandono'
 
 /**
  * LeadCapture — captura de intención de productor para el negocio comisionista.
@@ -124,6 +125,18 @@ export default function LeadCapture({
   // Ids estables para llevar el foco al campo que frenó el envío.
   const uid = useId()
   const idCampo = (c: CampoError) => `${uid}-${c}`
+
+  // Si se va con el formulario a medias, qué campos llenó y cuál tocó último.
+  useMedirAbandono({
+    source,
+    form: 'largo',
+    abierto: () => !isSection && open,
+    enviado: state === 'ok',
+    campos: {
+      provincia: province, zona, cantidad: quantity, precio: desiredPrice,
+      razon_social: razonSocial, cuit, nombre: name, telefono: phone, email, mensaje: message,
+    },
+  })
 
   const qLabel = quantityLabel ?? (quantityField === 'hectareas' ? 'Hectáreas' : 'Cabezas')
   const qPlaceholder = quantityPlaceholder ?? (quantityField === 'hectareas' ? 'Ej: 200' : 'Ej: 120')

@@ -4,6 +4,7 @@ import { useRef, useState } from 'react'
 import { trackValueEvent } from '@/lib/analytics'
 import { cuitValido, formatearCuit, soloDigitos } from '@/lib/cuit'
 import { CATEGORIAS_FORM, PROVINCIAS_FORM } from '@/lib/leads/contexto-pagina'
+import { useMedirAbandono } from '@/lib/leads/abandono'
 
 /**
  * HaciendaLeadCorto — el formulario corto de "vendo / busco hacienda" (21-10-2026).
@@ -71,6 +72,15 @@ export default function HaciendaLeadCorto({
   const [state, setState] = useState<'idle' | 'loading' | 'ok' | 'error'>('idle')
   const [errMsg, setErrMsg] = useState('')
   const abierto = useRef(false)
+
+  // Si se va con el formulario a medias, qué campos llenó y cuál tocó último.
+  useMedirAbandono({
+    source,
+    form: 'corto',
+    abierto: () => abierto.current,
+    enviado: state === 'ok',
+    campos: { categoria: category, cabezas, provincia: province, zona, nombre: name, email, cuit, telefono: phone },
+  })
 
   // "Abrir" = primer foco en el formulario. Es el escalón entre la vista y el envío.
   function marcarApertura() {

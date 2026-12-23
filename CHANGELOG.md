@@ -7,6 +7,14 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [Sin versión: se pone al mergear] — rama `feat/leads-abandono-formulario`
+
+Va después de `feat/leads-errores-formulario-largo`, de la que sale.
+
+### Agregado
+- **Se mide en qué campo se abandona el formulario (`lead_capture_abandon`).** Del 21 al 23-12 hubo cuatro aperturas de formulario sin ningún envío, con visitas normales, y no había forma de saber dónde se quedaba la gente. Ahora, si alguien deja la página o la manda a segundo plano con el formulario abierto y sin enviar, se registra un evento con los NOMBRES de los campos que tenían algo escrito y del último que tocó, nunca los valores. Se registra una sola vez por formulario y nunca después de un envío. Hook `useMedirAbandono` en `src/lib/leads/abandono.ts`, usado por el formulario corto (`HaciendaLeadCorto`) y el largo (`LeadCapture`). Evento nuevo en `src/lib/value-events.ts`, con peso 0. Pruebas en `src/lib/leads/abandono.test.ts`.
+- Los campos que la página precarga, como provincia y categoría, cuentan como completos aunque la persona no los haya tocado. Por eso el dato que importa es `ultimo`, el último campo que sí tocó.
+
 ## [Sin versión: se pone al mergear] — rama `feat/leads-errores-formulario-largo`
 
 Va después de `feat/embudo-formulario-corto`, de la que sale: usa el evento `lead_capture_error` que esa rama declara.
