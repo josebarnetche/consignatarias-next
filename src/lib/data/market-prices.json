@@ -1896,17 +1896,17 @@
     }
   },
   "corn": {
-    "current": 218.3,
+    "current": 220.75,
     "prev": 218.3,
-    "change": 0,
+    "change": 1.1,
     "unit": "USD/tn",
     "source": "MAGYP FOB API",
     "dia": "2026-12-23"
   },
   "usdBlue": {
-    "current": 1700,
+    "current": 1705,
     "prev": 1705,
-    "change": -0.3,
+    "change": 0,
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/blue",
     "dia": "2026-12-23"
@@ -2227,12 +2227,12 @@
     "source": "Mercado Agroganadero — haciinfo000013 (índice sugerido para arrendamientos rurales)"
   },
   "soy": {
-    "current": 471,
+    "current": 477.5,
     "prev": 471,
-    "change": 0,
+    "change": 1.4,
     "unit": "USD/tn",
     "source": "MAGYP FOB API",
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "dia": "2026-12-23"
   }
 }
