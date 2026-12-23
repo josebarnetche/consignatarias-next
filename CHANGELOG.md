@@ -7,6 +7,13 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [Sin versión: se pone al mergear] — rama `fix/menu-movil-inert`
+
+### Corregido
+- **Menú móvil: el panel cerrado volvía a recibir el foco.** `src/components/nav/MobileMenu.tsx` usaba `inert=""`, un truco de React 18. En React 19 `inert` es booleano y la cadena vacía cuenta como falsa, así que el atributo no llegaba al HTML: con el menú cerrado, la tecla Tab recorría los 35 enlaces invisibles y el modo desarrollo mostraba un error en pantalla. Ahora es `inert={!open}`.
+  - Los enlaces siguen siempre en el HTML (Google indexa la versión móvil).
+  - Prueba nueva: `src/components/nav/MobileMenu.test.tsx` (falla con el código anterior y pasa con el nuevo).
+
 ## [1.271.10] — 2026-12-22
 
 ### Corregido

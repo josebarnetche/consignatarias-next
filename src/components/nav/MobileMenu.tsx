@@ -99,7 +99,9 @@ export default function MobileMenu({ groups }: { groups: Group[] }) {
             ? "translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-2 opacity-0"
         }`}
-        {...(open ? {} : { inert: "" as unknown as boolean })}
+        // React 19 trata `inert` como booleano: el viejo `inert=""` (truco de React 18) llegaba
+        // como falso, con aviso en consola, y el panel cerrado seguía recibiendo el foco del teclado.
+        inert={!open}
       >
         <nav aria-label="Secciones del sitio" className="px-3 py-3">
           {groups.map((group) => group.items.length === 0 ? (
