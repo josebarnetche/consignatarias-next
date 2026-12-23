@@ -290,6 +290,7 @@ Si lo que querés es comprar o vender hacienda:
 
 - [`/remates/hoy`](https://www.consignatarias.com.ar/remates/hoy) · remates del día con país completo
 - [`/remates/semana`](https://www.consignatarias.com.ar/remates/semana) · planificación semanal
+- [`/remates/tipo/invernada`](https://www.consignatarias.com.ar/remates/tipo/invernada) · remates por tipo (invernada, cría, generales, especiales, reproductores), con cuántos hay y en qué provincias
 - [`/remates/en-vivo`](https://www.consignatarias.com.ar/remates/en-vivo) · streamings activos (canal-match con YouTube)
 - [`/precios`](https://www.consignatarias.com.ar/precios) · cotización diaria de las 6 categorías + INMAG
 - [`/vr`](https://www.consignatarias.com.ar/vr) · **Valor de Referencia**: cuánto se pagó de verdad por cada categoría y rango de peso, con el rango a la vista
