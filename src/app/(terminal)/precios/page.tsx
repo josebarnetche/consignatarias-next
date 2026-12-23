@@ -40,15 +40,17 @@ const terneroLive = T.precio
 const ANSWER_LEAD = `Hoy en el Mercado Agroganadero: novillo $${fmt(novilloLive)}/kg, vaquillona $${fmt(vaquillonaLive)}/kg, vaca $${fmt(vacaLive)}/kg vivo. INMAG $${fmt(inmag.current)} (${inmagChangeStr}). Actualizado ${lastUpdate}.`
 
 export const metadata: Metadata = {
-  title: `Precios de hacienda hoy: novillo $${fmt(novilloLive)} y vaca $${fmt(vacaLive)} por kilo vivo`,
-  description: `Precios de hacienda al ${lastUpdate}: novillo $${fmt(novilloLive)}/kg, vaquillona $${fmt(vaquillonaLive)}/kg, vaca $${fmt(vacaLive)}/kg vivo. INMAG $${fmt(inmag.current)} (${inmagChangeStr}). Kilo vivo en pesos del Mercado Agroganadero y lo que realmente se pagó por categoría y peso.`,
+  title: {
+    absolute: `Precios de hacienda hoy: novillo $${fmt(novilloLive)} y vaca $${fmt(vacaLive)}/kg`,
+  },
+  description: `Novillo $${fmt(novilloLive)}/kg, vaquillona $${fmt(vaquillonaLive)}/kg y vaca $${fmt(vacaLive)}/kg vivo (${lastUpdate}). INMAG $${fmt(inmag.current)} (${inmagChangeStr}). Cotización diaria MAG-Cañuelas.`,
   alternates: {
     canonical: 'https://www.consignatarias.com.ar/precios',
   },
   openGraph: {
     images: [{ url: '/og-mercado.png', width: 1200, height: 630 }],
-    title: `Precios de Hacienda Hoy — Novillo $${fmt(novilloLive)}/kg`,
-    description: `Precios de hacienda al ${lastUpdate}: novillo $${fmt(novilloLive)}/kg, vaquillona $${fmt(vaquillonaLive)}/kg, vaca $${fmt(vacaLive)}/kg vivo. INMAG $${fmt(inmag.current)}. Actualizado todos los días desde el Mercado Agroganadero.`,
+    title: `Precios de hacienda hoy: novillo $${fmt(novilloLive)} y vaca $${fmt(vacaLive)}/kg`,
+    description: `Novillo $${fmt(novilloLive)}/kg, vaquillona $${fmt(vaquillonaLive)}/kg y vaca $${fmt(vacaLive)}/kg vivo (${lastUpdate}). INMAG $${fmt(inmag.current)} (${inmagChangeStr}). Cotización diaria MAG-Cañuelas.`,
     url: 'https://www.consignatarias.com.ar/precios',
     type: 'website',
   },
