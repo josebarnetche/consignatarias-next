@@ -1,9 +1,9 @@
 {
- "generadoEl": "2026-12-22T19:00:14.921Z",
+ "generadoEl": "2026-12-23T18:52:30.169Z",
  "unidad": "USD por kilogramo de novillo en pie (peso vivo)",
  "metodo": "Sólo fuentes que publican peso vivo: no se estima rendimiento de carcasa en ningún país. Brasil queda afuera porque la licencia de CEPEA prohíbe la transmisión de series de precios.",
  "tipoCambio": {
-  "aud_por_usd": 1.5396,
+  "aud_por_usd": 1.5393,
   "fuente": "frankfurter.dev"
  },
  "paises": [
@@ -19,21 +19,21 @@
   },
   {
    "pais": "Uruguay",
-   "usd_kg_vivo": 3.312,
-   "nativo": "3.312 USD/kg en pie",
+   "usd_kg_vivo": 3.276,
+   "nativo": "3.276 USD/kg en pie",
    "base": "peso vivo, publicado así por la fuente",
-   "fecha": "16/12/2026",
-   "semana": "del 06/12/2026 al 12/12/2026",
+   "fecha": "23/12/2026",
+   "semana": "del 13/12/2026 al 19/12/2026",
    "fuente": "INAC — Precios de Hacienda Bovinos y Ovinos",
    "url": "https://www.inac.uy/innovaportal/v/17274/37/innova.bs/precios-de-hacienda-bovinos-y-ovinos",
    "licencia": "Organismo público, sin licencia declarada: se cita"
   },
   {
    "pais": "Australia",
-   "usd_kg_vivo": 3.111,
-   "nativo": "478.9 c/kg lwt (AUD)",
+   "usd_kg_vivo": 3.056,
+   "nativo": "470.4 c/kg lwt (AUD)",
    "base": "peso vivo (indicador lwt), sin estimar rendimiento",
-   "fecha": "2026-12-21",
+   "fecha": "2026-12-22",
    "fuente": "Meat & Livestock Australia — National Heavy Steer Indicator (NLRS)",
    "url": "https://api-mlastatistics.mla.com.au/",
    "licencia": "Uso comercial autorizado con atribución",
