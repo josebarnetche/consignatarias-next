@@ -7,6 +7,13 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [Sin versión: se pone al mergear] — rama `seo/ternero-invernada-ctr`
+
+### SEO
+- **Precio del ternero.** En las últimas cuatro semanas, `/precios/terneros` tuvo 3.038 impresiones y 16 clics en Google. El título indica el peso (160-180 kg), el precio por kilo y el mes del dato de MAGyP, leído del dato y no escrito a mano. La descripción da el precio por kilo y por cabeza. La página explica por qué el ternero suele valer más por kilo que el novillo y enlaza a los remates de invernada.
+- **Enlaces al precio.** Desde `/precio-del-ternero-en-pie` (439 impresiones) y `/mercado/terneros` (255 impresiones) se identifica el peso en el enlace a la referencia de hoy. Se mantienen los canonical propios.
+- **Qué es la invernada.** Con 1.591 impresiones, 1 clic y una posición media de 5,4, `/que-es-la-invernada` conserva el título y la definición con cifras (0,5 a 1 kg por día, 400-500 kg) y estrena descripción. Los nuevos apartados indican cuándo comprar y cuánto cuesta un ternero, con enlaces al calendario de remates y al precio.
+
 ## [1.271.10] — 2026-12-22
 
 ### Corregido

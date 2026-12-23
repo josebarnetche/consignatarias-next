@@ -442,7 +442,7 @@ export default async function CategoriaPage({
             {/* En toros esta página ES la de "precio de hoy" (ver tituloMercado). */}
             {categoria !== 'toros' && (
               <Link href={`/precios/${categoria}`} className="font-medium text-accent hover:underline">
-                Precio {article === 'una' ? 'de la' : 'del'} {nameLower} hoy →
+                {esTernero ? 'Precio del ternero hoy (160-180 kg)' : `Precio ${article === 'una' ? 'de la' : 'del'} ${nameLower} hoy →`}
               </Link>
             )}
             <Link href={slugVr ? `/vr/${slugVr}` : '/vr'} className="text-accent hover:underline">

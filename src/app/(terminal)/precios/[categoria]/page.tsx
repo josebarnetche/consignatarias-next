@@ -177,8 +177,10 @@ export async function generateMetadata({
   const changeStr = `${c.change >= 0 ? '+' : ''}${c.change}%`
   const lastUpdate = marketPrices.lastUpdate
 
-  // GSC 09-2026: "precio ternero 180 kg hoy" (515 impr, pos 7,8, CTR 0,2 %) — el que busca quiere el
-  // animal entero, no sólo el kilo. El total del promedio va en el título, no sólo en la description.
+  // GSC 09-2026: "precio ternero 180 kg hoy" (515 impr, pos 7,8, CTR 0,2 %). GSC 12-2026: 3.038
+  // impresiones y 16 clics en 4 semanas. El title del ternero lleva el peso que se busca, el precio
+  // por kilo y el mes del dato de MAGyP (sale de T.mes, nunca escrito a mano); el precio por cabeza,
+  // en la descripción.
   // Esta es LA página de "precio del X hoy" (las de /mercado/[cat] y /precio-del-*-en-pie apuntan acá).
   // El ternero no se promete como dato del Mercado Agroganadero: qué es (observado de MAGyP o
   // estimación) lo dice src/lib/ternero.ts.
@@ -186,8 +188,8 @@ export async function generateMetadata({
   const banda = PRECIO_A_VR[categoria] ? getBandaPorSlug(PRECIO_A_VR[categoria]!) : null
   const title = categoria === 'terneros'
     ? T.observado
-      ? `Precio del ternero: $${fmt(price)}/kg vivo ${terneroCalificador(T)} y remates de invernada`
-      : 'Precio del ternero hoy: estimación y remates de invernada'
+      ? `Precio del ternero 160-180 kg: $${fmt(price)}/kg · ${mesLargo(T.mes)}`
+      : 'Precio del ternero de 160-180 kg hoy · estimación'
     : categoria === 'vacas'
       ? // Dic-2026 (corrida 438): «cuánto vale/sale una vaca» (por cabeza) ya lo gana /cuanto-vale-una-vaca;
         // acá el title va a precio por kilo hoy + rango de lotes, para no canibalizar.
@@ -200,16 +202,14 @@ export async function generateMetadata({
         : `Precio del ${c.singular} hoy: $${fmt(price)}/kg vivo · ${c.promedioKg} kg ≈ $${fmt(price * c.promedioKg)}`
   const description = categoria === 'terneros'
     ? T.observado
-      ? // Dic-2026 (corrida 393, T1/P1): arranca con el número y el peso que se busca, no con
-        // «el Mercado Agroganadero no opera terneros». Mismo dato y mismo mes que antes.
-        `Ternero de 160–180 kg: $${fmt(price)}/kg vivo (MAGyP, ${mesLargo(T.mes)}), unos ${millones(price * c.promedioKg)} por cabeza de ${c.promedioKg} kg. Y los próximos remates de invernada.`
-      : `El Mercado Agroganadero no opera terneros: estimamos $${fmt(price)}/kg vivo (${T.metodo}). El precio real, en los próximos remates de invernada que te listamos.`
+      ? `Un ternero de ${c.promedioKg} kg ronda los ${millones(price * c.promedioKg)} a $${fmt(price)}/kg vivo, según el último promedio de MAGyP (${mesLargo(T.mes)}). Mirá los próximos remates.`
+      : `Estimamos $${fmt(price)}/kg vivo para el ternero de 160-180 kg (${T.metodo}). Consultá los próximos remates de invernada.`
     : banda
       ? `Hoy $${fmt(price)} por kilo vivo de ${c.singular}. Los lotes se vendieron de $${fmt(banda.p10)} a $${fmt(banda.p90)}; uno de ${c.promedioKg} kg ronda $${fmt(price * c.promedioKg)}.`
       : `Hoy $${fmt(price)} por kilo vivo de ${c.singular} (${changeStr} semanal). Uno de ${c.promedioKg} kg ronda los $${fmt(price * c.promedioKg)}. Actualizado ${lastUpdate}.`
 
   return {
-    title,
+    title: categoria === 'terneros' ? { absolute: title } : title,
     description,
     keywords: [
       `precio kilo vivo ${c.singular}`,
@@ -538,6 +538,14 @@ export default async function PreciosCategoriaPage({
           <div className="terminal-panel-header">Sobre {c.title}</div>
           <div className="px-panel py-5">
             <p className="text-zinc-300 text-sm leading-relaxed">{c.descripcion}</p>
+            {esTernero && (
+              <p className="mt-3 text-zinc-300 text-sm leading-relaxed">
+                El ternero suele valer más por kilo que el novillo terminado porque todavía tiene mucho
+                por crecer. En los{' '}
+                <Link href="/remates/tipo/invernada" className="text-accent hover:underline">remates de invernada</Link>,
+                el comprador calcula cuánto puede pagar según los kilos que espera sumar y lo que le va a costar el engorde.
+              </p>
+            )}
           </div>
         </div>
 
