@@ -7,6 +7,13 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [Sin versión: se pone al mergear] — rama `fix/leads-intent-frigorifico`
+
+### Corregido
+- **La «Consulta comercial a la planta» no se guardaba.** El formulario de cada frigorífico (`FrigorificoConsultaGeneral`) manda `intent=contactar_frigorifico` y la API lo acepta, pero la regla `producer_leads_intent_check` de la base no lo admitía: cada envío fallaba al guardarse y no aparecía en ningún tablero (20 aperturas del formulario, ninguna consulta guardada desde que existe).
+  - Regla ampliada en producción el 23-12-2026 (con OK de José) y versionada en `supabase/migrations/20261223_producer_leads_intent_contactar_frigorifico.sql`.
+  - Verificado con un alta de prueba dentro de una transacción deshecha: la base la acepta y no quedó ninguna fila.
+
 ## [1.271.10] — 2026-12-22
 
 ### Corregido
