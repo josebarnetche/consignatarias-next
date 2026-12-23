@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-23T21:49:31.487Z",
+  "generado": "2026-12-23T23:41:52.248Z",
   "leads_de_compra": 14,
   "matches": [
     {
@@ -567,17 +567,6 @@
           "url": "https://www.decampoacampo.com/__dcac/60-MEJ-230kg-invernada-35138"
         },
         {
-          "sku": "35357",
-          "titulo": "195 Vaquillonas Preñadas Aberdeen Angus Negro y Colorado 420kg",
-          "score": 35,
-          "motivos": [
-            "el lead no declaró categoría",
-            "otra provincia (Buenos Aires)",
-            "cantidad compatible"
-          ],
-          "url": "https://www.decampoacampo.com/__dcac/195-Vaquillonas-Prenadas-420kg-invernada-35357"
-        },
-        {
           "sku": "35390",
           "titulo": "270 Vaquillonas Preñadas Aberdeen Angus Negro de 400kg",
           "score": 35,
@@ -587,6 +576,17 @@
             "cantidad compatible"
           ],
           "url": "https://www.decampoacampo.com/__dcac/270-Vaquillonas-Prenadas-400kg-invernada-35390"
+        },
+        {
+          "sku": "35357",
+          "titulo": "195 Vaquillonas Preñadas Aberdeen Angus Negro y Colorado 420kg",
+          "score": 35,
+          "motivos": [
+            "el lead no declaró categoría",
+            "otra provincia (Buenos Aires)",
+            "cantidad compatible"
+          ],
+          "url": "https://www.decampoacampo.com/__dcac/195-Vaquillonas-Prenadas-420kg-invernada-35357"
         }
       ]
     },
