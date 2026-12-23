@@ -53,6 +53,10 @@ export interface LeadCaptureProps {
   presetProvince?: string
   /** Categoría contextual fija (no se muestra); mejora la estimación. Ignorada si askCategory. */
   presetCategory?: string
+  /** Cantidad precargada (p. ej. las cabezas que la persona ya cargó en el tasador). */
+  presetQuantity?: string
+  /** Texto libre precargado (p. ej. el resumen de la tasación). La persona lo puede editar. */
+  presetMessage?: string
   /** Si true, muestra un selector de categoría de hacienda (novillos, vacas…). */
   askCategory?: boolean
   /** Campo cantidad: cabezas (venta) o hectáreas (arrendamiento). */
@@ -102,6 +106,8 @@ export default function LeadCapture({
   intents,
   presetProvince,
   presetCategory,
+  presetQuantity,
+  presetMessage,
   askCategory = false,
   askFiscal = false,
   askOperacion = true,
@@ -128,14 +134,14 @@ export default function LeadCapture({
   const [category, setCategory] = useState(askCategory ? CATEGORIES[0].value : '')
   const [province, setProvince] = useState(presetProvince || '')
   const [zona, setZona] = useState('')
-  const [quantity, setQuantity] = useState('')
+  const [quantity, setQuantity] = useState(presetQuantity || '')
   const [desiredPrice, setDesiredPrice] = useState('')
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [email, setEmail] = useState('')
   const [razonSocial, setRazonSocial] = useState('')
   const [cuit, setCuit] = useState('')
-  const [message, setMessage] = useState('')
+  const [message, setMessage] = useState(presetMessage || '')
   const [state, setState] = useState<'idle' | 'loading' | 'ok' | 'error'>('idle')
   const [errMsg, setErrMsg] = useState('')
   // Ids estables para llevar el foco al campo que frenó el envío.
