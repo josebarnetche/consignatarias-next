@@ -14,6 +14,41 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
   - Regla ampliada en producción el 23-12-2026 (con OK de José) y versionada en `supabase/migrations/20261223_producer_leads_intent_contactar_frigorifico.sql`.
   - Verificado con un alta de prueba dentro de una transacción deshecha: la base la acepta y no quedó ninguna fila.
 
+## [Sin versión: se pone al mergear] — rama `feat/leads-consulta-frigorifico-corta`
+
+Va después de `feat/leads-abandono-formulario`, de la que sale.
+
+### Cambiado
+- **La consulta a un frigorífico pide solo lo que hace falta.** El bloque «¿Necesitás contactar a…?» de la ficha de cada planta usaba el formulario de operaciones de hacienda completo: zona, cabezas, nombre, contacto y un mensaje opcional. Ahora no pide zona ni cabezas, y «Tu consulta» pasa a ser el campo principal y obligatorio, con un ejemplo de consulta comercial. Motivo: el 23-12 a las 08:15 se abrió este formulario en un frigorífico y no se envió. Además, un «1500» cargado en el campo de cabezas de una consulta llegó a valuarse en 2.599 millones. `LeadCapture` suma las opciones `askOperacion`, `requireMessage`, `messageLabel` y `messagePlaceholder`; por defecto todo queda como antes. Pruebas en `src/components/leads/LeadCapture.test.tsx`.
+
+## [Sin versión: se pone al mergear] — rama `feat/leads-abandono-formulario`
+
+Va después de `feat/leads-errores-formulario-largo`, de la que sale.
+
+### Agregado
+- **Se mide en qué campo se abandona el formulario (`lead_capture_abandon`).** Del 21 al 23-12 hubo cuatro aperturas de formulario sin ningún envío, con visitas normales, y no había forma de saber dónde se quedaba la gente. Ahora, si alguien deja la página o la manda a segundo plano con el formulario abierto y sin enviar, se registra un evento con los NOMBRES de los campos que tenían algo escrito y del último que tocó, nunca los valores. Se registra una sola vez por formulario y nunca después de un envío. Hook `useMedirAbandono` en `src/lib/leads/abandono.ts`, usado por el formulario corto (`HaciendaLeadCorto`) y el largo (`LeadCapture`). Evento nuevo en `src/lib/value-events.ts`, con peso 0. Pruebas en `src/lib/leads/abandono.test.ts`.
+- Los campos que la página precarga, como provincia y categoría, cuentan como completos aunque la persona no los haya tocado. Por eso el dato que importa es `ultimo`, el último campo que sí tocó.
+
+## [Sin versión: se pone al mergear] — rama `feat/leads-errores-formulario-largo`
+
+Va después de `feat/embudo-formulario-corto`, de la que sale: usa el evento `lead_capture_error` que esa rama declara.
+
+### Cambiado
+- **El formulario largo dice qué corregir y lleva el foco al campo.** `LeadCapture` (el de las herramientas, los remates, la página de precios y la consulta a un frigorífico) mostraba «Datos inválidos» al pie cuando el servidor rechazaba un campo, por ejemplo un email sin dominio, y el productor no sabía qué arreglar. Ahora `src/lib/leads/errores-formulario.ts` traduce cada respuesta de error a un mensaje llano y al campo afectado, el email mal escrito se frena antes de enviar y el foco va al campo que hay que corregir. El mensaje se anuncia a los lectores de pantalla (`role="alert"`). El límite de envíos (429) se explica sin jerga.
+
+### Agregado
+- **Medición de errores en el formulario largo.** Cada validación que frena el envío registra `lead_capture_error` con `form: 'largo'`, el campo (`nombre`, `contacto`, `email`, `razon_social`, `cuit` o `envio`) y la intención. Motivo: del 21 al 23-12 hubo cuatro aperturas de formulario sin ningún envío y no había forma de saber si alguna se cayó en una validación. Pruebas en `src/lib/leads/errores-formulario.test.ts`.
+- Sin cambios en lo que se pide: este formulario sigue aceptando teléfono o email, como hasta ahora. Exigir el email acá queda en la decisión pendiente sobre las consultas solo con WhatsApp.
+
+## [Sin versión: se pone al mergear] — rama `feat/embudo-formulario-corto`
+
+### Cambiado
+- **La ficha de cada consignataria lleva a nuestro formulario.** En la tarjeta «Seguir / contactar» (`#contacto`), arriba del contacto de la firma y fuera del `LoginGate`, hay un enlace a `#vendo-hacienda`: «¿Tenés hacienda para vender o comprar? Te buscamos la contraparte en toda la zona →». El botón de WhatsApp de la firma no se mueve ni se saca. Motivo: en 30 días hubo 18 clics al WhatsApp de las firmas y ningún envío de nuestro formulario, que estaba más abajo («el lead es nuestro»).
+
+### Agregado
+- **Medición de errores por campo en el formulario corto (`lead_capture_error`).** Desde el 21-10 el formulario corto se abrió 84 veces y se envió 4, y no se sabía dónde se caía. Ahora cada validación que frena el envío registra el campo (`categoria`, `cabezas`, `ubicacion`, `nombre`, `email`, `cuit` o `envio`). Evento nuevo en `src/lib/value-events.ts`, con peso 0.
+- Sin cambios en lo que se pide: el email sigue obligatorio, porque el agente trabaja por correo y descarta solo las consultas sin email (`src/lib/agente/motor.ts`). Aceptar solo WhatsApp queda como decisión pendiente.
+
 ## [1.271.10] — 2026-12-22
 
 ### Corregido

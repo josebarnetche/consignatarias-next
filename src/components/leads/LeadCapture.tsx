@@ -1,9 +1,11 @@
 'use client'
 
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { cuitValido, formatearCuit, soloDigitos } from '@/lib/cuit'
 import { trackValueEvent } from '@/lib/analytics'
 import { PROVINCIAS_FORM } from '@/lib/leads/contexto-pagina'
+import { emailConForma, errorDeRespuesta, type CampoError } from '@/lib/leads/errores-formulario'
+import { useMedirAbandono } from '@/lib/leads/abandono'
 
 /**
  * LeadCapture — captura de intención de productor para el negocio comisionista.
@@ -66,6 +68,18 @@ export interface LeadCaptureProps {
    * quien no se puede verificar.
    */
   askFiscal?: boolean
+  /**
+   * Si false, no pide zona ni cantidad: es una consulta, no una operación de
+   * hacienda (la consulta comercial a un frigorífico). Un campo «Cabezas» en una
+   * consulta es lo que hizo que «necesito hablar con Oscar» se valuara en 2.599
+   * millones, y cada campo de más es una razón más para no enviar.
+   */
+  askOperacion?: boolean
+  /** Rótulo y ejemplo del campo de texto libre. */
+  messageLabel?: string
+  messagePlaceholder?: string
+  /** Si true, el texto libre es obligatorio (en una consulta, es la consulta). */
+  requireMessage?: boolean
   askPrice?: boolean
   priceLabel?: string
   pricePlaceholder?: string
@@ -90,6 +104,10 @@ export default function LeadCapture({
   presetCategory,
   askCategory = false,
   askFiscal = false,
+  askOperacion = true,
+  messageLabel = 'Algo más que quieras contar',
+  messagePlaceholder = 'Ej: novillos terminados para fin de mes…',
+  requireMessage = false,
   quantityField = 'headCount',
   quantityLabel,
   quantityPlaceholder,
@@ -120,6 +138,21 @@ export default function LeadCapture({
   const [message, setMessage] = useState('')
   const [state, setState] = useState<'idle' | 'loading' | 'ok' | 'error'>('idle')
   const [errMsg, setErrMsg] = useState('')
+  // Ids estables para llevar el foco al campo que frenó el envío.
+  const uid = useId()
+  const idCampo = (c: CampoError) => `${uid}-${c}`
+
+  // Si se va con el formulario a medias, qué campos llenó y cuál tocó último.
+  useMedirAbandono({
+    source,
+    form: 'largo',
+    abierto: () => !isSection && open,
+    enviado: state === 'ok',
+    campos: {
+      provincia: province, zona, cantidad: quantity, precio: desiredPrice,
+      razon_social: razonSocial, cuit, nombre: name, telefono: phone, email, mensaje: message,
+    },
+  })
 
   const qLabel = quantityLabel ?? (quantityField === 'hectareas' ? 'Hectáreas' : 'Cabezas')
   const qPlaceholder = quantityPlaceholder ?? (quantityField === 'hectareas' ? 'Ej: 200' : 'Ej: 120')
@@ -133,23 +166,30 @@ export default function LeadCapture({
   async function submit(e: React.FormEvent) {
     e.preventDefault()
     setErrMsg('')
-    if (name.trim().length < 2) { setState('error'); setErrMsg('Decinos tu nombre.'); return }
-    if (!phone.trim() && !email.trim()) { setState('error'); setErrMsg('Dejanos un teléfono o email.'); return }
+    if (name.trim().length < 2) return fallar('Decinos tu nombre.', 'nombre')
+    if (!phone.trim() && !email.trim()) return fallar('Dejanos un teléfono o email.', 'contacto')
+    if (requireMessage && message.trim().length < 3) return fallar('Contanos tu consulta.', 'mensaje')
+    // Un email mal escrito antes lo rechazaba el servidor con "Datos inválidos" y el
+    // productor no sabía qué corregir. Se frena acá, señalando el campo.
+    if (email.trim() && !emailConForma(email)) {
+      return fallar('Revisá el email: parece incompleto (ej: nombre@gmail.com).', 'email')
+    }
     if (askFiscal) {
       if (razonSocial.trim().length < 2) {
-        setState('error'); setErrMsg('Necesitamos la razón social a nombre de quien se vende.'); return
+        return fallar('Necesitamos la razón social a nombre de quien se vende.', 'razon_social')
       }
       if (!cuitValido(cuit)) {
-        setState('error')
-        setErrMsg(soloDigitos(cuit).length === 11
-          ? 'Ese CUIT no es válido: revisá el número.'
-          : 'El CUIT va completo, con sus 11 dígitos.')
-        return
+        return fallar(
+          soloDigitos(cuit).length === 11
+            ? 'Ese CUIT no es válido: revisá el número.'
+            : 'El CUIT va completo, con sus 11 dígitos.',
+          'cuit',
+        )
       }
     }
     setState('loading')
     try {
-      const qty = quantity ? Number(quantity) : undefined
+      const qty = askOperacion && quantity ? Number(quantity) : undefined
       const res = await fetch('/api/producer-leads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -158,7 +198,7 @@ export default function LeadCapture({
           source,
           category: (askCategory ? category : presetCategory) || undefined,
           province: province || undefined,
-          zona: zona.trim() || undefined,
+          zona: (askOperacion && zona.trim()) || undefined,
           headCount: quantityField === 'headCount' ? qty : undefined,
           hectareas: quantityField === 'hectareas' ? qty : undefined,
           desiredPriceArs: desiredPrice ? Number(desiredPrice.replace(/\D/g, '')) : undefined,
@@ -174,13 +214,29 @@ export default function LeadCapture({
         setState('ok')
         trackValueEvent('lead_capture_submit', { meta: { source, intent } })
       } else {
-        const j = await res.json().catch(() => ({}))
-        setState('error')
-        setErrMsg(j.error || 'No pudimos enviar tu pedido. Probá de nuevo.')
+        const j = await res.json().catch(() => null)
+        const r = errorDeRespuesta(res.status, j)
+        fallar(r.mensaje, r.campo)
       }
     } catch {
-      setState('error')
-      setErrMsg('Error de conexión. Probá de nuevo.')
+      fallar('Error de conexión. Probá de nuevo.', 'envio')
+    }
+  }
+
+  /**
+   * Frena el envío: muestra el mensaje, lleva el foco al campo y lo mide como
+   * `lead_capture_error` (mismo evento que el formulario corto, con form 'largo').
+   * Del 21 al 23-12-2026 hubo aperturas sin ningún envío y no había forma de saber
+   * si alguien se había caído en una validación.
+   */
+  function fallar(msg: string, campo: CampoError) {
+    setState('error')
+    setErrMsg(msg)
+    trackValueEvent('lead_capture_error', { meta: { source, form: 'largo', campo, intent } })
+    const foco = campo === 'contacto' ? 'telefono' : campo
+    if (typeof document !== 'undefined') {
+      const el = document.getElementById(idCampo(foco))
+      if (el instanceof HTMLElement) el.focus()
     }
   }
 
@@ -228,14 +284,18 @@ export default function LeadCapture({
             {PROVINCES.map((p) => <option key={p} value={p}>{p}</option>)}
           </select>
         </label>
-        <label className="col-span-2 sm:col-span-1">
-          <span className={labelCls}>Zona / localidad <span className="text-zinc-600">(opcional)</span></span>
-          <input value={zona} onChange={(e) => setZona(e.target.value)} className={inputCls} placeholder="Ej: 25 de Mayo, Cnel. Suárez…" />
-        </label>
-        <label className="col-span-2 sm:col-span-1">
-          <span className={labelCls}>{qLabel} <span className="text-zinc-600">(aprox.)</span></span>
-          <input value={quantity} onChange={(e) => setQuantity(e.target.value.replace(/\D/g, ''))} inputMode="numeric" className={inputCls} placeholder={qPlaceholder} />
-        </label>
+        {askOperacion && (
+          <>
+            <label className="col-span-2 sm:col-span-1">
+              <span className={labelCls}>Zona / localidad <span className="text-zinc-600">(opcional)</span></span>
+              <input value={zona} onChange={(e) => setZona(e.target.value)} className={inputCls} placeholder="Ej: 25 de Mayo, Cnel. Suárez…" />
+            </label>
+            <label className="col-span-2 sm:col-span-1">
+              <span className={labelCls}>{qLabel} <span className="text-zinc-600">(aprox.)</span></span>
+              <input value={quantity} onChange={(e) => setQuantity(e.target.value.replace(/\D/g, ''))} inputMode="numeric" className={inputCls} placeholder={qPlaceholder} />
+            </label>
+          </>
+        )}
         {askPrice && (
           <label className="col-span-2 sm:col-span-1">
             <span className={labelCls}>{priceLabel} <span className="text-zinc-600">(opcional)</span></span>
@@ -249,6 +309,7 @@ export default function LeadCapture({
           <label className="col-span-2 sm:col-span-1">
             <span className={labelCls}>Razón social</span>
             <input
+              id={idCampo('razon_social')}
               value={razonSocial}
               onChange={(e) => setRazonSocial(e.target.value)}
               className={inputCls}
@@ -259,6 +320,7 @@ export default function LeadCapture({
           <label className="col-span-2 sm:col-span-1">
             <span className={labelCls}>CUIT</span>
             <input
+              id={idCampo('cuit')}
               value={cuit}
               onChange={(e) => setCuit(e.target.value)}
               onBlur={() => setCuit((v) => (cuitValido(v) ? formatearCuit(v) : v))}
@@ -277,24 +339,24 @@ export default function LeadCapture({
       <div className="grid grid-cols-2 gap-3">
         <label className="col-span-2">
           <span className={labelCls}>Tu nombre</span>
-          <input value={name} onChange={(e) => setName(e.target.value)} className={inputCls} placeholder="Nombre y apellido" autoComplete="name" />
+          <input id={idCampo('nombre')} value={name} onChange={(e) => setName(e.target.value)} className={inputCls} placeholder="Nombre y apellido" autoComplete="name" />
         </label>
         <label className="col-span-2 sm:col-span-1">
           <span className={labelCls}>Teléfono / WhatsApp</span>
-          <input value={phone} onChange={(e) => setPhone(e.target.value)} className={inputCls} placeholder="Cód. área + número" inputMode="tel" autoComplete="tel" />
+          <input id={idCampo('telefono')} value={phone} onChange={(e) => setPhone(e.target.value)} className={inputCls} placeholder="Cód. área + número" inputMode="tel" autoComplete="tel" />
         </label>
         <label className="col-span-2 sm:col-span-1">
           <span className={labelCls}>Email <span className="text-zinc-600">(opcional)</span></span>
-          <input value={email} onChange={(e) => setEmail(e.target.value)} className={inputCls} placeholder="tu@email.com" inputMode="email" autoComplete="email" />
+          <input id={idCampo('email')} value={email} onChange={(e) => setEmail(e.target.value)} className={inputCls} placeholder="tu@email.com" inputMode="email" autoComplete="email" />
         </label>
       </div>
 
       <label className="block">
-        <span className={labelCls}>Algo más que quieras contar <span className="text-zinc-600">(opcional)</span></span>
-        <textarea value={message} onChange={(e) => setMessage(e.target.value)} rows={2} className={inputCls} placeholder="Ej: novillos terminados para fin de mes…" />
+        <span className={labelCls}>{messageLabel}{!requireMessage && <> <span className="text-zinc-600">(opcional)</span></>}</span>
+        <textarea id={idCampo('mensaje')} value={message} onChange={(e) => setMessage(e.target.value)} rows={requireMessage ? 3 : 2} className={inputCls} placeholder={messagePlaceholder} />
       </label>
 
-      {state === 'error' && <p className="text-sm text-red-400">{errMsg}</p>}
+      {state === 'error' && <p role="alert" className="text-sm text-red-400">{errMsg}</p>}
 
       <div className="flex flex-wrap items-center gap-3 pt-1">
         <button

@@ -949,6 +949,12 @@ export default function ConsignatariaProfileClient({ profile, auctions, tier, au
           {/* CARD C — SEGUIR / CONTACTAR (Job 3) */}
           <div id="contacto" className="rounded-terminal border border-terminal-border bg-terminal-bg/40 p-3 flex flex-col scroll-mt-20">
             <div className="text-xxs uppercase tracking-widest text-zinc-500 mb-2">Seguir / contactar</div>
+            <a
+              href="#vendo-hacienda"
+              className="mb-2.5 block rounded-terminal border border-sky-500/40 px-3 py-2 text-sm text-ink hover:border-sky-400 transition-colors"
+            >
+              ¿Tenés hacienda para vender o comprar? Te buscamos la contraparte en toda la zona →
+            </a>
             {(profile.whatsapp || profile.phone || profile.email || profile.website) ? (
               // El dato de contacto es el activo: se muestra a quien tiene cuenta.
               <LoginGate feature="Los datos de contacto de la firma" minHeight={96} redirectTo={`/consignatarias/${profile.canonicalSlug}`}>
@@ -996,6 +1002,7 @@ export default function ConsignatariaProfileClient({ profile, auctions, tier, au
           el formulario corto se precarga con la provincia y la localidad de la firma y el
           lead entra como `consignataria:<slug>` para medir esta plantilla. */}
       <HaciendaLeadCorto
+        id="vendo-hacienda"
         className="mt-3"
         source={sourceDePagina('consignataria', profile.canonicalSlug)}
         presetProvince={provinciaParaFormulario(profile.province)}
