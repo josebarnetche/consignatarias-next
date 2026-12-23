@@ -22,6 +22,7 @@
  */
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { matchConsignatarias, normalizeGeo, whatsappLink } from '@/lib/leads/routing'
+import { contactoDeRelleno } from '@/lib/leads/triage'
 
 export interface LeadRow {
   id: number
@@ -156,7 +157,8 @@ export interface ReporteOvejero {
   consultas: ConsultaEnviada[]
   sinRespuesta: LeadSinRespuesta[]
   hayAlgoQueHacer: boolean
-  totales: { leadsActivos: number; demandasActivas: number }
+  /** `rellenoIgnorados`: consultas activas con contacto de relleno, fuera de los cruces. */
+  totales: { leadsActivos: number; demandasActivas: number; rellenoIgnorados: number }
 }
 
 /**
@@ -487,7 +489,11 @@ export async function correrOvejero(db: SupabaseClient): Promise<ReporteOvejero>
     .order('created_at', { ascending: false })
     .limit(500)
 
-  const leads = (data ?? []) as LeadRow[]
+  // Las consultas con contacto de relleno (aaa@aaa.aaa, 1111111111) no se cruzan
+  // ni se rankean: no hay a quién llamar. Siguen en el board; no se descartan.
+  const todos = (data ?? []) as LeadRow[]
+  const leads = todos.filter((l) => !contactoDeRelleno(l.email, l.phone))
+  const rellenoIgnorados = todos.length - leads.length
   const busca = leads.filter((l) => l.intent === 'arrendar_busco')
   const ofrece = leads.filter((l) => l.intent === 'arrendar_ofrezco')
 
@@ -617,6 +623,6 @@ export async function correrOvejero(db: SupabaseClient): Promise<ReporteOvejero>
     consultas: [],
     sinRespuesta: [],
     hayAlgoQueHacer: claimsEnEspera.length > 0 || matches.length > 0 || pendientes.length > 0 || zonasSinOferta.length > 0,
-    totales: { leadsActivos: leads.length, demandasActivas: demandasActivas ?? 0 },
+    totales: { leadsActivos: leads.length, demandasActivas: demandasActivas ?? 0, rellenoIgnorados },
   }
 }
