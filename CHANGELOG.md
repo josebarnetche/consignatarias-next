@@ -56,6 +56,11 @@ Va después de `feat/embudo-formulario-corto`, de la que sale: usa el evento `le
 - **Enlaces al precio.** Desde `/precio-del-ternero-en-pie` (439 impresiones) y `/mercado/terneros` (255 impresiones) se identifica el peso en el enlace a la referencia de hoy. Se mantienen los canonical propios.
 - **Qué es la invernada.** Con 1.591 impresiones, 1 clic y una posición media de 5,4, `/que-es-la-invernada` conserva el título y la definición con cifras (0,5 a 1 kg por día, 400-500 kg) y estrena descripción. Los nuevos apartados indican cuándo comprar y cuánto cuesta un ternero, con enlaces al calendario de remates y al precio.
 
+## [Sin versión: se pone al mergear] — rama `docs/licencia-datos-x402`
+
+### Documentación
+- **`/licencia-datos`: pago por uso para agentes de IA vía x402.** Resuelve la contradicción de que la página solo presentaba los tres niveles de licencia y no mencionaba x402, aunque el sitio ya cobra por consulta en USDC por ese canal. Se agrega la sección con las tres rutas activas de datos (`/api/x402/inmag-historico`, `/api/x402/valuar-tropa` y `/api/x402/valuar-arrendamiento`), lo que entrega cada una, su precio en dólares y el alcance de la compra (descarga puntual para uso interno; no habilita redistribuir ni incorporar los datos a un producto propio). No cambia ningún precio ni nivel existente.
+
 ## [1.271.10] — 2026-12-22
 
 ### Corregido
