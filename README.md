@@ -324,6 +324,15 @@ al día), seguimiento de consignatarias con aviso de remates, alertas de precio 
 productor** (checklist de arranque: con 3 de 4 pasos ya sos Productor). El que paga es el lado
 institucional (API/MCP) y la consignataria (alcance), no el productor — el productor ES el valor.
 
+**Estacionalidad en dólares y sin cuenta** (desde el 22-12-2026). El mejor y el peor mes para vender
+de `/mercado/inmag` («La década completa») y el mapa de calor de `/mercado` salen de la misma cuenta
+que el MCP (`price_seasonality`): el INMAG en dólares al blue, cada mes contra su media móvil
+centrada de 12 meses (`estacionalidad()` y `dolarizarInmag()` en `src/lib/mercado/senales.ts`,
+armado para las páginas en `src/lib/charts/estacionalidad-usd.ts`). Antes se medía cada mes contra
+su año en pesos y la inflación daba siempre diciembre como el mejor mes; en dólares son febrero y
+marzo, y los más baratos septiembre y octubre. El mejor y el peor mes se ven sin ingresar; el
+ranking de los doce meses y la descarga siguen con su propio gate.
+
 **Gratis, con cuenta** (desde ago-2026 — v1.196.0). Cualquiera ve el calendario, la ficha de cada
 remate, el número del día y la identidad de cada firma; el detalle pide entrar. Piden cuenta el
 catálogo y el calendario de un remate, los datos de contacto de consignatarias y frigoríficos, la
