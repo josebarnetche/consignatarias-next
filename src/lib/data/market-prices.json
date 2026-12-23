@@ -1919,9 +1919,9 @@
     "source": "dolarapi.com/v1/dolares/oficial",
     "dia": "2026-12-22"
   },
-  "lastUpdate": "2026-12-22",
+  "lastUpdate": "2026-12-23",
   "provinceEntry": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "totalCabezas": 7731,
     "provinces": [
       {
@@ -1963,7 +1963,7 @@
     ]
   },
   "detailedCategories": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "categories": [
       {
         "category": "NOVILLOS Esp.Joven + 430",
@@ -2204,43 +2204,52 @@
     }
   },
   "consignatarioEntry": {
-    "date": "15/12/2026",
+    "date": "23/12/2026",
     "entries": [
       {
-        "remitente": "JOSIMAX S.A.",
-        "localidad": "BENITO JUAREZ",
+        "remitente": "SAN JUAN DE BELLOCQ SA",
+        "localidad": "TRES ARROYOS",
         "provincia": "BUE",
-        "enPie": 35,
+        "enPie": 80,
         "muertos": 0,
         "caidos": 0,
-        "total": 35
+        "total": 80
       },
       {
-        "remitente": "LUCRECIA M ESCOBAR DE CAMPOMAR",
-        "localidad": "GRAL. ALVARADO",
+        "remitente": "GRONDONA HEMANOS SA",
+        "localidad": "9 DE JULIO",
         "provincia": "BUE",
-        "enPie": 32,
+        "enPie": 44,
         "muertos": 0,
         "caidos": 0,
-        "total": 32
+        "total": 44
       },
       {
-        "remitente": "AGROP. LA MARIA PILAR S.A.",
-        "localidad": "CATRILO",
-        "provincia": "LPA",
-        "enPie": 1,
+        "remitente": "GRONDONA HEMANOS SA",
+        "localidad": "9 DE JULIO",
+        "provincia": "BUE",
+        "enPie": 43,
         "muertos": 0,
         "caidos": 0,
-        "total": 1
+        "total": 43
       },
       {
-        "remitente": "CIBUS ARGENTINA S.A.I.C. Y A.",
-        "localidad": "PILA",
+        "remitente": "EMIDELIA SOLARI HNOS. S.A.",
+        "localidad": "ALBERTI",
         "provincia": "BUE",
-        "enPie": 1,
+        "enPie": 28,
         "muertos": 0,
         "caidos": 0,
-        "total": 1
+        "total": 28
+      },
+      {
+        "remitente": "SAN JUAN DE BELLOCQ S.A.",
+        "localidad": "TRES ARROYOS",
+        "provincia": "BUE",
+        "enPie": 8,
+        "muertos": 0,
+        "caidos": 0,
+        "total": 8
       }
     ]
   },

@@ -26524,7 +26524,7 @@
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
     "id": 1397,
-    "status": "live"
+    "status": "completed"
   },
   {
     "title": "Remate Especial de Fin de Año",
@@ -26545,7 +26545,7 @@
     "venue": "En nuestras instalaciones",
     "firmWebsite": "https://www.darwash.com.ar/",
     "id": 1398,
-    "status": "live"
+    "status": "completed"
   },
   {
     "title": "883 Remate por Internet - 9.30hs.",
@@ -26564,7 +26564,7 @@
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
     "id": 1399,
-    "status": "live"
+    "status": "completed"
   },
   {
     "title": "Feria María Dolores",
@@ -26582,7 +26582,7 @@
     "catalogUrl": null,
     "source": "tv",
     "sourceUrl": "https://www.rosgan.app/",
-    "status": "live",
+    "status": "completed",
     "id": 1400
   },
   {
@@ -26601,7 +26601,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6847-esteban-abelenda-feria-la-guampita",
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
-    "status": "live",
+    "status": "completed",
     "id": 1401
   },
   {
@@ -26620,7 +26620,7 @@
     "catalogUrl": "https://remates.elrural.com/remate/6838-afa-providencia-gordos-conserva-e-invernada",
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
-    "status": "live",
+    "status": "completed",
     "id": 1402
   },
   {
@@ -26642,7 +26642,7 @@
     "venue": null,
     "firmWebsite": "https://www.afascl.com/",
     "id": 1403,
-    "status": "live"
+    "status": "completed"
   },
   {
     "title": "Remate por Internet - 10.30hs.",
@@ -26661,7 +26661,7 @@
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
     "id": 1404,
-    "status": "live"
+    "status": "completed"
   },
   {
     "title": "Feria Tostado",
@@ -26679,7 +26679,7 @@
     "catalogUrl": null,
     "source": "tv",
     "sourceUrl": "https://www.rosgan.app/",
-    "status": "live",
+    "status": "completed",
     "id": 1405
   },
   {
@@ -26701,7 +26701,7 @@
     "venue": null,
     "firmWebsite": "https://facebook.com/siveroycia/?loc",
     "id": 1406,
-    "status": "live"
+    "status": "completed"
   },
   {
     "title": "Remate de Invernada",
@@ -26722,7 +26722,7 @@
     "venue": "Sociedad Rural",
     "firmWebsite": "https://uriostecanessa.com/",
     "id": 1407,
-    "status": "live"
+    "status": "completed"
   },
   {
     "title": "Habitual GORDOS, CONSERVA e INVERNADA",
@@ -26743,7 +26743,7 @@
     "venue": null,
     "firmWebsite": "https://pkf.com.ar/",
     "id": 1408,
-    "status": "live"
+    "status": "completed"
   },
   {
     "title": "322° Remate por Internet - 9.30hs.",
@@ -26807,21 +26807,21 @@
     "status": "scheduled"
   },
   {
-    "title": "Reggi & CIA | Invernada y cría",
-    "consignatariaName": "Reggi y Cía. S.R.L.",
-    "consignatariaSlug": "reggi-y-cia-s-r-l",
+    "title": "Remate televisado, especial fin de año",
+    "consignatariaName": "Reggi & Cía",
+    "consignatariaSlug": "reggi-y-cia",
     "date": "2026-12-29",
     "time": "14:00",
-    "location": "",
+    "location": "Curuzú Cuatiá, CORRIENTES",
     "province": "CORRIENTES",
-    "type": "invernada",
+    "type": "especial",
     "mainCategory": "mixto",
     "estimatedHeads": null,
-    "description": "Reggi & CIA | Invernada y cría",
+    "description": "Rte. Televisado — Remate televisado, especial fin de año",
     "youtubeUrl": null,
     "catalogUrl": "https://remates.elrural.com/remate/6822-reggi-cia-invernada-y-cria",
     "source": "tv",
-    "sourceUrl": "https://remates.elrural.com/",
+    "sourceUrl": "https://reggiycia.com/remate/32215",
     "status": "scheduled",
     "id": 1412
   },
@@ -27677,21 +27677,21 @@
     "status": "scheduled"
   },
   {
-    "title": "Reggi & CIA | Invernada y cría",
-    "consignatariaName": "Reggi y Cía. S.R.L.",
-    "consignatariaSlug": "reggi-y-cia-s-r-l",
+    "title": "Remate televisado Curuzú Cuatiá",
+    "consignatariaName": "Reggi & Cía",
+    "consignatariaSlug": "reggi-y-cia",
     "date": "2027-01-21",
     "time": "14:00",
-    "location": "",
+    "location": "Curuzú Cuatiá, CORRIENTES",
     "province": "CORRIENTES",
-    "type": "invernada",
+    "type": "general",
     "mainCategory": "mixto",
     "estimatedHeads": null,
-    "description": "Reggi & CIA | Invernada y cría",
+    "description": "Rte. Televisado — Remate televisado Curuzú Cuatiá",
     "youtubeUrl": null,
     "catalogUrl": "https://remates.elrural.com/remate/6869-reggi-cia-invernada-y-cria",
     "source": "tv",
-    "sourceUrl": "https://remates.elrural.com/",
+    "sourceUrl": "https://reggiycia.com/remate/32525",
     "status": "scheduled",
     "id": 1456
   },
