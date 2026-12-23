@@ -5,7 +5,7 @@
 El precio de referencia del ganado argentino, hecho dato: la **familia de índices** (INMAG diario
 desde 2015, en pesos y en dólares, panel de categorías, arrendamiento, spread maíz-novillo e
 **Índice de Liquidación** = % hembras), el **directorio**
-de 107 consignatarias en 12 provincias y 1.127 frigoríficos cruzados contra SENASA (habilitación por
+de 107 consignatarias en 12 provincias y 1.129 frigoríficos cruzados contra SENASA (habilitación por
 rubro del registro APS2), el **calendario** de remates, la vidriera de **lotes de hacienda**, una **API pública** y un **servidor MCP** para agentes IA (registry oficial:
 `ar.com.consignatarias/cattle-market`). Datos abiertos y citables; **gratis para el productor**;
 PRO Consignataria (el informe mensual del mercado con la marca de la firma) y Enterprise API/MCP para integradores.
@@ -167,7 +167,7 @@ consulta por un lote de menos de 40 cabezas recibe respuesta, y el resumen diari
 
 > **De agregador de remates a infraestructura de inteligencia.** El directorio y el calendario son
 > una superficie; la columna vertebral es la capa de datos e índices del mercado bovino argentino.
-> Tesis y posicionamiento completos en [`docs/strategy/POSITIONING-THESIS.md`](docs/strategy/POSITIONING-THESIS.md).
+> La tesis de posicionamiento completa es un documento interno: no se publica en este repositorio.
 
 ---
 
@@ -348,7 +348,7 @@ Dos endpoints con Bearer auth. Pricing público en [`/enterprise`](https://www.c
 
 | Endpoint | Devuelve |
 |---|---|
-| `GET /api/precios` | INMAG actual + 6 categorías (`?detallado=true` da 16 sub-categorías oficiales MAG, `?historico=N` da histórico) |
+| `GET /api/precios` | INMAG actual + 6 categorías (`?detallado=true` da las 18 sub-categorías oficiales del MAG, `?historico=N` da histórico) |
 | `GET /api/lots` | Lote-level transactional data (haciinfo000007) — 90 días máximo por query |
 
 Planes:
@@ -455,4 +455,4 @@ Operadores comerciales que construyen infraestructura propietaria — no agencia
 
 ---
 
-Actualizado el 14-12-2026 · la versión vigente es la primera del [CHANGELOG](CHANGELOG.md) · [www.consignatarias.com.ar](https://www.consignatarias.com.ar) · API contract v1.0.0
+Actualizado el 23-12-2026 · la versión vigente es la primera del [CHANGELOG](CHANGELOG.md) · [www.consignatarias.com.ar](https://www.consignatarias.com.ar) · API contract v1.0.0

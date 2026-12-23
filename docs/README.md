@@ -7,6 +7,8 @@ ganadero argentino. Punto de partida: el [README](../README.md) (producto) y el
 ---
 
 ## 🎯 Estrategia y posicionamiento
+
+> `docs/strategy/` es interno y está en `.gitignore`: estos enlaces solo abren en una copia local del equipo, no en GitHub.
 | Doc | Qué |
 |---|---|
 | [strategy/POSITIONING-THESIS.md](strategy/POSITIONING-THESIS.md) | Tesis de posicionamiento: "el precio de referencia del ganado argentino", fundada en la innovación global del nicho (CEPEA, USDA, MLA/AuctionsPlus). 3 pilares + roadmap. |

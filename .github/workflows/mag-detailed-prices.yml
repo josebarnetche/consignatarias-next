@@ -1,4 +1,4 @@
-name: MAG Detailed Prices (16 sub-categories)
+name: MAG Detailed Prices (18 sub-categories)
 
 # Daily fetch of MAG haciinfo000502. Los días de rueda salen del INMAG (el MAG también
 # opera lunes y jueves); cada corrida rehace las ruedas incompletas de los últimos 10 días.
