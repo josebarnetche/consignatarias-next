@@ -73,6 +73,14 @@ Va después de `feat/embudo-formulario-corto`, de la que sale: usa el evento `le
   - Los enlaces siguen siempre en el HTML (Google indexa la versión móvil).
   - Prueba nueva: `src/components/nav/MobileMenu.test.tsx` (falla con el código anterior y pasa con el nuevo).
 
+## [Sin versión: se pone al mergear] — rama `seo/remates-tipo-titulos`
+
+### SEO
+- **Remates por tipo: title y description que se pueden clickear.** En las 4 semanas al 23-12, `/remates/tipo/invernada` tuvo 44 impresiones en posición 6 y ningún clic.
+  - El title decía el mes del día en que se generó la página («Calendario diciembre de 2026»). Ahora dice cuántos remates hay y de qué meses, por ejemplo «Remates de invernada: 85 próximos (diciembre 2026 y enero 2027)».
+  - La description prometía «0 cabezas estimadas» cuando las firmas no cargan cabezas. Ahora nombra las provincias con más remates, con tildes («Córdoba», no «CORDOBA»), y no da cifras de cabezas.
+  - Todo sale del calendario en el render: `src/lib/seo/remates-tipo-meta.ts`, con 6 pruebas en `remates-tipo-meta.test.ts`. Vale para los cinco tipos.
+
 ## [1.271.10] — 2026-12-22
 
 ### Corregido

@@ -290,6 +290,7 @@ Si lo que querés es comprar o vender hacienda:
 
 - [`/remates/hoy`](https://www.consignatarias.com.ar/remates/hoy) · remates del día con país completo
 - [`/remates/semana`](https://www.consignatarias.com.ar/remates/semana) · planificación semanal
+- [`/remates/tipo/invernada`](https://www.consignatarias.com.ar/remates/tipo/invernada) · remates por tipo (invernada, cría, generales, especiales, reproductores), con cuántos hay y en qué provincias
 - [`/remates/en-vivo`](https://www.consignatarias.com.ar/remates/en-vivo) · streamings activos (canal-match con YouTube)
 - [`/precios`](https://www.consignatarias.com.ar/precios) · precios de referencia de las 6 categorías + INMAG
 - [Precio del ternero de 160-180 kg](https://www.consignatarias.com.ar/precios/terneros) · último promedio mensual de MAGyP o estimación identificada si falta el dato
