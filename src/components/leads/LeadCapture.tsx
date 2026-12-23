@@ -68,6 +68,18 @@ export interface LeadCaptureProps {
    * quien no se puede verificar.
    */
   askFiscal?: boolean
+  /**
+   * Si false, no pide zona ni cantidad: es una consulta, no una operación de
+   * hacienda (la consulta comercial a un frigorífico). Un campo «Cabezas» en una
+   * consulta es lo que hizo que «necesito hablar con Oscar» se valuara en 2.599
+   * millones, y cada campo de más es una razón más para no enviar.
+   */
+  askOperacion?: boolean
+  /** Rótulo y ejemplo del campo de texto libre. */
+  messageLabel?: string
+  messagePlaceholder?: string
+  /** Si true, el texto libre es obligatorio (en una consulta, es la consulta). */
+  requireMessage?: boolean
   askPrice?: boolean
   priceLabel?: string
   pricePlaceholder?: string
@@ -92,6 +104,10 @@ export default function LeadCapture({
   presetCategory,
   askCategory = false,
   askFiscal = false,
+  askOperacion = true,
+  messageLabel = 'Algo más que quieras contar',
+  messagePlaceholder = 'Ej: novillos terminados para fin de mes…',
+  requireMessage = false,
   quantityField = 'headCount',
   quantityLabel,
   quantityPlaceholder,
@@ -152,6 +168,7 @@ export default function LeadCapture({
     setErrMsg('')
     if (name.trim().length < 2) return fallar('Decinos tu nombre.', 'nombre')
     if (!phone.trim() && !email.trim()) return fallar('Dejanos un teléfono o email.', 'contacto')
+    if (requireMessage && message.trim().length < 3) return fallar('Contanos tu consulta.', 'mensaje')
     // Un email mal escrito antes lo rechazaba el servidor con "Datos inválidos" y el
     // productor no sabía qué corregir. Se frena acá, señalando el campo.
     if (email.trim() && !emailConForma(email)) {
@@ -172,7 +189,7 @@ export default function LeadCapture({
     }
     setState('loading')
     try {
-      const qty = quantity ? Number(quantity) : undefined
+      const qty = askOperacion && quantity ? Number(quantity) : undefined
       const res = await fetch('/api/producer-leads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -181,7 +198,7 @@ export default function LeadCapture({
           source,
           category: (askCategory ? category : presetCategory) || undefined,
           province: province || undefined,
-          zona: zona.trim() || undefined,
+          zona: (askOperacion && zona.trim()) || undefined,
           headCount: quantityField === 'headCount' ? qty : undefined,
           hectareas: quantityField === 'hectareas' ? qty : undefined,
           desiredPriceArs: desiredPrice ? Number(desiredPrice.replace(/\D/g, '')) : undefined,
@@ -267,14 +284,18 @@ export default function LeadCapture({
             {PROVINCES.map((p) => <option key={p} value={p}>{p}</option>)}
           </select>
         </label>
-        <label className="col-span-2 sm:col-span-1">
-          <span className={labelCls}>Zona / localidad <span className="text-zinc-600">(opcional)</span></span>
-          <input value={zona} onChange={(e) => setZona(e.target.value)} className={inputCls} placeholder="Ej: 25 de Mayo, Cnel. Suárez…" />
-        </label>
-        <label className="col-span-2 sm:col-span-1">
-          <span className={labelCls}>{qLabel} <span className="text-zinc-600">(aprox.)</span></span>
-          <input value={quantity} onChange={(e) => setQuantity(e.target.value.replace(/\D/g, ''))} inputMode="numeric" className={inputCls} placeholder={qPlaceholder} />
-        </label>
+        {askOperacion && (
+          <>
+            <label className="col-span-2 sm:col-span-1">
+              <span className={labelCls}>Zona / localidad <span className="text-zinc-600">(opcional)</span></span>
+              <input value={zona} onChange={(e) => setZona(e.target.value)} className={inputCls} placeholder="Ej: 25 de Mayo, Cnel. Suárez…" />
+            </label>
+            <label className="col-span-2 sm:col-span-1">
+              <span className={labelCls}>{qLabel} <span className="text-zinc-600">(aprox.)</span></span>
+              <input value={quantity} onChange={(e) => setQuantity(e.target.value.replace(/\D/g, ''))} inputMode="numeric" className={inputCls} placeholder={qPlaceholder} />
+            </label>
+          </>
+        )}
         {askPrice && (
           <label className="col-span-2 sm:col-span-1">
             <span className={labelCls}>{priceLabel} <span className="text-zinc-600">(opcional)</span></span>
@@ -331,8 +352,8 @@ export default function LeadCapture({
       </div>
 
       <label className="block">
-        <span className={labelCls}>Algo más que quieras contar <span className="text-zinc-600">(opcional)</span></span>
-        <textarea id={idCampo('mensaje')} value={message} onChange={(e) => setMessage(e.target.value)} rows={2} className={inputCls} placeholder="Ej: novillos terminados para fin de mes…" />
+        <span className={labelCls}>{messageLabel}{!requireMessage && <> <span className="text-zinc-600">(opcional)</span></>}</span>
+        <textarea id={idCampo('mensaje')} value={message} onChange={(e) => setMessage(e.target.value)} rows={requireMessage ? 3 : 2} className={inputCls} placeholder={messagePlaceholder} />
       </label>
 
       {state === 'error' && <p role="alert" className="text-sm text-red-400">{errMsg}</p>}

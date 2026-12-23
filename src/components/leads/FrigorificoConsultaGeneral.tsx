@@ -35,6 +35,11 @@ export default function FrigorificoConsultaGeneral({
       defaultIntent="contactar_frigorifico"
       intents={[{ value: 'contactar_frigorifico', label: 'Consulta comercial a la planta' }]}
       presetProvince={province}
+      // Una consulta, no una operación: sin zona ni cabezas, y el texto es lo que importa.
+      askOperacion={false}
+      requireMessage
+      messageLabel="Tu consulta"
+      messagePlaceholder="Ej: quiero cotizar media res para mi carnicería, o hablar con el área comercial…"
       badge="Consulta general"
       title={frigorificoName ? `¿Necesitás contactar a ${frigorificoName}?` : 'Consultar este frigorífico'}
       subtitle="Dejá tu consulta comercial y te conectamos. No es para búsqueda laboral ni envío de CV — esas consultas no las gestionamos."

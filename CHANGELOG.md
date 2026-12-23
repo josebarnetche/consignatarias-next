@@ -7,6 +7,13 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [Sin versión: se pone al mergear] — rama `feat/leads-consulta-frigorifico-corta`
+
+Va después de `feat/leads-abandono-formulario`, de la que sale.
+
+### Cambiado
+- **La consulta a un frigorífico pide solo lo que hace falta.** El bloque «¿Necesitás contactar a…?» de la ficha de cada planta usaba el formulario de operaciones de hacienda completo: zona, cabezas, nombre, contacto y un mensaje opcional. Ahora no pide zona ni cabezas, y «Tu consulta» pasa a ser el campo principal y obligatorio, con un ejemplo de consulta comercial. Motivo: el 23-12 a las 08:15 se abrió este formulario en un frigorífico y no se envió. Además, un «1500» cargado en el campo de cabezas de una consulta llegó a valuarse en 2.599 millones. `LeadCapture` suma las opciones `askOperacion`, `requireMessage`, `messageLabel` y `messagePlaceholder`; por defecto todo queda como antes. Pruebas en `src/components/leads/LeadCapture.test.tsx`.
+
 ## [Sin versión: se pone al mergear] — rama `feat/leads-abandono-formulario`
 
 Va después de `feat/leads-errores-formulario-largo`, de la que sale.
