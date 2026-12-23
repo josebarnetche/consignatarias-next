@@ -424,6 +424,13 @@ Pruebas en Windows: git convierte los finales de línea a CRLF (`core.autocrlf`)
 código fuente como texto y busque patrones con `\n` tiene que normalizarlo antes
 (`.replace(/\r\n/g, '\n')`), como hace `src/app/api/mcp/mcp-doctrina.test.ts`.
 
+Registro de intentos de ingreso: cada intento en `/login` (contraseña o pedido de enlace) y cada
+ingreso confirmado en `/auth/callback` (enlace o Google) queda en la tabla `login_attempts`
+(migración `supabase/migrations/20261222_registro_intentos_login.sql`), visible en `/admin/ingresos`.
+Guarda fecha, método, resultado, IP, país y navegador; del correo, solo el dominio, una máscara y un
+HMAC con `LOGIN_INTENTOS_SECRETO` (variable de entorno). La contraseña no pasa por el servidor.
+Retención 90 días con `purgar_login_attempts()`. Lógica en `src/lib/login-intentos.ts`.
+
 API contract: [**/api-docs**](https://www.consignatarias.com.ar/api-docs).
 
 Menú móvil (`src/components/nav/MobileMenu.tsx`): el panel está siempre en el HTML para que Google vea

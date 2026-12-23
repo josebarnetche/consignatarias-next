@@ -92,6 +92,13 @@ Va después de `feat/embudo-formulario-corto`, de la que sale: usa el evento `le
   - Si no hay forma de confirmarlo, la consulta va a revisión y no sale ningún correo automático con un valor.
   - Si la zona figura en varias provincias (Mercedes) o en ninguna, manda la provincia declarada.
 
+## [Sin versión: se pone al mergear] — 2026-12-22
+
+### Agregado
+- **Registro de intentos de ingreso al login.** Hasta ahora no quedaba historia de quién intentó entrar. Cada intento con contraseña o pedido de enlace en `/login` avisa a `POST /api/auth/intento` (la contraseña no viaja; mismo origen y tope de 30 cada 10 minutos por IP en la base), y cada ingreso confirmado por enlace o Google se registra en `/auth/callback`. Queda una fila en `login_attempts` con fecha, método, resultado (ingresó, contraseña incorrecta, usuario inexistente, bloqueado, pidió enlace, error), IP, país (`x-vercel-ip-country`) y navegador recortado a 200 caracteres. El correo no se guarda en claro: dominio, máscara (`fu•••@dominio`) y un HMAC-SHA256 con `LOGIN_INTENTOS_SECRETO` para buscar por correo exacto; sin esa variable no se guarda hash. Un «ingresó» con contraseña solo se registra si hay sesión real, con los datos de la sesión. Se distingue «usuario inexistente» de «contraseña incorrecta» del lado del servidor (`login_email_existe`, solo service role); hacia el público el mensaje sigue siendo el mismo.
+- **`/admin/ingresos`** (en Sistema): resumen de 7 días, los últimos 200 intentos y búsqueda por correo o IP.
+- Migración `20261222_registro_intentos_login.sql`: tabla con RLS y sin políticas (solo service role), índices por fecha, correo e IP, y `purgar_login_attempts(dias)` para la retención de 90 días (falta programarla). Lógica pura y pruebas en `src/lib/login-intentos.ts`.
+
 ## [1.271.10] — 2026-12-22
 
 ### Corregido
