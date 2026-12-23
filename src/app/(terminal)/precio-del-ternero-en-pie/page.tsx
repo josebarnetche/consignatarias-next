@@ -229,10 +229,9 @@ export default function PrecioDelTerneroEnPiePage() {
           <strong>${fmt(valorTernero)}</strong>, pero tomalo como orientación, no como precio. El ternero
           es la <strong>salida del criador</strong>: cuando termina la etapa de cría, el productor lo
           desteta y lo vende como invernada para que otro lo recríe y engorde. Lo que se paga de verdad
-          depende del peso, la raza, la sanidad, la zona y el momento del año. Para el número del día y
-          su explicación, mirá el{' '}
-          <Link href="/precios/terneros" className="text-accent hover:text-accent-bright">precio del ternero hoy</Link>;
-          para lo que realmente se pagó por las demás categorías, por peso, el{' '}
+          depende del peso, la raza, la sanidad, la zona y el momento del año. Consultá el{' '}
+          <Link href="/precios/terneros" className="text-accent hover:text-accent-bright">Precio del ternero hoy (160-180 kg)</Link>{' '}
+          y comparalo con el{' '}
           <Link href="/vr" className="text-accent hover:text-accent-bright">precio por categoría y peso</Link>.
         </p>
 

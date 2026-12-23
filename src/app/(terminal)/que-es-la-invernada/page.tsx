@@ -109,7 +109,7 @@ export const metadata: Metadata = {
   // Dic-2026 (corrida 394, P1): la anterior tenía ~290 caracteres y Google cortaba en ~155.
   // El title no se toca (el problema es de snippet y de cobertura).
   description:
-    'La invernada es el engorde del ternero destetado hasta el peso de faena (400–500 kg). Cuánto dura a campo y a corral, y la cuenta del invernador con precios de mercado.',
+    'La invernada es el engorde del ternero desde el destete hasta la faena. Consultá el calendario de remates de invernada y el precio del ternero.',
   keywords: [
     'qué es la invernada ganado',
     'que es la invernada en ganaderia',
@@ -162,21 +162,28 @@ export default function QueEsLaInvernadaPage() {
         <p className="speakable-content text-zinc-300 text-base mb-6">
           La invernada es la etapa del ciclo ganadero en la que un animal ya destetado (ternero o
           novillito) se engorda hasta alcanzar el peso de faena, ganando de 0,5 a 1 kg por día hasta
-          llegar a los 400-500 kg del novillo terminado.
+          llegar a los 400-500 kg del novillo terminado. Se hace a pasto, a corral o combinando ambos.
         </p>
         <MemolaBridge placement="guia" variant="inline" className="mb-4" />
 
+        <h2 className="text-zinc-200 text-lg font-medium mb-3">Cuándo se compra</h2>
         <p className="text-zinc-400 mb-8">
-          Es la fase que agrega kilos: el productor que la realiza —el <span className="text-zinc-300">invernador</span>—
-          compra o recibe el ternero flaco al destete y lo vende gordo para faena. Su negocio está en
-          el valor que suma entre esos dos momentos. A precio de mercado actual, el ternero se paga
-          alrededor de{' '}
+          La oferta de terneros suele concentrarse entre marzo y mayo, cuando se destetan los que
+          nacieron en primavera. Si buscás hacienda para recriar, consultá el{' '}
+          <Link href="/remates/tipo/invernada" className="text-accent hover:underline">
+            calendario de remates de invernada
+          </Link>.
+        </p>
+
+        <h2 className="text-zinc-200 text-lg font-medium mb-3">Cuánto cuesta hoy un ternero</h2>
+        <p className="text-zinc-400 mb-8">
+          A ${fmt(terneroKg)}/kg vivo {terneroCalificador(T)}, un ternero de {PESO_ENTRADA} kg
+          ronda los ${fmt(compraTernero)}. El valor de cada lote depende del peso, la sanidad y la zona.
+          Consultá el{' '}
           <Link href="/precios/terneros" className="text-accent hover:underline">
-            ${fmt(terneroKg)}/kg vivo
+            precio del ternero
           </Link>{' '}
-          {terneroCalificador(T)} y el novillo terminado ${fmt(novilloKg)}/kg
-          (Mercado Agroganadero, INMAG del {inmagFecha}); estos son valores de referencia del mercado,
-          no precios fijados por esta página.
+          para ver la fuente y los próximos remates.
         </p>
 
         {/* Invernada vs cría vs recría */}
