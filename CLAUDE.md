@@ -64,7 +64,7 @@
 reference price* (`el precio de referencia del ganado argentino`). The spine is the data + index
 layer (INMAG since 2015 in ARS and USD, category panel, derivatives, methodology); the directory
 of consignatarias/frigoríficos and the auction calendar are surfaces on top of it, not the product.
-Positioning thesis: [`docs/strategy/POSITIONING-THESIS.md`](docs/strategy/POSITIONING-THESIS.md).
+Positioning thesis: [`docs/strategy/POSITIONING-THESIS.md`](docs/strategy/POSITIONING-THESIS.md) (local only: `docs/strategy/` is gitignored and not in the public repo).
 
 Three revenue lines coexist on top of the free, indexable, citable data layer. **The producer pays
 nothing** — PRO Usuario (ARS 7.900) was retired in July 2026; all producer tools (¿vendo ahora?,
@@ -121,29 +121,29 @@ neto en mano, comparador, spread, seasonality, INMAG history) are free. The prod
 | Guías indexadas | 52 en 6 temas | `src/lib/data/guias.ts` → hub `/guias` |
 | MCP tools | 30 (+ alias en castellano) | `src/app/api/mcp/route.ts` · registry `ar.com.consignatarias/cattle-market` v1.10.0 en el repo (v1.9.0 publicado el 22-10-2026 — ver `docs/mcp-distribucion.md`). El directorio que devuelve el MCP es neutral: no ordena ni marca por plan pago (v1.254.15). `consignatarias_band` y `price_dispersion_history` citan /banda (MCP 1.9.2) |
 | Lotes de hacienda en vidriera | lo que dCaC publica cada día (catálogo acumulativo) | `src/lib/data/lotes-dcac.json` → `/lotes` |
-| API endpoints | 137 under `src/app/api/` | route handlers |
+| API endpoints | 180 under `src/app/api/` (23-12-2026) | route handlers (`route.ts` files) |
 | Public Enterprise endpoints (auth-gated) | 2 — `/api/precios`, `/api/lots` | |
 | Consignatarias (canonical) | 107 | `src/lib/data/consignataria-slugs.ts` (`getAllProfiles().length` — the public count) |
 | Consignatarias (DB row count) | 130 | `consignatarias` table |
-| Frigorificos | 1.127 | SENASA/MAGYP data (870 activos · 257 sin verificación, refresh 17-ago-2026) |
-| Remates indexed | 1.510 total · 183 upcoming (14-12-2026) | `src/lib/data/remates.json` (daily scrape) |
+| Frigorificos | 1.129 | SENASA/MAGYP data (873 habilitados · 256 sin habilitación verificada; `frigorificos-summary.json`, generado el 21-12-2026) |
+| Remates indexed | 1.574 total · 166 upcoming (23-12-2026) | `src/lib/data/remates.json` (daily scrape) |
 | Provincias | 12 | |
-| MAG consignatarias (master list) | 44 | `mag_consignatarias` table |
-| INMAG daily series | 2335 rows (2015→today) | `mag_inmag_history` table |
+| MAG consignatarias (master list) | 64 (23-12-2026) | `mag_consignatarias` table |
+| INMAG daily series | 2340 rows (2015→today, 23-12-2026) | `mag_inmag_history` table |
 | MAG sub-categorías diarias | 18 (hasta la v1.271.6 se guardaban 11) | `mag_prices_detailed` table |
-| USD blue series | 5754 rows (2011→today) | `usd_blue_history` table |
+| USD blue series | 5759 rows (2011→today, 23-12-2026) | `usd_blue_history` table |
 
 ---
 
 ## Daily data flow
 
 ```
-14:00 ART  scrape-auctions.yml         → remates.json + market-prices.json + lotes-dcac.json + lotes-matches.json (git commit → Vercel rebuild)
-15:30 ART  mag-detailed-prices.yml     → mag_prices_detailed (18 sub-cats; rehace las ruedas incompletas de los últimos 10 días; días de rueda según el INMAG)
-16:00 ART  mag-lots-pipeline.yml       → mag_consignataria_sales_lots (lote-level, Mar/Mié/Vie)
-+ hourly   post-remate-outreach.yml    → outreach to consignatarias after their auction (rate-limit 30d per recipient)
+14/16/18 ART scrape-auctions.yml       → remates.json + market-prices.json + lotes-dcac.json + lotes-matches.json (git commit → Vercel rebuild)
+19:37 ART  mag-detailed-prices.yml     → mag_prices_detailed, Mon-Fri; GitHub often delays it to 22:30-00:30 ART (18 sub-cats; rehace las ruedas incompletas de los últimos 10 días; días de rueda según el INMAG)
+19:42 ART  mag-lots-pipeline.yml       → mag_consignataria_sales_lots (lote-level, Mar a Vie)
+(disabled) post-remate-outreach.yml   → lives in `.github/workflows/disabled/`; outreach to consignatarias after their auction (rate-limit 30d per recipient)
 Mon 10 ART quota-alerts.yml            → email at 80%+ usage
-Mon 10 ART weekly-newsletter.yml       → newsletter to subscribed users
+Mon+Tue 10 ART weekly-newsletter.yml   → newsletter to subscribed users
 ```
 
 All workflows live in `.github/workflows/`. Disabled ones (cost optimization) live in `.github/workflows/disabled/`.

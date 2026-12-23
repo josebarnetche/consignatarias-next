@@ -7,6 +7,27 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [Sin versión: se pone al mergear] — rama `docs/consistencia-readme-changelog`
+
+### Documentación
+- **README, CLAUDE.md y docs al día con el repositorio (23-12-2026).** Cada dato se contrastó con el código, los datos versionados o la base:
+  - **Sub-categorías del MAG: 18, no 16.** Lo decían el README (`GET /api/precios?detallado=true`), el nombre del workflow `mag-detailed-prices.yml` y el comentario de `src/app/api/cron/scrape-mag-detailed/route.ts`. Desde la v1.271.7 el lector trae las 18. Cambiar el nombre del workflow no afecta a `gh run list --workflow mag-detailed-prices.yml`, que lo busca por archivo.
+  - **Frigoríficos: 1.129, no 1.127** (README y CLAUDE.md), según `src/lib/data/frigorificos-summary.json` del 21-12-2026: 873 habilitados.
+  - **Calendario de tareas en CLAUDE.md**, tomado de los `cron` de cada workflow:
+    - `scrape-auctions` corre a las 14, 16 y 18 (no solo a las 14);
+    - `mag-detailed-prices` corre a las 19:37 de lunes a viernes (no a las 15:30) y GitHub suele demorarlo hasta pasada la medianoche;
+    - `mag-lots-pipeline` corre a las 19:42 de martes a viernes (no a las 16:00 martes, miércoles y viernes);
+    - `weekly-newsletter` corre lunes y martes;
+    - `post-remate-outreach` está en `disabled/`, no corre cada hora.
+  - **Cifras de CLAUDE.md con fecha:**
+    - rutas API: 180 (antes decía 137);
+    - remates: 1.574, con 166 próximos;
+    - `mag_consignatarias`: 64;
+    - `mag_inmag_history`: 2.340 filas;
+    - `usd_blue_history`: 5.759 filas.
+  - **Tesis de posicionamiento:** el README enlazaba `docs/strategy/POSITIONING-THESIS.md`, pero `docs/strategy/` está en `.gitignore`, así que el enlace daba 404 en GitHub. Ahora el README dice que es un documento interno. CLAUDE.md y `docs/README.md` aclaran que esos enlaces solo abren en una copia local.
+  - Fecha de actualización del pie del README: 23-12-2026.
+
 ## [1.271.10] — 2026-12-22
 
 ### Corregido
