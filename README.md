@@ -425,6 +425,9 @@ código fuente como texto y busque patrones con `\n` tiene que normalizarlo ante
 
 API contract: [**/api-docs**](https://www.consignatarias.com.ar/api-docs).
 
+Menú móvil (`src/components/nav/MobileMenu.tsx`): el panel está siempre en el HTML para que Google vea
+los enlaces, y cerrado lleva `inert` (booleano, React 19) para que el teclado no entre.
+
 ---
 
 ## Quiénes operamos esto
