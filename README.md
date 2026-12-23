@@ -5,7 +5,7 @@
 El precio de referencia del ganado argentino, hecho dato: la **familia de índices** (INMAG diario
 desde 2015, en pesos y en dólares, panel de categorías, arrendamiento, spread maíz-novillo e
 **Índice de Liquidación** = % hembras), el **directorio**
-de 107 consignatarias en 12 provincias y 1.127 frigoríficos cruzados contra SENASA (habilitación por
+de 107 consignatarias en 12 provincias y 1.129 frigoríficos cruzados contra SENASA (habilitación por
 rubro del registro APS2), el **calendario** de remates, la vidriera de **lotes de hacienda**, una **API pública** y un **servidor MCP** para agentes IA (registry oficial:
 `ar.com.consignatarias/cattle-market`). Datos abiertos y citables; **gratis para el productor**;
 PRO Consignataria (el informe mensual del mercado con la marca de la firma) y Enterprise API/MCP para integradores.
@@ -163,11 +163,11 @@ solo el precio pedido, sin nuestra estimación al lado.
 
 **Promesas que se cumplen** (desde v1.271.0): el aviso de «zona de venta» corre de lunes a viernes, quien
 consulta por un lote de menos de 40 cabezas recibe respuesta, y el resumen diario interno
-(`scripts/leads-digest.ts`) lista campos sin publicar, consultas a firmas sin responder y correos rebotados. Los formularios públicos que mandan correo o crean cuentas tienen tope en la base (`src/lib/rate-limit-db.ts`), no solo en memoria (desde v1.271.4). Las visitas de un navegador nuevo que dice venir del propio sitio no se cuentan: es la huella de un recorredor sin cookies (`src/lib/visita-robot.ts`, desde v1.271.5). Los remates de Rosgan se leen de su sitio nuevo, rosgan.app: la agenda de ferias y sus remates propios (`scrapeRosgan` en `scripts/scrapers/nea.mjs`, desde v1.271.6).
+(`scripts/leads-digest.ts`) lista campos sin publicar, consultas a firmas sin responder y correos rebotados. Los formularios públicos que mandan correo o crean cuentas tienen tope en la base (`src/lib/rate-limit-db.ts`), no solo en memoria (desde v1.271.4). Las visitas de un navegador nuevo que dice venir del propio sitio no se cuentan: es la huella de un recorredor sin cookies (`src/lib/visita-robot.ts`, desde v1.271.5). Cuando un formulario de consulta frena el envío, dice qué campo corregir, lleva el foco ahí y lo registra como `lead_capture_error` con el campo, tanto en el formulario corto como en el largo (`src/lib/leads/errores-formulario.ts`). Si alguien se va con el formulario a medias, se registra `lead_capture_abandon` con los nombres de los campos completos y del último que tocó, nunca los valores (`src/lib/leads/abandono.ts`). La consulta comercial a un frigorífico no pide zona ni cabezas: solo la consulta y una vía de contacto (`FrigorificoConsultaGeneral`). Los remates de Rosgan se leen de su sitio nuevo, rosgan.app: la agenda de ferias y sus remates propios (`scrapeRosgan` en `scripts/scrapers/nea.mjs`, desde v1.271.6). Las consultas con contacto de relleno (un usuario o dominio de una sola letra repetida, un teléfono 1111111111) entran a revisión y El Ovejero no las cruza; en el formulario de campos, una zona que figura en otra provincia corrige la provincia si llegó desde la página de esa provincia, y si no, va a revisión sin tasación automática (`contactoDeRelleno` en `src/lib/leads/triage.ts`, `src/lib/provincia-de-zona.ts`; desde v1.272.0).
 
 > **De agregador de remates a infraestructura de inteligencia.** El directorio y el calendario son
 > una superficie; la columna vertebral es la capa de datos e índices del mercado bovino argentino.
-> Tesis y posicionamiento completos en [`docs/strategy/POSITIONING-THESIS.md`](docs/strategy/POSITIONING-THESIS.md).
+> La tesis de posicionamiento completa es un documento interno: no se publica en este repositorio.
 
 ---
 
@@ -290,8 +290,11 @@ Si lo que querés es comprar o vender hacienda:
 
 - [`/remates/hoy`](https://www.consignatarias.com.ar/remates/hoy) · remates del día con país completo
 - [`/remates/semana`](https://www.consignatarias.com.ar/remates/semana) · planificación semanal
+- [`/remates/tipo/invernada`](https://www.consignatarias.com.ar/remates/tipo/invernada) · remates por tipo (invernada, cría, generales, especiales, reproductores), con cuántos hay y en qué provincias
 - [`/remates/en-vivo`](https://www.consignatarias.com.ar/remates/en-vivo) · streamings activos (canal-match con YouTube)
-- [`/precios`](https://www.consignatarias.com.ar/precios) · cotización diaria de las 6 categorías + INMAG
+- [`/precios`](https://www.consignatarias.com.ar/precios) · precios de referencia de las 6 categorías + INMAG
+- [Precio del ternero de 160-180 kg](https://www.consignatarias.com.ar/precios/terneros) · último promedio mensual de MAGyP o estimación identificada si falta el dato
+- [Qué es la invernada](https://www.consignatarias.com.ar/que-es-la-invernada) · cuándo comprar, cuánto cuesta un ternero y cómo consultar el calendario de remates
 - [`/vr`](https://www.consignatarias.com.ar/vr) · **Valor de Referencia**: cuánto se pagó de verdad por cada categoría y rango de peso, con el rango a la vista
 - [`/banda`](https://www.consignatarias.com.ar/banda) · **Banda Consignatarias**: cuánto se abrió el precio de la misma categoría en la semana, entre el 10 % que menos cobró y el 10 % que más
 - [`/el-corredor`](https://www.consignatarias.com.ar/el-corredor) · **El Corredor**, el informe mensual del mercado, con una página por edición y piezas para compartir
@@ -321,6 +324,15 @@ al día), seguimiento de consignatarias con aviso de remates, alertas de precio 
 productor** (checklist de arranque: con 3 de 4 pasos ya sos Productor). El que paga es el lado
 institucional (API/MCP) y la consignataria (alcance), no el productor — el productor ES el valor.
 
+**Estacionalidad en dólares y sin cuenta** (desde el 22-12-2026). El mejor y el peor mes para vender
+de `/mercado/inmag` («La década completa») y el mapa de calor de `/mercado` salen de la misma cuenta
+que el MCP (`price_seasonality`): el INMAG en dólares al blue, cada mes contra su media móvil
+centrada de 12 meses (`estacionalidad()` y `dolarizarInmag()` en `src/lib/mercado/senales.ts`,
+armado para las páginas en `src/lib/charts/estacionalidad-usd.ts`). Antes se medía cada mes contra
+su año en pesos y la inflación daba siempre diciembre como el mejor mes; en dólares son febrero y
+marzo, y los más baratos septiembre y octubre. El mejor y el peor mes se ven sin ingresar; el
+ranking de los doce meses y la descarga siguen con su propio gate.
+
 **Gratis, con cuenta** (desde ago-2026 — v1.196.0). Cualquiera ve el calendario, la ficha de cada
 remate, el número del día y la identidad de cada firma; el detalle pide entrar. Piden cuenta el
 catálogo y el calendario de un remate, los datos de contacto de consignatarias y frigoríficos, la
@@ -336,7 +348,7 @@ Dos endpoints con Bearer auth. Pricing público en [`/enterprise`](https://www.c
 
 | Endpoint | Devuelve |
 |---|---|
-| `GET /api/precios` | INMAG actual + 6 categorías (`?detallado=true` da 16 sub-categorías oficiales MAG, `?historico=N` da histórico) |
+| `GET /api/precios` | INMAG actual + 6 categorías (`?detallado=true` da las 18 sub-categorías oficiales del MAG, `?historico=N` da histórico) |
 | `GET /api/lots` | Lote-level transactional data (haciinfo000007) — 90 días máximo por query |
 
 Planes:
@@ -417,7 +429,21 @@ Cambio de razón social de una firma: el nombre que se muestra sale de `displayN
 `src/lib/data/remates.json`. El slug no se toca, así no se rompen los enlaces. Ejemplo: Haciendas
 Villaguay SRL → Urioste Canessa SRL (22-12-2026).
 
+Pruebas en Windows: git convierte los finales de línea a CRLF (`core.autocrlf`). Una prueba que lea
+código fuente como texto y busque patrones con `\n` tiene que normalizarlo antes
+(`.replace(/\r\n/g, '\n')`), como hace `src/app/api/mcp/mcp-doctrina.test.ts`.
+
+Registro de intentos de ingreso: cada intento en `/login` (contraseña o pedido de enlace) y cada
+ingreso confirmado en `/auth/callback` (enlace o Google) queda en la tabla `login_attempts`
+(migración `supabase/migrations/20261222_registro_intentos_login.sql`), visible en `/admin/ingresos`.
+Guarda fecha, método, resultado, IP, país y navegador; del correo, solo el dominio, una máscara y un
+HMAC con `LOGIN_INTENTOS_SECRETO` (variable de entorno). La contraseña no pasa por el servidor.
+Retención 90 días con `purgar_login_attempts()`. Lógica en `src/lib/login-intentos.ts`.
+
 API contract: [**/api-docs**](https://www.consignatarias.com.ar/api-docs).
+
+Menú móvil (`src/components/nav/MobileMenu.tsx`): el panel está siempre en el HTML para que Google vea
+los enlaces, y cerrado lleva `inert` (booleano, React 19) para que el teclado no entre.
 
 ---
 
@@ -429,4 +455,4 @@ Operadores comerciales que construyen infraestructura propietaria — no agencia
 
 ---
 
-Actualizado el 14-12-2026 · la versión vigente es la primera del [CHANGELOG](CHANGELOG.md) · [www.consignatarias.com.ar](https://www.consignatarias.com.ar) · API contract v1.0.0
+Actualizado el 23-12-2026 · la versión vigente es la primera del [CHANGELOG](CHANGELOG.md) · [www.consignatarias.com.ar](https://www.consignatarias.com.ar) · API contract v1.0.0

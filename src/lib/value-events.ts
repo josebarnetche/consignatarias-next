@@ -55,6 +55,10 @@ export const VALUE_EVENTS = {
   proveedor_contacto: { weight: 10, group: 'lead', label: 'Pidió contacto con un proveedor' },
   // Motor de lead-gen a performance (herramientas gratis → producer_lead ruteado).
   lead_capture_open: { weight: 4, group: 'lead', label: 'Abrió "que me contacten"' },
+  lead_capture_error: { weight: 0, group: 'lead', label: 'Error al enviar el formulario' },
+  // Se fue con el formulario abierto y sin enviar. Lleva los NOMBRES de los campos
+  // completos y del último que tocó, nunca los valores (src/lib/leads/abandono.ts).
+  lead_capture_abandon: { weight: 0, group: 'lead', label: 'Dejó el formulario a medias' },
   lead_capture_submit: { weight: 12, group: 'lead', label: 'Lead de productor enviado' },
 
   // --- Engagement con un remate ---

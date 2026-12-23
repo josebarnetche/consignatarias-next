@@ -1,7 +1,9 @@
 import { NextResponse } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
+import { waitUntil } from '@vercel/functions'
 import { hmuTrack } from '@/lib/hmu'
+import { registrarIntentoLogin } from '@/lib/login-intentos-registro'
 
 // Same-origin relative path only. Rejects:
 //   - absolute URLs ("https://evil.tld/x")
@@ -42,6 +44,15 @@ export async function GET(request: Request) {
     )
 
     const { data, error } = await supabase.auth.exchangeCodeForSession(code)
+    if (error) {
+      // Enlace vencido, ya usado o de otro navegador: no sabemos de qué correo era.
+      waitUntil(
+        registrarIntentoLogin(
+          { metodo: 'magic_link', resultado: 'error', detalle: error.code ?? 'exchange_failed' },
+          request.headers,
+        ),
+      )
+    }
     if (!error) {
       // Flag brand-new accounts so the client can fire the GA4 `sign_up` event.
       // Heuristic: created within the last 5 min ⇒ this magic-link was a signup,
@@ -60,6 +71,20 @@ export async function GET(request: Request) {
             : { event: 'session.started', user_id: data.user.id },
         )
       }
+
+      // Registro de intentos de login: el ingreso por enlace o por Google se confirma acá.
+      const proveedor = data.user?.app_metadata?.provider
+      waitUntil(
+        registrarIntentoLogin(
+          {
+            metodo: proveedor === 'google' ? 'google' : 'magic_link',
+            resultado: 'ok',
+            email: data.user?.email,
+            userId: data.user?.id ?? null,
+          },
+          request.headers,
+        ),
+      )
 
       const dest = new URL(next, origin)
       if (isNewUser) dest.searchParams.set('signup', '1')

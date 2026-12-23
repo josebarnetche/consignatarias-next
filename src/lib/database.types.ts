@@ -2094,6 +2094,51 @@ export type Database = {
           },
         ]
       }
+      login_attempts: {
+        Row: {
+          created_at: string
+          detalle: string | null
+          email_dominio: string | null
+          email_hash: string | null
+          email_mascara: string | null
+          id: number
+          ip: unknown
+          metodo: string
+          pais: string | null
+          resultado: string
+          user_agent: string | null
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          detalle?: string | null
+          email_dominio?: string | null
+          email_hash?: string | null
+          email_mascara?: string | null
+          id?: never
+          ip?: unknown
+          metodo: string
+          pais?: string | null
+          resultado: string
+          user_agent?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          detalle?: string | null
+          email_dominio?: string | null
+          email_hash?: string | null
+          email_mascara?: string | null
+          id?: never
+          ip?: unknown
+          metodo?: string
+          pais?: string | null
+          resultado?: string
+          user_agent?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       mag_consignataria_sales_lots: {
         Row: {
           category: string | null
@@ -4396,6 +4441,7 @@ export type Database = {
       }
       increment_api_usage: { Args: { p_key_id: string }; Returns: number }
       karma_balance: { Args: { p_user: string }; Returns: number }
+      login_email_existe: { Args: { p_email: string }; Returns: boolean }
       mag_inmag_cobertura: {
         Args: never
         Returns: {
@@ -4452,6 +4498,7 @@ export type Database = {
       }
       novillo_usd_days: { Args: { p_dates: string[] }; Returns: Json }
       novillo_usd_series: { Args: never; Returns: Json }
+      purgar_login_attempts: { Args: { p_dias?: number }; Returns: number }
       record_report_download: {
         Args: {
           p_ip?: unknown

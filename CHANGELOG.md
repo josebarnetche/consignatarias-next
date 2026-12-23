@@ -7,6 +7,136 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.272.0] — 2026-12-23 — publicación de 14 ramas
+
+Una sola publicación con 14 ramas que esperaban el OK de José, mergeadas en orden sobre `main`. Abajo va la nota de cada una, con el nombre de su rama.
+
+- **Pendiente en la base, no incluido:** la migración `20261222_registro_intentos_login.sql` (tabla `login_attempts`) NO está aplicada en producción y necesita el OK de José. Sin ella el login funciona igual: el registro falla en silencio y `/admin/ingresos` queda vacío. Tampoco está cargada la variable `LOGIN_INTENTOS_SECRETO`.
+- La migración `20261223_producer_leads_intent_contactar_frigorifico.sql` ya estaba aplicada en producción desde el 23-12, con OK de José. Este archivo solo la versiona.
+
+## [1.272.0] — 2026-12-23 · rama `fix/leads-intent-frigorifico`
+
+### Corregido
+- **La «Consulta comercial a la planta» no se guardaba.** El formulario de cada frigorífico (`FrigorificoConsultaGeneral`) manda `intent=contactar_frigorifico` y la API lo acepta, pero la regla `producer_leads_intent_check` de la base no lo admitía: cada envío fallaba al guardarse y no aparecía en ningún tablero (20 aperturas del formulario, ninguna consulta guardada desde que existe).
+  - Regla ampliada en producción el 23-12-2026 (con OK de José) y versionada en `supabase/migrations/20261223_producer_leads_intent_contactar_frigorifico.sql`.
+  - Verificado con un alta de prueba dentro de una transacción deshecha: la base la acepta y no quedó ninguna fila.
+
+## [1.272.0] — 2026-12-23 · rama `feat/leads-consulta-frigorifico-corta`
+
+Va después de `feat/leads-abandono-formulario`, de la que sale.
+
+### Cambiado
+- **La consulta a un frigorífico pide solo lo que hace falta.** El bloque «¿Necesitás contactar a…?» de la ficha de cada planta usaba el formulario de operaciones de hacienda completo: zona, cabezas, nombre, contacto y un mensaje opcional. Ahora no pide zona ni cabezas, y «Tu consulta» pasa a ser el campo principal y obligatorio, con un ejemplo de consulta comercial. Motivo: el 23-12 a las 08:15 se abrió este formulario en un frigorífico y no se envió. Además, un «1500» cargado en el campo de cabezas de una consulta llegó a valuarse en 2.599 millones. `LeadCapture` suma las opciones `askOperacion`, `requireMessage`, `messageLabel` y `messagePlaceholder`; por defecto todo queda como antes. Pruebas en `src/components/leads/LeadCapture.test.tsx`.
+
+## [1.272.0] — 2026-12-23 · rama `feat/leads-abandono-formulario`
+
+Va después de `feat/leads-errores-formulario-largo`, de la que sale.
+
+### Agregado
+- **Se mide en qué campo se abandona el formulario (`lead_capture_abandon`).** Del 21 al 23-12 hubo cuatro aperturas de formulario sin ningún envío, con visitas normales, y no había forma de saber dónde se quedaba la gente. Ahora, si alguien deja la página o la manda a segundo plano con el formulario abierto y sin enviar, se registra un evento con los NOMBRES de los campos que tenían algo escrito y del último que tocó, nunca los valores. Se registra una sola vez por formulario y nunca después de un envío. Hook `useMedirAbandono` en `src/lib/leads/abandono.ts`, usado por el formulario corto (`HaciendaLeadCorto`) y el largo (`LeadCapture`). Evento nuevo en `src/lib/value-events.ts`, con peso 0. Pruebas en `src/lib/leads/abandono.test.ts`.
+- Los campos que la página precarga, como provincia y categoría, cuentan como completos aunque la persona no los haya tocado. Por eso el dato que importa es `ultimo`, el último campo que sí tocó.
+
+## [1.272.0] — 2026-12-23 · rama `feat/leads-errores-formulario-largo`
+
+Va después de `feat/embudo-formulario-corto`, de la que sale: usa el evento `lead_capture_error` que esa rama declara.
+
+### Cambiado
+- **El formulario largo dice qué corregir y lleva el foco al campo.** `LeadCapture` (el de las herramientas, los remates, la página de precios y la consulta a un frigorífico) mostraba «Datos inválidos» al pie cuando el servidor rechazaba un campo, por ejemplo un email sin dominio, y el productor no sabía qué arreglar. Ahora `src/lib/leads/errores-formulario.ts` traduce cada respuesta de error a un mensaje llano y al campo afectado, el email mal escrito se frena antes de enviar y el foco va al campo que hay que corregir. El mensaje se anuncia a los lectores de pantalla (`role="alert"`). El límite de envíos (429) se explica sin jerga.
+
+### Agregado
+- **Medición de errores en el formulario largo.** Cada validación que frena el envío registra `lead_capture_error` con `form: 'largo'`, el campo (`nombre`, `contacto`, `email`, `razon_social`, `cuit` o `envio`) y la intención. Motivo: del 21 al 23-12 hubo cuatro aperturas de formulario sin ningún envío y no había forma de saber si alguna se cayó en una validación. Pruebas en `src/lib/leads/errores-formulario.test.ts`.
+- Sin cambios en lo que se pide: este formulario sigue aceptando teléfono o email, como hasta ahora. Exigir el email acá queda en la decisión pendiente sobre las consultas solo con WhatsApp.
+
+## [1.272.0] — 2026-12-23 · rama `feat/embudo-formulario-corto`
+
+### Cambiado
+- **La ficha de cada consignataria lleva a nuestro formulario.** En la tarjeta «Seguir / contactar» (`#contacto`), arriba del contacto de la firma y fuera del `LoginGate`, hay un enlace a `#vendo-hacienda`: «¿Tenés hacienda para vender o comprar? Te buscamos la contraparte en toda la zona →». El botón de WhatsApp de la firma no se mueve ni se saca. Motivo: en 30 días hubo 18 clics al WhatsApp de las firmas y ningún envío de nuestro formulario, que estaba más abajo («el lead es nuestro»).
+
+### Agregado
+- **Medición de errores por campo en el formulario corto (`lead_capture_error`).** Desde el 21-10 el formulario corto se abrió 84 veces y se envió 4, y no se sabía dónde se caía. Ahora cada validación que frena el envío registra el campo (`categoria`, `cabezas`, `ubicacion`, `nombre`, `email`, `cuit` o `envio`). Evento nuevo en `src/lib/value-events.ts`, con peso 0.
+- Sin cambios en lo que se pide: el email sigue obligatorio, porque el agente trabaja por correo y descarta solo las consultas sin email (`src/lib/agente/motor.ts`). Aceptar solo WhatsApp queda como decisión pendiente.
+
+## [1.272.0] — 2026-12-23 · rama `seo/ternero-invernada-ctr`
+
+### SEO
+- **Precio del ternero.** En las últimas cuatro semanas, `/precios/terneros` tuvo 3.038 impresiones y 16 clics en Google. El título indica el peso (160-180 kg), el precio por kilo y el mes del dato de MAGyP, leído del dato y no escrito a mano. La descripción da el precio por kilo y por cabeza. La página explica por qué el ternero suele valer más por kilo que el novillo y enlaza a los remates de invernada.
+- **Enlaces al precio.** Desde `/precio-del-ternero-en-pie` (439 impresiones) y `/mercado/terneros` (255 impresiones) se identifica el peso en el enlace a la referencia de hoy. Se mantienen los canonical propios.
+- **Qué es la invernada.** Con 1.591 impresiones, 1 clic y una posición media de 5,4, `/que-es-la-invernada` conserva el título y la definición con cifras (0,5 a 1 kg por día, 400-500 kg) y estrena descripción. Los nuevos apartados indican cuándo comprar y cuánto cuesta un ternero, con enlaces al calendario de remates y al precio.
+
+## [1.272.0] — 2026-12-23 · rama `docs/licencia-datos-x402`
+
+### Documentación
+- **`/licencia-datos`: pago por uso para agentes de IA vía x402.** Resuelve la contradicción de que la página solo presentaba los tres niveles de licencia y no mencionaba x402, aunque el sitio ya cobra por consulta en USDC por ese canal. Se agrega la sección con las tres rutas activas de datos (`/api/x402/inmag-historico`, `/api/x402/valuar-tropa` y `/api/x402/valuar-arrendamiento`), lo que entrega cada una, su precio en dólares y el alcance de la compra (descarga puntual para uso interno; no habilita redistribuir ni incorporar los datos a un producto propio). No cambia ningún precio ni nivel existente.
+
+## [1.272.0] — 2026-12-23 · rama `fix/test-mcp-doctrina-crlf`
+
+### Corregido
+- **Las pruebas de nombres del servidor MCP fallaban en Windows.** `src/app/api/mcp/mcp-doctrina.test.ts` lee `route.ts` como texto y busca patrones con `\n`; en una PC con Windows git deja el archivo con CRLF y las dos pruebas («toda tool tiene título humano…» y «cada tool declara también qué hace en inglés…») encontraban 0 tools y fallaban, aunque el servidor estaba bien. Ahora el texto se normaliza a `\n` antes de buscar: 22 de 22 pruebas pasan. En Linux (CI) no cambia nada.
+
+## [1.272.0] — 2026-12-23 · rama `fix/menu-movil-inert`
+
+### Corregido
+- **Menú móvil: el panel cerrado volvía a recibir el foco.** `src/components/nav/MobileMenu.tsx` usaba `inert=""`, un truco de React 18. En React 19 `inert` es booleano y la cadena vacía cuenta como falsa, así que el atributo no llegaba al HTML: con el menú cerrado, la tecla Tab recorría los 35 enlaces invisibles y el modo desarrollo mostraba un error en pantalla. Ahora es `inert={!open}`.
+  - Los enlaces siguen siempre en el HTML (Google indexa la versión móvil).
+  - Prueba nueva: `src/components/nav/MobileMenu.test.tsx` (falla con el código anterior y pasa con el nuevo).
+
+## [1.272.0] — 2026-12-23 · rama `seo/remates-tipo-titulos`
+
+### SEO
+- **Remates por tipo: title y description que se pueden clickear.** En las 4 semanas al 23-12, `/remates/tipo/invernada` tuvo 44 impresiones en posición 6 y ningún clic.
+  - El title decía el mes del día en que se generó la página («Calendario diciembre de 2026»). Ahora dice cuántos remates hay y de qué meses, por ejemplo «Remates de invernada: 85 próximos (diciembre 2026 y enero 2027)».
+  - La description prometía «0 cabezas estimadas» cuando las firmas no cargan cabezas. Ahora nombra las provincias con más remates, con tildes («Córdoba», no «CORDOBA»), y no da cifras de cabezas.
+  - Todo sale del calendario en el render: `src/lib/seo/remates-tipo-meta.ts`, con 6 pruebas en `remates-tipo-meta.test.ts`. Vale para los cinco tipos.
+
+## [1.272.0] — 2026-12-23 · rama `fix/leads-relleno-y-provincia`
+
+### Corregido
+- **El parte de El Ovejero ya no cruza consultas con datos de relleno.** El 21-12 armó cruces con consultas cargadas con `aaa@aaa.aaa`, `1@memo.com` y el teléfono `1111111111`. Ahora `contactoDeRelleno()` (`src/lib/leads/triage.ts`) las detecta con señales estrechas: teléfono de un solo dígito repetido o correlativo, usuario o dominio de email de un solo carácter repetido. Un error de tipeo como `hotmal.com` no cuenta.
+  - Al entrar (formulario general, MCP y formulario de campos) van a `needs_review` con el motivo en `notes`. Nunca se descartan solas.
+  - El Ovejero las deja fuera de cruces, ranking y consultas, y cuenta cuántas quedaron afuera en `totales.rellenoIgnorados`.
+- **El formulario de campos valida la zona contra la provincia.** El 21-12 una consulta de Saladas (Corrientes) llegó desde la página de Corrientes con la provincia «BUENOS AIRES», y la tasación automática salió con el valor de Buenos Aires: US$ 3.400/ha en lugar de unos US$ 1.900. `controlarProvincia()` (`src/lib/provincia-de-zona.ts`) busca la zona en un padrón de 571 nombres: los departamentos de la serie oficial de MAGyP más las localidades de Corrientes. El padrón vive en `src/lib/data/departamentos-provincia.json` y se genera con `scripts/departamentos-provincia.mjs`.
+  - Si la zona figura en una sola provincia, distinta de la declarada, y la consulta llegó desde la página de esa provincia, se corrige la provincia y se deja la nota.
+  - Si no hay forma de confirmarlo, la consulta va a revisión y no sale ningún correo automático con un valor.
+  - Si la zona figura en varias provincias (Mercedes) o en ninguna, manda la provincia declarada.
+
+## [1.272.0] — 2026-12-23 · rama `feat/registro-intentos-login`
+
+### Agregado
+- **Registro de intentos de ingreso al login.** Hasta ahora no quedaba historia de quién intentó entrar. Cada intento con contraseña o pedido de enlace en `/login` avisa a `POST /api/auth/intento` (la contraseña no viaja; mismo origen y tope de 30 cada 10 minutos por IP en la base), y cada ingreso confirmado por enlace o Google se registra en `/auth/callback`. Queda una fila en `login_attempts` con fecha, método, resultado (ingresó, contraseña incorrecta, usuario inexistente, bloqueado, pidió enlace, error), IP, país (`x-vercel-ip-country`) y navegador recortado a 200 caracteres. El correo no se guarda en claro: dominio, máscara (`fu•••@dominio`) y un HMAC-SHA256 con `LOGIN_INTENTOS_SECRETO` para buscar por correo exacto; sin esa variable no se guarda hash. Un «ingresó» con contraseña solo se registra si hay sesión real, con los datos de la sesión. Se distingue «usuario inexistente» de «contraseña incorrecta» del lado del servidor (`login_email_existe`, solo service role); hacia el público el mensaje sigue siendo el mismo.
+- **`/admin/ingresos`** (en Sistema): resumen de 7 días, los últimos 200 intentos y búsqueda por correo o IP.
+- Migración `20261222_registro_intentos_login.sql`: tabla con RLS y sin políticas (solo service role), índices por fecha, correo e IP, y `purgar_login_attempts(dias)` para la retención de 90 días (falta programarla). Lógica pura y pruebas en `src/lib/login-intentos.ts`.
+
+## [1.272.0] — 2026-12-23 · rama `fix/inmag-estacionalidad-usd`
+
+### Corregido
+- **Estacionalidad del INMAG en dólares (`/mercado/inmag` y `/mercado`).** La página daba diciembre como el mejor mes para vender y enero como el peor: comparaba cada mes con el promedio de su año en pesos, y con inflación el precio en pesos sube todo el año. Ahora usa la misma cuenta que el MCP (`price_seasonality`): el INMAG en dólares al blue, cada mes contra su media móvil centrada de 12 meses, mediana entre años. En dólares, los meses más caros son febrero y marzo, y los más baratos septiembre y octubre.
+  - `dolarizarInmag()` pasa a `src/lib/mercado/senales.ts` (el MCP la usa desde ahí) y `estacionalidad()` devuelve también la razón de cada mes (`razones`) para pintar el mapa de calor.
+  - Nuevo `src/lib/charts/estacionalidad-usd.ts`: arma el índice y las celdas para `InmagDecadaCompleta` y `SeasonalityHeatmap`.
+  - Textos de la sección corregidos: ya no dicen «z-score» ni que la inflación «se cancela».
+  - «La década completa» deja de estar detrás de `<LoginGate>`: el MCP y el video «La vuelta del año» mandan a esa página, y quien llegaba sin cuenta veía el cartel de ingreso. El ranking de los doce meses y la descarga CSV siguen con su propio gate.
+  - Pruebas nuevas en `src/lib/mercado/senales.test.ts` (dólar del viernes para la rueda del lunes; una serie que se duplica cada año no da diciembre como pico) y `src/lib/charts/estacionalidad-usd.test.ts`.
+
+## [1.272.0] — 2026-12-23 · rama `docs/consistencia-readme-changelog`
+
+### Documentación
+- **README, CLAUDE.md y docs al día con el repositorio (23-12-2026).** Cada dato se contrastó con el código, los datos versionados o la base:
+  - **Sub-categorías del MAG: 18, no 16.** Lo decían el README (`GET /api/precios?detallado=true`), el nombre del workflow `mag-detailed-prices.yml` y el comentario de `src/app/api/cron/scrape-mag-detailed/route.ts`. Desde la v1.271.7 el lector trae las 18. Cambiar el nombre del workflow no afecta a `gh run list --workflow mag-detailed-prices.yml`, que lo busca por archivo.
+  - **Frigoríficos: 1.129, no 1.127** (README y CLAUDE.md), según `src/lib/data/frigorificos-summary.json` del 21-12-2026: 873 habilitados.
+  - **Calendario de tareas en CLAUDE.md**, tomado de los `cron` de cada workflow:
+    - `scrape-auctions` corre a las 14, 16 y 18 (no solo a las 14);
+    - `mag-detailed-prices` corre a las 19:37 de lunes a viernes (no a las 15:30) y GitHub suele demorarlo hasta pasada la medianoche;
+    - `mag-lots-pipeline` corre a las 19:42 de martes a viernes (no a las 16:00 martes, miércoles y viernes);
+    - `weekly-newsletter` corre lunes y martes;
+    - `post-remate-outreach` está en `disabled/`, no corre cada hora.
+  - **Cifras de CLAUDE.md con fecha:**
+    - rutas API: 180 (antes decía 137);
+    - remates: 1.574, con 166 próximos;
+    - `mag_consignatarias`: 64;
+    - `mag_inmag_history`: 2.340 filas;
+    - `usd_blue_history`: 5.759 filas.
+  - **Tesis de posicionamiento:** el README enlazaba `docs/strategy/POSITIONING-THESIS.md`, pero `docs/strategy/` está en `.gitignore`, así que el enlace daba 404 en GitHub. Ahora el README dice que es un documento interno. CLAUDE.md y `docs/README.md` aclaran que esos enlaces solo abren en una copia local.
+  - Fecha de actualización del pie del README: 23-12-2026.
+
 ## [1.271.10] — 2026-12-22
 
 ### Corregido

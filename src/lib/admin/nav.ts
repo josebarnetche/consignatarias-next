@@ -72,6 +72,7 @@ export const ADMIN_NAV: AdminNavGroup[] = [
         badge: (p) => (p.cronsEnRojo ? p.cronsEnRojo.length : null),
         badgeTone: 'negative',
       },
+      { href: '/admin/ingresos', label: 'Ingresos al login' },
       { href: '/admin/valor', label: 'Calculadora de valor' },
     ],
   },

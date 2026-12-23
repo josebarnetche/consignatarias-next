@@ -135,6 +135,8 @@ export async function POST(req: NextRequest) {
       hectareas: d.hectareas,
       message: d.message,
       name: d.name,
+      email: d.email,
+      phone: d.phone,
     })
 
     const { data: inserted, error } = await supabase

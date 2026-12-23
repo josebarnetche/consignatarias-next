@@ -1,6 +1,7 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { SectionBreadcrumbSchema } from '@/components/seo/JsonLd'
+import { PRECIO_SERIE_COMPLETA_USD_CENTS, SERIE_ARRANCA } from '@/lib/inmag-historico'
 
 export const revalidate = 86400
 
@@ -77,6 +78,36 @@ const NIVELES = [
     ],
     condicion: 'Alcance, volumen y sublicencia se definen por escrito en el acuerdo.',
     destacado: false,
+  },
+]
+
+function formatearUsdCents(cents: number): string {
+  return `US$ ${(cents / 100).toFixed(2).replace('.', ',')}`
+}
+
+// `PRECIO_SERIE_COMPLETA_USD_CENTS` se importa de `@/lib/inmag-historico`.
+// En `valuar-tropa` y `valuar-arrendamiento` el precio hoy está definido como literal
+// (`usdCents: 5` y `usdCents: 10`) dentro de `const SPEC` (no exportado) en sus `route.ts`.
+const RUTAS_X402 = [
+  {
+    nombre: 'Serie histórica completa del INMAG',
+    ruta: '/api/x402/inmag-historico',
+    usdCents: PRECIO_SERIE_COMPLETA_USD_CENTS,
+    entrega: `Serie diaria desde el ${SERIE_ARRANCA.split('-').reverse().join('-')} (empalme Mercado de Liniers → MAG/Cañuelas), fila por fila, en ARS o USD (dólar blue), sin el techo de 365 días de la consulta gratuita.`,
+  },
+  {
+    nombre: 'Valuación de tropa',
+    ruta: '/api/x402/valuar-tropa',
+    usdCents: 5,
+    entrega:
+      'Valuación de una tropa de hacienda argentina por categoría, cabezas y peso promedio opcional, con banda observada (P10 / mediana / P90) o referencia MAG, en ARS y USD.',
+  },
+  {
+    nombre: 'Valuación de arrendamiento ganadero',
+    ruta: '/api/x402/valuar-arrendamiento',
+    usdCents: 10,
+    entrega:
+      'Canon de arrendamiento ganadero al índice oficial del MAG, anual y mensual, en ARS y USD, con kg/ha/año pactado o escenarios típicos.',
   },
 ]
 
@@ -172,6 +203,33 @@ export default function LicenciaDatosPage() {
             </div>
           ))}
         </div>
+
+        {/* Pago por uso para agentes de IA (x402) */}
+        <h2 className="text-zinc-200 text-lg font-medium mb-3">Pago por uso para agentes de IA (x402)</h2>
+        <p className="text-zinc-400 mb-4">
+          Un agente de IA puede pagar en USDC (red Base) por consulta puntual a través del protocolo x402, sin
+          cuenta, sin API key ni contrato previo. El servidor responde HTTP 402 con el monto exacto, el agente
+          liquida el pago y recibe los datos en la misma solicitud.
+        </p>
+        <div className="border border-zinc-800 rounded-lg bg-zinc-900/40 divide-y divide-zinc-800 mb-4">
+          {RUTAS_X402.map((r) => (
+            <div key={r.ruta} className="p-4">
+              <div className="flex items-baseline justify-between gap-4 mb-1">
+                <h3 className="text-zinc-100 text-sm font-medium">{r.nombre}</h3>
+                <span className="font-mono text-sm text-zinc-300 shrink-0">
+                  {formatearUsdCents(r.usdCents)}/consulta
+                </span>
+              </div>
+              <p className="font-mono text-xs text-zinc-500 mb-2">GET / POST {r.ruta}</p>
+              <p className="text-zinc-400">{r.entrega}</p>
+            </div>
+          ))}
+        </div>
+        <p className="text-zinc-400 mb-8">
+          <strong className="text-zinc-200">Alcance:</strong> una compra por x402 es una descarga puntual para uso
+          interno de quien paga. <strong className="text-zinc-200">No</strong> habilita redistribuir ni incorporar
+          los datos a un producto propio, que siguen requiriendo el nivel «Producto».
+        </p>
 
         {/* Cómo citar — genera la norma y nos trae enlaces */}
         <h2 className="text-zinc-200 text-lg font-medium mb-3">Cómo citarnos</h2>

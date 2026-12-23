@@ -18,7 +18,7 @@ export const maxDuration = 60
 
 /**
  * Daily fetch of MAG's data: (1) headline INMAG (haciinfo000011) into
- * mag_inmag_history; (2) detailed 16-sub-category board (haciinfo000502)
+ * mag_inmag_history; (2) detailed 18-sub-category board (haciinfo000502)
  * into mag_prices_detailed.
  *
  * Two fetches, one cron. Keeps both tables current going forward

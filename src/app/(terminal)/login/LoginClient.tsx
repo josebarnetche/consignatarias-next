@@ -5,6 +5,30 @@ import { useState, useEffect } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase-browser'
 
+/**
+ * Avisa al servidor el resultado de un intento (registro de intentos de login, ver
+ * /api/auth/intento). Nunca manda la contraseña. `keepalive` para que salga aunque la
+ * página navegue enseguida; si falla, el ingreso sigue igual.
+ */
+function avisarIntento(datos: {
+  metodo: 'password' | 'magic_link'
+  email: string
+  exito: boolean
+  codigo?: string
+  status?: number
+}) {
+  try {
+    void fetch('/api/auth/intento', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(datos),
+      keepalive: true,
+    }).catch(() => {})
+  } catch {
+    // El registro es accesorio: nunca bloquea el ingreso.
+  }
+}
+
 export default function LoginClient() {
   const searchParams = useSearchParams()
   const [email, setEmail] = useState('')
@@ -52,6 +76,13 @@ export default function LoginClient() {
     setLoading(true)
     const supabase = createClient()
     const { error: authError } = await supabase.auth.signInWithPassword({ email: email.trim(), password: clave })
+    avisarIntento({
+      metodo: 'password',
+      email: email.trim(),
+      exito: !authError,
+      codigo: authError?.code,
+      status: authError?.status,
+    })
     setLoading(false)
     if (authError) {
       setError('El usuario o la contraseña no coinciden.')
@@ -70,6 +101,13 @@ export default function LoginClient() {
     const { error: authError } = await supabase.auth.signInWithOtp({
       email,
       options: { emailRedirectTo: callbackUrl },
+    })
+    avisarIntento({
+      metodo: 'magic_link',
+      email: email.trim(),
+      exito: !authError,
+      codigo: authError?.code,
+      status: authError?.status,
     })
     setLoading(false)
     if (authError) {

@@ -4,6 +4,8 @@ import { requireServiceClient } from '@/lib/supabase'
 import { enforceRateLimit, clientIp, rateLimitedResponse } from '@/lib/rate-limit-db'
 import { sendProducerLeadOps, sendValuacionAlDueno, sendBusquedaConfirmada } from '@/lib/email'
 import { tierraDe, valuarCampo } from '@/lib/valuacion-campos'
+import { controlarProvincia, slugProvincia } from '@/lib/provincia-de-zona'
+import { contactoDeRelleno } from '@/lib/leads/triage'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -52,17 +54,39 @@ export async function POST(req: NextRequest) {
   const intent =
     d.tipo === 'tengo' ? 'tasar' : d.operacion === 'comprar' ? 'comprar' : 'arrendar_busco'
 
+  // ¿La zona es de la provincia que escribió? El campo de provincia es texto
+  // libre: el 21-12 entró «Saladas» con «BUENOS AIRES» desde la página de
+  // Corrientes y la tasación salió con el valor de Buenos Aires. Si la página de
+  // origen confirma la provincia de la zona, se corrige; si no, el lead va a
+  // revisión y no sale ningún valor automático (mejor ninguno que uno errado).
+  const control = controlarProvincia(d.provincia, d.zona ?? null)
+  const corregible =
+    control.provinciaDeLaZona !== null && d.origen === `prov-${slugProvincia(control.provinciaDeLaZona)}`
+  const provincia = corregible ? (control.provinciaDeLaZona as string) : d.provincia.trim()
+  const dudaProvincia = control.motivo !== null && !corregible
+  const notaProvincia = control.motivo
+    ? corregible
+      ? `Provincia corregida a ${provincia}: ${control.motivo} y llegó desde su página.`
+      : `Revisar provincia: ${control.motivo}.`
+    : null
+
+  // Contacto de relleno (aaa@aaa.aaa, 1111111111): entra, pero a revisión.
+  const relleno = contactoDeRelleno(d.email, d.telefono)
+  const emailUtil = d.email && !contactoDeRelleno(d.email, null) ? d.email : null
+  const status = relleno || dudaProvincia ? 'needs_review' : 'new'
+  const notes = [relleno, notaProvincia].filter(Boolean).join(' · ') || null
+
   // Guardamos la referencia de valor del momento: dentro de seis meses el lead
   // sigue diciendo contra qué número lo miramos, y eso no se puede reconstruir.
-  const ref = tierraDe(d.provincia, d.zona ?? null)
+  const ref = dudaProvincia ? null : tierraDe(provincia, d.zona ?? null)
   const referencia = ref
     ? `Referencia al alta: US$${Math.round(ref.usd_ha).toLocaleString('es-AR')}/ha en ${ref.zona ?? ref.provincia}.`
     : ''
 
   const resumen =
     d.tipo === 'tengo'
-      ? `Tiene un campo${d.hectareas ? ` de ${d.hectareas} ha` : ''} en ${d.zona ? `${d.zona}, ` : ''}${d.provincia} y quiere saber cuánto vale.`
-      : `Busca campo para ${d.operacion === 'comprar' ? 'comprar' : 'arrendar'}${d.hectareas ? `, ~${d.hectareas} ha` : ''} en ${d.zona ? `${d.zona}, ` : ''}${d.provincia}.`
+      ? `Tiene un campo${d.hectareas ? ` de ${d.hectareas} ha` : ''} en ${d.zona ? `${d.zona}, ` : ''}${provincia} y quiere saber cuánto vale.`
+      : `Busca campo para ${d.operacion === 'comprar' ? 'comprar' : 'arrendar'}${d.hectareas ? `, ~${d.hectareas} ha` : ''} en ${d.zona ? `${d.zona}, ` : ''}${provincia}.`
 
   try {
     const db = requireServiceClient()
@@ -70,7 +94,7 @@ export async function POST(req: NextRequest) {
       .from('producer_leads')
       .insert({
         intent,
-        province: d.provincia.trim(),
+        province: provincia,
         zona: d.zona?.trim() || null,
         hectareas: d.hectareas ?? null,
         name: d.nombre.trim(),
@@ -78,7 +102,8 @@ export async function POST(req: NextRequest) {
         email: d.email?.trim().toLowerCase() || null,
         message: [resumen, d.mensaje?.trim(), referencia].filter(Boolean).join(' '),
         source: `campos:${d.tipo}${d.origen ? `:${d.origen}` : ''}`,
-        status: 'new',
+        status,
+        notes,
         ip_hash: ip,
       })
       .select('id')
@@ -91,7 +116,9 @@ export async function POST(req: NextRequest) {
 
     // Lo que le prometimos en la página, cumplido en el acto. Si esto queda para
     // hacerlo a mano, el formulario promete algo que no entrega.
-    if (d.email) {
+    // Con la provincia en duda no sale nada automático: ref ya es null para la
+    // tasación, y la confirmación de búsqueda también llevaría la provincia errada.
+    if (emailUtil && !dudaProvincia) {
       const url = ref
         ? `https://www.consignatarias.com.ar/campos/valor-hectarea/${ref.provincia
             .toLowerCase()
@@ -102,12 +129,12 @@ export async function POST(req: NextRequest) {
       if (d.tipo === 'tengo' && ref) {
         const v = valuarCampo({
           hectareas: d.hectareas ?? 1,
-          provincia: d.provincia,
+          provincia,
           zona: d.zona ?? null,
           kgHaMes: ref.kg_ha_mes_canon ?? null,
         })
         void sendValuacionAlDueno({
-          to: d.email.trim().toLowerCase(),
+          to: emailUtil.trim().toLowerCase(),
           nombre: d.nombre.trim(),
           provincia: ref.provincia,
           zona: ref.zona ?? null,
@@ -123,9 +150,9 @@ export async function POST(req: NextRequest) {
         }).catch(() => {})
       } else if (d.tipo === 'busco') {
         void sendBusquedaConfirmada({
-          to: d.email.trim().toLowerCase(),
+          to: emailUtil.trim().toLowerCase(),
           nombre: d.nombre.trim(),
-          provincia: d.provincia.trim(),
+          provincia,
           zona: d.zona?.trim() || null,
           hectareas: d.hectareas ?? null,
           operacion: d.operacion === 'comprar' ? 'comprar' : 'arrendar',
@@ -140,7 +167,7 @@ export async function POST(req: NextRequest) {
       leadId: lead.id,
       intent,
       hectareas: d.hectareas ?? null,
-      province: d.provincia.trim(),
+      province: provincia,
       zona: d.zona?.trim() || null,
       source: `campos:${d.tipo}`,
       // Sin matches a propósito: el aviso interno es para que lo trabaje Jose,
@@ -150,7 +177,7 @@ export async function POST(req: NextRequest) {
         name: d.nombre.trim(),
         phone: d.telefono.trim(),
         email: d.email?.trim().toLowerCase() || null,
-        message: [resumen, referencia].filter(Boolean).join(' '),
+        message: [resumen, referencia, notes].filter(Boolean).join(' '),
       },
     }).catch(() => {})
 

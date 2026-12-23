@@ -35,7 +35,7 @@ import { CONDICION_PRO_CONSIGNATARIA, CONTACTO_PRO_CONSIGNATARIA, PRO_CONSIGNATA
 import { CATEGORIAS_DEMANDA, crearDemanda, formatMatches, matchRemates, normalizarCategoria } from '@/lib/demanda'
 import { enforceRateLimit, clientIp } from '@/lib/rate-limit-db'
 import { techoListado, ventanaAcotada } from '@/lib/mcp/techo-listados'
-import { aMensual, estacionalidad, rentaCampo } from '@/lib/mercado/senales'
+import { aMensual, dolarizarInmag, estacionalidad, rentaCampo } from '@/lib/mercado/senales'
 import { bandaSemanal, type PuntoBanda } from '@/lib/mercado/banda-consignatarias'
 import tierraData from '@/lib/data/tierra-por-kilo.json'
 import internacionales from '@/lib/data/precios-internacionales.json'
@@ -306,17 +306,10 @@ async function serieInmagUsd(
     blue.push(...lote)
     if (lote.length < PAGE) break
   }
-  const porFecha = new Map(blue.filter((b) => b.venta).map((b) => [b.date, Number(b.venta)]))
-  const fechas = [...new Set([...blue.map((b) => b.date), ...inmag.map((i) => i.date)])].sort()
-  const lleno = new Map<string, number>()
-  let ultimo: number | null = null
-  for (const f of fechas) {
-    if (porFecha.has(f)) ultimo = porFecha.get(f)!
-    if (ultimo) lleno.set(f, ultimo)
-  }
-  return inmag
-    .filter((r) => r.inmag_value && lleno.get(r.date))
-    .map((r) => ({ date: r.date, valor: Number(r.inmag_value) / lleno.get(r.date)! }))
+  return dolarizarInmag(
+    inmag.map((r) => ({ date: r.date, valor: r.inmag_value })),
+    blue,
+  )
 }
 
 

@@ -17,6 +17,7 @@ import {
 import { remateAnchor, remateHref } from '@/lib/remates-enlaces'
 import { isRemateProvinceSlug } from '../../_views/RematesProvinceView'
 import { EmptyState } from '@/components/ui'
+import { metaRematesTipo } from '@/lib/seo/remates-tipo-meta'
 
 /* ------------------------------------------------------------------ */
 /*  TYPE CONFIGURATION                                                  */
@@ -109,10 +110,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const upcoming = auctions.filter(
     a => a.type === config.name && a.date >= TODAY && a.status === 'scheduled'
   )
-  const totalHeads = upcoming.reduce((s, r) => s + (r.estimatedHeads ?? 0), 0)
-
-  const title = `Remates de ${config.displayName} en Argentina — Calendario ${new Date().toLocaleDateString('es-AR', { month: 'long', year: 'numeric' })}`
-  const description = `${upcoming.length} remates de ${config.name} próximos con ${totalHeads.toLocaleString('es-AR')} cabezas estimadas. Calendario actualizado de subastas de ${config.name} en todo el país.`
+  const { title, description } = metaRematesTipo(config, upcoming)
 
   return {
     title,
