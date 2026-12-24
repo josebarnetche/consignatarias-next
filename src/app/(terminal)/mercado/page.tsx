@@ -67,9 +67,9 @@ export const metadata: Metadata = {
   // canónica por categoría) y "INMAG hoy" /mercado/inmag: este title es de hub para
   // no competir con ninguna de las dos.
   title: {
-    absolute: `Mercado ganadero hoy: INMAG ${fmt(inmagPrice)}/kg, categorías y dólar`,
+    absolute: `Mercado ganadero hoy: INMAG $${fmt(inmagPrice)}/kg, categorías y dólar`,
   },
-  description: `Mercado Agroganadero (${INMAG_DATE}): novillo ${fmt(novillo)}/kg, vaquillona ${fmt(vaquillona)} y vaca ${fmt(vaca)} kilo vivo. INMAG ${fmt(inmagPrice)} (${inmagChangeStr}), maíz y dólar.`,
+  description: `Mercado Agroganadero (${INMAG_DATE}): novillo $${fmt(novillo)}/kg, vaquillona $${fmt(vaquillona)} y vaca $${fmt(vaca)} kilo vivo. INMAG $${fmt(inmagPrice)} (${inmagChangeStr}), maíz y dólar.`,
   keywords: [
     'precio kilo vivo novillo',
     'cuanto esta el kilo vivo de novillo',
@@ -87,8 +87,8 @@ export const metadata: Metadata = {
     'cotizacion hacienda',
   ],
   openGraph: {
-    title: `Mercado ganadero hoy: INMAG ${fmt(inmagPrice)}/kg, categorías y dólar`,
-    description: `Novillo ${fmt(novillo)}/kg · Vaquillona ${fmt(vaquillona)} · Vaca ${fmt(vaca)} kilo vivo. INMAG ${fmt(inmagPrice)} (${inmagChangeStr}, ${INMAG_DATE}), maíz y dólar.`,
+    title: `Mercado ganadero hoy: INMAG $${fmt(inmagPrice)}/kg, categorías y dólar`,
+    description: `Novillo $${fmt(novillo)}/kg · Vaquillona $${fmt(vaquillona)} · Vaca $${fmt(vaca)} kilo vivo. INMAG $${fmt(inmagPrice)} (${inmagChangeStr}, ${INMAG_DATE}), maíz y dólar.`,
     url: 'https://www.consignatarias.com.ar/mercado',
     type: 'website',
     images: [{ url: '/og-mercado.png', width: 1200, height: 630 }],
