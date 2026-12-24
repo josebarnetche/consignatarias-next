@@ -97,9 +97,9 @@ const TERMINOS = [
 
 export const metadata: Metadata = {
   title: {
-    absolute: `Cómo calcular el canon de arrendamiento rural (${fmt(arrIndexR)}/kg)`,
+    absolute: `Cómo calcular el canon de arrendamiento rural ($${fmt(arrIndexR)}/kg)`,
   },
-  description: `Fórmula del canon de arrendamiento rural: kg de novillo/ha × hectáreas × índice MAG (${fmt(arr.index)}/kg, ${arr.date}). Ejemplo numérico paso a paso.`,
+  description: `Fórmula del canon de arrendamiento rural: kg de novillo/ha × hectáreas × índice MAG ($${fmt(arr.index)}/kg, ${arr.date}). Ejemplo numérico paso a paso.`,
   keywords: [
     'como se calcula el canon de arrendamiento rural',
     'canon de arrendamiento en kg de novillo',
@@ -113,8 +113,8 @@ export const metadata: Metadata = {
     'precio arrendamiento campo argentina',
   ],
   openGraph: {
-    title: `Cómo calcular el canon de arrendamiento rural (${fmt(arrIndexR)}/kg)`,
-    description: `Fórmula del canon de arrendamiento rural: kg de novillo/ha × hectáreas × índice MAG (${fmt(arr.index)}/kg, ${arr.date}). Ejemplo numérico paso a paso.`,
+    title: `Cómo calcular el canon de arrendamiento rural ($${fmt(arrIndexR)}/kg)`,
+    description: `Fórmula del canon de arrendamiento rural: kg de novillo/ha × hectáreas × índice MAG ($${fmt(arr.index)}/kg, ${arr.date}). Ejemplo numérico paso a paso.`,
     url: PAGE_URL,
     type: 'article',
     images: [{ url: '/og-mercado.png', width: 1200, height: 630 }],
