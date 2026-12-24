@@ -96,8 +96,10 @@ const TERMINOS = [
 ]
 
 export const metadata: Metadata = {
-  title: `Cómo se calcula el canon de arrendamiento rural (kg de novillo) — índice $${fmt(arrIndexR)}/kg`,
-  description: `El canon de arrendamiento rural se calcula multiplicando los kg de novillo por hectárea acordados × las hectáreas × el precio del kilo de novillo de referencia ($${fmt(arr.index)}/kg, ${arr.date}, Mercado Agroganadero). Fórmula, ejemplo y por qué se mide en kilos de novillo.`,
+  title: {
+    absolute: `Cómo calcular el canon de arrendamiento rural (${fmt(arrIndexR)}/kg)`,
+  },
+  description: `Fórmula del canon de arrendamiento rural: kg de novillo/ha × hectáreas × índice MAG (${fmt(arr.index)}/kg, ${arr.date}). Ejemplo numérico paso a paso.`,
   keywords: [
     'como se calcula el canon de arrendamiento rural',
     'canon de arrendamiento en kg de novillo',
@@ -111,8 +113,8 @@ export const metadata: Metadata = {
     'precio arrendamiento campo argentina',
   ],
   openGraph: {
-    title: `Cómo se calcula el canon de arrendamiento rural en kilos de novillo`,
-    description: `Kg de novillo/ha × hectáreas × precio del kilo de novillo ($${fmt(arr.index)}/kg, ${arr.date}). Fórmula, ejemplo numérico y por qué se mide en hacienda y no en pesos.`,
+    title: `Cómo calcular el canon de arrendamiento rural (${fmt(arrIndexR)}/kg)`,
+    description: `Fórmula del canon de arrendamiento rural: kg de novillo/ha × hectáreas × índice MAG (${fmt(arr.index)}/kg, ${arr.date}). Ejemplo numérico paso a paso.`,
     url: PAGE_URL,
     type: 'article',
     images: [{ url: '/og-mercado.png', width: 1200, height: 630 }],
