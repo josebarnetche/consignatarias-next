@@ -21,6 +21,7 @@ import PuenteHacienda from '@/components/PuenteHacienda'
 export const revalidate = 86400 // daily rebuild via Vercel
 
 // Build-time interpolated current prices for SERP snippet
+const inmagPrice = Math.round(marketPrices.inmag.current)
 const novillo = Math.round(marketPrices.categories.novillos.current)
 const T = terneroDato()
 const ternero = T.precio
@@ -65,8 +66,10 @@ export const metadata: Metadata = {
   // Hub del mercado. "Precio del novillo hoy" lo responde /precios/novillos (la
   // canónica por categoría) y "INMAG hoy" /mercado/inmag: este title es de hub para
   // no competir con ninguna de las dos.
-  title: 'Mercado ganadero hoy: INMAG, categorías y dólar',
-  description: `Hoy: novillo $${fmt(novillo)}, vaquillona $${fmt(vaquillona)} y vaca $${fmt(vaca)} el kilo vivo, el INMAG, lo que se pagó por peso, el maíz y el dólar. Gratis.`,
+  title: {
+    absolute: `Mercado ganadero hoy: INMAG ${fmt(inmagPrice)}/kg, categorías y dólar`,
+  },
+  description: `Mercado Agroganadero (${INMAG_DATE}): novillo ${fmt(novillo)}/kg, vaquillona ${fmt(vaquillona)} y vaca ${fmt(vaca)} kilo vivo. INMAG ${fmt(inmagPrice)} (${inmagChangeStr}), maíz y dólar.`,
   keywords: [
     'precio kilo vivo novillo',
     'cuanto esta el kilo vivo de novillo',
@@ -84,8 +87,8 @@ export const metadata: Metadata = {
     'cotizacion hacienda',
   ],
   openGraph: {
-    title: 'Mercado ganadero hoy: INMAG, categorías y dólar',
-    description: `Novillo $${fmt(novillo)} · Vaquillona $${fmt(vaquillona)} · Vaca $${fmt(vaca)} por kilo vivo. INMAG del ${INMAG_DATE}. Mercado Agroganadero, actualizado todos los días.`,
+    title: `Mercado ganadero hoy: INMAG ${fmt(inmagPrice)}/kg, categorías y dólar`,
+    description: `Novillo ${fmt(novillo)}/kg · Vaquillona ${fmt(vaquillona)} · Vaca ${fmt(vaca)} kilo vivo. INMAG ${fmt(inmagPrice)} (${inmagChangeStr}, ${INMAG_DATE}), maíz y dólar.`,
     url: 'https://www.consignatarias.com.ar/mercado',
     type: 'website',
     images: [{ url: '/og-mercado.png', width: 1200, height: 630 }],
