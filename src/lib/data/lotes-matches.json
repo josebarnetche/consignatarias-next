@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-24T17:16:52.353Z",
+  "generado": "2026-12-24T21:50:29.680Z",
   "leads_de_compra": 14,
   "matches": [
     {
@@ -258,15 +258,15 @@
           "url": "https://www.decampoacampo.com/__dcac/40-Vacas-de-invernada-340kg-invernada-35366"
         },
         {
-          "sku": "35113",
-          "titulo": "25 Vacas CUT con cría Aberdeen Angus Negro y Colorado de 420kg",
+          "sku": "35265",
+          "titulo": "55 Vacas con cría Aberdeen Angus Negro y Colorado de 500kg",
           "score": 55,
           "motivos": [
             "misma categoría",
-            "otra provincia (San Luis)",
-            "el lote es chico (25 contra 200 pedidas)"
+            "otra provincia (Buenos Aires)",
+            "el lote es chico (55 contra 200 pedidas)"
           ],
-          "url": "https://www.decampoacampo.com/__dcac/25-Vacas-CUT-con-cria-420kg-invernada-35113"
+          "url": "https://www.decampoacampo.com/__dcac/55-Vacas-con-cria-500kg-invernada-35265"
         }
       ]
     },
@@ -588,15 +588,15 @@
           "url": "https://www.decampoacampo.com/__dcac/195-Vaquillonas-Prenadas-420kg-invernada-35357"
         },
         {
-          "sku": "34869",
-          "titulo": "170 Vaquillonas Preñadas Aberdeen Angus Negro y Colorado 380kg",
+          "sku": "34970",
+          "titulo": "150 Vacas preñadas Aberdeen Angus Negro y Colorado de 460kg",
           "score": 35,
           "motivos": [
             "el lead no declaró categoría",
-            "otra provincia (Buenos Aires)",
+            "otra provincia (La Pampa)",
             "cantidad compatible"
           ],
-          "url": "https://www.decampoacampo.com/__dcac/170-Vaquillonas-Prenadas-380kg-invernada-34869"
+          "url": "https://www.decampoacampo.com/__dcac/150-Vacas-prenadas-460kg-invernada-34970"
         }
       ]
     },
