@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-24T21:50:29.680Z",
+  "generado": "2026-12-24T23:23:30.365Z",
   "leads_de_compra": 14,
   "matches": [
     {
@@ -258,15 +258,15 @@
           "url": "https://www.decampoacampo.com/__dcac/40-Vacas-de-invernada-340kg-invernada-35366"
         },
         {
-          "sku": "35265",
-          "titulo": "55 Vacas con cría Aberdeen Angus Negro y Colorado de 500kg",
+          "sku": "35342",
+          "titulo": "40 Vacas con cría Aberdeen Angus Negro y Colorado de 450kg",
           "score": 55,
           "motivos": [
             "misma categoría",
-            "otra provincia (Buenos Aires)",
-            "el lote es chico (55 contra 200 pedidas)"
+            "otra provincia (Entre Ríos)",
+            "el lote es chico (40 contra 200 pedidas)"
           ],
-          "url": "https://www.decampoacampo.com/__dcac/55-Vacas-con-cria-500kg-invernada-35265"
+          "url": "https://www.decampoacampo.com/__dcac/40-Vacas-con-cria-450kg-invernada-35342"
         }
       ]
     },
