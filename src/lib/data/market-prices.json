@@ -1919,7 +1919,7 @@
     "source": "dolarapi.com/v1/dolares/oficial",
     "dia": "2026-12-23"
   },
-  "lastUpdate": "2026-12-23",
+  "lastUpdate": "2026-12-24",
   "provinceEntry": {
     "date": "2026-12-23",
     "totalCabezas": 7731,
@@ -1963,7 +1963,7 @@
     ]
   },
   "detailedCategories": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "categories": [
       {
         "category": "NOVILLOS Esp.Joven + 430",
