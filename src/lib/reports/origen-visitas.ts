@@ -13,8 +13,8 @@
  *     firma (`ai_referrals`, el beacon que dispara AnalyticsProvider). Es la medición
  *     por firma de "aparecer en la respuesta de las IAs".
  *
- * "Quién" no se promete con nombre: una visita anónima no tiene nombre. El quién con
- * nombre y teléfono son los leads, que van en su propia pestaña.
+ * "Quién" no se promete con nombre: una visita anónima no tiene nombre, y desde el
+ * 25-12-2026 tampoco las consultas: la firma ve totales, no datos de productores.
  */
 
 export type Origen = 'buscadores' | 'ias' | 'redes' | 'sitio' | 'directo' | 'otros' | 'sin_dato'

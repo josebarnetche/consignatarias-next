@@ -17,8 +17,9 @@ const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://www.consignatarias.c
  * Distinto de /api/preoferta/bid (El Tigre): acá no hay libro de precios ni incremento
  * mínimo — es un interesado que deja su contacto y, si quiere, cuánto pagaría. Por eso
  * no pide sesión: alcanza con nombre y teléfono o email. La fila va a preoferta_bids
- * enlazada al lote, y el aviso le llega a la FIRMA (no a Memola, que va en copia).
- * El contacto del interesado no vuelve en la respuesta ni se publica en ningún lado.
+ * enlazada al lote. Desde el 25-12-2026 (decisión legal «opción A») la FIRMA recibe
+ * solo el lote y el monto; el contacto del interesado le llega a Memola, que es quien
+ * lo contacta. No vuelve en la respuesta ni se publica en ningún lado.
  */
 export async function POST(req: NextRequest) {
   let body: unknown

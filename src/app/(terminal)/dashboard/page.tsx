@@ -354,9 +354,11 @@ export default async function DashboardPage({
     ).catch(() => null)
   }
 
-  // Get leads count (last 30 days)
+  // Consultas de los últimos 30 días: SOLO el total. Desde el 25-12-2026 (decisión
+  // legal «opción A») el panel no lee ni una fila de `consignataria_leads`: ni nombre,
+  // ni teléfono, ni email, ni mensaje del productor llegan a la firma, sea PRO o no.
+  // Las filas viejas siguen en la base (no se borran), pero solo cuentan para el total.
   let leadsCount = 0
-  let leads: Array<{ id: number; name: string; phone: string | null; email: string | null; message: string | null; source: string | null; status: string | null; notes: string | null; contacted_at: string | null; updated_at: string | null; created_at: string }> = []
   if (consignataria) {
     try {
       const { count: leadCount } = await service
@@ -366,15 +368,6 @@ export default async function DashboardPage({
         .gte('created_at', thirtyDaysAgo)
 
       leadsCount = leadCount ?? 0
-
-      // Bandeja de leads (últimos 50) — la captura ya existía, faltaba la gestión.
-      const { data: leadRows } = await service
-        .from('consignataria_leads')
-        .select('id, name, phone, email, message, source, status, notes, contacted_at, updated_at, created_at')
-        .eq('consignataria_slug', consignataria.canonical_slug)
-        .order('created_at', { ascending: false })
-        .limit(50)
-      leads = leadRows ?? []
     } catch {
       // Table may not exist yet
       leadsCount = 0
@@ -496,10 +489,8 @@ export default async function DashboardPage({
       cartera,
       benchmark,
       participacion,
-      leadsNuevos: leads
-        .filter((l) => (l.status ?? 'new') === 'new')
-        .slice(0, 10)
-        .map((l) => ({ id: l.id, name: l.name, created_at: l.created_at, message: l.message })),
+      // Sin consultas con nombre: la firma ve solo el total (25-12-2026).
+      leadsNuevos: [],
       proximosRemates: ownerAuctions
         .filter((a) => a.date >= today)
         .map((a) => ({ title: a.title, date: a.date })),
@@ -629,13 +620,10 @@ export default async function DashboardPage({
     subscription = sub
   }
 
-  // GATE DE CONTACTO — el teléfono y el email de un lead son LO que se paga, así
-  // que no pueden salir del server si la firma no es PRO. Enmascararlos sólo al
-  // renderizar no alcanza: los props de un client component viajan en el HTML y se
-  // leen desde el inspector. Acá se borran antes de cruzar el límite.
-  //
-  // Lo que SÍ viaja: nombre, fecha, mensaje y origen. Eso prueba que el lead es
-  // real —que es lo que hace que valga la pena pagar— sin entregar lo accionable.
+  // GATE DE DATOS DE TERCEROS — lo que no le corresponde a la firma no sale del server:
+  // enmascararlo sólo al renderizar no alcanza, porque los props de un client component
+  // viajan en el HTML y se leen desde el inspector. Las consultas de productores ya no
+  // viajan para nadie (ver arriba: solo el total).
   //
   // Lo mismo vale para los bloques del Mercado: la cartera trae nombres de los
   // productores que le consignan a esa casa —datos de terceros— y es justo lo que se
@@ -657,7 +645,6 @@ export default async function DashboardPage({
     const { isPro } = plan
     hayDatosMag = !!(cartera || benchmark || participacion)
     if (!isPro) {
-      leads = leads.map((l) => ({ ...l, phone: null, email: null }))
       cartera = null
       benchmark = null
       participacion = null
@@ -670,10 +657,7 @@ export default async function DashboardPage({
         cartera: null,
         benchmark: null,
         participacion: null,
-        leadsNuevos: leads
-          .filter((l) => (l.status ?? 'new') === 'new')
-          .slice(0, 10)
-          .map((l) => ({ id: l.id, name: l.name, created_at: l.created_at, message: l.message })),
+        leadsNuevos: [],
         proximosRemates: ownerAuctions
           .filter((a) => a.date >= today)
           .map((a) => ({ title: a.title, date: a.date })),
@@ -757,7 +741,6 @@ export default async function DashboardPage({
       leadsCount={leadsCount}
       followersCount={followersCount}
       marksCount={marksCount}
-      leads={leads}
       totalWatchers={totalWatchers}
       viewPercentile={viewPercentile}
       provincialRank={provincialRank}

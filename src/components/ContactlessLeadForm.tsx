@@ -6,8 +6,9 @@ import { trackValueEvent } from '@/lib/analytics'
 /**
  * Form de captura de lead para consignatarias SIN contacto público
  * (whatsapp/tel/email/web). Antes esas firmas eran un dead-end ("Sin datos de
- * contacto"). Ahora el productor deja sus datos, los guardamos (/api/leads) y
- * podemos derivarlos / usarlos para reclamar la firma. Se mide como `lead_form`.
+ * contacto"). Ahora el productor deja sus datos, los guardamos (/api/leads) y los
+ * trabaja consignatarias.com: a la firma no le llegan (25-12-2026), solo suma al total
+ * de consultas de su ficha. Se mide como `lead_form`.
  */
 export default function ContactlessLeadForm({
   slug,
@@ -82,7 +83,7 @@ export default function ContactlessLeadForm({
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-2">
-      <div className="text-xs text-zinc-500">Dejanos tus datos y te contactamos por {consignatariaName}.</div>
+      <div className="text-xs text-zinc-500">Dejanos tus datos y te contactamos por {consignatariaName}. Los recibe consignatarias.com: no se los pasamos a la firma.</div>
       <input className={inputCls} placeholder="Tu nombre *" value={name} onChange={(e) => setName(e.target.value)} required />
       <input className={inputCls} type="tel" placeholder="Teléfono / WhatsApp" value={phone} onChange={(e) => setPhone(e.target.value)} />
       <input className={inputCls} type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
