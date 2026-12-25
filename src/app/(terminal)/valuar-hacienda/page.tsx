@@ -1,6 +1,7 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { getReferenciaPorPeso, getSlugsConBanda, vrCobertura, VR_VENTANA_DIAS } from '@/lib/vr'
+import TasadorLote from './TasadorLote'
 
 /**
  * /valuar-hacienda — la puerta indexable de "cuánto vale mi hacienda".
@@ -8,6 +9,8 @@ import { getReferenciaPorPeso, getSlugsConBanda, vrCobertura, VR_VENTANA_DIAS } 
  * Mi Ganado es noindex (es la cuenta del productor), así que la búsqueda no tenía
  * dónde caer. Esta página explica en criollo cómo se calcula, muestra un ejemplo con
  * el dato del día y manda a Mi Ganado. Todo sale de vr-bandas.json: SSG, sin queries.
+ * Desde el 23-12-2026 abre con el tasador del lote propio y el pedido de contacto
+ * (TasadorLote): la página traía la búsqueda y no tenía a quién pedirle comprador.
  */
 
 const URL = 'https://www.consignatarias.com.ar/valuar-hacienda'
@@ -58,6 +61,8 @@ export default function ValuarHaciendaPage() {
         lotes vendidos en el Mercado Agroganadero en los últimos {VR_VENTANA_DIAS} días, separados por
         categoría y por peso. Multiplicás ese precio por los kilos de tu lote y tenés el valor de hoy.
       </p>
+
+      <TasadorLote />
 
       <h2 className="text-lg text-ink font-medium mb-2">Cómo se calcula, en tres pasos</h2>
       <ol className="list-decimal pl-5 space-y-2 mb-6 text-zinc-400">

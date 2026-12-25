@@ -7,6 +7,20 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.273.0] — 2026-12-25 — Tasador de lote
+
+**Tasador de lote con pedido de contacto en /valuar-hacienda.** La página recibe la búsqueda «cuánto vale mi hacienda» (63 visitantes en 30 días según `value_events`) y no tenía cómo calcular el lote propio ni a quién pedirle comprador: 0 consultas.
+
+- `TasadorLote` (cliente): categoría, cabezas, kilos promedio y provincia opcional. Muestra el rango conservador, central y optimista con la banda de lotes vendidos en el MAG por categoría y rango de peso (`getReferenciaPorPeso`, VR v1.0). Si no hay base, no da un número: lo dice (regla del VR; los terneros no tienen lote en el MAG).
+- `src/lib/leads/tasador.ts`: cálculo puro (`tasarLote`, `validarTasacion`, `resumenParaConsulta`) con sus pruebas. No hay request ni tabla nueva.
+- Debajo del resultado, «¿Querés que te contacten compradores?» abre `LeadCapture` en modo venta (con razón social y CUIT, como todo formulario de quien ofrece hacienda), con las cabezas, la categoría, la provincia y el resumen de la tasación ya cargados. `source='tasador:valuar-hacienda'`.
+- `LeadCapture` suma `presetQuantity` y `presetMessage`.
+- Evento nuevo `tasador_calculo` (peso 3, grupo lead): categoría, cabezas, kilos, provincia y si hubo banda. Nada personal.
+- Sale de la revisión de la especificación del Tasador y del Semáforo hecha por Antigravity: el motor ya existía y faltaban la pantalla y el contacto.
+- Datos: con OK de José se recargó el detallado del MAG del 9, 10, 11, 14 y 21-12 (9 y 11 completos, 10 en 16 de 18; 14 y 21 sin más datos en la fuente).
+
+---
+
 ## [1.272.0] — 2026-12-23 — publicación de 14 ramas
 
 Una sola publicación con 14 ramas que esperaban el OK de José, mergeadas en orden sobre `main`. Abajo va la nota de cada una, con el nombre de su rama.

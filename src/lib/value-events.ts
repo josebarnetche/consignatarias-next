@@ -60,6 +60,9 @@ export const VALUE_EVENTS = {
   // completos y del último que tocó, nunca los valores (src/lib/leads/abandono.ts).
   lead_capture_abandon: { weight: 0, group: 'lead', label: 'Dejó el formulario a medias' },
   lead_capture_submit: { weight: 12, group: 'lead', label: 'Lead de productor enviado' },
+  // Calculó el valor de su lote en el tasador (/valuar-hacienda). Peso bajo: es
+  // intención de vender, no un contacto. Lleva categoría, cabezas y kilos, nada personal.
+  tasador_calculo: { weight: 3, group: 'lead', label: 'Tasó su lote' },
 
   // --- Engagement con un remate ---
   catalog_click: { weight: 5, group: 'engagement', label: 'Abrir catálogo' },
