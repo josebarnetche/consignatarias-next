@@ -7,7 +7,7 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
-## [Sin versión] — rama `feat/tasador-lote` (versión al mergear)
+## [1.273.0] — 2026-12-25 — Tasador de lote
 
 **Tasador de lote con pedido de contacto en /valuar-hacienda.** La página recibe la búsqueda «cuánto vale mi hacienda» (63 visitantes en 30 días según `value_events`) y no tenía cómo calcular el lote propio ni a quién pedirle comprador: 0 consultas.
 
@@ -17,6 +17,7 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 - `LeadCapture` suma `presetQuantity` y `presetMessage`.
 - Evento nuevo `tasador_calculo` (peso 3, grupo lead): categoría, cabezas, kilos, provincia y si hubo banda. Nada personal.
 - Sale de la revisión de la especificación del Tasador y del Semáforo hecha por Antigravity: el motor ya existía y faltaban la pantalla y el contacto.
+- Datos: con OK de José se recargó el detallado del MAG del 9, 10, 11, 14 y 21-12 (9 y 11 completos, 10 en 16 de 18; 14 y 21 sin más datos en la fuente).
 
 ---
 
