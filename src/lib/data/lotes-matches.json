@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-25T17:23:27.436Z",
+  "generado": "2026-12-25T21:49:55.872Z",
   "leads_de_compra": 14,
   "matches": [
     {
@@ -510,17 +510,6 @@
           "url": "https://www.decampoacampo.com/__dcac/95-Vacas-con-cria-400kg-invernada-35284"
         },
         {
-          "sku": "35334",
-          "titulo": "65 Vacas CUT Preñadas Braford de 430kg",
-          "score": 50,
-          "motivos": [
-            "el lead no declaró categoría",
-            "misma provincia",
-            "el lote es grande (65 contra 11 pedidas)"
-          ],
-          "url": "https://www.decampoacampo.com/__dcac/65-Vacas-CUT-Prenadas-430kg-invernada-35334"
-        },
-        {
           "sku": "35165",
           "titulo": "55 Vacas preñadas Braford de 410kg",
           "score": 50,
@@ -530,6 +519,17 @@
             "el lote es grande (55 contra 11 pedidas)"
           ],
           "url": "https://www.decampoacampo.com/__dcac/55-Vacas-prenadas-410kg-invernada-35165"
+        },
+        {
+          "sku": "35334",
+          "titulo": "65 Vacas CUT Preñadas Braford de 430kg",
+          "score": 50,
+          "motivos": [
+            "el lead no declaró categoría",
+            "misma provincia",
+            "el lote es grande (65 contra 11 pedidas)"
+          ],
+          "url": "https://www.decampoacampo.com/__dcac/65-Vacas-CUT-Prenadas-430kg-invernada-35334"
         }
       ]
     },
