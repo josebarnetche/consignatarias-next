@@ -55,3 +55,10 @@ describe('resumenParaConsulta', () => {
     else expect(r).toContain('No había referencia')
   })
 })
+
+describe('categorías del tasador', () => {
+  it('no ofrece terneros: el MAG no los opera y nunca tendrían precio', () => {
+    expect(CATEGORIAS_TASADOR.map((c) => c.value)).not.toContain('terneros')
+    expect(validarTasacion('terneros', 10, 220)).toBe('categoria')
+  })
+})
