@@ -7,10 +7,13 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
-## [Sin publicar] — Cotización de flete
+## [1.274.0] — 2026-12-26 — Cotización de flete
 
 ### Agregado
-- **Pedido de cotización en la guía de flete.** `/cuanto-cuesta-el-flete-de-hacienda` suma un formulario (`CotizarFlete.tsx`) con origen, destino, cabezas y fecha. Tiene una casilla de consentimiento sin marcar, con el texto aprobado. Si la casilla no está marcada con ese texto exacto, `/api/producer-leads` rechaza el pedido. La migración `20261226_cotizaciones_flete.sql` queda como archivo, sin aplicar. La política de privacidad nombra el nuevo uso. Pruebas en `src/app/api/producer-leads/flete.test.ts`.
+- **Pedido de cotización en la guía de flete.** `/cuanto-cuesta-el-flete-de-hacienda` suma un formulario (`CotizarFlete.tsx`) con origen, destino, cabezas y fecha. Tiene una casilla de consentimiento sin marcar, con el texto aprobado. Si la casilla no está marcada con ese texto exacto, `/api/producer-leads` rechaza el pedido. Los pedidos se guardan en la tabla `cotizaciones_flete` (migración `20261226_cotizaciones_flete.sql`, aplicada), sin acceso desde el navegador. La política de privacidad nombra el nuevo uso. Pruebas en `src/app/api/producer-leads/flete.test.ts`.
+
+### Corregido
+- **«Unidades productivas» en lugar de «establecimientos».** El dato de stock por departamento cuenta RENSPA, y un mismo campo puede tener varios. Se corrigió el texto visible y los metadatos en `/productividad` (índice, provincia y departamento), `/informes/productivo-departamental` y `/para-consignatarias/pro-territorio`. No se tocaron columnas, variables ni rutas. Quedan con «establecimientos» los avisos de privacidad («no contiene identificación de personas ni de establecimientos»), que hablan de campos concretos.
 
 ## [1.273.2] — 2026-12-26
 

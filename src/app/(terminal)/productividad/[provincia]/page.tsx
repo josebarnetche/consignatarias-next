@@ -40,7 +40,7 @@ export async function generateMetadata({
 
   return {
     title: `Ganadería en ${p.nombre} — stock por partido`,
-    description: `${total ? total.total.toLocaleString('es-AR') + ' cabezas' : 'Stock bovino'} en ${p.nombre} al cierre de ${anio}, partido por partido: cabezas, establecimientos y terneros por vaca. Datos oficiales.`,
+    description: `${total ? total.total.toLocaleString('es-AR') + ' cabezas' : 'Stock bovino'} en ${p.nombre} al cierre de ${anio}, partido por partido: cabezas, unidades productivas y terneros por vaca. Datos oficiales.`,
     keywords: [
       `ganadería en ${p.nombre}`,
       `stock bovino ${p.nombre}`,
@@ -86,7 +86,7 @@ export default async function Page({ params }: { params: Promise<{ provincia: st
             <>
               <strong className="text-slate-200">{fmt(total.total)}</strong> cabezas al cierre
               de {anio}
-              {total.up ? <> en {fmt(total.up)} establecimientos</> : null}.{' '}
+              {total.up ? <> en {fmt(total.up)} unidades productivas</> : null}.{' '}
             </>
           )}
           {deptos.length} partidos con dato publicable.

@@ -40,7 +40,7 @@ export const revalidate = false
 const FAQ = [
   {
     q: '¿De dónde salen los datos?',
-    a: 'De la serie oficial de stock bovino por departamento de la Secretaría de Agricultura, Ganadería y Pesca, construida sobre los registros de SENASA. Es dato censal, no una muestra: cubre todos los establecimientos declarados de cada partido, año por año desde 2012.',
+    a: 'De la serie oficial de stock bovino por departamento de la Secretaría de Agricultura, Ganadería y Pesca, construida sobre los registros de SENASA. Es dato censal, no una muestra: cubre todas las unidades productivas declaradas de cada partido, año por año desde 2012.',
   },
   {
     q: '¿Qué es el índice de terneros por vaca?',
@@ -160,7 +160,7 @@ export default function Page() {
               <div>
                 <p className="font-medium text-slate-100">{m.nombre}</p>
                 <p className="text-xs text-slate-500">
-                  {m.up?.toLocaleString('es-AR')} establecimientos
+                  {m.up?.toLocaleString('es-AR')} unidades productivas
                 </p>
               </div>
               <div className="text-right">
@@ -200,7 +200,7 @@ export default function Page() {
             'El stock de tu departamento hoy, con el rodeo abierto por categoría: vacas, vaquillonas, novillos, novillitos, terneros, terneras, toros.',
             'La serie completa desde 2012: cuántas cabezas ganó o perdió tu partido, año por año.',
             'Tu índice de terneros por vaca y el puesto que ocupa tu departamento en el ranking de la provincia.',
-            'La escala media: cuántas cabezas por establecimiento, que define a qué tipo de productor le habla cualquier plan.',
+            'La escala media: cuántas cabezas por unidad productiva, que define a qué tipo de productor le habla cualquier plan.',
             'Si tu zona es de cría o de invernada, medido y no supuesto — y si es de invernada, el informe no te habla de destete.',
             'Qué dice la bibliografía de INTA para tu ambiente, con la cita: receptividad, carga, y qué escalón de manejo devuelve más.',
             'El límite honesto: dónde el dato no alcanza para afirmar algo, dicho en vez de disimulado.',

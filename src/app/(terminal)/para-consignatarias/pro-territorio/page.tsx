@@ -105,7 +105,7 @@ export default function Page() {
           Un caso real de la base: una de las casas más grandes del mercado opera en 80
           partidos y tiene <strong className="text-slate-200">un solo remitente en
           Rauch, de los 63</strong> que mandan hacienda al MAG desde ahí. Es un partido
-          de 1.685 establecimientos y 455.760 cabezas, con 12 casas operando.
+          de 1.685 unidades productivas y 455.760 cabezas, con 12 casas operando.
         </p>
       </section>
 
@@ -115,7 +115,7 @@ export default function Page() {
           {[
             'Los partidos donde tenés al menos un remitente, y cuántos.',
             'Los partidos donde no tenés ninguno y sí hay productores mandando al MAG con otras firmas.',
-            'Cuánto rodeo hay en cada uno de esos partidos y de qué escala son los establecimientos, con el dato oficial de stock.',
+            'Cuánto rodeo hay en cada uno de esos partidos y de qué escala son las unidades productivas, con el dato oficial de stock.',
             'Tu participación por partido: de los productores que van al mercado desde ahí, cuántos son tuyos.',
             'El movimiento: qué partidos ganaron y perdieron hacienda en los últimos años, para no prospectar sobre una zona que se está vaciando.',
           ].map((t, i) => (
