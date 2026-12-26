@@ -1919,7 +1919,7 @@
     "source": "dolarapi.com/v1/dolares/oficial",
     "dia": "2026-12-25"
   },
-  "lastUpdate": "2026-12-25",
+  "lastUpdate": "2026-12-26",
   "provinceEntry": {
     "date": "2026-12-23",
     "totalCabezas": 7731,
@@ -2221,9 +2221,9 @@
   "arrendamientoOficial": {
     "date": "2026-12-22",
     "index": 4085.493,
-    "periodStart": "2026-12-15",
+    "periodStart": "2026-12-16",
     "periodEnd": "2026-12-22",
-    "periodIndex": 3989.735,
+    "periodIndex": 3961.246,
     "source": "Mercado Agroganadero — haciinfo000013 (índice sugerido para arrendamientos rurales)"
   },
   "soy": {
