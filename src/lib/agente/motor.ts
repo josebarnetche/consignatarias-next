@@ -30,6 +30,7 @@ import { ordenarCola } from './cola'
 import { puedeCorrer, soltarCandado, tomarCandado } from './candado'
 import { cobroCorto, ofertaHacienda, respuestaPideContacto } from './mensajes-contacto'
 import { precioReferencia } from './precio-referencia'
+import { avisoDuenioDeCampo, camposDe, hablaDelCampoPublicado, hiloPorMessageId } from './asociar'
 import { tomable } from './verificacion'
 import { TIPOS_CAMPO_ACTIVOS, esCasoDeHacienda, ofrecerCampos, trabajarCampos } from './campos-agente'
 import { presentacionCampo, type DatosCampo } from './mensajes-tipos'
@@ -303,6 +304,7 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
     let leadId: number | null = null
     let ofertaId: number | null = null
     let plantillaPrevia: string | null = null
+    let porHilo = false
     const ids = [m.inReplyTo, ...m.references].filter(Boolean) as string[]
     if (ids.length) {
       const { data } = await db.from('agente_mensajes').select('lead_id,oferta_id,clasificacion').eq('dir', 'out').in('message_id', ids).order('creado_at', { ascending: false }).limit(1)
@@ -310,16 +312,29 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
         leadId = data[0].lead_id
         ofertaId = data[0].oferta_id
         plantillaPrevia = (data[0].clasificacion as { plantilla?: string } | null)?.plantilla ?? null
+        porHilo = true
+      } else {
+        // El proveedor cambia nuestro Message-ID: el real está en email_events (asociar.ts).
+        const hilo = await hiloPorMessageId(db, ids)
+        if (hilo) {
+          leadId = hilo.leadId
+          ofertaId = hilo.ofertaId
+          plantillaPrevia = hilo.plantilla
+          porHilo = true
+        }
       }
     }
-    if (!leadId) {
+    // Quien contesta el aviso "Tu campo ya está publicado" habla de su campo, aunque además
+    // tenga un pedido de hacienda: sin esto el correo caía en el caso equivocado.
+    const suyos = !leadId && hablaDelCampoPublicado(m.asunto) ? await camposDe(db, m.de) : []
+    if (!leadId && suyos.length === 0) {
       const ref = leerReferencia(m.asunto)
       if (ref) {
         leadId = ref.leadId
         ofertaId = ref.ofertaId
       }
     }
-    if (!leadId) {
+    if (!leadId && suyos.length === 0) {
       const { data: of } = await db.from('agente_ofertas').select('id,lead_id').eq('email', m.de).order('enviada_at', { ascending: false }).limit(1)
       if (of?.[0]) {
         leadId = of[0].lead_id
@@ -352,6 +367,15 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
     const guardarBaja = async (caso: number) => {
       const { error } = await db.from('agente_bajas').upsert({ email: m.de, motivo: `respondió BAJA (caso ${caso})` })
       if (error) throw new Error(`no pude guardar la baja: ${error.message}`)
+      // Una firma contesta desde otra casilla (le escribimos a info@ y responde del Hotmail):
+      // también se da de baja la que usamos. Solo si lo prueba el hilo; el asunto se puede editar.
+      if (!porHilo || !ofertaId) return
+      const { data: of } = await db.from('agente_ofertas').select('email').eq('id', ofertaId).maybeSingle()
+      const usada = String((of as { email?: string } | null)?.email ?? '').toLowerCase()
+      if (!usada || usada === m.de) return
+      const { error: e2 } = await db.from('agente_bajas').upsert({ email: usada, motivo: `pidió la baja desde ${m.de} (caso ${caso})` })
+      if (e2) throw new Error(`no pude guardar la baja: ${e2.message}`)
+      bajas.add(usada)
     }
 
     if (esAutomatica(m.asunto, m.texto, m.headers) && !avisaCambioDeFirma(`${m.asunto}\n${m.texto}`)) {
@@ -364,6 +388,20 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
     if (!lead || !caso) {
       if (esRemitenteSistema(m.de)) {
         await registrar({ tipo: 'sistema' })
+        return
+      }
+      // Antes de decir "sin caso": ¿es quien cargó un campo publicado?
+      const deCampos = suyos.length ? suyos : await camposDe(db, m.de)
+      if (deCampos.length) {
+        const baja = pareceBaja(texto)
+        if (baja) {
+          const { error } = await db.from('agente_bajas').upsert({ email: m.de, motivo: `respondió BAJA (campo ${deCampos[0].id})` })
+          if (error) throw new Error(`no pude guardar la baja: ${error.message}`)
+          bajas.add(m.de)
+        }
+        await registrar({ tipo: baja ? 'baja' : 'duenio_de_campo', campo_id: deCampos[0].id })
+        const aviso = avisoDuenioDeCampo({ de: m.de, asunto: m.asunto, texto, campos: deCampos, baja })
+        await escalar(aviso.titulo, aviso.cuerpo, m.de)
         return
       }
       await registrar({ tipo: 'sin_caso' })

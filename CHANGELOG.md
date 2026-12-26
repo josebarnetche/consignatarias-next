@@ -7,9 +7,15 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
-## [Sin publicar] — Tasador sin terneros
+## [1.273.1] — 2026-12-26
 
-**El Tasador ya no ofrece «Terneros».** El Mercado Agroganadero no opera terneros, así que no hay banda de lotes vendidos y esa opción nunca daba precio. La página ya aclaraba que el ternero no entra y manda a los remates de invernada. Prueba nueva en `src/lib/leads/tasador.test.ts`.
+### Corregido
+- **El agente de correo reconoce a los dueños de campos y los hilos.** Decía «Correo sin caso» a personas que sí estaban en la base. Los tres correos de personas que quedaron así (17, 19 y 22 de diciembre) eran de dueños de campos publicados. Lógica en `src/lib/agente/asociar.ts`, pruebas en `asociar.test.ts`.
+  - **Dueños de campos.** Antes de decir «sin caso», el agente busca al remitente en `campos.contacto_email`. El aviso dice quién contestó, qué campo es, sus precios, el enlace, el teléfono que escribió y el del formulario. El mensaje se guarda como `duenio_de_campo`. Una BAJA se guarda en `agente_bajas`.
+  - **Hilos.** El proveedor reemplaza nuestro Message-ID, así que de 15 respuestas ninguna coincidía con el identificador guardado. Ahora se busca el identificador real en `email_events`. Con lo registrado por el webhook reconoce 5 de esas 15; el resto sigue saliendo por la referencia del asunto o el remitente.
+  - **Aviso de publicación.** Quien contesta «Tu campo ya está publicado» se atiende por su campo, aunque además tenga un pedido de hacienda.
+  - **Bajas desde otra casilla.** Si una firma pide la baja desde una dirección distinta de la que usamos, se dan de baja las dos. Solo cuando lo prueba el hilo.
+- **El Tasador ya no ofrece «Terneros».** El Mercado Agroganadero no opera terneros, así que no hay banda de lotes vendidos y esa opción nunca daba precio. La página ya aclaraba que el ternero no entra y manda a los remates de invernada. Prueba nueva en `src/lib/leads/tasador.test.ts`.
 
 ## [1.273.0] — 2026-12-25 — Tasador de lote
 
