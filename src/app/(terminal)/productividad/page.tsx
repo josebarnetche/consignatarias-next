@@ -20,7 +20,7 @@ const INFORME = getProducto('informe-productivo-departamento')!
 export const metadata: Metadata = {
   title: 'Productividad ganadera por departamento — stock y eficiencia',
   description:
-    'Cuántas cabezas hay en cada partido del país, cuántos establecimientos, y cuántos terneros por vaca produce cada zona. Serie desde 2012, con datos oficiales de MAGyP.',
+    'Cuántas cabezas hay en cada partido del país, cuántas unidades productivas, y cuántos terneros por vaca produce cada zona. Serie desde 2012, con datos oficiales de MAGyP.',
   keywords: [
     'stock ganadero por departamento',
     'existencias bovinas por partido',
@@ -101,7 +101,7 @@ export default function ProductividadPage() {
           El rodeo, partido por partido
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-400">
-          Cuántas cabezas hay en cada zona del país, en cuántos establecimientos, y cuántos
+          Cuántas cabezas hay en cada zona del país, en cuántas unidades productivas, y cuántos
           terneros saca por vaca. Con catorce años de serie oficial.{' '}
           <strong className="text-slate-300">Es gratis y se puede citar.</strong>
         </p>

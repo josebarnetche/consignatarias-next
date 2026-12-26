@@ -76,7 +76,7 @@ export async function generateMetadata({
     ],
     openGraph: {
       title: `Ganadería en ${d.nombre}, ${d.provinciaNombre}`,
-      description: `${cabezas} cabezas y ${f.up?.toLocaleString('es-AR') ?? '—'} establecimientos. Serie desde 2012.`,
+      description: `${cabezas} cabezas y ${f.up?.toLocaleString('es-AR') ?? '—'} unidades productivas. Serie desde 2012.`,
       url: `${APP_URL}/productividad/${d.slugProvincia}/${d.slugDepartamento}`,
       type: 'website',
       // Un openGraph propio reemplaza entero el del layout: sin images, la tarjeta salía vacía.
@@ -195,8 +195,8 @@ export default async function Page({
       <section className="mt-8 grid gap-4 sm:grid-cols-3">
         {[
           { n: fmt(f.total), l: 'cabezas' },
-          { n: f.up ? fmt(f.up) : '—', l: 'establecimientos' },
-          { n: escala(f) ? fmt(Math.round(escala(f)!)) : '—', l: 'cabezas por establecimiento' },
+          { n: f.up ? fmt(f.up) : '—', l: 'unidades productivas' },
+          { n: escala(f) ? fmt(Math.round(escala(f)!)) : '—', l: 'cabezas por unidad productiva' },
         ].map((s) => (
           <div key={s.l} className="rounded-lg border border-slate-800 bg-slate-950/60 p-5">
             <p className="text-2xl font-semibold text-slate-100">{s.n}</p>

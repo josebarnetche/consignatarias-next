@@ -9,7 +9,8 @@ import { puedeFaenarBovinos } from '@/lib/frigorificos/faena'
 import { getFrigorificoProfile } from '@/lib/dal/frigorificos'
 import { z } from 'zod'
 import { cuitValido, formatearCuit } from '@/lib/cuit'
-import { esFormularioCorto } from '@/lib/leads/contexto-pagina'
+import { CATEGORIAS_FORM, esFormularioCorto, PROVINCIAS_FORM } from '@/lib/leads/contexto-pagina'
+import { AUTORIZACION_FLETE, hoyArgentina } from '@/lib/flete'
 import crypto from 'crypto'
 
 export const runtime = 'nodejs'
@@ -54,13 +55,44 @@ function db(): SupabaseClient {
   return requireServiceClient() as unknown as SupabaseClient
 }
 
+const texto = z.string().trim().min(2).max(120).regex(/\p{L}/u)
+const flete = z.strictObject({
+  intent: z.literal('flete'),
+  localidad: texto,
+  provincia: z.enum(PROVINCIAS_FORM),
+  destino: texto,
+  categoria: z.string().refine(v => CATEGORIAS_FORM.some(c => c.value === v)),
+  cabezas: z.number().int().positive().max(100000),
+  fecha: z.iso.date().refine(v => v >= hoyArgentina()),
+  pisos: z.union([z.literal(1), z.literal(2)]),
+  nombre: texto,
+  telefono: z.string().trim().max(40).regex(/^\+?[\d ().-]+$/)
+    .refine(v => /^\d{8,15}$/.test(v.replace(/\D/g, ''))),
+  consentimiento: z.literal(true),
+  texto_consentimiento: z.literal(AUTORIZACION_FLETE),
+})
+
 export async function POST(req: NextRequest) {
   try {
     const ip = clientIp(req)
     const rl = await enforceRateLimit({ action: 'producer-lead', identity: `ip:${ip}`, limit: 6, windowSeconds: 3600 })
     if (!rl.ok) return rateLimitedResponse(rl.retryAfter)
 
-    const parsed = schema.safeParse(await req.json())
+    const body = await req.json().catch(() => null)
+    // No dejar que un pedido híbrido caiga en el circuito de hacienda.
+    if (body?.intent === 'flete' || (body && typeof body === 'object' &&
+      ('pisos' in body || 'texto_consentimiento' in body || 'consentimiento' in body))) {
+      const pedido = flete.safeParse(body)
+      if (!pedido.success) {
+        return NextResponse.json({ error: 'Revisá los datos del viaje, el teléfono y la autorización.' }, { status: 400 })
+      }
+      const { intent, ...datos } = pedido.data
+      const { error } = await requireServiceClient().from('cotizaciones_flete').insert(datos)
+      if (error) return NextResponse.json({ error: 'No pudimos registrar el pedido.' }, { status: 500 })
+      return NextResponse.json({ success: true, intent })
+    }
+
+    const parsed = schema.safeParse(body)
     if (!parsed.success) {
       return NextResponse.json({ error: 'Datos inválidos', details: parsed.error.flatten().fieldErrors }, { status: 400 })
     }

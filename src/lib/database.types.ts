@@ -3152,6 +3152,54 @@ export type Database = {
         }
         Relationships: []
       }
+      cotizaciones_flete: {
+        Row: {
+          cabezas: number
+          categoria: string
+          consentimiento: boolean
+          creado_at: string
+          destino: string
+          fecha: string
+          id: string
+          localidad: string
+          nombre: string
+          pisos: number
+          provincia: string
+          telefono: string
+          texto_consentimiento: string
+        }
+        Insert: {
+          cabezas: number
+          categoria: string
+          consentimiento: boolean
+          creado_at?: string
+          destino: string
+          fecha: string
+          id?: string
+          localidad: string
+          nombre: string
+          pisos: number
+          provincia: string
+          telefono: string
+          texto_consentimiento: string
+        }
+        Update: {
+          cabezas?: number
+          categoria?: string
+          consentimiento?: boolean
+          creado_at?: string
+          destino?: string
+          fecha?: string
+          id?: string
+          localidad?: string
+          nombre?: string
+          pisos?: number
+          provincia?: string
+          telefono?: string
+          texto_consentimiento?: string
+        }
+        Relationships: []
+      }
       producer_leads: {
         Row: {
           category: string | null
