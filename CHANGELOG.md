@@ -7,6 +7,11 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.273.2] — 2026-12-26
+
+### Seguridad
+- **axios pasa a 1.22.0 o más nueva.** El override de `package.json` lo fijaba en 1.20.0 y dos avisos de seguridad pedían 1.21.0 y 1.22.0. Por ese override, Dependabot no podía armar el parche. axios llega como dependencia indirecta: el sitio no lo importa directamente.
+
 ## [1.273.1] — 2026-12-26
 
 ### Corregido

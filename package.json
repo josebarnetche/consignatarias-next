@@ -1,6 +1,6 @@
 {
   "name": "consignatarias-next",
-  "version": "1.273.1",
+  "version": "1.273.2",
   "private": true,
   "packageManager": "pnpm@10.30.2",
   "scripts": {
@@ -67,7 +67,7 @@
       "semver@>=7 <7.8.6": "^7.8.6",
       "protobufjs@<7.6.6": "^7.6.6",
       "baseline-browser-mapping": ">=2.11.0",
-      "axios@<1.20.0": "^1.20.0",
+      "axios@<1.22.0": "^1.22.0",
       "@grpc/grpc-js@<1.14.5": "^1.14.5",
       "ws@>=8 <8.23.0": "^8.23.0",
       "brace-expansion@<1.1.21": "^1.1.21",
