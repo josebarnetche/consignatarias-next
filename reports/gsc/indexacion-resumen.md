@@ -1,6 +1,6 @@
-# Indexación — 2026-12-25
+# Indexación — 2026-12-26
 
-Inspeccionadas 4443 de 2932 URLs del sitemap.
+Inspeccionadas 4443 de 2931 URLs del sitemap.
 
 | Sección | Inspeccionadas | Indexadas | NO indexadas | % |
 |---|---:|---:|---:|---:|
