@@ -4,7 +4,7 @@ import { requireServiceClient } from '@/lib/supabase'
 import { enforceRateLimit, clientIp, rateLimitedResponse } from '@/lib/rate-limit-db'
 import { estimateOperation, matchConsignatarias, whatsappLink, DEFAULT_FEE_PCT } from '@/lib/leads/routing'
 import { triageLead, dedupeKey, DEDUPE_WINDOW_HOURS } from '@/lib/leads/triage'
-import { sendProducerLeadOps, sendProducerLeadConfirmation, sendFrigorificoLeadAlert } from '@/lib/email'
+import { sendProducerLeadOps, sendProducerLeadConfirmation, sendFrigorificoLeadAlert, sendFleteAlert } from '@/lib/email'
 import { puedeFaenarBovinos } from '@/lib/frigorificos/faena'
 import { getFrigorificoProfile } from '@/lib/dal/frigorificos'
 import { z } from 'zod'
@@ -89,6 +89,7 @@ export async function POST(req: NextRequest) {
       const { intent, ...datos } = pedido.data
       const { error } = await requireServiceClient().from('cotizaciones_flete').insert(datos)
       if (error) return NextResponse.json({ error: 'No pudimos registrar el pedido.' }, { status: 500 })
+      await sendFleteAlert(datos)
       return NextResponse.json({ success: true, intent })
     }
 
