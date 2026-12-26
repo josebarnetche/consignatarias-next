@@ -3,13 +3,13 @@ import { NextRequest } from 'next/server'
 import { AUTORIZACION_FLETE, estimarFlete } from '@/lib/flete'
 import { POST } from './route'
 
-const { insert, from } = vi.hoisted(() => {
+const { insert, from, aviso } = vi.hoisted(() => {
   const insert = vi.fn()
-  return { insert, from: vi.fn(() => ({ insert })) }
+  return { insert, from: vi.fn(() => ({ insert })), aviso: vi.fn() }
 })
 vi.mock('@/lib/supabase', () => ({ requireServiceClient: () => ({ from }) }))
 vi.mock('@/lib/rate-limit-db', () => ({ clientIp: () => 'local', enforceRateLimit: () => ({ ok: true }) }))
-vi.mock('@/lib/email', () => ({}))
+vi.mock('@/lib/email', () => ({ sendFleteAlert: aviso }))
 vi.mock('@/lib/leads/routing', () => ({}))
 vi.mock('@/lib/dal/frigorificos', () => ({}))
 
@@ -36,6 +36,7 @@ describe('Transporte', () => {
   ])('rechaza %j', async cambios => {
     expect((await enviar(cambios)).status).toBe(400)
     expect(from).not.toHaveBeenCalled()
+    expect(aviso).not.toHaveBeenCalled()
   })
 
   it('guarda solo transporte y la autorización presentada', async () => {
@@ -45,11 +46,13 @@ describe('Transporte', () => {
     expect(from).toHaveBeenCalledWith('cotizaciones_flete')
     const datos = { ...viaje, intent: undefined }
     expect(insert.mock.calls[0][0]).toEqual(datos)
+    expect(aviso).toHaveBeenCalledWith(datos)
   })
 
   it('no confirma un alta fallida', async () => {
     insert.mockResolvedValueOnce({ error: { code: 'error' } })
     expect((await enviar()).status).toBe(500)
+    expect(aviso).not.toHaveBeenCalled()
   })
 
   it('aplica mínimo, pisos y vuelta según el tramo', () => {

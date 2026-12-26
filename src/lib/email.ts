@@ -4143,3 +4143,33 @@ export async function sendPropuestaPro(to: string, p: PropuestaMail) {
       : {}),
   })
 }
+
+/** Aviso interno de un pedido de cotización de flete. Va solo a LEAD_ALERT_TO. */
+export async function sendFleteAlert(p: {
+  localidad: string; provincia: string; destino: string; categoria: string
+  cabezas: number; fecha: string; pisos: number; nombre: string; telefono: string
+}) {
+  const resend = await getResend()
+  if (!resend) return
+  const fila = (k: string, v: string) =>
+    `<p style="color:#a1a1aa;font-size:13px;line-height:1.7;margin:0 0 8px"><strong style="color:#fafafa">${k}:</strong> ${escapeHtml(v)}</p>`
+  const wa = p.telefono.replace(/\D/g, '')
+  await resend.emails.send({
+    from: FROM,
+    to: LEAD_ALERT_TO,
+    subject: `Pedido de flete: ${p.cabezas} ${p.categoria}, ${p.localidad} → ${p.destino}`,
+    html: darkEmailShell(`
+      <p style="color:#38bdf8;font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 6px">Flete &middot; pedido de cotización</p>
+      <h2 style="color:#fafafa;font-size:19px;font-weight:700;margin:0 0 14px">Nuevo pedido de flete</h2>
+      ${fila('Origen', `${p.localidad}, ${p.provincia}`)}
+      ${fila('Destino', p.destino)}
+      ${fila('Hacienda', `${p.cabezas} ${p.categoria}`)}
+      ${fila('Jaula', p.pisos === 1 ? '1 piso' : '2 pisos')}
+      ${fila('Fecha estimada', p.fecha)}
+      ${fila('Nombre', p.nombre)}
+      ${fila('Teléfono', p.telefono)}
+      <p style="margin:16px 0 0"><a href="https://wa.me/${wa}" style="color:#38bdf8">Abrir WhatsApp</a></p>
+      <p style="color:#71717a;font-size:12px;line-height:1.6;margin:14px 0 0">Dio su consentimiento para que sus datos se compartan con un transportista solo para cotizar este flete (Ley 25.326).</p>
+    `),
+  }).catch(() => {})
+}

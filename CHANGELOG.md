@@ -7,6 +7,11 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.274.1] — 2026-12-26
+
+### Agregado
+- **Aviso de cada pedido de flete.** Cuando se guarda un pedido en `cotizaciones_flete`, sale un correo interno (`sendFleteAlert`) a los destinatarios de las alertas de leads (`LEAD_ALERT_TO`), con origen, destino, hacienda, jaula, fecha, nombre, teléfono y un enlace a WhatsApp. No se avisa si el pedido no se guardó. Pruebas en `flete.test.ts`.
+
 ## [1.274.0] — 2026-12-26 — Cotización de flete
 
 ### Agregado
