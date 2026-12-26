@@ -21,7 +21,8 @@ export const CATEGORIAS_TASADOR: Array<{ value: string; label: string; kg: numbe
   { value: 'vaquillonas', label: 'Vaquillonas', kg: 380 },
   { value: 'vacas', label: 'Vacas', kg: 470 },
   { value: 'toros', label: 'Toros', kg: 700 },
-  { value: 'terneros', label: 'Terneros', kg: 220 },
+  // Sin terneros: el MAG no los opera, no hay banda de lotes vendidos y el tasador
+  // nunca les daba precio (25-12-2026). La página ya lo aclara debajo.
 ]
 
 export const CABEZAS_MAX = 100_000

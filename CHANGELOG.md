@@ -7,6 +7,10 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [Sin publicar] — Tasador sin terneros
+
+**El Tasador ya no ofrece «Terneros».** El Mercado Agroganadero no opera terneros, así que no hay banda de lotes vendidos y esa opción nunca daba precio. La página ya aclaraba que el ternero no entra y manda a los remates de invernada. Prueba nueva en `src/lib/leads/tasador.test.ts`.
+
 ## [1.273.0] — 2026-12-25 — Tasador de lote
 
 **Tasador de lote con pedido de contacto en /valuar-hacienda.** La página recibe la búsqueda «cuánto vale mi hacienda» (63 visitantes en 30 días según `value_events`) y no tenía cómo calcular el lote propio ni a quién pedirle comprador: 0 consultas.
