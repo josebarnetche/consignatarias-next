@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-26T20:39:10.186Z",
+  "generado": "2026-12-26T22:40:30.707Z",
   "leads_de_compra": 14,
   "matches": [
     {
@@ -46,6 +46,17 @@
           "url": "https://www.decampoacampo.com/__dcac/70-Terneros-y-Terneras-215kg-invernada-35417"
         },
         {
+          "sku": "35375",
+          "titulo": "65 Terneros Aberdeen Angus Negro y Colorado de 245kg",
+          "score": 70,
+          "motivos": [
+            "misma categoría",
+            "otra provincia (Córdoba)",
+            "cantidad compatible"
+          ],
+          "url": "https://www.decampoacampo.com/__dcac/65-Terneros-245kg-invernada-35375"
+        },
+        {
           "sku": "35410",
           "titulo": "65 Terneros y Terneras Careta de 260kg",
           "score": 70,
@@ -55,17 +66,6 @@
             "cantidad compatible"
           ],
           "url": "https://www.decampoacampo.com/__dcac/65-Terneros-y-Terneras-260kg-invernada-35410"
-        },
-        {
-          "sku": "35403",
-          "titulo": "70 Terneros y Terneras Braford de 180kg",
-          "score": 70,
-          "motivos": [
-            "misma categoría",
-            "otra provincia (Córdoba)",
-            "cantidad compatible"
-          ],
-          "url": "https://www.decampoacampo.com/__dcac/70-Terneros-y-Terneras-180kg-invernada-35403"
         }
       ]
     },
@@ -488,6 +488,17 @@
           "url": "https://www.decampoacampo.com/__dcac/40-Vacas-de-invernada-340kg-invernada-35366"
         },
         {
+          "sku": "35285",
+          "titulo": "65 Vacas preñadas Braford de 430kg",
+          "score": 50,
+          "motivos": [
+            "el lead no declaró categoría",
+            "misma provincia",
+            "el lote es grande (65 contra 11 pedidas)"
+          ],
+          "url": "https://www.decampoacampo.com/__dcac/65-Vacas-prenadas-430kg-invernada-35285"
+        },
+        {
           "sku": "35284",
           "titulo": "95 Vacas con cría Braford de 400kg",
           "score": 50,
@@ -508,17 +519,6 @@
             "el lote es grande (55 contra 11 pedidas)"
           ],
           "url": "https://www.decampoacampo.com/__dcac/55-Vacas-prenadas-410kg-invernada-35165"
-        },
-        {
-          "sku": "35285",
-          "titulo": "65 Vacas preñadas Braford de 430kg",
-          "score": 50,
-          "motivos": [
-            "el lead no declaró categoría",
-            "misma provincia",
-            "el lote es grande (65 contra 11 pedidas)"
-          ],
-          "url": "https://www.decampoacampo.com/__dcac/65-Vacas-prenadas-430kg-invernada-35285"
         },
         {
           "sku": "35334",
