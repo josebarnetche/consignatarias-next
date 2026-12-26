@@ -80,6 +80,12 @@ export default function PrivacidadPage() {
           </p>
           <ul className="text-zinc-400 space-y-1 list-disc list-inside mt-2">
             <li>
+              Si pedís una cotización de flete, registramos tu nombre, teléfono y datos del viaje con
+              tu autorización expresa. Solo podemos compartirlos con un transportista para que te
+              contacte y cotice el traslado. Podés usar el estimador sin enviar un pedido o retirar
+              tu autorización escribiendo a legales@memola.com.ar.
+            </li>
+            <li>
               Si escribís desde la ficha de un frigorífico, tu consulta y tu contacto se envían a esa planta, que
               es a quien te dirigiste.
             </li>

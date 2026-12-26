@@ -7,6 +7,11 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [Sin publicar] — Cotización de flete
+
+### Agregado
+- **Pedido de cotización en la guía de flete.** `/cuanto-cuesta-el-flete-de-hacienda` suma un formulario (`CotizarFlete.tsx`) con origen, destino, cabezas y fecha. Tiene una casilla de consentimiento sin marcar, con el texto aprobado. Si la casilla no está marcada con ese texto exacto, `/api/producer-leads` rechaza el pedido. La migración `20261226_cotizaciones_flete.sql` queda como archivo, sin aplicar. La política de privacidad nombra el nuevo uso. Pruebas en `src/app/api/producer-leads/flete.test.ts`.
+
 ## [1.273.2] — 2026-12-26
 
 ### Seguridad

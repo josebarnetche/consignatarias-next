@@ -1,5 +1,6 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
+import { CotizarFlete } from './CotizarFlete'
 import {
   SectionBreadcrumbSchema,
   DefinedTermSetSchema,
@@ -284,6 +285,8 @@ export default function CuantoCuestaElFleteDeHaciendaPage() {
           Rangos orientativos, no una tarifa: el costo real lo cotiza cada transportista según distancia,
           pisos de jaula, gasoil y disponibilidad. Referencia del mercado, no fijada por esta página.
         </p>
+
+        <CotizarFlete />
 
         <h2 className="text-zinc-100 text-lg font-medium mb-2">
           Cómo se calcula el flete, paso a paso
