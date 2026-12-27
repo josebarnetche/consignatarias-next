@@ -349,7 +349,7 @@ export default function LeadCapture({
         </label>
         <label className="col-span-2 sm:col-span-1">
           <span className={labelCls}>Teléfono / WhatsApp</span>
-          <input id={idCampo('telefono')} value={phone} onChange={(e) => setPhone(e.target.value)} className={inputCls} placeholder="Cód. área + número" inputMode="tel" autoComplete="tel" />
+          <input id={idCampo('telefono')} value={phone} onChange={(e) => setPhone(e.target.value)} className={inputCls} placeholder="Cód. área + número" type="tel" inputMode="tel" autoComplete="tel" />
         </label>
         <label className="col-span-2 sm:col-span-1">
           <span className={labelCls}>Email <span className="text-zinc-600">(opcional)</span></span>
@@ -368,7 +368,7 @@ export default function LeadCapture({
         <button
           type="submit"
           disabled={state === 'loading'}
-          className="rounded-lg bg-sky-500 px-5 py-2.5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-sky-400 disabled:opacity-60"
+          className="w-full sm:w-auto rounded-lg bg-sky-500 px-5 py-2.5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-sky-400 disabled:opacity-60"
         >
           {state === 'loading' ? 'Enviando…' : submitLabel}
         </button>

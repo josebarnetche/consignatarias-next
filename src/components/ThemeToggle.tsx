@@ -56,7 +56,7 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
       onClick={toggle}
       title={isDark ? "Cambiar a tema claro" : "Cambiar a tema oscuro"}
       aria-label={isDark ? "Cambiar a tema claro" : "Cambiar a tema oscuro"}
-      className={`inline-flex items-center justify-center w-7 h-7 rounded-terminal border border-terminal-border text-zinc-400 hover:text-accent hover:border-accent/60 transition-colors ${className}`}
+      className={`inline-flex items-center justify-center w-12 h-12 sm:w-7 sm:h-7 rounded-terminal border border-terminal-border text-zinc-400 hover:text-accent hover:border-accent/60 transition-colors ${className}`}
     >
       {/* Evita parpadeo de ícono incorrecto mientras isDark es null: se asume
           claro (el default) hasta que el effect confirme el real. */}

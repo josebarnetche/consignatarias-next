@@ -137,7 +137,7 @@ function groupByDay(list: Auction[]): { date: string; items: Auction[] }[] {
 /* ------------------------------------------------------------------ */
 
 const actionBtn =
-  'inline-flex min-h-[40px] items-center gap-1.5 rounded-terminal border border-terminal-border px-3 text-sm font-medium transition-colors motion-hover'
+  'inline-flex min-h-12 sm:min-h-[40px] items-center gap-1.5 rounded-terminal border border-terminal-border px-3 text-sm font-medium transition-colors motion-hover'
 
 function AuctionRow({ auction, today, index }: { auction: Auction; today: string; index: number }) {
   const isFeatured = !!(auction as Auction & { featured?: boolean }).featured
@@ -160,7 +160,7 @@ function AuctionRow({ auction, today, index }: { auction: Auction; today: string
 
   return (
     <article
-      className={`group relative flex gap-4 border-b border-terminal-border px-panel py-4 transition-colors duration-75 focus-within:bg-zinc-900 hover:bg-zinc-900/60 ${
+      className={`group relative flex gap-2 sm:gap-4 max-sm:mb-2 border-b border-terminal-border px-panel py-4 transition-colors duration-75 focus-within:bg-zinc-900 hover:bg-zinc-900/60 ${
         isFeatured ? 'bg-accent/[0.04]' : ''
       }${index < 20 ? ' row-enter' : ''}`}
       style={index < 20 ? { animationDelay: `${index * 30}ms` } : undefined}
@@ -180,8 +180,8 @@ function AuctionRow({ auction, today, index }: { auction: Auction; today: string
       </div>
 
       <div className="min-w-0 flex-1 space-y-1.5">
-        <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5">
-          <div className="flex min-w-0 items-center gap-2">
+        <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2 sm:gap-y-1.5">
+          <div className="flex max-sm:flex-wrap min-w-0 items-center gap-2">
             {auction.logoUrl && (
               // Logo de terceros (sitio de la firma): no es imagen de marca propia.
               // eslint-disable-next-line @next/next/no-img-element
@@ -273,7 +273,7 @@ function AddRemateModal({ onClose }: { onClose: () => void }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm" onClick={onClose}>
       <div
-        className="terminal-panel w-full max-w-lg mx-4 border border-terminal-border-light"
+        className="terminal-panel max-sm:max-h-[90dvh] max-sm:overflow-y-auto w-full max-w-lg mx-4 border border-terminal-border-light"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="terminal-panel-header flex items-center justify-between">
@@ -287,7 +287,7 @@ function AddRemateModal({ onClose }: { onClose: () => void }) {
             <label className="text-xxs text-zinc-500 uppercase tracking-wider font-terminal block mb-1">Consignataria</label>
             <input type="text" className="terminal-input" placeholder="Nombre de la consignataria" />
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="text-xxs text-zinc-500 uppercase tracking-wider font-terminal block mb-1">Fecha</label>
               <input type="date" className="terminal-input" />
@@ -301,7 +301,7 @@ function AddRemateModal({ onClose }: { onClose: () => void }) {
             <label className="text-xxs text-zinc-500 uppercase tracking-wider font-terminal block mb-1">Ubicacion</label>
             <input type="text" className="terminal-input" placeholder="Ciudad, Provincia" />
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="text-xxs text-zinc-500 uppercase tracking-wider font-terminal block mb-1">Tipo</label>
               <select className="terminal-input">
@@ -314,7 +314,7 @@ function AddRemateModal({ onClose }: { onClose: () => void }) {
             </div>
             <div>
               <label className="text-xxs text-zinc-500 uppercase tracking-wider font-terminal block mb-1">Cabezas est.</label>
-              <input type="number" className="terminal-input" placeholder="0" />
+              <input type="number" inputMode="numeric" className="terminal-input" placeholder="0" />
             </div>
           </div>
           <div>
@@ -581,7 +581,7 @@ export default function RematesPage({ remates }: RematesClientProps) {
         {/* -- Filtros avanzados (PRO) -------------------------- */}
         {showAdvanced && session.tier === 'pro' && (
           <div className="border-b border-terminal-border px-panel py-3 flex items-end flex-wrap gap-3 bg-zinc-900/40">
-            <label className="flex flex-col gap-1 text-sm text-zinc-400">
+            <label className="flex flex-col max-sm:w-full gap-1 text-sm text-zinc-400">
               Desde
               <input
                 type="date"
@@ -590,7 +590,7 @@ export default function RematesPage({ remates }: RematesClientProps) {
                 className="terminal-input min-h-[44px] rounded-terminal px-3 text-base sm:text-sm"
               />
             </label>
-            <label className="flex flex-col gap-1 text-sm text-zinc-400">
+            <label className="flex flex-col max-sm:w-full gap-1 text-sm text-zinc-400">
               Hasta
               <input
                 type="date"
@@ -599,16 +599,16 @@ export default function RematesPage({ remates }: RematesClientProps) {
                 className="terminal-input min-h-[44px] rounded-terminal px-3 text-base sm:text-sm"
               />
             </label>
-            <label className="flex flex-col gap-1 text-sm text-zinc-400">
+            <label className="flex flex-col max-sm:w-full gap-1 text-sm text-zinc-400">
               Cabezas mínimas
               <input
-                type="number"
+                type="number" inputMode="numeric"
                 min={0}
                 step={50}
                 value={filterMinHeads}
                 onChange={(e) => setFilterMinHeads(e.target.value)}
                 placeholder="ej. 500"
-                className="terminal-input min-h-[44px] w-32 rounded-terminal px-3 text-base sm:text-sm placeholder:text-zinc-500"
+                className="terminal-input min-h-[44px] w-full sm:w-32 rounded-terminal px-3 text-base sm:text-sm placeholder:text-zinc-500"
               />
             </label>
           </div>
@@ -629,7 +629,7 @@ export default function RematesPage({ remates }: RematesClientProps) {
               </div>
               <Link
                 href="/remates/en-vivo"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-terminal bg-negative px-4 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                className="inline-flex max-sm:w-full max-sm:justify-center min-h-12 sm:min-h-[44px] items-center gap-2 rounded-terminal bg-negative px-4 text-sm font-semibold text-white transition-opacity hover:opacity-90"
               >
                 <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden><path d="M8 5v14l11-7z" /></svg>
                 Ver transmisiones
@@ -648,7 +648,7 @@ export default function RematesPage({ remates }: RematesClientProps) {
               <div className="flex items-center justify-center gap-3 flex-wrap">
                 <button
                   onClick={handleClearAll}
-                  className="terminal-btn-primary min-h-[44px] px-4"
+                  className="terminal-btn-primary w-full sm:w-auto min-h-12 sm:min-h-[44px] px-4"
                 >
                   Borrar filtros
                 </button>
@@ -661,7 +661,7 @@ export default function RematesPage({ remates }: RematesClientProps) {
         ) : (
           groups.map((g, gi) => (
             <section key={g.date} aria-label={dayHeading(g.date, today)}>
-              <h2 className="sticky top-0 z-[1] flex items-baseline justify-between gap-3 border-b border-terminal-border bg-terminal-bg/95 px-panel py-2.5 backdrop-blur-sm">
+              <h2 className="sticky top-0 z-[1] flex max-sm:flex-wrap items-baseline justify-between gap-3 border-b border-terminal-border bg-terminal-bg/95 px-panel py-2.5 backdrop-blur-sm">
                 <span className={`text-sm font-semibold sm:text-base ${g.date === today ? 'text-positive' : 'text-ink'}`}>
                   {dayHeading(g.date, today)}
                 </span>

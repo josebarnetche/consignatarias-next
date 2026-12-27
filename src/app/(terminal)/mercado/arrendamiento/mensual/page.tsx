@@ -219,7 +219,7 @@ export default async function ArrendamientoMensualPage() {
       />
 
       <div className="min-h-screen max-w-4xl mx-auto px-4 py-10">
-        <nav className="flex items-center gap-2 text-sm text-zinc-500 mb-8" aria-label="Breadcrumb">
+        <nav className="flex flex-wrap sm:flex-nowrap items-center gap-2 text-sm text-zinc-500 mb-8" aria-label="Breadcrumb">
           <Link href="/mercado" className="hover:text-accent transition-colors">Mercado</Link>
           <span>/</span>
           <Link href="/mercado/arrendamiento" className="hover:text-accent transition-colors">Arrendamiento</Link>

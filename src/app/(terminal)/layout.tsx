@@ -99,10 +99,10 @@ export default function TerminalLayout({
   void isAuthenticated;
 
   return (
-    <div className="bg-terminal-bg text-zinc-100 min-h-screen flex flex-col font-terminal text-sm">
+    <div className="lectura-movil bg-terminal-bg text-zinc-100 min-h-screen flex flex-col font-terminal text-sm">
       {/* -- HEADER BAR ------------------------------------------- */}
-      <header className="border-b border-terminal-border bg-terminal-panel flex-shrink-0">
-        <div className="flex items-center justify-between px-4 h-10 claro:h-14 claro:px-6">
+      <header className="max-sm:relative max-sm:z-[60] border-b border-terminal-border bg-terminal-panel flex-shrink-0">
+        <div className="flex items-center justify-between flex-wrap gap-2 px-3 py-1 sm:flex-nowrap sm:gap-0 sm:px-4 sm:py-0 sm:h-10 sm:claro:h-14 sm:claro:px-6">
           {/* -- LEFT: Logo (marca — mono, minúscula, punto en accent) -- */}
           <div className="flex items-center gap-4">
             <Link href="/" className="flex items-center gap-1.5 group" title="consignatarias.com.ar — inicio">
@@ -132,7 +132,7 @@ export default function TerminalLayout({
           </div>
 
           {/* -- RIGHT: Clock + Onboarding + Auth -- */}
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap sm:gap-3">
             <Link
               href="/planes"
               className={`text-xxs claro:text-sm claro:font-medium font-terminal uppercase tracking-wider transition-colors hidden sm:inline ${
@@ -158,7 +158,7 @@ export default function TerminalLayout({
             <MobileMenu groups={NAV_GROUPS} />
           </div>
         <nav
-          className="relative flex flex-1 min-w-0 items-center px-2 h-11 gap-0 overflow-x-auto"
+          className="relative flex flex-1 min-w-0 items-center px-2 h-14 gap-2 sm:h-11 sm:gap-0 overflow-x-auto"
           style={{ WebkitOverflowScrolling: "touch" }}
         >
           {/* Left gradient shadow for swipe hint */}
@@ -220,7 +220,7 @@ export default function TerminalLayout({
       {/* SSR-safe: el primer paint no anima; degrada a no-op con            */}
       {/* prefers-reduced-motion.                                            */}
       <SmartWelcome />
-      <main className="flex-1 min-h-0">
+      <main className="flex-1 min-h-0 min-w-0 pb-24 sm:pb-0">
         <PageTransition>{children}</PageTransition>
       </main>
 

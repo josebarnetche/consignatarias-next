@@ -45,14 +45,14 @@ export function RemateFila({ remate, conFecha = false, pro = false }: { remate: 
   const href = remateHref(remate as Parameters<typeof remateHref>[0])
   return (
     <li
-      className={`flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 py-2.5 ${
+      className={`flex flex-wrap items-baseline justify-between gap-x-3 gap-y-2 sm:gap-y-0.5 py-2.5 ${
         pro ? 'relative -mx-3 bg-accent/[0.04] px-3' : ''
       }`}
     >
       {pro && <span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-accent" />}
       <div className="min-w-0">
         {href ? (
-          <Link href={href} className="font-medium text-zinc-200 transition-colors hover:text-accent">
+          <Link href={href} className="max-sm:inline-flex max-sm:min-h-12 items-center font-medium text-zinc-200 transition-colors hover:text-accent">
             {titulo}
           </Link>
         ) : (
@@ -63,7 +63,7 @@ export function RemateFila({ remate, conFecha = false, pro = false }: { remate: 
       </div>
       <Link
         href={consignatariaProfilePath(remate.consignatariaSlug)}
-        className="shrink-0 text-xs text-zinc-500 transition-colors hover:text-zinc-300"
+        className="max-sm:inline-flex max-sm:min-h-12 items-center sm:shrink-0 text-xs text-zinc-500 transition-colors hover:text-zinc-300"
       >
         Perfil de la firma →
       </Link>

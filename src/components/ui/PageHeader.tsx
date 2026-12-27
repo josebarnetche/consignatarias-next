@@ -46,7 +46,7 @@ export default function PageHeader({
         )}
       </div>
       {actions != null && (
-        <div className="flex items-center gap-2 shrink-0">{actions}</div>
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">{actions}</div>
       )}
     </header>
   )

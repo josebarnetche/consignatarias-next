@@ -77,7 +77,7 @@ export default function ConsignatariasDirectoryClient({
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     aria-label="Buscar consignatarias"
-                    className="terminal-input w-full min-h-[44px] rounded-terminal pl-9 pr-3 text-base sm:text-sm placeholder:text-zinc-500 focus:border-accent focus:outline-none"
+                    className="terminal-input w-full min-h-12 sm:min-h-[44px] rounded-terminal pl-9 pr-3 text-base sm:text-sm placeholder:text-zinc-500 focus:border-accent focus:outline-none"
                   />
                 </div>
                 <label className="sr-only" htmlFor="orden-consignatarias">Ordenar</label>
@@ -85,7 +85,7 @@ export default function ConsignatariasDirectoryClient({
                   id="orden-consignatarias"
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as SortKey)}
-                  className="terminal-input w-full min-h-[44px] cursor-pointer rounded-terminal px-3 text-base sm:text-sm focus:border-accent focus:outline-none"
+                  className="terminal-input w-full min-h-12 sm:min-h-[44px] cursor-pointer rounded-terminal px-3 text-base sm:text-sm focus:border-accent focus:outline-none"
                 >
                   <option value="upcoming">Con remates próximos</option>
                   <option value="auctions">Con más remates</option>
@@ -104,7 +104,7 @@ export default function ConsignatariasDirectoryClient({
                       onClick={() =>
                         trackInternalNavClick({ from_hub: '/consignatarias', to_province: p.slug, silo: 'consignatarias' })
                       }
-                      className="inline-flex min-h-[36px] flex-shrink-0 items-center gap-1.5 rounded-full border border-terminal-border px-3 text-sm text-zinc-300 transition-colors hover:border-accent/50 hover:text-accent"
+                      className="inline-flex min-h-12 sm:min-h-[36px] flex-shrink-0 items-center gap-1.5 rounded-full border border-terminal-border px-3 text-sm text-zinc-300 transition-colors hover:border-accent/50 hover:text-accent"
                     >
                       {p.name}
                       <span className="tabular-nums text-zinc-500">{p.count}</span>
@@ -122,7 +122,7 @@ export default function ConsignatariasDirectoryClient({
                   <li key={entry.slug}>
                     <Link
                       href={`/consignatarias/${entry.slug}`}
-                      className="group flex items-center gap-3 border-b border-terminal-border px-panel py-4 transition-colors hover:bg-zinc-900/60 sm:gap-4"
+                      className="group flex items-center gap-3 max-sm:mb-2 border-b border-terminal-border px-panel py-4 transition-colors hover:bg-zinc-900/60 sm:gap-4"
                     >
                       <IdentityMark slug={entry.slug} name={entry.displayName} size={40} className="flex-shrink-0" />
                       <div className="min-w-0 flex-1 space-y-0.5">
@@ -144,7 +144,7 @@ export default function ConsignatariasDirectoryClient({
                             : 'Sin remates próximos'}
                         </p>
                         {entry.types.length > 0 && (
-                          <p className="line-clamp-2 text-sm text-zinc-500">
+                          <p className="sm:line-clamp-2 text-sm text-zinc-500">
                             Remates de {entry.types.map((t) => typeLabel(t).toLowerCase()).join(', ')}
                           </p>
                         )}
@@ -178,14 +178,14 @@ export default function ConsignatariasDirectoryClient({
                   provincia o de la localidad.
                 </p>
                 {search && (
-                  <button onClick={() => setSearch('')} className="terminal-btn-primary min-h-[44px] px-4">
+                  <button onClick={() => setSearch('')} className="terminal-btn-primary w-full sm:w-auto min-h-12 sm:min-h-[44px] px-4">
                     Borrar búsqueda
                   </button>
                 )}
               </div>
             )}
 
-            <div className="flex items-center justify-between px-panel py-3 text-sm">
+            <div className="flex max-sm:flex-wrap max-sm:gap-2 items-center justify-between px-panel py-3 text-sm">
               <span className="text-zinc-500">
                 {filtered.length} consignataria{filtered.length !== 1 ? 's' : ''}
               </span>

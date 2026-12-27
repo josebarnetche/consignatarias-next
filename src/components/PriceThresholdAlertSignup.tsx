@@ -95,7 +95,7 @@ export default function PriceThresholdAlertSignup({
               key={p}
               type="button"
               onClick={() => setThreshold(p)}
-              className={`px-3 py-1.5 rounded-lg border text-sm font-mono transition-colors ${
+              className={`max-sm:grow px-3 py-1.5 rounded-lg border text-sm font-mono transition-colors ${
                 threshold === p ? chipOn : 'border-zinc-700 text-zinc-300 hover:border-zinc-500'
               }`}
             >
@@ -116,7 +116,7 @@ export default function PriceThresholdAlertSignup({
           </div>
         </div>
 
-        <div className={`flex gap-2 rounded-lg border border-zinc-700 bg-black/30 p-1 ${ring} transition-colors`}>
+        <div className={`flex flex-col sm:flex-row gap-2 rounded-lg border border-zinc-700 bg-terminal-panel sm:bg-black/30 p-1 ${ring} transition-colors`}>
           <input
             type="email"
             inputMode="email"

@@ -187,18 +187,18 @@ export default async function LandingPage() {
 
 
   return (
-    <div className="font-sans text-zinc-300 selection:bg-zinc-800 selection:text-zinc-100">
+    <div className="lectura-movil font-sans text-zinc-300 selection:bg-zinc-800 selection:text-zinc-100">
       {/* Organization + WebSite ya vienen del root layout (no duplicar acá). */}
       {/* ============================================================ */}
       {/*  NAVBAR                                                       */}
       {/* ============================================================ */}
-      <nav className="fixed top-0 w-full z-50 border-b border-ink/5 bg-zinc-950/80 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <nav className="fixed top-0 w-full z-[60] sm:z-50 border-b border-ink/5 bg-zinc-950/80 backdrop-blur-md">
+        <div className="max-w-7xl mx-auto px-2 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center gap-3">
             {/* El isotipo es blanco sobre transparente: sobre el nav claro desaparecía.
                 Va sobre un chip negro fijo (bg-black no invierte) en los dos temas. */}
             <Image src="/icon-32.png" alt="Consignatarias.com.ar" width={32} height={32} className="rounded bg-black" />
-            <span className="hidden min-[430px]:inline text-sm font-medium text-zinc-100 tracking-tight">
+            <span className="hidden sm:inline text-sm font-medium text-zinc-100 tracking-tight">
               consignatarias.com.ar
             </span>
           </div>
@@ -210,14 +210,14 @@ export default async function LandingPage() {
             ))}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <div className="xl:hidden">
               <MobileMenu groups={NAV_GROUPS} />
             </div>
             <ThemeToggle />
                         <a
               href="#para-firmas"
-              className="whitespace-nowrap rounded bg-accent px-4 py-2 text-xs font-medium text-zinc-950 transition-colors hover:bg-accent-bright claro:text-white"
+              className="sm:whitespace-nowrap rounded bg-accent px-1 sm:px-4 py-1 sm:py-2 max-sm:text-center text-xs font-medium text-zinc-950 transition-colors hover:bg-accent-bright claro:text-white"
             >
               Sumá tu consignataria
             </a>
@@ -225,10 +225,10 @@ export default async function LandingPage() {
         </div>
       </nav>
 
-      <main className="pt-16">
+      <main className="pt-16 pb-24 sm:pb-0">
         {/*  ¿SOS PRODUCTOR? — una línea, antes que nada                  */}
         <div className="border-b border-terminal-border bg-terminal-panel">
-          <nav aria-label="Para el productor" className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-1 px-4 py-2 text-sm sm:px-6">
+          <nav aria-label="Para el productor" className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 sm:gap-y-1 px-4 py-2 text-sm sm:px-6">
             <span className="w-full font-medium text-ink sm:w-auto">¿Sos productor?</span>
             <a href="#valuar" className="py-1 text-accent hover:underline">Valuar mi hacienda</a>
             <Link href="/mercado/inmag" className="py-1 text-accent hover:underline">
@@ -254,8 +254,8 @@ export default async function LandingPage() {
                   {fmt(totalConsignatarias)} firmas con su ficha, {fmt(rematesProximos.length)} remates programados y el precio de lo que se vendió en Cañuelas, todos los días.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <Link href="/consignatarias" className="inline-flex items-center justify-center rounded-lg bg-accent px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-accent-bright oscuro:text-zinc-950">Buscar una consignataria</Link>
-                  <Link href="/remates" className="inline-flex items-center justify-center rounded-lg border border-terminal-border-light bg-terminal-panel px-5 py-3 text-base font-medium text-ink transition-colors hover:border-accent hover:text-accent">Ver los remates</Link>
+                  <Link href="/consignatarias" className="inline-flex w-full sm:w-auto max-sm:text-center items-center justify-center rounded-lg bg-accent px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-accent-bright oscuro:text-zinc-950">Buscar una consignataria</Link>
+                  <Link href="/remates" className="inline-flex w-full sm:w-auto max-sm:text-center items-center justify-center rounded-lg border border-terminal-border-light bg-terminal-panel px-5 py-3 text-base font-medium text-ink transition-colors hover:border-accent hover:text-accent">Ver los remates</Link>
                 </div>
               </div>
             </div>
@@ -263,7 +263,7 @@ export default async function LandingPage() {
               <ConsignatariasShowcase items={muro} soloMuro />
               <p className="mt-4 text-sm text-zinc-500">
                 Firmas con remates en los últimos 60 días. Tocá cualquiera para ver su calendario y su ficha.{" "}
-                <Link href="/consignatarias" className="text-accent hover:underline">Ver las {fmt(totalConsignatarias)}</Link>
+                <Link href="/consignatarias" className="max-sm:inline-flex max-sm:min-h-12 items-center text-accent hover:underline">Ver las {fmt(totalConsignatarias)}</Link>
               </p>
             </div>
           </div>
@@ -278,10 +278,10 @@ export default async function LandingPage() {
             Gratis, con lo que se pagó en el Mercado Agroganadero de Cañuelas.
           </p>
           <div className="mt-8 grid gap-6 lg:grid-cols-2 lg:items-start">
-            <div id="valuar" className="scroll-mt-28">
+            <div id="valuar" className="min-w-0 scroll-mt-28">
               <ValuationWidget />
             </div>
-            <div id="remates" className="scroll-mt-28 rounded-lg border border-terminal-border bg-terminal-panel p-5 claro:shadow-panel sm:p-7">
+            <div id="remates" className="min-w-0 scroll-mt-28 rounded-lg border border-terminal-border bg-terminal-panel p-5 claro:shadow-panel sm:p-7">
               <h3 className="text-xl font-medium text-ink">Próximos remates</h3>
               {REMATES_PORTADA.length > 0 ? (
                 <ul className="mt-4 divide-y divide-terminal-border border-y border-terminal-border">
@@ -302,7 +302,7 @@ export default async function LandingPage() {
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-base">
             {ENLACES_PRODUCTOR.map((e) => (
               <li key={e.href}>
-                <Link href={e.href} className="text-accent hover:text-accent-bright hover:underline">{e.label}</Link>
+                <Link href={e.href} className="max-sm:inline-flex max-sm:min-h-12 items-center text-accent hover:text-accent-bright hover:underline">{e.label}</Link>
               </li>
             ))}
           </ul>
@@ -320,8 +320,8 @@ export default async function LandingPage() {
                 La ficha es gratis: cargás tus remates y sus resultados, y tenés tu página con código QR y el cartel de remates para tu web. Con remates cargados y tu logo, tu marca entra al muro.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link href="/consignatarias" className="inline-flex items-center justify-center rounded-lg bg-accent px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-accent-bright oscuro:text-zinc-950">Buscar mi firma</Link>
-                <Link href="/para-consignatarias" className="inline-flex items-center justify-center rounded-lg border border-terminal-border-light bg-terminal-panel px-5 py-3 text-base font-medium text-ink transition-colors hover:border-accent hover:text-accent">Todo lo que tiene la ficha</Link>
+                <Link href="/consignatarias" className="inline-flex w-full sm:w-auto max-sm:text-center items-center justify-center rounded-lg bg-accent px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-accent-bright oscuro:text-zinc-950">Buscar mi firma</Link>
+                <Link href="/para-consignatarias" className="inline-flex w-full sm:w-auto max-sm:text-center items-center justify-center rounded-lg border border-terminal-border-light bg-terminal-panel px-5 py-3 text-base font-medium text-ink transition-colors hover:border-accent hover:text-accent">Todo lo que tiene la ficha</Link>
               </div>
               <div className="mt-10 border-t border-terminal-border pt-6">
                 <h3 className="text-lg font-semibold text-ink">Y si querés, el informe del mes con tu marca</h3>

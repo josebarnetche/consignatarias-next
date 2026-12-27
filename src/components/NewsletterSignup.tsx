@@ -72,9 +72,9 @@ export default function NewsletterSignup({
           <p className="text-sm text-zinc-400 leading-relaxed">{promise}</p>
         </div>
       )}
-      <form onSubmit={handleSubmit} className={`flex ${compact ? 'flex-row gap-2' : 'flex-col sm:flex-row gap-3'} w-full`}>
+      <form onSubmit={handleSubmit} className={`flex ${compact ? 'flex-col sm:flex-row gap-2' : 'flex-col sm:flex-row gap-3'} w-full`}>
         <input
-          type="email"
+          type="email" autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder={placeholder}
@@ -85,7 +85,7 @@ export default function NewsletterSignup({
         <button
           type="submit"
           disabled={status === 'loading' || status === 'success'}
-          className={`${compact ? 'px-4 py-2 text-xs' : 'px-6 py-3 text-sm'} bg-zinc-100 hover:bg-white text-zinc-900 font-medium rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap`}
+          className={`${compact ? 'px-4 py-2 text-xs' : 'px-6 py-3 text-sm'} bg-zinc-100 hover:bg-white text-zinc-900 font-medium rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed sm:whitespace-nowrap`}
         >
           {status === 'loading' ? 'Enviando...' : status === 'success' ? '✓ Listo' : buttonText}
         </button>

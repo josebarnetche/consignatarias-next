@@ -95,7 +95,7 @@ export default function OnboardingPrompt() {
       {/* Close button */}
       <button
         onClick={handleDismiss}
-        className="ml-1 p-0.5 text-sky-600 hover:text-accent transition-colors opacity-0 group-hover:opacity-100"
+        className="ml-2 p-0.5 max-sm:min-w-12 max-sm:flex justify-center items-center sm:ml-1 text-accent sm:text-sky-600 hover:text-accent transition-colors sm:opacity-0 group-hover:opacity-100"
         aria-label="Ocultar"
       >
         <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">

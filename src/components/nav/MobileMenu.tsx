@@ -71,7 +71,7 @@ export default function MobileMenu({ groups }: { groups: Group[] }) {
         aria-expanded={open}
         aria-controls="menu-movil"
         aria-label={open ? "Cerrar el menú" : "Abrir el menú de secciones"}
-        className="flex-shrink-0 flex items-center gap-1.5 px-2.5 py-2 text-xxs font-terminal uppercase tracking-widest text-zinc-300 hover:text-accent transition-colors"
+        className="flex-shrink-0 flex items-center gap-1.5 px-1 sm:px-2.5 py-2 text-xxs font-terminal uppercase tracking-widest text-zinc-300 hover:text-accent transition-colors"
       >
         <span aria-hidden="true" className="flex flex-col gap-[3px]">
           <span className="block w-3.5 h-px bg-current" />
@@ -85,8 +85,8 @@ export default function MobileMenu({ groups }: { groups: Group[] }) {
       <div
         onClick={() => setOpen(false)}
         aria-hidden="true"
-        className={`md:hidden fixed inset-0 top-[84px] z-40 bg-zinc-950/60 transition-opacity ${
-          open ? "opacity-100" : "pointer-events-none opacity-0"
+        className={`md:hidden absolute inset-x-0 top-full h-screen sm:fixed sm:inset-0 sm:top-[84px] sm:h-auto z-40 bg-zinc-950/60 transition-opacity ${
+          open ? "opacity-100" : "max-sm:hidden pointer-events-none opacity-0"
         }`}
       />
 
@@ -94,7 +94,7 @@ export default function MobileMenu({ groups }: { groups: Group[] }) {
       <div
         id="menu-movil"
         ref={panelRef}
-        className={`md:hidden fixed left-0 right-0 top-[84px] z-50 max-h-[calc(100dvh-84px)] overflow-y-auto border-b border-terminal-border bg-terminal-panel transition-[transform,opacity] duration-150 ${
+        className={`md:hidden absolute sm:fixed left-0 right-0 top-full sm:top-[84px] z-50 max-h-[calc(100vh-12rem)] supports-[height:100dvh]:max-sm:max-h-[calc(100dvh-12rem)] sm:max-h-[calc(100dvh-84px)] overflow-y-auto border-b border-terminal-border bg-terminal-panel transition-[transform,opacity] duration-150 ${
           open
             ? "translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-2 opacity-0"
@@ -109,7 +109,7 @@ export default function MobileMenu({ groups }: { groups: Group[] }) {
             <div key={group.label} className="mb-4 last:mb-1">
               <Link
                 href={group.href}
-                className={`block rounded px-2 py-2 text-xxs font-terminal uppercase tracking-widest transition-colors ${
+                className={`flex items-center sm:block rounded px-2 py-2 text-xxs font-terminal uppercase tracking-widest transition-colors ${
                   pathname === group.href || pathname.startsWith(group.href + "/")
                     ? "bg-accent/10 text-accent"
                     : "text-zinc-300 hover:bg-zinc-900/60 hover:text-ink"
@@ -123,7 +123,7 @@ export default function MobileMenu({ groups }: { groups: Group[] }) {
               <h2 className="px-1 mb-1.5 text-xxs font-terminal uppercase tracking-widest text-zinc-500">
                 {group.label}
               </h2>
-              <ul className="grid grid-cols-2 gap-x-2 gap-y-0.5">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-2 gap-y-2 sm:gap-y-0.5">
                 {group.items.map((item) => {
                   const active =
                     pathname === item.href ||
@@ -132,13 +132,13 @@ export default function MobileMenu({ groups }: { groups: Group[] }) {
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className={`flex items-center gap-1 rounded px-2 py-2 text-[13px] leading-tight transition-colors ${
+                        className={`flex items-center gap-1 rounded px-2 py-2 text-base sm:text-[13px] leading-tight transition-colors ${
                           active
                             ? "bg-accent/10 text-accent"
                             : "text-zinc-300 hover:bg-zinc-900/60 hover:text-ink"
                         }`}
                       >
-                        <span className="truncate">{item.label}</span>
+                        <span className="min-w-0 break-words sm:truncate">{item.label}</span>
                         {item.tag === "live" && (
                           <span className="status-dot-live flex-shrink-0" />
                         )}

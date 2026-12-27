@@ -266,7 +266,7 @@ function Tile({ item, nameIndex }: { item: ShowcaseItem; nameIndex: number }) {
 export default function ConsignatariasShowcase({ items, soloMuro = false }: { items: ShowcaseItem[]; soloMuro?: boolean }) {
   if (items.length === 0) return null;
   const muro = (
-    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-px bg-white/5 claro:bg-zinc-900 border border-ink/5 claro:border-zinc-800 rounded-lg overflow-hidden">
+    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-px bg-white/5 claro:bg-zinc-900 border border-ink/5 claro:border-zinc-800 rounded-lg overflow-hidden">
       {items.map((item, i) => (
         <Tile key={item.slug} item={item} nameIndex={i} />
       ))}

@@ -68,12 +68,12 @@ export default function Breadcrumb({
       {schema && <BreadcrumbSchema items={schemaItems} />}
       <nav
         aria-label="Migas de pan"
-        className={`flex items-center gap-1.5 text-xxs font-terminal text-zinc-500 ${className}`.trim()}
+        className={`flex flex-wrap items-center gap-2 sm:flex-nowrap sm:gap-1.5 text-xxs font-terminal text-zinc-500 ${className}`.trim()}
       >
         {trail.map((it, i) => {
           const isLast = i === trail.length - 1
           return (
-            <span key={`${it.name}-${i}`} className="flex items-center gap-1.5 min-w-0">
+            <span key={`${it.name}-${i}`} className="flex flex-wrap items-center gap-2 sm:flex-nowrap sm:gap-1.5 min-w-0">
               {i > 0 && (
                 <span className="text-terminal-border select-none" aria-hidden>
                   /
@@ -81,7 +81,7 @@ export default function Breadcrumb({
               )}
               {isLast || !it.href ? (
                 <span
-                  className="text-accent truncate"
+                  className="text-accent sm:truncate"
                   aria-current={isLast ? 'page' : undefined}
                 >
                   {it.name}
@@ -89,7 +89,7 @@ export default function Breadcrumb({
               ) : (
                 <Link
                   href={it.href}
-                  className="text-zinc-500 hover:text-zinc-300 transition-colors truncate"
+                  className="text-zinc-500 hover:text-zinc-300 transition-colors sm:truncate"
                 >
                   {it.name}
                 </Link>

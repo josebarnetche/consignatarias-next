@@ -227,7 +227,7 @@ function ProfileAuctionRow({ auction, today, especial }: { auction: Auction; tod
             </span>
           )}
         </div>
-        <div className="relative z-[1] flex items-center gap-3">
+        <div className="relative z-[1] flex max-sm:flex-wrap max-sm:[&>a]:flex max-sm:[&>a]:min-h-12 max-sm:[&>a]:items-center items-center gap-3">
           {catalogUrl && (
             <a href={catalogUrl} target="_blank" rel="noopener noreferrer"
               onClick={() => trackOutboundClick(catalogUrl, 'catalog')}
@@ -703,7 +703,7 @@ export default function ConsignatariaProfileClient({ profile, auctions, tier, au
       {/* ============================================================ */}
       <div className="terminal-panel">
         {/* Barra de utilidad: volver al directorio + reclamar */}
-        <div className="terminal-panel-header flex items-center justify-between gap-2">
+        <div className="terminal-panel-header flex max-sm:flex-wrap items-center justify-between gap-2">
           <Link href="/consignatarias" className="text-zinc-500 hover:text-accent transition-colors text-xxs font-terminal">
             &larr; DIRECTORIO
           </Link>
@@ -794,11 +794,11 @@ export default function ConsignatariaProfileClient({ profile, auctions, tier, au
             <div className="sm:hidden">
               <FollowButton slug={profile.canonicalSlug} displayName={profile.displayName} size="sm" />
             </div>
-            <Link href={`/calendario/${profile.canonicalSlug}`} className="inline-flex items-center gap-2 rounded-terminal border border-terminal-border hover:border-zinc-500 px-4 py-2 text-sm font-medium text-zinc-200 transition-colors">
+            <Link href={`/calendario/${profile.canonicalSlug}`} className="inline-flex max-sm:w-full max-sm:justify-center items-center gap-2 rounded-terminal border border-terminal-border hover:border-zinc-500 px-4 py-2 text-sm font-medium text-zinc-200 transition-colors">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><rect x="3" y="4" width="18" height="17" rx="2" /><path d="M3 9h18M8 2v4M16 2v4" /></svg>
               Suscribir calendario
             </Link>
-            <Link href={`/go/${profile.canonicalSlug}`} className="inline-flex items-center gap-2 rounded-terminal border border-terminal-border hover:border-zinc-500 px-4 py-2 text-sm font-medium text-zinc-200 transition-colors">
+            <Link href={`/go/${profile.canonicalSlug}`} className="inline-flex max-sm:w-full max-sm:justify-center items-center gap-2 rounded-terminal border border-terminal-border hover:border-zinc-500 px-4 py-2 text-sm font-medium text-zinc-200 transition-colors">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v14" /></svg>
               Compartir
             </Link>
@@ -958,10 +958,10 @@ export default function ConsignatariaProfileClient({ profile, auctions, tier, au
             {(profile.whatsapp || profile.phone || profile.email || profile.website) ? (
               // El dato de contacto es el activo: se muestra a quien tiene cuenta.
               <LoginGate feature="Los datos de contacto de la firma" minHeight={96} redirectTo={`/consignatarias/${profile.canonicalSlug}`}>
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-2 sm:gap-1.5">
                 {profile.whatsapp && (
                   // Contacto = evento-plata: botón primario legible, no un link diminuto.
-                  <a href={`https://wa.me/${profile.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer" onClick={() => { trackWhatsAppClick({ url: profile.whatsapp || '', slug: profile.canonicalSlug, source: 'profile' }); requestAccountNudge({ reason: 'contact_reveal', strength: 'strong' }) }} className="inline-flex items-center justify-center gap-2 rounded-terminal bg-emerald-500 hover:bg-emerald-400 px-3 py-2 text-sm font-semibold text-white transition-colors">
+                  <a href={`https://wa.me/${profile.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer" onClick={() => { trackWhatsAppClick({ url: profile.whatsapp || '', slug: profile.canonicalSlug, source: 'profile' }); requestAccountNudge({ reason: 'contact_reveal', strength: 'strong' }) }} className="inline-flex max-sm:w-full items-center justify-center gap-2 rounded-terminal bg-emerald-700 sm:bg-emerald-500 hover:bg-emerald-400 px-3 py-2 text-sm font-semibold text-white transition-colors">
                     <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4 shrink-0" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
                     Contactar por WhatsApp
                   </a>
@@ -969,13 +969,13 @@ export default function ConsignatariaProfileClient({ profile, auctions, tier, au
                 {profile.phone && (
                   // tel: link (click-to-call en mobile) + value-event contact_phone (w6).
                   // Antes era texto plano → el índice de valor estaba ciego al lead telefónico.
-                  <a href={`tel:${profile.phone.replace(/[^\d+]/g, '')}`} onClick={() => trackValueEvent('contact_phone', { entityType: 'consignataria', entitySlug: profile.canonicalSlug })} className="text-xxs font-terminal text-zinc-300 hover:text-accent-bright transition-colors"><span className="text-zinc-500 uppercase">Tel:</span> {profile.phone}</a>
+                  <a href={`tel:${profile.phone.replace(/[^\d+]/g, '')}`} onClick={() => trackValueEvent('contact_phone', { entityType: 'consignataria', entitySlug: profile.canonicalSlug })} className="max-sm:flex max-sm:items-center max-sm:gap-2 text-base sm:text-xxs font-terminal text-zinc-300 hover:text-accent-bright transition-colors"><span className="text-zinc-500 uppercase">Tel:</span> {profile.phone}</a>
                 )}
                 {profile.email && (
-                  <a href={`mailto:${profile.email}`} onClick={() => trackValueEvent('contact_email', { entityType: 'consignataria', entitySlug: profile.canonicalSlug })} className="text-xxs text-accent hover:text-accent-bright font-terminal transition-colors truncate">{profile.email}</a>
+                  <a href={`mailto:${profile.email}`} onClick={() => trackValueEvent('contact_email', { entityType: 'consignataria', entitySlug: profile.canonicalSlug })} className="text-xxs text-accent hover:text-accent-bright font-terminal transition-colors sm:truncate max-sm:flex max-sm:items-center">{profile.email}</a>
                 )}
                 {profile.website && (
-                  <a href={normalizeUrl(profile.website) || '#'} target="_blank" rel="noopener noreferrer" onClick={() => { trackOutboundClick(profile.website || '', 'website'); trackValueEvent('contact_web', { entityType: 'consignataria', entitySlug: profile.canonicalSlug }); requestAccountNudge({ reason: 'contact_reveal', strength: 'strong' }) }} className="text-xxs text-accent hover:text-accent-bright font-terminal transition-colors truncate">
+                  <a href={normalizeUrl(profile.website) || '#'} target="_blank" rel="noopener noreferrer" onClick={() => { trackOutboundClick(profile.website || '', 'website'); trackValueEvent('contact_web', { entityType: 'consignataria', entitySlug: profile.canonicalSlug }); requestAccountNudge({ reason: 'contact_reveal', strength: 'strong' }) }} className="text-xxs text-accent hover:text-accent-bright font-terminal transition-colors sm:truncate max-sm:flex max-sm:items-center">
                     {profile.website.replace(/^https?:\/\//, '')}
                   </a>
                 )}
@@ -985,10 +985,10 @@ export default function ConsignatariaProfileClient({ profile, auctions, tier, au
               <ContactlessLeadForm slug={profile.canonicalSlug} consignatariaName={profile.displayName} />
             )}
             <div className="flex flex-wrap gap-2 mt-2 pt-2 border-t border-terminal-border/60">
-              <Link href={`/calendario/${profile.canonicalSlug}`} className="text-xxs font-terminal uppercase tracking-wider text-accent hover:text-accent-bright motion-hover">
+              <Link href={`/calendario/${profile.canonicalSlug}`} className="max-sm:inline-flex max-sm:items-center text-xxs font-terminal uppercase tracking-wider text-accent hover:text-accent-bright motion-hover">
                 Suscribir calendario
               </Link>
-              <Link href={`/go/${profile.canonicalSlug}`} className="text-xxs font-terminal uppercase tracking-wider text-accent hover:text-accent-bright motion-hover">
+              <Link href={`/go/${profile.canonicalSlug}`} className="max-sm:inline-flex max-sm:items-center text-xxs font-terminal uppercase tracking-wider text-accent hover:text-accent-bright motion-hover">
                 Compartir
               </Link>
             </div>

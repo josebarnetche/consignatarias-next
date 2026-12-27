@@ -179,7 +179,7 @@ function SortHeader({
   const arrow = isActive ? (currentDir === 'asc' ? ' \u25B2' : ' \u25BC') : ''
   return (
     <th
-      className={`cursor-pointer select-none hover:text-zinc-300 transition-colors ${className}`}
+      className={`max-sm:h-14 cursor-pointer select-none hover:text-zinc-300 transition-colors ${className}`}
       onClick={() => onSort(field)}
     >
       {label}
@@ -315,7 +315,7 @@ export default function FrigorificosPage({
   return (
     <div className="flex flex-col h-full">
       {/* ── PAGE HEADER ──────────────────────────────────────────── */}
-      <div className="border-b border-terminal-border bg-terminal-panel px-4 py-2 flex items-center justify-between flex-shrink-0">
+      <div className="border-b border-terminal-border bg-terminal-panel px-4 py-2 flex max-sm:flex-wrap max-sm:gap-2 items-center justify-between flex-shrink-0">
         <div className="flex items-center gap-3">
           <span className="section-heading text-label uppercase tracking-widest text-zinc-100" aria-label="Sección frigoríficos">
             FRIGORIFICOS
@@ -325,7 +325,7 @@ export default function FrigorificosPage({
             Registro Nacional SENASA
           </span>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex max-sm:flex-wrap items-center gap-4">
           <span className="text-xxs font-terminal text-zinc-500 uppercase tracking-wider">
             Mostrando{' '}
             <span className="text-zinc-300 tabular-nums">{filtered.length}</span>
@@ -414,7 +414,7 @@ export default function FrigorificosPage({
           {/* -- PROVINCIAS (sidebar list) -------------------------- */}
           <h2 className="terminal-panel-header mt-0">FRIGORÍFICOS POR PROVINCIA</h2>
           <div className="terminal-panel-body">
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-2 sm:gap-1.5">
               {provinces.map(({ province, count }) => {
                 const isActive = filterProvince === province
                 return (
@@ -500,13 +500,13 @@ export default function FrigorificosPage({
               <div className="terminal-panel-header">
                 COBERTURA POR PROVINCIA
               </div>
-              <div className="terminal-panel-body space-y-0.5 max-h-48 overflow-y-auto">
+              <div className="terminal-panel-body space-y-2 sm:space-y-0.5 max-h-64 sm:max-h-48 overflow-y-auto">
                 {summary.topProvinces.map(({ province, count }) => {
                   const isActive = filterProvince === province
                   return (
                     <div
                       key={province}
-                      className="flex items-center gap-2 text-data font-terminal group cursor-pointer hover:bg-accent/5 px-0.5"
+                      className="flex items-center gap-2 text-data font-terminal group min-h-12 sm:min-h-0 cursor-pointer hover:bg-accent/5 px-0.5"
                       onClick={() =>
                         setFilterProvince((prev) => (prev === province ? '' : province))
                       }
@@ -537,8 +537,8 @@ export default function FrigorificosPage({
           </div>
 
           {/* ── MAIN TABLE ─────────────────────────────────────────── */}
-          <div className="flex-1 min-h-0 overflow-auto">
-            <table className="terminal-table">
+          <div className="flex-1 min-h-0 max-sm:overflow-x-auto overflow-auto">
+            <table className="terminal-table max-sm:min-w-[44rem] max-sm:[&_a]:inline-flex max-sm:[&_a]:items-center max-sm:[&_a]:min-h-12">
               <thead>
                 <tr>
                   <SortHeader
@@ -590,7 +590,7 @@ export default function FrigorificosPage({
                               setFilterProvince('')
                               setFilterStage('')
                             }}
-                            className="px-3 py-1.5 text-xxs text-accent hover:text-accent-bright font-terminal transition-colors border border-accent/30 rounded hover:bg-accent/10"
+                            className="w-full sm:w-auto px-3 py-1.5 text-xxs text-accent hover:text-accent-bright font-terminal transition-colors border border-accent/30 rounded hover:bg-accent/10"
                           >
                             LIMPIAR FILTROS
                           </button>
@@ -612,7 +612,7 @@ export default function FrigorificosPage({
                           {f.matricula}
                         </Link>
                       </td>
-                      <td className="cell-truncate max-w-xs">
+                      <td className="sm:cell-truncate max-w-xs max-sm:whitespace-normal">
                         <Link href={`/frigorificos/${f.cuit}`} className="text-zinc-200 hover:text-accent transition-colors">
                           {f.name}
                         </Link>
@@ -635,7 +635,7 @@ export default function FrigorificosPage({
                         <Link
                           href={`/frigorificos/verificar?cuit=${f.cuit}`}
                           rel="nofollow"
-                          className="text-positive/60 hover:text-positive text-xxs font-terminal uppercase tracking-wider transition-colors"
+                          className="text-positive sm:text-positive/60 hover:text-positive text-xxs font-terminal uppercase tracking-wider transition-colors"
                         >
                           Reclamar
                         </Link>
@@ -650,7 +650,7 @@ export default function FrigorificosPage({
                 <button
                   type="button"
                   onClick={() => setLimite(filtered.length)}
-                  className="px-3 py-1.5 text-xxs text-accent hover:text-accent-bright font-terminal transition-colors border border-accent/30 rounded hover:bg-accent/10"
+                  className="w-full sm:w-auto px-3 py-1.5 text-xxs text-accent hover:text-accent-bright font-terminal transition-colors border border-accent/30 rounded hover:bg-accent/10"
                 >
                   Ver los {filtered.length - limite} restantes
                 </button>
@@ -659,8 +659,8 @@ export default function FrigorificosPage({
           </div>
 
           {/* ── FOOTER STATUS BAR ──────────────────────────────────── */}
-          <div className="border-t border-terminal-border bg-terminal-panel px-4 py-1 flex items-center justify-between flex-shrink-0">
-            <div className="flex items-center gap-4 text-xxs font-terminal text-zinc-500">
+          <div className="border-t border-terminal-border bg-terminal-panel px-4 py-1 flex max-sm:flex-wrap max-sm:gap-2 items-center justify-between flex-shrink-0">
+            <div className="flex max-sm:flex-wrap items-center gap-4 text-xxs font-terminal text-zinc-500">
               <span>
                 SRC: <span className="text-zinc-500">SENASA / MAGyP</span>
               </span>
