@@ -7,6 +7,11 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.274.2] — 2026-12-26
+
+### Corregido
+- **Formulario de flete en el teléfono.** Los campos pasan a 16 px en pantallas chicas, así el iPhone no agranda la página al tocarlos. El texto del recuadro sube a 14 px, la casilla de consentimiento a 20 px y el botón ocupa todo el ancho. Cabezas abre el teclado numérico. En computadora no cambia nada (`CotizarFlete.tsx`).
+
 ## [1.274.1] — 2026-12-26
 
 ### Agregado
