@@ -89,7 +89,7 @@ export default function ValuarHaciendaPage() {
             {VR_VENTANA_DIAS} días, las vacas de{' '}
             {ref.rango ? `${ref.rango.desde_kg} a ${ref.rango.hasta_kg} kg` : 'todos los pesos'} se vendieron así:
           </p>
-          <dl className="grid grid-cols-3 gap-px overflow-hidden rounded-terminal bg-terminal-border text-center">
+          <dl className="grid grid-cols-1 sm:grid-cols-3 gap-px overflow-hidden rounded-terminal bg-terminal-border text-center">
             <div className="bg-terminal-panel p-3">
               <dt className="text-xs text-zinc-500">Los más baratos</dt>
               <dd className="font-terminal tabular-nums text-zinc-200">{pesos(b.p10)}/kg</dd>
@@ -128,7 +128,7 @@ export default function ValuarHaciendaPage() {
         </p>
         <Link
           href="/mi-ganado"
-          className="inline-flex min-h-[44px] items-center justify-center rounded-terminal bg-accent px-5 text-sm font-semibold text-terminal-bg hover:bg-accent-bright transition-colors"
+          className="inline-flex w-full sm:w-auto min-h-12 sm:min-h-[44px] items-center justify-center rounded-terminal bg-accent px-5 text-sm font-semibold text-terminal-bg hover:bg-accent-bright transition-colors"
         >
           Valuar mi rodeo gratis →
         </Link>

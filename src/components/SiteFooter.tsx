@@ -168,7 +168,7 @@ const SHARE_HREF = `https://wa.me/?text=${encodeURIComponent(
 )}`;
 
 function FooterAnchor({ link, emphasis }: { link: FooterLink; emphasis?: boolean }) {
-  const className = `text-xxs font-terminal motion-hover ${
+  const className = `inline-flex items-center sm:inline text-base sm:text-xxs font-terminal motion-hover ${
     emphasis ? "text-zinc-300 hover:text-accent" : "text-zinc-500 hover:text-zinc-300"
   }`;
   if (link.href.startsWith("http")) {
@@ -187,7 +187,7 @@ function FooterAnchor({ link, emphasis }: { link: FooterLink; emphasis?: boolean
 
 export default function SiteFooter({ compact = false }: { compact?: boolean }) {
   return (
-    <footer className="border-t border-terminal-border bg-terminal-panel px-4 py-6">
+    <footer className="border-t border-terminal-border bg-terminal-panel px-4 pt-6 pb-24 sm:pb-6">
       {/* Sitemap por columnas (oculto en el modo compacto) */}
       <div
         className={
@@ -207,7 +207,7 @@ export default function SiteFooter({ compact = false }: { compact?: boolean }) {
                   {g.titulo && (
                     <h4 className="text-xxs font-terminal text-zinc-400 mb-1">{g.titulo}</h4>
                   )}
-                  <ul className="flex flex-col gap-1">
+                  <ul className="flex flex-col gap-2 sm:gap-1">
                     {g.links.map((link) => (
                       <li key={link.href + link.label}>
                         <FooterAnchor link={link} emphasis={col.emphasis} />

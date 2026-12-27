@@ -315,7 +315,11 @@ Si lo que querés es comprar o vender hacienda:
 legible, botones grandes) y tiene un botón para pasar al **terminal oscuro** de siempre; la elección
 queda guardada. Los listados de remates y consignatarias se diseñaron para un productor que busca
 qué remate hay, cuándo y dónde: sin siglas, con los nombres escritos como se leen y con la tarea
-primero (desde v1.220.0).
+primero (desde v1.220.0). En pantallas chicas, la letra de lectura va a 16 px como mínimo y nada
+baja de 14 px. Los campos usan 16 px (así el teléfono no agranda la página al tocarlos) y piden el
+teclado numérico cuando corresponde. Los botones y enlaces principales miden 44 px de alto y las
+tablas se desplazan dentro de su caja, sin correr la página hacia el costado. La clase global
+`.lectura-movil` está en `src/app/globals.css`; en computadora no cambia nada (desde v1.275.0).
 
 **Todo gratis para el productor** (desde jul-2026 — PRO Usuario fue retirado): **¿Vendo ahora?**
 (percentil de 30 y 365 días en dólares reales), **Neto en mano**, **Comparador**, **Spread**,

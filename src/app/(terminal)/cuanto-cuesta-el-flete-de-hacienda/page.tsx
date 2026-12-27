@@ -161,7 +161,7 @@ export default function CuantoCuestaElFleteDeHaciendaPage() {
         headline="Cuánto cuesta el flete de hacienda: precio de la jaula por km y por piso"
       />
 
-      <article className="px-4 pt-4 pb-8 max-w-3xl mx-auto text-zinc-300 text-sm leading-relaxed">
+      <article className="px-4 pt-4 pb-8 max-w-3xl mx-auto text-zinc-300 text-base sm:text-sm leading-relaxed">
         <nav className="text-xxs font-terminal uppercase tracking-wider text-zinc-500 mb-3">
           <Link href="/cuanto-cuesta-el-flete-de-hacienda" className="hover:text-accent transition-colors">
             Flete
@@ -247,8 +247,8 @@ export default function CuantoCuestaElFleteDeHaciendaPage() {
           valores de referencia variables —dependen del gasoil, la ruta y el equipo—, no una tarifa
           fijada por esta página.
         </p>
-        <div className="overflow-x-auto mb-2">
-          <table className="w-full text-data border border-terminal-border">
+        <div className="overflow-x-auto max-sm:pb-2 mb-2">
+          <table className="w-full max-sm:min-w-[38rem] text-base sm:text-data border border-terminal-border">
             <thead>
               <tr className="bg-terminal-panel/60 text-zinc-400 text-xxs uppercase tracking-wider">
                 <th className="text-left px-3 py-2 border-b border-terminal-border">Rango</th>
@@ -332,7 +332,7 @@ export default function CuantoCuestaElFleteDeHaciendaPage() {
           <p className="text-xxs font-terminal uppercase tracking-wider text-zinc-500">
             Seguir por acá
           </p>
-          <p className="text-data text-zinc-300 flex flex-wrap gap-x-3 gap-y-1">
+          <p className="text-data text-zinc-300 flex flex-wrap gap-x-3 gap-y-2 sm:gap-y-1 max-sm:[&_a]:inline-flex max-sm:[&_a]:items-center max-sm:[&_a]:min-h-12">
             <Link href="/como-leer-una-liquidacion-de-hacienda" className="text-accent hover:text-accent-bright transition-colors">
               Cómo leer una liquidación →
             </Link>

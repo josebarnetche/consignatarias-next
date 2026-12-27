@@ -120,7 +120,7 @@ export default function ArrendamientoLiquidacionSignup({
         ) : (
           <form onSubmit={submit} className="space-y-3">
             {/* Contrato — inline, no depende del calculador */}
-            <div className="grid grid-cols-2 gap-3 max-w-md">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-md">
               <label className="block">
                 <span className="block text-xs text-zinc-500 mb-1">Kg novillo / ha / mes</span>
                 <div className="flex items-center gap-2 bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 focus-within:border-sky-500/60">
@@ -166,7 +166,7 @@ export default function ArrendamientoLiquidacionSignup({
               </div>
               <button
                 type="submit" disabled={state === 'loading'}
-                className="bg-accent hover:bg-sky-300 text-zinc-950 font-medium px-6 py-2.5 rounded-lg transition-colors disabled:opacity-60 whitespace-nowrap"
+                className="bg-accent hover:bg-sky-300 text-zinc-950 font-medium px-6 py-2.5 rounded-lg transition-colors disabled:opacity-60 sm:whitespace-nowrap"
               >
                 {state === 'loading' ? 'Anotando…' : 'Recibir mi canon'}
               </button>

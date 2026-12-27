@@ -117,7 +117,7 @@ export default function CuantoValeUnaVacaPage() {
         temporalCoverage={INMAG_DATE}
       />
 
-      <article className="px-4 pt-4 pb-8 max-w-3xl mx-auto text-zinc-300 text-sm leading-relaxed">
+      <article className="px-4 pt-4 pb-8 max-w-3xl mx-auto text-zinc-300 text-base sm:text-sm leading-relaxed">
         <nav className="text-xxs font-terminal uppercase tracking-wider text-zinc-500 mb-3">
           <Link href="/mercado" className="hover:text-accent transition-colors">
             Mercado
@@ -159,8 +159,8 @@ export default function CuantoValeUnaVacaPage() {
         <h2 className="text-zinc-100 text-lg font-medium mb-2">
           Cuánto vale una vaca según su peso
         </h2>
-        <div className="overflow-x-auto mb-2">
-          <table className="w-full text-data border border-terminal-border">
+        <div className="overflow-x-auto max-sm:pb-2 mb-2">
+          <table className="w-full max-sm:min-w-[28rem] text-base sm:text-data border border-terminal-border">
             <thead>
               <tr className="bg-terminal-panel/60 text-zinc-400 text-xxs uppercase tracking-wider">
                 <th className="text-left px-3 py-2 border-b border-terminal-border">Peso vivo</th>
@@ -219,7 +219,7 @@ export default function CuantoValeUnaVacaPage() {
 
         <FaqList items={VACA_FAQ} className="mb-4" />
 
-        <div className="border border-terminal-border bg-terminal-panel/40 px-panel py-3 space-y-2">
+        <div className="border border-terminal-border bg-terminal-panel/40 px-panel py-3 space-y-2 max-sm:[&_a]:flex max-sm:[&_a]:items-center max-sm:[&_a]:min-h-12">
           <p className="text-xxs font-terminal uppercase tracking-wider text-zinc-500">
             Seguir con el dato
           </p>

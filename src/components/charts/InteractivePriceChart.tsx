@@ -238,8 +238,8 @@ export function InteractivePriceChart({
   return (
     <div ref={containerRef} className={`relative ${className}`}>
       {/* Time range selector */}
-      <div className="flex items-center justify-between mb-6">
-        <div className="flex items-center gap-1">
+      <div className="flex max-sm:flex-wrap max-sm:gap-2 items-center justify-between mb-6">
+        <div className="flex max-sm:flex-wrap items-center gap-2 sm:gap-1">
           {(Object.keys(RANGE_CONFIG) as TimeRange[]).map((r) => (
             <button
               key={r}

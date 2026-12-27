@@ -180,7 +180,7 @@ export default function ArrendamientoCanuelasPage() {
 
       <div className="min-h-screen max-w-4xl mx-auto px-4 py-10">
         {/* Breadcrumb */}
-        <nav className="text-xs text-zinc-500 mb-6 flex flex-wrap items-center gap-1.5">
+        <nav className="text-xs text-zinc-500 mb-6 flex flex-wrap items-center gap-2 sm:gap-1.5">
           <Link href="/mercado" className="hover:text-accent transition-colors">Mercado</Link>
           <span aria-hidden="true">/</span>
           <Link href="/mercado/arrendamiento" className="hover:text-accent transition-colors">Arrendamiento</Link>

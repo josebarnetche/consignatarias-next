@@ -7,6 +7,11 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.275.0] — 2026-12-26 — Sitio cómodo en el teléfono
+
+### Cambiado
+- **Sitio cómodo en el teléfono.** Agrandamos la letra y los controles, mejoramos el contraste y separamos los accesos del menú. Ajustamos la portada, arrendamiento y sus guías, el directorio y las fichas de consignatarias, remates, precios, el tasador, la calculadora, el valor de la vaca, frigoríficos y la tabla de fletes. Las tablas anchas se desplazan dentro de su sección.
+
 ## [1.274.2] — 2026-12-26
 
 ### Corregido

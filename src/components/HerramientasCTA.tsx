@@ -27,7 +27,7 @@ export default function HerramientasCTA({
   return (
     <section className="my-8">
       <div className="text-xs uppercase tracking-widest text-zinc-500 mb-3">{title}</div>
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
         {tools.map((t) => (
           <Link
             key={t.href}

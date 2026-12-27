@@ -65,7 +65,7 @@ export default function TasadorLote() {
 
   const inputCls =
     'w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-ink outline-none placeholder:text-zinc-600 focus:border-sky-500/60'
-  const labelCls = 'mb-1 block text-xs text-zinc-500'
+  const labelCls = 'mb-1 block text-base sm:text-xs text-zinc-400 sm:text-zinc-500'
 
   return (
     <section className="mb-8 rounded-terminal border border-accent/40 bg-accent/[0.05] p-4" aria-labelledby={`${id}-titulo`}>
@@ -83,7 +83,7 @@ export default function TasadorLote() {
             ))}
           </select>
         </label>
-        <label className="col-span-1">
+        <label className="col-span-2 sm:col-span-1">
           <span className={labelCls}>Cabezas</span>
           <input
             id={`${id}-cabezas`}
@@ -95,7 +95,7 @@ export default function TasadorLote() {
             className={inputCls}
           />
         </label>
-        <label className="col-span-1">
+        <label className="col-span-2 sm:col-span-1">
           <span className={labelCls}>Kilos promedio por cabeza</span>
           <input
             id={`${id}-kg`}
@@ -121,7 +121,7 @@ export default function TasadorLote() {
           )}
           <button
             type="submit"
-            className="inline-flex min-h-[44px] items-center justify-center rounded-terminal bg-accent px-5 text-sm font-semibold text-terminal-bg hover:bg-accent-bright transition-colors"
+            className="inline-flex w-full sm:w-auto min-h-12 sm:min-h-[44px] items-center justify-center rounded-terminal bg-accent px-5 text-sm font-semibold text-terminal-bg hover:bg-accent-bright transition-colors"
           >
             Calcular el valor de mi lote
           </button>
@@ -136,7 +136,7 @@ export default function TasadorLote() {
                 {tasacion.cabezas.toLocaleString('es-AR')} cabezas de {tasacion.kg} kg ({tasacion.kgTotales.toLocaleString('es-AR')} kg en total)
                 {tasacion.rango ? `, con los lotes de ${tasacion.rango.desde_kg} a ${tasacion.rango.hasta_kg} kg` : ', con toda la categoría'}:
               </p>
-              <dl className="grid grid-cols-3 gap-px overflow-hidden rounded-terminal bg-terminal-border text-center">
+              <dl className="grid grid-cols-1 sm:grid-cols-3 gap-px overflow-hidden rounded-terminal bg-terminal-border text-center">
                 <div className="bg-terminal-panel p-3">
                   <dt className="text-xs text-zinc-500">Los más baratos</dt>
                   <dd className="font-terminal tabular-nums text-zinc-200">{pesos(tasacion.total.conservador)}</dd>
@@ -170,7 +170,7 @@ export default function TasadorLote() {
             <button
               type="button"
               onClick={() => setPideContacto(true)}
-              className="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-terminal border border-accent px-5 text-sm font-semibold text-accent hover:bg-accent/10 transition-colors"
+              className="mt-4 inline-flex w-full sm:w-auto min-h-12 sm:min-h-[44px] items-center justify-center rounded-terminal border border-accent px-5 text-sm font-semibold text-accent hover:bg-accent/10 transition-colors"
             >
               ¿Querés que te contacten compradores? →
             </button>

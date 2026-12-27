@@ -656,7 +656,7 @@ export default async function ArrendamientoPage() {
 
         {/* Chart Section */}
         <section className="max-w-6xl mx-auto px-4 py-6">
-          <div className="flex items-center justify-between mb-6">
+          <div className="flex max-sm:flex-wrap max-sm:gap-2 items-center justify-between mb-6">
             <h2 className="text-xl font-semibold text-ink">Evolución del Índice (90 días)</h2>
             <Link 
               href="/api-docs" 
@@ -700,7 +700,7 @@ export default async function ArrendamientoPage() {
             <Link href="/mercado/arrendamiento/mensual" className="text-accent hover:underline">índice novillo arrendamiento mensual</Link>.
           </p>
           <div className="bg-zinc-900/30 border border-zinc-800/50 rounded-2xl overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="w-full max-sm:min-w-[32rem] text-base sm:text-sm">
               <thead>
                 <tr className="text-left text-xxs uppercase tracking-wider text-zinc-500">
                   <th className="px-5 py-3 font-medium">Rueda</th>
@@ -781,7 +781,7 @@ export default async function ArrendamientoPage() {
               rowTone={(r) => (r.change == null ? null : signedTone(r.change))}
             />
 
-            <div className="px-6 py-4 border-t border-zinc-800/50 bg-zinc-900/50 flex items-center justify-between">
+            <div className="px-6 py-4 border-t border-zinc-800/50 bg-zinc-900/50 flex max-sm:flex-wrap max-sm:gap-2 items-center justify-between">
               <Link href="/mercado/arrendamiento/mensual" className="text-xs text-accent hover:text-accent-bright transition-colors">
                 Índice mensual: histórico completo mes a mes →
               </Link>
@@ -1015,7 +1015,7 @@ export default async function ArrendamientoPage() {
             <div className="flex flex-wrap gap-3 mb-5">
               <Link
                 href="/campos/valuar"
-                className="px-4 py-2 text-xs bg-accent hover:bg-accent-bright text-zinc-950 font-medium rounded transition-colors"
+                className="max-sm:flex max-sm:w-full items-center justify-center px-4 py-2 text-base sm:text-xs bg-accent hover:bg-accent-bright text-zinc-950 font-medium rounded transition-colors"
               >
                 ¿Cuánto vale mi campo?
               </Link>
@@ -1028,7 +1028,7 @@ export default async function ArrendamientoPage() {
             </div>
             <div className="border-t border-zinc-800 pt-4">
               <p className="text-zinc-500 text-xs mb-2">Cuánto vale la hectárea, por provincia:</p>
-              <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-xs">
+              <div className="flex flex-wrap gap-x-3 gap-y-2 sm:gap-y-1.5 text-xs">
                 {PROVINCIAS_CON_DATO.map((p) => (
                   <Link
                     key={p.slug}

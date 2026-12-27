@@ -91,7 +91,7 @@ export default function WatchlistNotifyOptin({
           <button
             type="submit"
             disabled={state === 'loading'}
-            className="bg-accent hover:bg-sky-300 text-zinc-950 font-medium text-sm px-4 py-2 rounded-lg transition-colors disabled:opacity-60 whitespace-nowrap"
+            className="bg-accent hover:bg-sky-300 text-zinc-950 font-medium text-sm px-4 py-2 rounded-lg transition-colors disabled:opacity-60 sm:whitespace-nowrap"
           >
             {state === 'loading' ? 'Anotando…' : 'Avisame'}
           </button>

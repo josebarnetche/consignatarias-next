@@ -163,7 +163,7 @@ export default function DataTable<Row>({
                           // focus-visible accesible con el mismo acento del tema.
                           <a
                             href={href}
-                            className="group/row block -mx-cell -my-2 px-cell py-2 motion-hover hover:text-zinc-100 focus-visible:outline-none focus-visible:text-zinc-100 focus-visible:ring-1 focus-visible:ring-accent/40 rounded-[2px]"
+                            className="group/row min-h-12 sm:min-h-0 block -mx-cell -my-2 px-cell py-2 motion-hover hover:text-zinc-100 focus-visible:outline-none focus-visible:text-zinc-100 focus-visible:ring-1 focus-visible:ring-accent/40 rounded-[2px]"
                           >
                             {content}
                           </a>
@@ -183,6 +183,6 @@ export default function DataTable<Row>({
     </table>
   )
 
-  if (!scroll) return <div className={className}>{table}</div>
+  if (!scroll) return <div className={`max-sm:overflow-x-auto ${className}`}>{table}</div>
   return <div className={`overflow-x-auto ${className}`.trim()}>{table}</div>
 }

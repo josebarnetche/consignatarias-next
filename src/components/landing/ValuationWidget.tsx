@@ -117,7 +117,7 @@ export default function ValuationWidget() {
           <div>
             <label htmlFor="vw-heads" className="text-xs text-zinc-500 mb-1.5 block">Cabezas</label>
             <input
-              id="vw-heads"
+              id="vw-heads" inputMode="numeric"
               type="number"
               value={heads}
               onChange={(e) => { markCalcInteraction(); setHeads(Math.max(1, parseInt(e.target.value) || 1)); }}
@@ -129,7 +129,7 @@ export default function ValuationWidget() {
           <div>
             <label htmlFor="vw-kg" className="text-xs text-zinc-500 mb-1.5 block">Peso promedio (kg)</label>
             <input
-              id="vw-kg"
+              id="vw-kg" inputMode="decimal"
               type="number"
               value={kg}
               onChange={(e) => { markCalcInteraction(); setKg(Math.max(1, parseInt(e.target.value) || 1)); }}
@@ -145,7 +145,7 @@ export default function ValuationWidget() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
                 <div className="text-xs text-zinc-500 uppercase tracking-widest mb-1">Valor de Referencia</div>
-                <div className="text-4xl md:text-5xl font-medium text-accent tracking-tight tabular-nums">
+                <div className="text-2xl sm:text-4xl md:text-5xl font-medium text-accent tracking-tight tabular-nums">
                   ${fmt(ref.banda.mediana * kilos)}
                 </div>
                 <div className="text-sm text-zinc-300 font-mono mt-1">
@@ -176,7 +176,7 @@ export default function ValuationWidget() {
         <div className="flex flex-col sm:flex-row gap-3 mb-5">
           <Link
             href="/mi-ganado"
-            className="inline-flex items-center justify-center px-6 py-2.5 bg-accent hover:bg-sky-300 text-zinc-950 font-medium rounded-lg text-sm transition-colors whitespace-nowrap"
+            className="inline-flex items-center justify-center px-6 py-2.5 bg-accent hover:bg-sky-300 text-zinc-950 font-medium rounded-lg text-sm transition-colors sm:whitespace-nowrap"
           >
             Guardá tu rodeo y seguilo gratis →
           </Link>
@@ -191,7 +191,7 @@ export default function ValuationWidget() {
         {!submitted ? (
           <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
             <input
-              type="email"
+              type="email" autoComplete="email"
               aria-label="Correo electrónico para recibir el cierre mensual"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -202,7 +202,7 @@ export default function ValuationWidget() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-6 py-2.5 border border-zinc-700 hover:border-sky-500/50 text-zinc-200 font-medium rounded-lg text-sm transition-colors whitespace-nowrap disabled:opacity-60"
+              className="px-6 py-2.5 border border-zinc-700 hover:border-sky-500/50 text-zinc-200 font-medium rounded-lg text-sm transition-colors sm:whitespace-nowrap disabled:opacity-60"
             >
               {isSubmitting ? 'Enviando...' : 'Recibí el cierre mensual'}
             </button>
@@ -214,7 +214,7 @@ export default function ValuationWidget() {
           </div>
         )}
 
-        <div className="text-[10px] text-zinc-600 mt-4 flex flex-wrap gap-x-4 gap-y-1">
+        <div className="text-[10px] text-zinc-600 mt-4 flex flex-wrap gap-x-4 gap-y-2 sm:gap-y-1">
           <span>Precios observados, no estimados</span>
           <span>•</span>
           <span>Terneros: el MAG no los opera, no hay precio observado</span>

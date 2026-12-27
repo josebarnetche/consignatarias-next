@@ -45,7 +45,7 @@ function FacetSelect({
       value={value}
       onChange={(e) => onChange(e.target.value)}
       aria-label={placeholder}
-      className={`terminal-input w-full min-h-[44px] text-base sm:text-sm py-2 px-3 pr-8 rounded-terminal appearance-none cursor-pointer focus:border-accent focus:outline-none transition-colors ${
+      className={`terminal-input w-full min-h-12 sm:min-h-[44px] text-base sm:text-sm py-2 px-3 pr-8 rounded-terminal appearance-none cursor-pointer focus:border-accent focus:outline-none transition-colors ${
         active
           ? 'border-accent text-accent bg-accent/5'
           : 'bg-terminal-panel text-zinc-300'
@@ -196,7 +196,7 @@ export default function RematesFilterBar({
                   role="tab"
                   aria-selected={on}
                   onClick={() => onPeriodChange(tab.key)}
-                  className={`min-h-[44px] rounded-terminal px-4 text-sm font-medium transition-colors motion-hover ${
+                  className={`min-h-12 sm:min-h-[44px] rounded-terminal px-4 text-sm font-medium transition-colors motion-hover ${
                     on
                       ? 'bg-terminal-panel text-ink shadow-panel'
                       : 'text-zinc-400 hover:text-zinc-200'
@@ -215,7 +215,7 @@ export default function RematesFilterBar({
             <button
               onClick={onToggleEnVivo}
               aria-pressed={filterEnVivo}
-              className={`min-h-[44px] rounded-terminal border px-4 text-sm font-medium flex items-center gap-2 transition-colors motion-hover ${
+              className={`min-h-12 sm:min-h-[44px] rounded-terminal border px-4 text-sm font-medium flex items-center gap-2 transition-colors motion-hover ${
                 filterEnVivo
                   ? 'border-negative bg-negative text-white'
                   : 'border-negative/40 bg-negative/10 text-negative hover:bg-negative/20'
@@ -230,8 +230,8 @@ export default function RematesFilterBar({
         </div>
 
         {/* ── Qué y dónde: buscador ancho + provincia y tipo ── */}
-        <div className="grid grid-cols-2 gap-2 md:grid-cols-[minmax(0,1fr)_200px_200px]">
-          <div className="relative col-span-2 md:col-span-1">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 md:grid-cols-[minmax(0,1fr)_200px_200px]">
+          <div className="relative sm:col-span-2 md:col-span-1">
             <svg
               className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500"
               fill="none"
@@ -247,13 +247,13 @@ export default function RematesFilterBar({
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Buscar consignataria o localidad"
-              className="terminal-input w-full min-h-[44px] pl-9 pr-9 text-base sm:text-sm rounded-terminal focus:border-accent focus:outline-none placeholder:text-zinc-500"
+              className="terminal-input w-full min-h-12 sm:min-h-[44px] pl-9 pr-14 sm:pr-9 text-base sm:text-sm rounded-terminal focus:border-accent focus:outline-none placeholder:text-zinc-500"
               aria-label="Buscar remates"
             />
             {searchQuery && (
               <button
                 onClick={() => onSearchChange('')}
-                className="absolute right-1 top-1/2 -translate-y-1/2 min-h-[40px] min-w-[40px] flex items-center justify-center text-zinc-500 hover:text-negative text-lg"
+                className="absolute right-1 top-1/2 -translate-y-1/2 min-h-12 min-w-12 sm:min-h-[40px] sm:min-w-[40px] flex items-center justify-center text-zinc-500 hover:text-negative text-lg"
                 aria-label="Borrar búsqueda"
               >
                 ×
@@ -279,7 +279,7 @@ export default function RematesFilterBar({
           {hasActiveFilters && (
             <button
               onClick={onClearAll}
-              className="min-h-[36px] font-medium text-accent hover:text-accent-bright transition-colors"
+              className="min-h-12 sm:min-h-[36px] font-medium text-accent hover:text-accent-bright transition-colors"
             >
               Borrar filtros
             </button>
@@ -287,7 +287,7 @@ export default function RematesFilterBar({
           <button
             onClick={onToggleAdvanced}
             aria-pressed={showAdvanced && isPro}
-            className={`min-h-[36px] flex items-center gap-1.5 transition-colors hover:text-accent ${
+            className={`min-h-12 sm:min-h-[36px] flex items-center gap-1.5 transition-colors hover:text-accent ${
               advancedActive ? 'text-accent' : 'text-zinc-400'
             }`}
             title="Rango de fechas y cantidad mínima de cabezas"
@@ -298,7 +298,7 @@ export default function RematesFilterBar({
           {canExport && (
             <button
               onClick={onExport}
-              className="min-h-[36px] flex items-center gap-1.5 text-zinc-400 transition-colors hover:text-accent"
+              className="min-h-12 sm:min-h-[36px] flex items-center gap-1.5 text-zinc-400 transition-colors hover:text-accent"
               title={
                 isPro
                   ? `Agregar ${exportCount} remates a tu calendario`

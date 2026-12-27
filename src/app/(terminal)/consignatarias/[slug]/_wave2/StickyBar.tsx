@@ -19,7 +19,7 @@ export function StickyBar({
 }) {
   if (!nextDateLabel && !whatsapp) return null
   return (
-    <div className="fixed bottom-0 inset-x-0 z-40 md:hidden border-t border-terminal-border bg-terminal-bg/95 backdrop-blur supports-[backdrop-filter]:bg-terminal-bg/80 px-3 py-2 flex items-center justify-between gap-3">
+    <div className="fixed bottom-0 inset-x-0 z-40 md:hidden border-t border-terminal-border bg-terminal-bg/95 backdrop-blur supports-[backdrop-filter]:bg-terminal-bg/80 px-3 py-2 max-sm:pb-[max(0.5rem,env(safe-area-inset-bottom))] flex items-center justify-between gap-3">
       {nextDateLabel ? (
         <a
           href="#remates"
@@ -44,7 +44,7 @@ export function StickyBar({
           href={`https://wa.me/${whatsapp.replace(/\D/g, '')}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-terminal text-xxs font-terminal uppercase tracking-wider text-positive border border-positive/40 hover:bg-positive/10 transition-colors"
+          className="shrink-0 inline-flex min-h-12 sm:min-h-0 items-center gap-1.5 px-3 py-1.5 rounded-terminal text-xxs font-terminal uppercase tracking-wider text-positive border border-positive/40 hover:bg-positive/10 transition-colors"
         >
           WhatsApp
         </a>

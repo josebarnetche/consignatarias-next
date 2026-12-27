@@ -181,11 +181,11 @@ export default function CalculadoraClient({ prices }: { prices: MarketPrices }) 
 
       {/* Current prices banner */}
       <div className="terminal-panel mb-6">
-        <div className="terminal-panel-header flex items-center justify-between">
+        <div className="terminal-panel-header flex max-sm:flex-wrap max-sm:gap-2 items-center justify-between">
           <span>Precios INMAG del día</span>
           <span className="text-xxs text-zinc-500">$/kg vivo</span>
         </div>
-        <div className="px-panel py-3 grid grid-cols-3 sm:grid-cols-6 gap-4">
+        <div className="px-panel py-3 grid grid-cols-2 sm:grid-cols-6 gap-4">
           {CATEGORIAS.map(cat => {
             const price = prices.categories[cat.value]
             return (
@@ -219,7 +219,7 @@ export default function CalculadoraClient({ prices }: { prices: MarketPrices }) 
                     </button>
                   )}
                 </div>
-                <div className="grid grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
                     <label className="block text-xxs text-zinc-500 uppercase tracking-wider mb-1">
                       Categoría
@@ -239,7 +239,7 @@ export default function CalculadoraClient({ prices }: { prices: MarketPrices }) 
                       Cabezas
                     </label>
                     <input
-                      type="number"
+                      type="number" inputMode="numeric"
                       min="1"
                       value={item.cabezas}
                       onChange={(e) => updateItem(item.id, 'cabezas', parseInt(e.target.value) || 0)}
@@ -251,7 +251,7 @@ export default function CalculadoraClient({ prices }: { prices: MarketPrices }) 
                       Peso prom. (kg)
                     </label>
                     <input
-                      type="number"
+                      type="number" inputMode="numeric"
                       min="50"
                       max="1000"
                       value={item.pesoPromedio}
@@ -280,7 +280,7 @@ export default function CalculadoraClient({ prices }: { prices: MarketPrices }) 
             <div className="terminal-panel-header">Tu email (opcional)</div>
             <div className="px-panel py-4">
               <input
-                type="email"
+                type="email" autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="tu@email.com"
@@ -309,7 +309,7 @@ export default function CalculadoraClient({ prices }: { prices: MarketPrices }) 
           <div className="terminal-panel">
             <div className="terminal-panel-header text-accent">Valor bruto estimado</div>
             <div className="px-panel py-6">
-              <div className="grid grid-cols-2 gap-6 mb-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
                 <HeroNumber label="Total cabezas" value={fmt(totals.totalCabezas)} />
                 <HeroNumber label="Total kilos" value={`${fmt(totals.totalKilos)} kg`} />
               </div>
@@ -354,22 +354,22 @@ export default function CalculadoraClient({ prices }: { prices: MarketPrices }) 
                   Lo que te queda después de comisión, gastos y flete. Ajustá los valores a tu operación —
                   son tuyos, no inventamos porcentajes.
                 </p>
-                <div className="grid grid-cols-3 gap-3 sm:gap-4 mb-5">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-5">
                   <div>
                     <label className="block text-xxs text-zinc-500 uppercase tracking-wider mb-1">Comisión %</label>
-                    <input type="number" min="0" max="15" step="0.5" value={comision}
+                    <input type="number" inputMode="decimal" min="0" max="15" step="0.5" value={comision}
                       onChange={(e) => setComision(parseFloat(e.target.value) || 0)}
                       className="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 rounded text-sm text-zinc-200 tabular-nums" />
                   </div>
                   <div>
                     <label className="block text-xxs text-zinc-500 uppercase tracking-wider mb-1">Gastos %</label>
-                    <input type="number" min="0" max="15" step="0.5" value={gastos}
+                    <input type="number" inputMode="decimal" min="0" max="15" step="0.5" value={gastos}
                       onChange={(e) => setGastos(parseFloat(e.target.value) || 0)}
                       className="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 rounded text-sm text-zinc-200 tabular-nums" />
                   </div>
                   <div>
                     <label className="block text-xxs text-zinc-500 uppercase tracking-wider mb-1">Flete $/cab.</label>
-                    <input type="number" min="0" step="500" value={fletePorCabeza}
+                    <input type="number" inputMode="decimal" min="0" step="500" value={fletePorCabeza}
                       onChange={(e) => setFletePorCabeza(parseInt(e.target.value) || 0)}
                       className="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 rounded text-sm text-zinc-200 tabular-nums" />
                   </div>
@@ -377,10 +377,10 @@ export default function CalculadoraClient({ prices }: { prices: MarketPrices }) 
 
                 {/* Waterfall bruto → neto */}
                 <div className="space-y-1.5 text-sm font-terminal tabular-nums mb-5">
-                  <div className="flex justify-between text-zinc-300"><span>Bruto</span><span>{fmtCurrency(netback.bruto)}</span></div>
-                  <div className="flex justify-between" style={{ color: '#f87171' }}><span>− Comisión ({comision}%)</span><span>−{fmtCurrency(netback.comisionMonto)}</span></div>
-                  <div className="flex justify-between" style={{ color: '#f87171' }}><span>− Gastos ({gastos}%)</span><span>−{fmtCurrency(netback.gastosMonto)}</span></div>
-                  <div className="flex justify-between" style={{ color: '#f87171' }}><span>− Flete ({fmt(totals.totalCabezas)} cab.)</span><span>−{fmtCurrency(netback.fleteMonto)}</span></div>
+                  <div className="flex max-sm:flex-wrap max-sm:gap-2 justify-between text-zinc-300"><span>Bruto</span><span>{fmtCurrency(netback.bruto)}</span></div>
+                  <div className="flex max-sm:flex-wrap max-sm:gap-2 justify-between" style={{ color: '#f87171' }}><span>− Comisión ({comision}%)</span><span>−{fmtCurrency(netback.comisionMonto)}</span></div>
+                  <div className="flex max-sm:flex-wrap max-sm:gap-2 justify-between" style={{ color: '#f87171' }}><span>− Gastos ({gastos}%)</span><span>−{fmtCurrency(netback.gastosMonto)}</span></div>
+                  <div className="flex max-sm:flex-wrap max-sm:gap-2 justify-between" style={{ color: '#f87171' }}><span>− Flete ({fmt(totals.totalCabezas)} cab.)</span><span>−{fmtCurrency(netback.fleteMonto)}</span></div>
                 </div>
 
                 {/* Neto hero */}
@@ -452,7 +452,7 @@ export default function CalculadoraClient({ prices }: { prices: MarketPrices }) 
           </p>
           <Link
             href="/consignatarias"
-            className="text-sm text-accent hover:text-accent-bright transition-colors whitespace-nowrap"
+            className="text-sm text-accent hover:text-accent-bright transition-colors sm:whitespace-nowrap"
           >
             Ver directorio →
           </Link>
@@ -488,7 +488,7 @@ export default function CalculadoraClient({ prices }: { prices: MarketPrices }) 
 function NetbackPlaceholder() {
   return (
     <div aria-hidden="true">
-      <div className="grid grid-cols-3 gap-3 mb-5">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
         {['Comisión %', 'Gastos %', 'Flete $/cab.'].map((l) => (
           <div key={l}>
             <div className="text-xxs text-zinc-600 uppercase tracking-wider mb-1">{l}</div>
@@ -498,7 +498,7 @@ function NetbackPlaceholder() {
       </div>
       <div className="space-y-1.5 mb-5">
         {['Bruto', '− Comisión', '− Gastos', '− Flete'].map((l) => (
-          <div key={l} className="flex justify-between items-center">
+          <div key={l} className="flex max-sm:flex-wrap max-sm:gap-2 justify-between items-center">
             <span className="text-data text-zinc-500">{l}</span>
             <div className="h-2.5 w-24 bg-zinc-800 rounded-sm" />
           </div>
@@ -508,7 +508,7 @@ function NetbackPlaceholder() {
         <div className="text-zinc-600 text-xxs font-terminal uppercase tracking-wider mb-2">
           Neto estimado en mano
         </div>
-        <div className="text-3xl font-terminal text-zinc-700 leading-none">$ — — —</div>
+        <div className="text-2xl sm:text-3xl font-terminal text-zinc-700 leading-none">$ — — —</div>
         <div className="text-xxs text-zinc-700 mt-1">≈ USD — · $—/kg neto</div>
       </div>
       <div className="space-y-2.5 mt-5">

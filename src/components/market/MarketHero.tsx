@@ -78,13 +78,13 @@ export function MarketHero({
           <DeltaFlash value={priceValue} tone="live" className="w-full lg:w-auto block">
             <div className="bg-zinc-900/80 backdrop-blur-sm border border-zinc-800 rounded-2xl p-6 lg:p-8 w-full lg:w-auto lg:min-w-[400px]">
               <div className="text-sm text-zinc-500 mb-2 font-medium">{priceLabel}</div>
-              <div className="flex items-baseline gap-2 sm:gap-3">
-                <span className="text-4xl sm:text-5xl font-bold text-ink font-terminal tracking-tight tabular-nums">
+              <div className="flex max-sm:flex-wrap items-baseline gap-2 sm:gap-3">
+                <span className="text-3xl sm:text-5xl font-bold text-ink font-terminal tracking-tight tabular-nums">
                   <AnimatedPrice value={priceValue} duration={2800} prefix="$" decimals={2} />
                 </span>
                 <span className="text-zinc-500 text-lg shrink-0">/kg</span>
               </div>
-              <div className="flex items-center gap-4 mt-4 pt-4 border-t border-zinc-800">
+              <div className="flex max-sm:flex-wrap items-center gap-4 mt-4 pt-4 border-t border-zinc-800">
                 <div
                   className={`flex items-center px-3 py-1.5 rounded-lg text-sm font-medium ${
                     isUp ? 'bg-positive/10' : 'bg-negative/10'
@@ -109,7 +109,7 @@ export function MarketHero({
         </div>
 
         {/* Quick Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
           {stats.map((stat) => (
             <div
               key={stat.label}

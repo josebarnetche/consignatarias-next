@@ -29,7 +29,7 @@ export default function AuthButton() {
     return (
       <Link
         href="/login"
-        className="text-xxs font-terminal uppercase tracking-wider text-zinc-500 hover:text-zinc-100 transition-colors"
+        className="max-sm:inline-flex max-sm:items-center text-xxs font-terminal uppercase tracking-wider text-zinc-500 hover:text-zinc-100 transition-colors"
       >
         Ingresar
       </Link>
@@ -40,7 +40,7 @@ export default function AuthButton() {
     <div className="flex items-center gap-2">
       <Link
         href="/dashboard"
-        className="text-xxs font-terminal uppercase tracking-wider text-accent hover:text-accent-bright transition-colors"
+        className="max-sm:inline-flex max-sm:items-center text-xxs font-terminal uppercase tracking-wider text-accent hover:text-accent-bright transition-colors"
         title={user.email ?? undefined}
       >
         Mi Panel
@@ -49,7 +49,7 @@ export default function AuthButton() {
       <form action="/api/auth/logout" method="POST">
         <button
           type="submit"
-          className="text-xxs font-terminal uppercase tracking-wider text-zinc-500 hover:text-negative transition-colors"
+          className="max-sm:inline-flex max-sm:items-center text-xxs font-terminal uppercase tracking-wider text-zinc-500 hover:text-negative transition-colors"
         >
           Salir
         </button>

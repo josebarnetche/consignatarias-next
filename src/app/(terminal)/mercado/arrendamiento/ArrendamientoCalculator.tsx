@@ -126,19 +126,19 @@ export default function ArrendamientoCalculator({ priceToday }: { priceToday: nu
 
   return (
     <div className="bg-zinc-900/60 rounded-xl p-5 border border-sky-500/20">
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex flex-wrap gap-2 sm:flex-nowrap sm:gap-0 items-center justify-between mb-4">
         <h3 className="text-lg font-semibold text-accent">Calculá tu arrendamiento</h3>
         <span className="text-xxs text-zinc-600 font-mono">en kg de novillo</span>
       </div>
 
       {/* Inputs */}
-      <div className="grid grid-cols-2 gap-3 mb-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
         <Field label="Kg novillo / ha / mes" value={kgHa} onChange={(n) => { markUsed(); setKgHa(n) }} suffix="kg" />
         <Field label="Superficie" value={hectareas} onChange={(n) => { markUsed(); setHectareas(n) }} suffix="ha" />
-        <div className="col-span-2">
+        <div className="sm:col-span-2">
           <Field label="Índice novillo (hoy)" value={precio} onChange={setPrecio} suffix="$/kg" />
           {!priceIsToday && (
-            <button onClick={() => setPrecio(priceToday)} className="text-xxs text-accent/80 hover:text-accent-bright mt-1">
+            <button onClick={() => setPrecio(priceToday)} className="w-full sm:w-auto text-base sm:text-xxs text-accent sm:text-accent/80 hover:text-accent-bright mt-2 sm:mt-1">
               ← volver al valor de hoy (${fmt(priceToday)})
             </button>
           )}
@@ -148,7 +148,7 @@ export default function ArrendamientoCalculator({ priceToday }: { priceToday: nu
       {/* Canon animado */}
       <div className="rounded-lg bg-sky-500/5 border border-sky-500/20 p-4 mb-4">
         <div className="text-xs text-zinc-500 mb-1">Canon mensual</div>
-        <div className="text-3xl font-bold font-mono text-accent tabular-nums">${fmt(animCanon)}</div>
+        <div className="text-2xl sm:text-3xl font-bold font-mono text-accent tabular-nums">${fmt(animCanon)}</div>
         <div className="text-sm text-zinc-500 font-mono mt-1">Anual ${fmt(canonAnual)}</div>
         <div className="text-xxs text-zinc-600 mt-2">{hectareas} ha × {kgHa} kg × ${fmt(precio)}/kg</div>
       </div>
@@ -156,16 +156,16 @@ export default function ArrendamientoCalculator({ priceToday }: { priceToday: nu
       {/* Costos de firma del contrato */}
       <div className="border-t border-zinc-800 pt-4">
         <div className="text-xs text-zinc-500 uppercase tracking-wider mb-3">Costos de firma del contrato</div>
-        <div className="grid grid-cols-2 gap-3 mb-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
           <Field label="Duración" value={anios} onChange={setAnios} suffix="años" min={1} />
           <Field label="Impuesto de sellos" value={sellos} onChange={setSellos} suffix="%" />
         </div>
         <div className="space-y-2 text-sm">
-          <div className="flex justify-between text-zinc-400">
+          <div className="flex flex-wrap gap-2 sm:flex-nowrap sm:gap-0 justify-between text-zinc-400">
             <span>Valor total del contrato ({anios} {anios === 1 ? 'año' : 'años'})</span>
             <span className="text-ink font-mono">${fmt(totalContrato)}</span>
           </div>
-          <div className="flex justify-between text-zinc-400">
+          <div className="flex flex-wrap gap-2 sm:flex-nowrap sm:gap-0 justify-between text-zinc-400">
             <span>Sellos ({sellos}%)</span>
             <span className="text-accent font-mono font-medium">${fmt(sellosCosto)}</span>
           </div>
@@ -195,10 +195,10 @@ export default function ArrendamientoCalculator({ priceToday }: { priceToday: nu
             <p className="text-xs text-zinc-400 mb-2">
               📧 Recibí el cierre de cada mes por email, con <span className="text-zinc-200">tu canon ya calculado</span>.
             </p>
-            <div className="flex gap-2">
+            <div className="flex flex-col sm:flex-row gap-2">
               <input
                 type="email"
-                inputMode="email"
+                inputMode="email" autoComplete="email"
                 placeholder="tu@email.com"
                 value={email}
                 onChange={(e) => { setEmail(e.target.value); if (subState === 'error') setSubState('idle') }}

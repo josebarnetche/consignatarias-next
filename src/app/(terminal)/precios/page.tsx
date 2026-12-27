@@ -144,7 +144,7 @@ export default function PreciosHubPage() {
           <p className="speakable-content text-sm sm:text-base text-zinc-200 leading-relaxed">
             {ANSWER_LEAD}
           </p>
-          <dl className="mt-4 grid grid-cols-3 gap-px bg-terminal-border overflow-hidden rounded-terminal">
+          <dl className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-px bg-terminal-border overflow-hidden rounded-terminal">
             <div className="bg-terminal-panel p-3">
               <dt className="text-xxs uppercase tracking-wider text-zinc-500">Novillo</dt>
               <dd className="text-xl font-terminal tabular-nums text-zinc-100">${fmt(novilloLive)}</dd>
@@ -178,7 +178,7 @@ export default function PreciosHubPage() {
         </p>
 
         {/* Category grid */}
-        <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-px bg-terminal-border mb-8">
+        <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 sm:gap-px sm:bg-terminal-border mb-8">
           {CATEGORIES.map((c) => {
             const data = cats[c.slug]
             if (!data) return null
@@ -190,7 +190,7 @@ export default function PreciosHubPage() {
                 href={`/precios/${c.slug}`}
                 className="bg-terminal-panel p-4 hover:bg-terminal-panel/70 transition-colors group"
               >
-                <div className="flex items-baseline justify-between mb-1">
+                <div className="flex max-sm:flex-wrap max-sm:gap-2 items-baseline justify-between mb-1">
                   <span className="text-xxs uppercase tracking-wider text-zinc-500">{c.title}{esTernero && !T.observado ? ` ${terneroCalificador(T)}` : ''}</span>
                   <span className={`text-xxs tabular-nums font-terminal ${positive ? 'val-positive' : 'val-negative'}`}>
                     {positive ? '+' : ''}{data.change.toFixed(1)}%
@@ -257,7 +257,7 @@ export default function PreciosHubPage() {
           </div>
           <Link
             href="/consignatarias"
-            className="inline-flex items-center gap-2 rounded-terminal bg-accent px-4 py-2.5 text-sm font-semibold text-terminal-bg hover:bg-accent-bright transition-colors whitespace-nowrap"
+            className="inline-flex max-sm:w-full max-sm:justify-center items-center gap-2 rounded-terminal bg-accent px-4 py-2.5 text-sm font-semibold text-terminal-bg hover:bg-accent-bright transition-colors sm:whitespace-nowrap"
           >
             Ver consignatarias &rarr;
           </Link>

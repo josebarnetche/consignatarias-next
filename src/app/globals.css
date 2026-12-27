@@ -1042,3 +1042,81 @@ html .panel-crm .terminal-panel-header {
 .panel-crm .terminal-panel-header :is(h1, h2, h3, h4, span, .text-label):not(.tabular-nums):not([class*='border']) {
   font-size: inherit; letter-spacing: inherit; text-transform: none; color: inherit;
 }
+
+/* Portada y terminal comparten el mismo umbral que sm de Tailwind. */
+@media not all and (min-width: 640px) {
+  .lectura-movil {
+    font-size: 1rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  html .lectura-movil :is(.text-xs, .text-xxs, .text-\[9px\], .text-\[10px\],
+    .text-\[11px\], .text-\[12px\], .text-\[13px\], .terminal-tag, .terminal-stat-label,
+    .terminal-panel-header, .terminal-table th, .live-badge, .terminal-btn) {
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .lectura-movil :is(.text-sm, .text-data, .text-label, .terminal-table, .terminal-table td),
+  html .lectura-movil p:is(.text-xs, .text-xxs),
+  html .lectura-movil :is(button, a).terminal-btn {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .lectura-movil :is(.text-zinc-500, .text-zinc-600, .text-zinc-700),
+  html .lectura-movil :is(.terminal-panel-header, .terminal-table th) {
+    color: rgb(var(--z-400));
+  }
+
+  .lectura-movil :is(button, summary, [role='button'], .terminal-btn, .terminal-nav-link,
+    nav a, header a, footer a, a.inline-flex, a.block, a.flex, input, select, textarea)
+    :where(svg) {
+    flex-shrink: 0;
+  }
+
+  .lectura-movil :is(button, summary, [role='button'], .terminal-btn, .terminal-nav-link,
+    nav a, header a, footer a, a.inline-flex, a.block, a.flex, .flex > a, .grid > a, select, textarea,
+    input:not([type='checkbox'], [type='radio'], [type='hidden'])) {
+    min-height: 48px;
+  }
+
+  .lectura-movil :is(nav, header, footer) a:where(:not(.hidden, .block, .flex, .grid)) {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  html .lectura-movil :is(input, select, textarea):not([type="hidden"]) {
+    font-size: 1rem;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .lectura-movil input:is([type='checkbox'], [type='radio']) {
+    min-width: 20px;
+    min-height: 20px;
+  }
+
+  .lectura-movil label:has(input:is([type='checkbox'], [type='radio'])) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+  }
+
+  .lectura-movil :is(input, textarea)::placeholder {
+    color: rgb(var(--z-400));
+    opacity: 1;
+  }
+
+  .lectura-movil :is(.overflow-x-auto, .overflow-x-scroll) {
+    overscroll-behavior-x: contain;
+    scrollbar-width: auto;
+    scrollbar-color: rgb(var(--z-400)) rgb(var(--t-bg));
+  }
+
+  .lectura-movil .terminal-table tr:has(a, button) {
+    height: 56px;
+  }
+}

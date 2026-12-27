@@ -95,7 +95,7 @@ export default function ReviewsPanel({ consignatariaSlug, consignatariaName, rev
     <div className="terminal-panel mt-px">
       <div className="terminal-panel-header flex items-center justify-between flex-wrap gap-2">
         <span className="text-zinc-400 text-xxs tracking-widest">RESEÑAS DE PRODUCTORES</span>
-        <div className="flex items-center gap-3">
+        <div className="flex max-sm:flex-wrap items-center gap-3">
           {stats.count > 0 && (
             <div className="flex items-center gap-2">
               <Stars rating={Math.round(stats.avgRating ?? 0)} />
@@ -127,13 +127,13 @@ export default function ReviewsPanel({ consignatariaSlug, consignatariaName, rev
               required
               minLength={2}
               maxLength={80}
-              placeholder="Tu nombre (visible)"
+              autoComplete="name" placeholder="Tu nombre (visible)"
               value={name}
               onChange={e => setName(e.target.value)}
               className="text-data font-terminal text-zinc-200 bg-terminal-bg border border-terminal-border rounded-terminal px-3 py-2 focus:border-accent focus:outline-none"
             />
             <input
-              type="email"
+              type="email" autoComplete="email"
               required
               placeholder="Tu email (no se publica)"
               value={email}
@@ -154,22 +154,22 @@ export default function ReviewsPanel({ consignatariaSlug, consignatariaName, rev
             </select>
             <input
               type="text"
-              placeholder="Provincia (opcional)"
+              autoComplete="address-level1" placeholder="Provincia (opcional)"
               value={provincia}
               onChange={e => setProvincia(e.target.value)}
               className="text-data font-terminal text-zinc-200 bg-terminal-bg border border-terminal-border rounded-terminal px-3 py-2 focus:border-accent focus:outline-none"
             />
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex max-sm:flex-wrap items-center gap-3">
             <span className="text-xxs font-terminal uppercase tracking-wider text-zinc-500">Calificación:</span>
-            <div className="flex items-center gap-1">
+            <div className="flex max-sm:flex-wrap items-center gap-2 sm:gap-1">
               {[1, 2, 3, 4, 5].map(n => (
                 <button
                   key={n}
                   type="button"
                   onClick={() => setRating(n)}
-                  className={`text-lg leading-none font-terminal transition-colors ${
+                  className={`min-w-10 sm:min-w-0 text-lg leading-none font-terminal transition-colors ${
                     n <= rating ? 'text-amber-400 hover:text-amber-300' : 'text-zinc-700 hover:text-zinc-500'
                   }`}
                   aria-label={`Calificación ${n} estrellas`}
@@ -191,12 +191,12 @@ export default function ReviewsPanel({ consignatariaSlug, consignatariaName, rev
             onChange={e => setBody(e.target.value)}
             className="w-full text-data font-terminal text-zinc-200 bg-terminal-bg border border-terminal-border rounded-terminal px-3 py-2 focus:border-accent focus:outline-none"
           />
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex max-sm:flex-col items-center justify-between gap-2">
             <span className="text-xxs font-terminal text-zinc-600 tabular-nums">{body.length} / 2000</span>
             <button
               type="submit"
               disabled={submitting}
-              className="text-xxs font-terminal uppercase tracking-wider text-positive border border-positive/30 rounded-terminal px-3 py-1.5 hover:bg-positive/10 transition-colors disabled:opacity-50"
+              className="w-full sm:w-auto text-xxs font-terminal uppercase tracking-wider text-positive border border-positive/30 rounded-terminal px-3 py-1.5 hover:bg-positive/10 transition-colors disabled:opacity-50"
             >
               {submitting ? 'Enviando…' : 'Enviar reseña'}
             </button>
