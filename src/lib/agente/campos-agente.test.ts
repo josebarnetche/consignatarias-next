@@ -76,7 +76,7 @@ describe('trabajarCampos', () => {
 })
 
 /** Base falsa mínima: lo justo para las consultas de trabajarCampos. */
-function dbFalsa(tablas: { producer_leads: unknown[]; agente_casos: unknown[] }) {
+function dbFalsa(tablas: { producer_leads: unknown[]; agente_casos: unknown[] }, updates: unknown[] = []) {
   const insertados: unknown[] = []
   const q = (rows: unknown[]) => {
     const b: Record<string, unknown> = {}
@@ -92,7 +92,7 @@ function dbFalsa(tablas: { producer_leads: unknown[]; agente_casos: unknown[] })
       from: (t: 'producer_leads' | 'agente_casos') => ({
         ...q(tablas[t]),
         insert: async (row: unknown) => { insertados.push(row); return { error: null } },
-        update: () => ({ eq: async () => ({ error: null }) }),
+        update: (row: unknown) => { updates.push(row); return { eq: async () => ({ error: null }) } },
       }),
     },
   }
@@ -151,6 +151,38 @@ describe('trabajarCampos (prendido)', () => {
     )
     expect(enviados).toEqual([['c@x.com']])
     expect(insertados).toHaveLength(1)
+  })
+})
+
+describe('trabajarCampos: el correo no sale', () => {
+  const ctxBase = (db: unknown, avisos: string[], cuerpos: string[]) => ({
+    db: db as never,
+    ahora,
+    dryRun: false,
+    mandar: async () => null,
+    bitacora: async () => null,
+    avisar: async (t: string, c: string) => { avisos.push(t); cuerpos.push(c) },
+    nota: () => {},
+  })
+  it('primer correo sin salir: el caso pasa a José con el teléfono', async () => {
+    const { db, insertados } = dbFalsa({ producer_leads: [lead({ id: 82, intent: 'arrendar_ofrezco', phone: '3794000000' })], agente_casos: [] })
+    const avisos: string[] = []
+    const cuerpos: string[] = []
+    await trabajarCampos(ctxBase(db, avisos, cuerpos), true)
+    expect(insertados).toHaveLength(1)
+    expect(avisos).toHaveLength(1)
+    expect(avisos[0]).toMatch(/#82.*primer correo/)
+    expect(cuerpos[0]).toContain('3794000000')
+  })
+  it('recordatorio sin salir: no se cuenta y pasa a José', async () => {
+    const caso = { lead_id: 82, estado: 'pidiendo_datos', recordatorios: 0, proximo_at: '2026-10-20T00:00:00Z', datos: { tipo: 'arrendamiento', hectareas: 100 } }
+    const updates: unknown[] = []
+    const { db } = dbFalsa({ producer_leads: [lead({ id: 82, intent: 'arrendar_ofrezco' })], agente_casos: [caso] }, updates)
+    const avisos: string[] = []
+    await trabajarCampos(ctxBase(db, avisos, []), true)
+    expect(avisos.some((a) => /#82.*recordatorio/.test(a))).toBe(true)
+    expect(updates).toContainEqual(expect.objectContaining({ estado: 'escalado' }))
+    expect(updates).not.toContainEqual(expect.objectContaining({ recordatorios: 1 }))
   })
 })
 

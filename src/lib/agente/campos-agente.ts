@@ -62,6 +62,7 @@ export interface LeadCampo {
   intent: string
   name: string | null
   email: string | null
+  phone?: string | null
   province: string | null
   zona: string | null
   hectareas: number | null
@@ -202,7 +203,7 @@ export async function trabajarCampos(ctx: Ctx, activo = TIPOS_CAMPO_ACTIVOS): Pr
   if (!activo) return
   if (!horarioRespuesta(ctx.ahora)) return
   const { db, ahora } = ctx
-  const cols = 'id,intent,name,email,province,zona,hectareas,category,status,source'
+  const cols = 'id,intent,name,email,phone,province,zona,hectareas,category,status,source'
 
   const { data: tomados } = await db.from('agente_casos').select('lead_id')
   const ya = new Set((tomados ?? []).map((r) => r.lead_id as number))
@@ -233,7 +234,13 @@ export async function trabajarCampos(ctx: Ctx, activo = TIPOS_CAMPO_ACTIVOS): Pr
         proximo_at: a.proximo.toISOString(),
       })
     }
-    if (a.correo) await ctx.mandar({ leadId: l.id, para: [l.email!], correo: a.correo, plantilla: `campo_${a.datos.tipo}` })
+    if (a.correo) {
+      const id = await ctx.mandar({ leadId: l.id, para: [l.email!], correo: a.correo, plantilla: `campo_${a.datos.tipo}` })
+      if (!id) {
+        await pasarAJose(ctx, l, a.datos, 'no le pudimos mandar el primer correo')
+        continue
+      }
+    }
     if (a.estado === 'escalado' && ctx.avisar) {
       const d = a.datos
       await ctx.avisar(
@@ -263,7 +270,11 @@ export async function trabajarCampos(ctx: Ctx, activo = TIPOS_CAMPO_ACTIVOS): Pr
         ctx.nota(`#${caso.lead_id}: campo_recordatorio espera hasta ${espera.toISOString()} (tope diario)`)
         continue
       }
-      await ctx.mandar({ leadId: caso.lead_id, para: [(lr as LeadCampo).email!], correo: a.correo, plantilla: `campo_recordatorio` })
+      const id = await ctx.mandar({ leadId: caso.lead_id, para: [(lr as LeadCampo).email!], correo: a.correo, plantilla: `campo_recordatorio` })
+      if (!id) {
+        await pasarAJose(ctx, lr as LeadCampo, caso.datos, 'no le pudimos mandar el recordatorio')
+        continue
+      }
       if (!ctx.dryRun) {
         await db
           .from('agente_casos')
@@ -275,6 +286,29 @@ export async function trabajarCampos(ctx: Ctx, activo = TIPOS_CAMPO_ACTIVOS): Pr
       await ctx.bitacora(caso.lead_id, `Caso de campo dormido: ${a.motivo}`)
     }
   }
+}
+
+/**
+ * Si el correo al dueño no sale (dominio sin MX, baja, falla del envío), el caso no
+ * puede seguir por correo: pasa a José con el teléfono si lo dejó, en lugar de contar
+ * recordatorios que nunca llegaron y dormirlo como «no contestó» (caso C-82, 12-2026).
+ */
+async function pasarAJose(ctx: Ctx, l: LeadCampo, datos: DatosCaso, motivo: string): Promise<void> {
+  const { db, ahora } = ctx
+  if (!ctx.dryRun) {
+    await db.from('agente_casos').update({ estado: 'escalado', motivo, actualizado_at: ahora.toISOString() }).eq('lead_id', l.id)
+  }
+  await ctx.avisar?.(
+    `Caso de ${datos.tipo} #${l.id}: ${motivo} (lo seguís vos)`,
+    [
+      `${l.name ?? 'Sin nombre'} · ${l.intent}`,
+      `Correo: ${l.email ?? 's/d'} · Teléfono: ${l.phone ?? 'no dejó'}`,
+      `${datos.hectareas ?? '?'} ha · ${datos.aptitud ?? 'aptitud s/d'} · ${[datos.zona, datos.provincia].filter(Boolean).join(', ') || 'zona s/d'}`,
+      '',
+      'El agente no le pudo escribir: el caso no se cuenta como «no contestó».',
+    ].join('\n'),
+  )
+  await ctx.bitacora(l.id, `Caso de campo pasado a José: ${motivo}`)
 }
 
 /**

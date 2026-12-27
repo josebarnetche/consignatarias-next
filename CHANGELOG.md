@@ -7,6 +7,11 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.276.1] — 2026-12-27
+
+### Corregido
+- **Agente de campos**: si el primer correo o un recordatorio al dueño no sale (`mandar()` devuelve null: dominio sin MX, baja o falla del envío), el caso pasa a `escalado` y José recibe el aviso con el teléfono si lo hay. Antes se contaban los recordatorios igual y el caso se dormía como «no contestó» sin avisar. Pruebas en `campos-agente.test.ts`.
+
 ## [1.276.0] — 2026-12-27 — Guías de perforaciones y de mensura con pedido
 
 ### Agregado
