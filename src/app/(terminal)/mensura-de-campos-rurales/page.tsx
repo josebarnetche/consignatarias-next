@@ -60,6 +60,12 @@ export default function MensuraPage() {
         <p>Además de las hectáreas, importan el largo y la forma del perímetro, el monte, los accesos y la cantidad de lotes a crear. Pedí que separen honorarios, movilidad, ayudantes, mojones y tasas.</p>
         <p className="mt-3">Si buscás agrimensor en Corrientes, indicá la localidad más cercana al campo, como Mercedes, Goya, Paso de los Libres, Esquina, Virasoro o Santo Tomé. Para pedir agrimensor en Misiones, sumá la colonia o el paraje a la referencia de Posadas, Oberá, Eldorado o Apóstoles. Así se puede estimar el traslado desde la ciudad.</p>
       </section>
+      <section>
+        <h2>Mensura rural por provincia</h2>
+        <ul>
+          <li><a className="inline-flex min-h-11 items-center" href="/mensura-de-campos-rurales/corrientes">Corrientes</a></li>
+        </ul>
+      </section>
     </GuiaServicio>
   )
 }

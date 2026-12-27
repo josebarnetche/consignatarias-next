@@ -61,6 +61,14 @@ export default function PerforacionesPage() {
         <h2>Cómo ubicar el campo al pedir presupuesto</h2>
         <p>Si buscás perforaciones en Chaco, indicá si el acceso queda más cerca de Resistencia o de Sáenz Peña. En Formosa, sumá el paraje y la ruta. Para Corrientes, Ituzaingó, Santo Tomé, Posadas o Reconquista, aclará también la provincia del lote y si el equipo puede entrar después de una lluvia.</p>
       </section>
+      <section>
+        <h2>Perforaciones de agua por provincia</h2>
+        <ul>
+          <li><a className="inline-flex min-h-11 items-center" href="/perforaciones-de-agua-para-hacienda/corrientes">Corrientes</a></li>
+          <li><a className="inline-flex min-h-11 items-center" href="/perforaciones-de-agua-para-hacienda/chaco">Chaco</a></li>
+          <li><a className="inline-flex min-h-11 items-center" href="/perforaciones-de-agua-para-hacienda/misiones">Misiones</a></li>
+        </ul>
+      </section>
     </GuiaServicio>
   )
 }

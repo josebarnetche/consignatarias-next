@@ -7,6 +7,11 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.277.0] — 2026-12-27 — Guías de servicios por provincia
+
+### Agregado
+- **Perforaciones de agua** en Corrientes, Chaco y Misiones, con consultas sobre permisos, el Plan Aguas correntino y el registro de pozos misionero.
+- **Mensura rural en Corrientes** con enlace a Catastro provincial. Las cuatro páginas se enlazan con sus guías generales y reutilizan el pedido de servicio.
 ## [1.276.1] — 2026-12-27
 
 ### Corregido
