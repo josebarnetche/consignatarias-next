@@ -3200,6 +3200,57 @@ export type Database = {
         }
         Relationships: []
       }
+      pedidos_servicio: {
+        Row: {
+          consentimiento: boolean
+          created_at: string
+          detalle: string
+          hay_perforacion: boolean | null
+          hectareas: number | null
+          id: string
+          localidad: string
+          motivo: string | null
+          nombre: string
+          provincia: string
+          servicio: string
+          telefono: string
+          texto_consentimiento: string
+          uso: string | null
+        }
+        Insert: {
+          consentimiento: boolean
+          created_at?: string
+          detalle: string
+          hay_perforacion?: boolean | null
+          hectareas?: number | null
+          id?: string
+          localidad: string
+          motivo?: string | null
+          nombre: string
+          provincia: string
+          servicio: string
+          telefono: string
+          texto_consentimiento: string
+          uso?: string | null
+        }
+        Update: {
+          consentimiento?: boolean
+          created_at?: string
+          detalle?: string
+          hay_perforacion?: boolean | null
+          hectareas?: number | null
+          id?: string
+          localidad?: string
+          motivo?: string | null
+          nombre?: string
+          provincia?: string
+          servicio?: string
+          telefono?: string
+          texto_consentimiento?: string
+          uso?: string | null
+        }
+        Relationships: []
+      }
       producer_leads: {
         Row: {
           category: string | null

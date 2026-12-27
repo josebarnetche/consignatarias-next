@@ -287,6 +287,10 @@ export default function CuantoCuestaElFleteDeHaciendaPage() {
         </p>
 
         <CotizarFlete />
+        <p className="my-5">
+          ¿Estás preparando el campo para recibir hacienda? Consultá la{' '}
+          <Link className="text-accent underline" href="/perforaciones-de-agua-para-hacienda">guía de perforaciones y aguadas para hacienda</Link>.
+        </p>
 
         <h2 className="text-zinc-100 text-lg font-medium mb-2">
           Cómo se calcula el flete, paso a paso

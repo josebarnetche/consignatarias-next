@@ -7,6 +7,13 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.276.0] — 2026-12-27 — Guías de perforaciones y de mensura con pedido
+
+### Agregado
+- **/perforaciones-de-agua-para-hacienda** y **/mensura-de-campos-rurales**: guías para el NEA (Chaco, Formosa y Corrientes; Corrientes y Misiones). Citan las normas provinciales de agua (Chaco, Código de Aguas, arts. 45, 47, 79 y 145; Formosa, Ley 1246, arts. 186 y 187; Corrientes, Decreto Ley 191/01, arts. 43, 45 y 105) y la Ley 26.209 de Catastro, verificadas contra el texto oficial. No llevan precio por metro ni honorarios: no hay fuente verificable para 2026.
+- **Pedido de servicio** en cada guía (`PedirServicio`): consentimiento expreso (Ley 25.326), se guarda en la tabla privada `pedidos_servicio` (RLS, solo service_role) y recién después del guardado sale el aviso interno `sendPedidoServicioAlert` a `LEAD_ALERT_TO`. El pedido no se deriva ni se vende. Pruebas en `pedido-servicio.test.ts`.
+- Enlaces desde la guía del flete, la tasación de campos y el valor por hectárea.
+
 ## [1.275.0] — 2026-12-26 — Sitio cómodo en el teléfono
 
 ### Cambiado

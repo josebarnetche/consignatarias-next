@@ -80,6 +80,11 @@ export default function PrivacidadPage() {
           </p>
           <ul className="text-zinc-400 space-y-1 list-disc list-inside mt-2">
             <li>
+              Si pedís una perforación o mensura, con tu consentimiento expreso registramos tu nombre,
+              teléfono y datos del pedido solo para que Consignatarias te contacte por esa consulta.
+              No vendemos el pedido. Podés retirar tu autorización escribiendo a legales@memola.com.ar.
+            </li>
+            <li>
               Si pedís una cotización de flete, registramos tu nombre, teléfono y datos del viaje con
               tu autorización expresa. Solo podemos compartirlos con un transportista para que te
               contacte y cotice el traslado. Podés usar el estimador sin enviar un pedido o retirar

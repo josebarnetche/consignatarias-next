@@ -4,7 +4,8 @@ import { requireServiceClient } from '@/lib/supabase'
 import { enforceRateLimit, clientIp, rateLimitedResponse } from '@/lib/rate-limit-db'
 import { estimateOperation, matchConsignatarias, whatsappLink, DEFAULT_FEE_PCT } from '@/lib/leads/routing'
 import { triageLead, dedupeKey, DEDUPE_WINDOW_HOURS } from '@/lib/leads/triage'
-import { sendProducerLeadOps, sendProducerLeadConfirmation, sendFrigorificoLeadAlert, sendFleteAlert } from '@/lib/email'
+import { sendProducerLeadOps, sendProducerLeadConfirmation, sendFrigorificoLeadAlert, sendFleteAlert, sendPedidoServicioAlert } from '@/lib/email'
+import { pedidoServicio } from '@/lib/pedido-servicio'
 import { puedeFaenarBovinos } from '@/lib/frigorificos/faena'
 import { getFrigorificoProfile } from '@/lib/dal/frigorificos'
 import { z } from 'zod'
@@ -79,6 +80,18 @@ export async function POST(req: NextRequest) {
     if (!rl.ok) return rateLimitedResponse(rl.retryAfter)
 
     const body = await req.json().catch(() => null)
+    if (body?.intent === 'pedido-servicio' || (body && typeof body === 'object' && 'servicio' in body)) {
+      const pedido = pedidoServicio.safeParse(body)
+      if (!pedido.success) {
+        return NextResponse.json({ error: 'Revisá los datos del pedido, el teléfono y la autorización.' }, { status: 400 })
+      }
+      const { intent, ...datos } = pedido.data
+      const { error } = await requireServiceClient().from('pedidos_servicio').insert(datos)
+      if (error) return NextResponse.json({ error: 'No pudimos registrar el pedido.' }, { status: 500 })
+      await sendPedidoServicioAlert(datos)
+      return NextResponse.json({ success: true, intent })
+    }
+
     // No dejar que un pedido híbrido caiga en el circuito de hacienda.
     if (body?.intent === 'flete' || (body && typeof body === 'object' &&
       ('pisos' in body || 'texto_consentimiento' in body || 'consentimiento' in body))) {
