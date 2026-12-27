@@ -286,6 +286,8 @@ Auditamos la data con 4 scripts internos (data integrity, link graph, content qu
 
 ## Para productores y compradores
 
+Guías con pedido de contacto para [perforaciones y aguadas](https://www.consignatarias.com.ar/perforaciones-de-agua-para-hacienda) y [mensura rural](https://www.consignatarias.com.ar/mensura-de-campos-rurales).
+
 Si lo que querés es comprar o vender hacienda:
 
 - [`/remates/hoy`](https://www.consignatarias.com.ar/remates/hoy) · remates del día con país completo

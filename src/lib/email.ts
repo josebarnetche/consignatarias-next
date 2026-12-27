@@ -1,3 +1,4 @@
+import type { DatosPedidoServicio } from './pedido-servicio'
 import type { Resend } from 'resend'
 import { logEvent, enviarEnSegundoPlano } from './ops'
 import { SEGMENT_SOURCES, PRODUCT_UPDATE_ONLY } from './newsletter-segments'
@@ -4142,6 +4143,33 @@ export async function sendPropuestaPro(to: string, p: PropuestaMail) {
         }
       : {}),
   })
+}
+
+export async function sendPedidoServicioAlert(p: DatosPedidoServicio) {
+  const resend = await getResend()
+  if (!resend) return
+  const servicio = p.servicio === 'perforacion' ? 'perforación' : 'mensura'
+  const lugar = `${p.localidad}, ${p.provincia}`
+  const fila = (k: string, v: string) =>
+    `<p style="color:#a1a1aa;font-size:13px;line-height:1.7;margin:0 0 8px"><strong style="color:#fafafa">${k}:</strong> ${escapeHtml(v)}</p>`
+  const wa = p.telefono.replace(/\D/g, '')
+  await resend.emails.send({
+    from: FROM,
+    to: LEAD_ALERT_TO,
+    subject: `Pedido de ${servicio}: ${lugar}`,
+    html: darkEmailShell(`
+      <h2 style="color:#fafafa;font-size:19px;font-weight:700;margin:0 0 14px">Nuevo pedido de ${servicio}</h2>
+      ${fila('Campo', lugar)}
+      ${p.hectareas ? fila('Hectáreas', String(p.hectareas)) : ''}
+      ${p.servicio === 'mensura' ? fila('Motivo', p.motivo) :
+        fila('Uso', p.uso) + fila('Ya hay perforación', p.hay_perforacion ? 'Sí' : 'No')}
+      ${fila('Detalle', p.detalle)}
+      ${fila('Nombre', p.nombre)}
+      ${fila('Teléfono', p.telefono)}
+      <p style="margin:16px 0 0"><a href="https://wa.me/${wa}" style="color:#38bdf8">Abrir WhatsApp</a></p>
+      ${fila('Autorización', p.texto_consentimiento)}
+    `),
+  }).catch(() => {})
 }
 
 /** Aviso interno de un pedido de cotización de flete. Va solo a LEAD_ALERT_TO. */

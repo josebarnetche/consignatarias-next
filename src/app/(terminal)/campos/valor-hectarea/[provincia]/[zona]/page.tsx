@@ -316,6 +316,12 @@ export default async function ValorHectareaZona({
           />
         </section>
 
+        <aside className="mb-8 text-zinc-300">
+          <h2 className="mb-2 text-lg font-medium">¿Necesitás mensura o plano?</h2>
+          Si tenés dudas sobre la superficie, consultá la{' '}
+          <Link className="text-accent underline" href="/mensura-de-campos-rurales">guía de mensura rural y pedí contacto</Link>.
+        </aside>
+
         <section className="mb-8">
           <h2 className="text-zinc-200 text-lg font-medium mb-3">Preguntas frecuentes</h2>
           <dl className="space-y-5">
