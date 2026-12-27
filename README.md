@@ -287,6 +287,7 @@ Auditamos la data con 4 scripts internos (data integrity, link graph, content qu
 ## Para productores y compradores
 
 Guías con pedido de contacto para [perforaciones y aguadas](https://www.consignatarias.com.ar/perforaciones-de-agua-para-hacienda) y [mensura rural](https://www.consignatarias.com.ar/mensura-de-campos-rurales).
+Por provincia, consultá las guías de perforaciones en [Corrientes](https://www.consignatarias.com.ar/perforaciones-de-agua-para-hacienda/corrientes), [Chaco](https://www.consignatarias.com.ar/perforaciones-de-agua-para-hacienda/chaco) y [Misiones](https://www.consignatarias.com.ar/perforaciones-de-agua-para-hacienda/misiones) y de [mensura en Corrientes](https://www.consignatarias.com.ar/mensura-de-campos-rurales/corrientes).
 
 Si lo que querés es comprar o vender hacienda:
 
