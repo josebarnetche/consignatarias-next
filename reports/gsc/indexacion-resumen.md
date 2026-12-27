@@ -1,4 +1,4 @@
-# Indexación — 2026-12-26
+# Indexación — 2026-12-27
 
 Inspeccionadas 4443 de 2931 URLs del sitemap.
 
