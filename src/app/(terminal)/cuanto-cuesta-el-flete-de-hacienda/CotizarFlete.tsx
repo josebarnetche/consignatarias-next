@@ -6,7 +6,7 @@ import DecimalNumberInput from '@/components/ui/DecimalNumberInput'
 import { CATEGORIAS_FORM, PROVINCIAS_FORM } from '@/lib/leads/contexto-pagina'
 import { AUTORIZACION_FLETE, estimarFlete, hoyArgentina } from '@/lib/flete'
 
-const campo = 'mt-1 w-full rounded border border-terminal-border bg-zinc-900 px-3 py-2 text-sm text-zinc-100 focus:border-accent'
+const campo = 'mt-1 w-full rounded border border-terminal-border bg-zinc-900 px-3 py-2.5 text-base text-zinc-100 focus:border-accent sm:py-2 sm:text-sm'
 const pesos = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS' })
 
 function Importe({ titulo, valor, cambiar }: {
@@ -94,7 +94,7 @@ export function CotizarFlete() {
   }
 
   return (
-    <section id="cotizar-flete" className="my-6 rounded-lg border border-terminal-border p-4 text-xs text-zinc-300">
+    <section id="cotizar-flete" className="my-6 rounded-lg border border-terminal-border p-4 text-sm text-zinc-300 sm:text-xs">
       <h2 className="mb-2 text-lg font-medium text-zinc-100">Pedí una cotización de flete</h2>
       <p className="mb-4">Solo para transporte. No vendemos ni derivamos pedidos de compra o venta de hacienda.</p>
       <div className="grid items-start gap-5 sm:grid-cols-2">
@@ -117,7 +117,7 @@ export function CotizarFlete() {
                   {CATEGORIAS_FORM.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}
                 </select>
               </label>
-              <label>Cabezas<input type="number" className={campo} min={1} max={100000} required value={cabezas} onChange={e => setCabezas(e.target.value)} /></label>
+              <label>Cabezas<input type="number" inputMode="numeric" className={campo} min={1} max={100000} required value={cabezas} onChange={e => setCabezas(e.target.value)} /></label>
               <label>Fecha estimada<input type="date" className={campo} required name="fecha" onFocus={e => { e.currentTarget.min = hoyArgentina() }} /></label>
               <label>Jaula
                 <select required className={campo} value={pisos} onChange={e => setPisos(e.target.value)}>
@@ -131,12 +131,12 @@ export function CotizarFlete() {
                 <input type="tel" className={campo} required name="telefono" autoComplete="tel" minLength={8} maxLength={40} />
               </label>
               <label className="flex items-start gap-2 leading-relaxed">
-                <input type="checkbox" className="mt-1" required checked={acepto} onChange={e => setAcepto(e.target.checked)} />
+                <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 sm:mt-1 sm:h-4 sm:w-4" required checked={acepto} onChange={e => setAcepto(e.target.checked)} />
                 <span>{AUTORIZACION_FLETE}</span>
               </label>
               <Link href="/privacidad" target="_blank" rel="noopener" className="text-accent underline">Privacidad y derechos sobre tus datos</Link>
               {estado === 'error' && <p role="alert" className="text-red-300">{error}</p>}
-              <button type="submit" disabled={!acepto || estado === 'enviando'} className="rounded bg-accent px-4 py-3 text-sm font-semibold text-zinc-950 disabled:opacity-50">
+              <button type="submit" disabled={!acepto || estado === 'enviando'} className="w-full rounded bg-accent px-4 py-3.5 text-base font-semibold text-zinc-950 disabled:opacity-50 sm:py-3 sm:text-sm">
                 {estado === 'enviando' ? 'Enviando…' : 'Pedir cotización'}
               </button>
             </fieldset>
