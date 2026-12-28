@@ -218,6 +218,17 @@ docs/                                 Current strategic docs (Oráculo, Corredor
 
 ---
 
+## Commits, push y builds (regla de José, 28-12-2026)
+
+- **Commits locales todas las veces que haga falta; NO hacer `git push` hasta que José diga "subilo".** Al terminar algo que quedó andando, avisarle que está listo para subir. Subir al menos una vez por día, para tener respaldo.
+- Las tareas programadas que ya hacen push (GitHub Actions y el fetch local NEA) siguen igual.
+- **Vercel construye por push, no por commit**: 50 commits en un push son un solo build.
+- ⚠️ `scripts/ignore-build.sh` mira solo el ÚLTIMO commit del push (`HEAD~1..HEAD`). Si el último toca solo docs o lleva `[skip ci]`, Vercel saltea el build aunque los anteriores traigan código. Al subir varios juntos, el último tiene que tocar código.
+- Antes de subir: `git pull --rebase origin main` (los bots commitean datos varias veces por día).
+- Contexto y pendientes: [docs/decisions/2026-12-28-infra-y-builds.md](docs/decisions/2026-12-28-infra-y-builds.md).
+
+---
+
 ## Common commands
 
 ```bash
