@@ -1,0 +1,5 @@
+# Los scripts con línea de intérprete (#!/usr/bin/env node) se rompen en las pruebas
+# de Windows si git los baja con CRLF: vitest da «SyntaxError: Invalid or unexpected token».
+# En el repo ya están en LF; esto solo fija cómo se bajan.
+scripts/**/*.mjs text eol=lf
+scripts/*.mjs text eol=lf

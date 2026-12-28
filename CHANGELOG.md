@@ -7,6 +7,11 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.278.6] — 2026-12-28 — Las pruebas de los scrapers vuelven a correr en Windows
+
+### Corregido
+- `scripts/scrape-auctions-cacg.test.mjs`, `-fixes`, `-venue` y `scripts/scrapers/rosgan.test.mjs` fallaban en Windows con «SyntaxError: Invalid or unexpected token» y sin ninguna prueba corrida. La causa es que git bajaba `scripts/scrape-auctions.mjs` y `scripts/scrapers/nea.mjs` con CRLF, y vitest no tolera el `\r` en la línea `#!/usr/bin/env node`. Un `.gitattributes` nuevo fija LF para `scripts/**/*.mjs`. El repo ya los tenía en LF, así que el contenido no cambia; en Linux, en la nube, no pasaba. Las 4 pruebas dan 52/52.
+
 ## [1.278.5] — 2026-12-28 — La recarga de un día viejo ya no pisa el dólar
 
 ### Corregido
