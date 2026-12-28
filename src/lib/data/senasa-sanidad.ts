@@ -27,6 +27,7 @@ export const FUENTES: Record<string, Fuente> = {
   aftosa_plan: { norma: 'Res. SENASA 5/2001', titulo: 'Plan Nacional de Erradicación de la Fiebre Aftosa', url: 'https://www.argentina.gob.ar/senasa/programas-sanitarios/cadena-animal/bovinos-y-bubalinos/bovinos-y-bubalinos-produccion-primaria/fiebre-aftosa' },
   aftosa_calendario_2026: { norma: 'Res. SENASA 711/2025', titulo: 'Calendario de vacunación antiaftosa 2026', url: 'https://www.argentina.gob.ar/noticias/calendario-de-vacunacion-2026-para-las-campanas-contra-la-fiebre-aftosa' },
   aftosa_calendario_2026_pdf: { norma: 'SENASA, calendario definitivo 2026', titulo: 'Primera y segunda campaña de vacunación antiaftosa 2026, por provincia y plan', url: 'https://www.argentina.gob.ar/sites/default/files/vacunacion_aftosa_2026_-_final_1.pdf' },
+  aftosa_2027_anuncio: { norma: 'Agroeventos, diciembre de 2026', titulo: 'Fechas de las campañas 2027, según el jefe de aftosa de SENASA en Cadena 3 (nota periodística, no es el calendario oficial)', url: 'https://www.agroeventos.com.ar/fiebre-aftosa-en-2027-cambia-el-esquema-de-vacunacion-y-los-productores-podran-elegir-quien-inmuniza-sus-rodeos/' },
   aftosa_2027: { norma: 'Res. SENASA 201/2026', titulo: 'Libre elección del veterinario vacunador en las campañas de aftosa y brucelosis (rige desde el 1/1/2027)', url: 'https://www.argentina.gob.ar/normativa/nacional/norma-423874/texto' },
   aftosa_2027_reglamento: { norma: 'Disp. DNSA-SENASA 27/2026', titulo: 'Reglamentación de la Res. 201/2026: elección del VPA, depósitos de frío y plazos (B.O. 15/10/2026)', url: 'https://www.boletinoficial.gob.ar/detalleAviso/primera/348998/20261015' },
   brucelosis_plan: { norma: 'Res. SENASA 67/2019', titulo: 'Plan Nacional de Control y Erradicación de Brucelosis Bovina', url: 'https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-67-2019-319485/texto' },
@@ -245,13 +246,14 @@ export const FECHAS_AFTOSA_2026: FechasAftosa[] = [
 ]
 
 // ── Campaña 2027 ─────────────────────────────────────────────────────────────
-// Al 16/12/2026 SENASA no publicó el calendario 2027. Cuando salga: cargar las fechas
-// por provincia igual que las de 2026 y reemplazar este texto.
+// Al 28/12/2026 SENASA no publicó el calendario 2027 por provincia. Cuando salga: cargar
+// las fechas por provincia igual que las de 2026 y reemplazar este texto.
 export const CAMPANA_2027 = {
-  revisado: '16/12/2026',
-  estado: 'SENASA todavía no publicó el calendario 2027.',
+  revisado: '28/12/2026',
+  estado: 'Primera campaña: desde el 15 de febrero de 2027. Falta el calendario oficial por provincia.',
   detalle:
-    'En reuniones provinciales de La Pampa y San Luis se informó que la primera campaña arrancaría el 15 de febrero de 2027; falta la confirmación oficial. El esquema es el mismo de 2026: una campaña para todo el rodeo y otra solo para terneros y terneras (Res. 711/2025).',
+    'El jefe del área de aftosa de SENASA, Horacio Angélico, dijo en Cadena 3 que la primera campaña empieza el 15 de febrero y dura unos 60 días, hasta alrededor del 15 de abril, para todas las categorías. La segunda, solo para terneros y terneras, está prevista para el 7 de junio, con fecha todavía no definitiva. Las fechas de cada provincia las confirma tu Ente Sanitario.',
+  fuentes: ['aftosa_2027_anuncio'] as string[],
 }
 
 // ── Calendario mensual antiaftosa 2026 (vista de 12 meses) ──────────────────

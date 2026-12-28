@@ -7,6 +7,10 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.278.4] — 2026-12-28 — Aftosa 2027: fechas anunciadas por SENASA
+
+- `/calendario-sanitario-bovino` y el MCP informan las fechas que anunció el jefe de aftosa de SENASA para 2027 (primera campaña desde el 15 de febrero; segunda prevista para el 7 de junio, sin confirmar) y aclaran que falta el calendario oficial por provincia. La fuente va enlazada en los dos lugares.
+
 ## [1.278.3] — 2026-12-28 — Menos builds por datos automáticos
 
 - `scripts/ignore-build.sh`: demanda por ficha, precios internacionales, fetch local NEA y lotes de terceros ya no disparan un build propio; salen con el siguiente. Las corridas de respaldo del scraper que solo retocan remates esperan al build de la noche. Precios del MAG, banda VR, SENASA, faena y los remates que carga una firma siguen saliendo enseguida.

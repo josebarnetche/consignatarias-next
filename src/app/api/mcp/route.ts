@@ -1381,7 +1381,7 @@ const TOOLS: Tool[] = [
       const camp = CALENDARIO_AFTOSA_2026.map(
         (c) => `${c.campana} campaña — ${c.ventana}\nCategorías: ${c.categorias}\n${c.detalle}`,
       ).join('\n\n')
-      const f = fuentesDe(['aftosa_calendario_2026_pdf', 'aftosa_calendario_2026', 'aftosa_plan'])
+      const f = fuentesDe(['aftosa_calendario_2026_pdf', 'aftosa_calendario_2026', 'aftosa_plan', ...CAMPANA_2027.fuentes])
       return ok(
         `Vacunación antiaftosa 2026\n\n${zonaTxt}${camp}\n\nCampaña 2027 (revisado el ${CAMPANA_2027.revisado}): ${CAMPANA_2027.estado} ${CAMPANA_2027.detalle}\n\nFuentes:\n  ${f.map((x) => `${x.norma}: ${x.url}`).join('\n  ')}\n\n${SANIDAD_DISCLAIMER}`,
       )

@@ -333,6 +333,7 @@ export default function CalendarioSanitarioBovinoPage() {
             <p className="mt-1 text-data text-zinc-200">{CAMPANA_2027.estado}</p>
             <p className="mt-2 text-data text-zinc-400">{CAMPANA_2027.detalle}</p>
             <p className="mt-2 text-xxs text-zinc-500">Revisado el {CAMPANA_2027.revisado}.</p>
+            <FuenteLinks keys={CAMPANA_2027.fuentes} />
           </div>
 
           <h3 className="mt-6 mb-2 text-data font-semibold text-ink">Fechas 2026 por provincia</h3>
