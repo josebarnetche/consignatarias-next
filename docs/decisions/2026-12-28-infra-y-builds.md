@@ -6,6 +6,7 @@ Resumen de una conversación con José. Distingue lo decidido de lo propuesto.
 
 - **Seguimos en Vercel + Supabase.** Se compararon con Cloudflare + Neon y con una VPS con Postgres. Para el tráfico actual, migrar no se justifica; se prioriza menos mantenimiento.
 - **Commits locales, push solo cuando José dice "subilo"** (regla en `CLAUDE.md`).
+- **Agrupar los datos automáticos en menos builds** (v1.278.3, `scripts/ignore-build.sh`): los datos secundarios salen con el siguiente build.
 
 ## Medido en el repo (15 al 28-12-2026)
 
@@ -26,7 +27,5 @@ Es un conteo de commits, no de builds: varios commits en un mismo push cuentan c
 
 ## Propuesto, sin decidir
 
-1. **Agrupar los datos**: que demanda por ficha, precios internacionales y fetch NEA no disparen build propio y salgan con el siguiente de remates. Es el cambio más chico.
-2. **Remates en Supabase**: que el scraper escriba en la base y el sitio lea de ahí, sin commit ni build. Es más grande: decenas de archivos importan `src/lib/data/remates.json` directo.
-3. **`ignore-build.sh`**: comparar contra `VERCEL_GIT_PREVIOUS_SHA` en lugar de `HEAD~1`, para no saltear código cuando el último commit de un push es solo documentación.
-4. **Probar Cloudflare en paralelo**, empezando por el servidor MCP, sin tocar la plataforma principal.
+1. **Remates en Supabase**: que el scraper escriba en la base y el sitio lea de ahí, sin commit ni build. Es más grande: decenas de archivos importan `src/lib/data/remates.json` directo.
+2. **Probar Cloudflare en paralelo**, empezando por el servidor MCP, sin tocar la plataforma principal.

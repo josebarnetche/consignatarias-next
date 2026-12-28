@@ -7,6 +7,12 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.278.3] — 2026-12-28 — Menos builds por datos automáticos
+
+- `scripts/ignore-build.sh`: demanda por ficha, precios internacionales, fetch local NEA y lotes de terceros ya no disparan un build propio; salen con el siguiente. Las corridas de respaldo del scraper que solo retocan remates esperan al build de la noche. Precios del MAG, banda VR, SENASA, faena y los remates que carga una firma siguen saliendo enseguida.
+- La comparación es contra el último deploy publicado (`VERCEL_GIT_PREVIOUS_SHA`), no contra el commit anterior: un push de varios commits no pierde código porque el último sea de documentación. Si ese dato falta, se compara con el commit anterior, como antes.
+- Prueba: `bash scripts/ignore-build.test.sh` (16 casos). Repasando los commits del 21 al 28-12, los builds por datos bajan de 66 a 30.
+
 ## [1.278.2] — 2026-12-28 — El resumen de mercado solo toma ruedas de verdad
 
 ### Corregido
