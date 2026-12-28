@@ -16,7 +16,7 @@ export default function OfertaLoteForm({ preofertaId, loteId, loteTitulo }: { pr
   if (listo) {
     return (
       <p className="text-sm text-positive" role="status">
-        Listo: tu oferta por «{loteTitulo}» le llegó a la consignataria. Te van a contactar antes del remate.
+        Listo: recibimos tu oferta por «{loteTitulo}». La consignataria ve el monto; tus datos quedan en consignatarias.com y te contactamos antes del remate.
       </p>
     )
   }
@@ -96,7 +96,7 @@ export default function OfertaLoteForm({ preofertaId, loteId, loteTitulo }: { pr
         <textarea name="mensaje" rows={2} maxLength={1000} className={`${campo} mt-1`} />
       </label>
       <p className="sm:col-span-2 text-xxs text-zinc-500">
-        Al menos un teléfono o un email. Tus datos le llegan solo a la consignataria; no se publican.
+        Al menos un teléfono o un email. Tus datos los recibe consignatarias.com: no se publican ni se los pasamos a la consignataria.
       </p>
       {error && <p className="sm:col-span-2 text-xs text-negative" role="alert">{error}</p>}
       <div className="sm:col-span-2 flex gap-2">

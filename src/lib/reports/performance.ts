@@ -32,7 +32,7 @@ export interface MetricasMes {
   /** Desglose de `contactos` por canal. */
   porCanal: Record<string, number>
   interes: number
-  /** Leads con nombre y contacto (no clics anónimos). */
+  /** Consultas por formulario (no clics anónimos). Es un total: la firma no ve los datos (25-12-2026). */
   leads: number
   remates: number
 }
@@ -239,11 +239,6 @@ export function recomendar(p: Omit<Performance, 'recomendaciones'>): string[] {
   if (actual.remates === 0) {
     out.push('No tenés ningún remate publicado este mes. El remate es lo que trae las visitas al perfil.')
   }
-  if (actual.contactos > 0 && actual.leads === 0) {
-    out.push(
-      `Tuviste ${actual.contactos} contactos anónimos y ningún lead con datos. Los contactos con nombre y teléfono llegan cuando el visitante entra con cuenta.`,
-    )
-  }
   if (cambios.contactos.confianza === 'señal' && cambios.contactos.direccion === 'baja') {
     out.push('Los contactos bajaron por encima de la variación normal. Vale mirar si cambió algo en el perfil o en la agenda de remates.')
   }
@@ -330,7 +325,7 @@ export function aResumenPDF(p: Performance) {
     filas: [
       { titulo: 'visitas al perfil', c: p.cambios.vistas },
       { titulo: 'contactos recibidos', c: p.cambios.contactos },
-      { titulo: 'leads con datos', c: p.cambios.leads },
+      { titulo: 'consultas por formulario', c: p.cambios.leads },
     ].map(({ titulo, c }) => ({
       titulo,
       actual: c.actual,

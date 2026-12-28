@@ -9,7 +9,8 @@ import { trackValueEvent } from '@/lib/analytics'
  * La ficha del remate es adonde llega el productor desde el calendario, el mail
  * semanal y Google, y no tenía forma de escribirle a la firma: el único formulario
  * estaba en el perfil (y sólo para firmas sin contacto público). Acá la consulta va
- * a /api/leads con source 'remate', le llega a la firma por mail y entra a su panel.
+ * a /api/leads con source 'remate' y la trabaja consignatarias.com: desde el 25-12-2026
+ * los datos del productor no le llegan a la firma, que solo ve el total de consultas.
  * Tres campos y el mensaje ya escrito: el productor no llena formularios largos.
  */
 export default function ConsultarRemate({
@@ -34,7 +35,7 @@ export default function ConsultarRemate({
   if (listo) {
     return (
       <div className="rounded-xl border border-positive/30 bg-positive/10 px-5 py-4 text-sm text-positive">
-        Recibimos tu consulta para {firma}. Te respondemos al número que dejaste.
+        Recibimos tu consulta por el remate de {firma}. Te respondemos desde consignatarias.com al número que dejaste.
       </div>
     )
   }
@@ -97,7 +98,7 @@ export default function ConsultarRemate({
       <button type="submit" disabled={enviando} className="rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-white oscuro:text-zinc-950 hover:bg-accent-bright disabled:opacity-60">
         {enviando ? 'Enviando…' : 'Enviar consulta'}
       </button>
-      <p className="text-xs text-zinc-500">Tu consulta le llega sólo a {firma}.</p>
+      <p className="text-xs text-zinc-500">Tu consulta la recibe consignatarias.com, no {firma}: no le pasamos tus datos.</p>
     </form>
   )
 }

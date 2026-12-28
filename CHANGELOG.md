@@ -7,6 +7,18 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.278.0] — 2026-12-28 — Los datos del productor ya no le llegan a la firma
+
+**Decisión legal «opción A» (22-12-2026).** Lo que un productor deja en el sitio (nombre, email, teléfono, mensaje) lo recibe y lo trabaja consignatarias.com. Las firmas ven solo totales. Motivo: el botón de WhatsApp le pasaba a la firma el email de la cuenta del productor sin avisarle, y la Ley 25.326 pide consentimiento previo para ceder datos a un tercero.
+
+- **Botón de WhatsApp** (`src/app/api/track/whatsapp/route.ts`): solo cuenta el clic, anónimo, en `whatsapp_clicks`. Se sacó el registro en `consignataria_leads` con el nombre, el email y el teléfono de la cuenta, y el correo a la firma. La firma sigue viendo «contactos por WhatsApp».
+- **Consulta a una firma** (`src/app/api/leads/route.ts`, desde el perfil, su página o la ficha de un remate): va a la cola de Memola, `producer_leads`, como las del formulario corto. Pasa por el mismo triage, avisa a Memola con la firma como candidata y le manda el acuse de recibo al productor si dejó email. En `consignataria_leads` queda una fila sin datos personales para el total de la firma (y para el tope de 3 por día). A la firma no le sale ningún correo.
+- **Pre-ofertas de la firma**: la firma recibe por correo y ve en el panel el lote, el monto y la fecha; el nombre, el teléfono, el email y el mensaje del interesado le llegan solo a Memola (`sendPreofertaFirmaOferta` manda dos correos). `getOfertasDeFirma` ya no lee esos campos, así que tampoco salen por `/api/consignatarias/<slug>/preofertas`.
+- **Panel de la firma**: «Consultas» muestra totales (consultas y contactos por WhatsApp en 30 días) en lugar de la lista con nombres, mensajes y, para PRO, teléfono y email. La bandeja ya no arma avisos con el nombre de quien consultó.
+- **Textos**: los formularios de consulta, de pre-oferta y de reclamo de ficha dicen que los datos los recibe consignatarias.com y no la firma. El reporte mensual, el panel de rendimiento y el de origen de visitas ya no hablan de «leads con datos» ni de «consultas con su contacto». Los textos de PRO ya no prometían el contacto desde el 14-12-2026; no hubo que cambiarlos.
+- No se borró ninguna tabla ni fila y no hace falta migración: las filas viejas de `consignataria_leads` quedan en la base y solo suman al total.
+- Pruebas nuevas: `src/app/api/leads/route.test.ts` y `src/app/api/track/whatsapp/route.test.ts`.
+
 ## [1.277.1] — 2026-12-28 — Webhook de Rebill v3
 
 ### Corregido

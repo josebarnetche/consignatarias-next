@@ -183,20 +183,6 @@ export interface FrigoRfq {
   created_at: string
 }
 
-interface Lead {
-  id: number
-  name: string
-  phone: string | null
-  email: string | null
-  message: string | null
-  source: string | null
-  status: string | null
-  notes?: string | null
-  contacted_at?: string | null
-  updated_at?: string | null
-  created_at: string
-}
-
 interface Props {
   email: string
   /** Performance del mes vs el anterior. Null si no se pudo calcular. */
@@ -229,7 +215,6 @@ interface Props {
   leadsCount: number
   followersCount?: number
   marksCount?: number
-  leads?: Lead[]
   totalWatchers: number
   viewPercentile: number
   provincialRank: { position: number; total: number; province: string }
@@ -270,7 +255,7 @@ type TabKey = 'resumen' | 'leads' | 'remates' | 'preofertas' | 'editar' | 'resul
 
 export default function DashboardClient({
   email, consignataria, claims, scrapedAuctions, ownerAuctions: initialOwnerAuctions,
-  auctionResults, viewCount, whatsappClicks, leadsCount, followersCount = 0, leads = [], provincialRank, completedFields, subscription, plan = PLAN_FREE, origenVisitas = null, vistaAdmin = null, preofertasFirma = [], ofertasFirma = [], resultadosVR = null, busquedasGoogle = null, frigorifico, frigoClaims = [],
+  auctionResults, viewCount, whatsappClicks, leadsCount, followersCount = 0, provincialRank, completedFields, subscription, plan = PLAN_FREE, origenVisitas = null, vistaAdmin = null, preofertasFirma = [], ofertasFirma = [], resultadosVR = null, busquedasGoogle = null, frigorifico, frigoClaims = [],
   frigoProducts = [], frigoRfqs = [], frigoIsPro = false,
   alcanceMail = 0, performance = null, distribucion = null, benchmark = null, cartera = null, territorio = null, territorioTitular = '', participacion = null, hayDatosMag = false, agenda = null,
 }: Props) {
@@ -363,7 +348,6 @@ export default function DashboardClient({
     .filter((a) => a.date >= hoy)
     .sort((a, b) => a.date.localeCompare(b.date) || (a.time ?? '').localeCompare(b.time ?? ''))
   const esPro = tierLabel !== 'FREE'
-  const consultasRecientes = leads.filter((l) => Date.now() - new Date(l.created_at).getTime() < 7 * 86_400_000).length
   const [compartirInicio, setCompartirInicio] = useState<null | (typeof proximos)[number] | 'firma'>(null)
 
   const tabs: { key: TabKey; label: string; count?: number; icon: React.ReactNode }[] = [
@@ -371,7 +355,7 @@ export default function DashboardClient({
   ]
   if (consignataria?.verified) {
     tabs.push({ key: 'remates', label: 'Remates', count: proximos.length, icon: <CalendarDays className="h-[18px] w-[18px]" /> })
-    tabs.push({ key: 'leads', label: 'Consultas', count: consultasRecientes, icon: <Inbox className="h-[18px] w-[18px]" /> })
+    tabs.push({ key: 'leads', label: 'Consultas', count: leadsCount, icon: <Inbox className="h-[18px] w-[18px]" /> })
     tabs.push({ key: 'resultados', label: 'Resultados', icon: <BarChart3 className="h-[18px] w-[18px]" /> })
     tabs.push({ key: 'estadisticas', label: 'Estadísticas', icon: <TrendingUp className="h-[18px] w-[18px]" /> })
     tabs.push({ key: 'editar', label: 'Mi ficha', icon: <Pencil className="h-[18px] w-[18px]" /> })
@@ -417,8 +401,6 @@ export default function DashboardClient({
     : ''
   const sugerencias: { id: string; texto: React.ReactNode; boton: string; accion: () => void }[] = []
   if (consignataria?.verified) {
-    const nuevas = leads.filter((l) => (l.status ?? 'new') === 'new' && Date.now() - new Date(l.created_at).getTime() < 14 * 86_400_000).length
-    if (nuevas > 0) sugerencias.push({ id: 'consultas', texto: <><strong className="text-ink">{nuevas === 1 ? 'Tenés una consulta nueva.' : `Tenés ${nuevas} consultas nuevas.`}</strong> {esPro ? 'Contestá rápido: el productor suele escribirle a varias casas.' : 'Mirá qué te preguntaron.'}</>, boton: 'Ver consultas', accion: () => irA('leads') })
     if (prox && diasAlProx != null && diasAlProx <= 14) {
       sugerencias.push({
         id: 'compartir',
@@ -611,8 +593,8 @@ export default function DashboardClient({
                 </ul>
               )}
             </Tarjeta>
-            <Tarjeta titulo="Consultas" accion={leads.length > 0 ? <button onClick={() => irA('leads')} className="font-medium text-accent hover:underline">Ver todas</button> : undefined} className="xl:col-span-2">
-              <ConsultasLista consultas={leads} esPro={esPro} max={3} />
+            <Tarjeta titulo="Consultas" className="xl:col-span-2">
+              <ConsultasLista consultas={leadsCount} whatsapp={whatsappClicks} />
             </Tarjeta>
           </div>
         </>
@@ -682,17 +664,16 @@ export default function DashboardClient({
       {/* ============ CONSULTAS ============ */}
       {seccion === 'leads' && consignataria?.verified && (
         <>
-          {encabezado('Consultas', 'Productores que te escribieron desde tu perfil, la ficha de un remate o una pre-oferta. También te llegan por mail.')}
+          {encabezado('Consultas', 'Cuántas consultas generaron tu perfil, tu página y tus remates. Las responde consignatarias.com.')}
           <Tarjeta>
-            <ConsultasLista consultas={leads} esPro={esPro} />
+            <ConsultasLista consultas={leadsCount} whatsapp={whatsappClicks} />
           </Tarjeta>
           {ofertasFirma.length > 0 && (
-            <Tarjeta titulo="Ofertas en tus pre-ofertas" bajada="Cada oferta trae el contacto del interesado." accion={<button onClick={() => irA('remates')} className="font-medium text-accent hover:underline">Ver por remate</button>}>
+            <Tarjeta titulo="Ofertas en tus pre-ofertas" bajada="El lote y el monto ofrecido. Al interesado lo contacta consignatarias.com." accion={<button onClick={() => irA('remates')} className="font-medium text-accent hover:underline">Ver por remate</button>}>
               <ul className="divide-y divide-terminal-border">
                 {ofertasFirma.slice(0, 10).map((o) => (
                   <li key={o.id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3 text-sm">
-                    <span className="font-medium text-ink">{o.nombre ?? 'Sin nombre'}</span>
-                    <span className="text-zinc-500">{o.lote_titulo}</span>
+                    <span className="font-medium text-ink">{o.lote_titulo ?? 'Lote'}</span>
                     <span className="tabular-nums text-ink">{o.monto != null ? `$ ${fmt(o.monto)}` : 'Sin monto'}</span>
                   </li>
                 ))}

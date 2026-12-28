@@ -132,7 +132,7 @@ export default async function PreofertaFirmaPage({ params }: Props) {
       </section>
 
       <p className="mt-6 text-xxs text-zinc-500 leading-relaxed">
-        Tus datos le llegan solo a {p.consignataria_nombre}; no se publican. consignatarias.com.ar no es parte de la operación.
+        Tus datos los recibe consignatarias.com.ar: no se publican ni se los pasamos a {p.consignataria_nombre}, que ve solo el lote y el monto ofrecido.
       </p>
     </div>
   )

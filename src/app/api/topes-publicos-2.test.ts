@@ -6,7 +6,7 @@ vi.mock('@/lib/rate-limit-db', () => ({ enforceRateLimit: m.tope, clientIp: () =
 vi.mock('@/lib/supabase', () => ({ requireServiceClient: () => ({ from: () => ({ insert: m.insert }) }) }))
 vi.mock('@/lib/supabase-server', () => ({ createClient: vi.fn() }))
 vi.mock('@/lib/karma-ledger', () => ({ awardValueEventKarma: m.karma }))
-vi.mock('@/lib/email', () => ({ sendLeadAlert: m.alerta, LEAD_ALERT_TO: 'ops@example.test' }))
+vi.mock('@/lib/email', () => ({ sendLeadAlert: m.alerta, sendProducerLeadOps: m.alerta, sendProducerLeadConfirmation: m.alerta, LEAD_ALERT_TO: 'ops@example.test' }))
 vi.mock('@/lib/ops', () => ({ enviarEnSegundoPlano: vi.fn() }))
 vi.mock('@/lib/features', () => ({ getConsignatariaPlanStatus: vi.fn() }))
 

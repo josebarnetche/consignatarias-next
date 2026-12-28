@@ -121,7 +121,7 @@ export default function OrigenVisitas({ d }: { d: Datos }) {
       </div>
 
       <p className="mt-3 text-[10px] leading-snug text-zinc-600">
-        Una visita anónima no tiene nombre: el quién con nombre y teléfono son tus leads.
+        Son totales: una visita no tiene nombre y no compartimos los datos de nadie.
         No contamos robots ni buscadores que rastrean el sitio.
       </p>
     </div>

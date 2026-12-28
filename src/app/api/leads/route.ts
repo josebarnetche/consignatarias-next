@@ -1,8 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { requireServiceClient } from '@/lib/supabase'
-import { sendLeadAlert, LEAD_ALERT_TO } from '@/lib/email'
+import { sendProducerLeadOps, sendProducerLeadConfirmation } from '@/lib/email'
 import { enviarEnSegundoPlano } from '@/lib/ops'
 import { getConsignatariaPlanStatus } from '@/lib/features'
+import { triageLead } from '@/lib/leads/triage'
+import { whatsappLink } from '@/lib/leads/routing'
 import { z } from 'zod'
 import crypto from 'crypto'
 import { clientIp, enforceRateLimit } from '@/lib/rate-limit-db'
@@ -18,10 +21,44 @@ const leadSchema = z.object({
 })
 
 /**
+ * Intención con la que entra a la cola de Memola una consulta dirigida a una firma.
+ * `consignar` es la más cercana de las que acepta `producer_leads` (el CHECK de la
+ * tabla no tiene una "consulta a una firma") y no hace falta migración para usarla.
+ */
+const INTENT_CONSULTA_FIRMA = 'consignar'
+
+/** Nombre que lleva la fila de conteo en `consignataria_leads` (la columna es NOT NULL). */
+const NOMBRE_FILA_CONTEO = 'Consulta'
+
+/** `source` en `producer_leads`: `consulta_firma:<origen>:<slug>`, con el tope de 80 del endpoint hermano. */
+function sourceConsultaFirma(origen: string, slug: string): string {
+  return `consulta_firma:${origen}:${slug}`.slice(0, 80)
+}
+
+// producer_leads todavía no está en database.types → cliente sin tipar.
+function db(): SupabaseClient {
+  return requireServiceClient() as unknown as SupabaseClient
+}
+
+/**
  * POST /api/leads
- * 
- * Submit a lead/inquiry for a consignataria.
- * Captured before WhatsApp redirect for follow-up.
+ *
+ * Consulta de un productor desde el perfil de una firma, su página (`go_landing`) o la
+ * ficha de un remate.
+ *
+ * DESDE EL 25-12-2026 LOS DATOS NO LE LLEGAN A LA FIRMA (decisión legal «opción A»,
+ * 22-12-2026). Antes la consulta se guardaba completa en `consignataria_leads` y la
+ * firma recibía un mail con el nombre, el teléfono, el email y el mensaje (completos
+ * si era PRO). Ahora:
+ *
+ *  1. La consulta entra a la cola de Memola, `producer_leads`, igual que las del
+ *     formulario corto (`/api/producer-leads`): triage, aviso a Memola y acuse de
+ *     recibo al productor si dejó email. La trabaja consignatarias.com.
+ *  2. En `consignataria_leads` queda una fila SIN datos personales (sin nombre real,
+ *     teléfono, email ni mensaje) para que la firma vea el total de consultas que
+ *     generó su ficha. Esa fila también sostiene el tope de 3 consultas por IP y por
+ *     firma por día.
+ *  3. A la firma no se le manda nada.
  */
 export async function POST(req: NextRequest) {
   try {
@@ -45,9 +82,8 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    // Hash IP for rate limiting (privacy-preserving)
-    // El tope de abajo es por firma: cambiando el slug se evitaba y cada consulta manda un
-    // correo (a la firma o a nosotros). Este es por IP, para todas las firmas juntas.
+    // El tope de abajo es por firma: cambiando el slug se evitaba y cada consulta manda
+    // un correo. Este es por IP, para todas las firmas juntas.
     const tope = await enforceRateLimit({ action: 'leads', identity: `ip:${clientIp(req)}`, limit: 15, windowSeconds: 3600 })
     if (!tope.ok) {
       return NextResponse.json({ error: 'Demasiadas consultas. Intentá de nuevo más tarde.' }, { status: 429 })
@@ -57,7 +93,7 @@ export async function POST(req: NextRequest) {
     const ip = forwarded?.split(',')[0] || 'unknown'
     const ipHash = crypto.createHash('sha256').update(ip + slug).digest('hex').slice(0, 16)
 
-    const supabase = requireServiceClient()
+    const supabase = db()
 
     // Rate limit: max 3 leads per IP per consignataria per day
     const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
@@ -75,79 +111,100 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    // Insert lead
-    const { error } = await supabase
-      .from('consignataria_leads')
+    // 1 · COLA DE MEMOLA. Mismo triage que /api/producer-leads: lo dudoso entra en
+    // `needs_review` y lo mira una persona; nunca se descarta solo. Una consulta a una
+    // firma casi nunca trae provincia ni cabezas, así que lo normal es que entre en
+    // revisión: no se inventa la zona del productor con la de la firma.
+    const triage = triageLead({ intent: INTENT_CONSULTA_FIRMA, message, name, email, phone })
+    const destino = `Consulta dirigida a la firma ${slug}${remateId ? ` (remate ${remateId})` : ''}.`
+    const { data: inserted, error } = await supabase
+      .from('producer_leads')
       .insert({
-        consignataria_slug: slug,
+        intent: INTENT_CONSULTA_FIRMA,
         name,
         phone: phone || null,
         email: email || null,
         message: message || null,
-        source,
-        remate_id: remateId || null,
+        source: sourceConsultaFirma(source, slug),
+        status: triage.status,
+        notes: triage.motivo ? `${triage.motivo} · ${destino}` : destino,
         ip_hash: ipHash,
       })
+      .select('id')
+      .single()
 
-    if (error) {
+    if (error || !inserted) {
       console.error('Lead insert error:', error)
       return NextResponse.json({ error: 'Error al guardar consulta' }, { status: 500 })
     }
+    const leadId = (inserted as { id: number }).id
 
-    // Alerta instantánea a la firma (solo si el perfil está reclamado). El contacto
-    // va completo si es PRO (featured), enmascarado si no → empuja la conversión.
+    // 2 · CONTEO PARA LA FIRMA, sin datos personales. Best-effort: si falla, la
+    // consulta ya está guardada en la cola y el productor no tiene por qué enterarse.
+    const { error: errorConteo } = await supabase.from('consignataria_leads').insert({
+      consignataria_slug: slug,
+      name: NOMBRE_FILA_CONTEO,
+      phone: null,
+      email: null,
+      message: null,
+      source,
+      remate_id: remateId || null,
+      ip_hash: ipHash,
+    })
+    if (errorConteo) console.error('[leads] no se pudo sumar la consulta al total de la firma:', errorConteo)
+
+    // 3 · AVISOS. A Memola, con el contacto completo (es alerta interna) y la firma
+    // como candidata para rutear; al productor, el acuse de recibo si dejó email. A la
+    // firma, nada.
     try {
       const { data: cons } = await supabase
         .from('consignatarias')
-        .select('display_name, claimed_by_email, featured')
+        .select('display_name, province, location, phone, whatsapp')
         .eq('canonical_slug', slug)
         .maybeSingle()
-      const owner = (cons as { display_name?: string; claimed_by_email?: string | null; featured?: boolean } | null)
-      const consignataria = owner?.display_name || slug
+      const firma = cons as {
+        display_name?: string | null
+        province?: string | null
+        location?: string | null
+        phone?: string | null
+        whatsapp?: string | null
+      } | null
+      const { isPro } = await getConsignatariaPlanStatus(slug)
+      const waText = `Hola, tengo un productor que consultó por tu firma en consignatarias.com. ¿Te lo paso?`
 
-      if (owner?.claimed_by_email) {
-        // El estado PRO sale de la fuente ÚNICA, no de `featured` a secas: una firma
-        // que PAGA pero no está destacada a mano tiene `featured=false`, y con el
-        // chequeo viejo recibía su propio lead ENMASCARADO. Es el mismo bug de
-        // "fuente PRO duplicada" que se corrigió en el resto del código en julio y
-        // que acá había quedado vivo.
-        const { isPro } = await getConsignatariaPlanStatus(slug)
-
-        // Firma reclamada: le llega a ella (gated PRO) y Jose queda copiado en bcc.
-        //
-        // Va dentro de `waitUntil`: en Vercel la función muere al devolver la
-        // respuesta y un `void` suelto pierde el envío en silencio — o sea, el aviso
-        // del lead podía no llegarle nunca a la firma sin que nadie se enterara.
-        enviarEnSegundoPlano(
-          sendLeadAlert({
-            to: owner.claimed_by_email,
-            bcc: LEAD_ALERT_TO,
-            consignataria,
-            slug,
-            isPro,
-            lead: { name, phone, email, message },
-          }),
-        )
-      } else {
-        // Sin reclamar: no hay inbox de la firma → el lead va directo a Jose, con
-        // contacto completo (es alerta interna, no la ve la firma).
-        enviarEnSegundoPlano(
-          sendLeadAlert({
-            to: LEAD_ALERT_TO,
-            consignataria,
-            slug,
-            isPro: true,
-            lead: { name, phone, email, message },
-          }),
-        )
-      }
+      enviarEnSegundoPlano(
+        sendProducerLeadOps({
+          leadId,
+          intent: INTENT_CONSULTA_FIRMA,
+          source: sourceConsultaFirma(source, slug),
+          lead: { name, phone, email, message },
+          matches: [
+            {
+              displayName: firma?.display_name || slug,
+              slug,
+              province: firma?.province ?? null,
+              location: firma?.location ?? null,
+              featured: isPro,
+              contactable: !!(firma?.phone || firma?.whatsapp),
+              phone: firma?.phone ?? null,
+              waLink: whatsappLink(firma?.whatsapp || firma?.phone, waText),
+            },
+          ],
+        }),
+      )
     } catch (e) {
       console.error('Lead alert error:', e)
     }
 
+    if (email) {
+      enviarEnSegundoPlano(
+        sendProducerLeadConfirmation({ to: email, name, intent: INTENT_CONSULTA_FIRMA }),
+      )
+    }
+
     return NextResponse.json({
       success: true,
-      message: 'Recibimos tu consulta. Te respondemos por el contacto que dejaste.'
+      message: 'Recibimos tu consulta. Te respondemos desde consignatarias.com por el contacto que dejaste.'
     })
   } catch (error) {
     console.error('Lead API error:', error)

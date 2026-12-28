@@ -261,7 +261,8 @@ export async function sendPreofertaAlert(opts: {
 
 // Copy de PRO verificado contra el código el 17-10-2026: sello ★ PRO (no "verificado",
 // eso sale de reclamar el perfil), primera en directorio/muro, remates resaltados,
-// primera en el newsletter semanal, leads con nombre y contacto, panel de quién te mira.
+// primera en el newsletter semanal. Desde el 25-12-2026 la firma NO recibe datos de
+// productores (decisión legal «opción A»): ni leads con nombre y contacto, ni quién la mira.
 export async function sendConsignatariaProWelcome(email: string, displayName: string, slug: string) {
   const resend = await getResend()
   if (!resend) return
@@ -833,14 +834,14 @@ export async function sendMonthlyMetrics(
         <table role="presentation" style="width:100%;border-collapse:collapse;margin:0 0 18px">
           ${fila('Vistas de tu perfil', n(datos.vistas), 'sin contar robots ni buscadores que rastrean')}
           ${fila('Visitas desde asistentes de IA', n(datos.visitasIA), 'ChatGPT, Copilot, Gemini… que llegaron a tu ficha')}
-          ${fila('Consultas recibidas', n(datos.consultas), 'productores que dejaron sus datos en tu perfil o tu página')}
+          ${fila('Consultas recibidas', n(datos.consultas), 'consultas que generaron tu perfil o tu página; las responde consignatarias.com')}
           ${fila('Envíos con tus remates', n(datos.envios), datos.salidas > 0 ? `newsletter semanal, en ${datos.salidas} ${datos.salidas === 1 ? 'salida' : 'salidas'}` : 'newsletter semanal')}
           ${fila('Productores que siguen tu casa', n(datos.seguidores), 'total a fin de mes')}
           ${datos.google ? fila('Veces que tu ficha apareció en Google', n(datos.google.impresiones), datos.google.top.length ? `buscaron: ${datos.google.top.map((q) => escapeHtml(q)).join(' · ')}` : 'últimos 28 días · Search Console') : ''}
         </table>
         <p style="color:#71717a;font-size:12px;line-height:1.6;margin:0 0 18px">
           ${datos.esPro
-            ? 'En tu panel tenés el detalle: de dónde llegan las visitas, las consultas con su contacto y cada envío.'
+            ? 'En tu panel tenés el detalle: de dónde llegan las visitas, cuántas consultas generó tu ficha y cada envío.'
             : 'En tu panel tenés el detalle: cuántas visitas tuvo tu ficha y desde dónde llegaron.'}
         </p>
         <div style="margin:20px 0;text-align:center">
@@ -4000,10 +4001,14 @@ export async function sendExpoMercedesAviso(opts: ExpoMercedesAvisoOpts) {
 /* ------------------------------------------------------------------ */
 
 /**
- * Aviso de oferta nueva sobre un lote que cargó la firma. Va al `claimed_by_email` de
- * la firma con replyTo al interesado (si dejó mail), y en BCC a LEAD_ALERT_TO como
- * cualquier lead. Si la firma no tiene dueño (no debería pasar: publicar exige panel),
- * cae directo a LEAD_ALERT_TO para que el contacto no se pierda.
+ * Aviso de oferta nueva sobre un lote que cargó la firma. Salen DOS correos:
+ *  · a la firma (`claimed_by_email`): el lote, el remate y el monto, SIN nombre,
+ *    teléfono, email ni mensaje del interesado y sin replyTo hacia él (decisión legal
+ *    «opción A», 22-12-2026: los datos de un productor no le llegan a la firma);
+ *  · a LEAD_ALERT_TO (Memola): la oferta completa con replyTo al interesado. Es quien
+ *    lo contacta.
+ * Si la firma no tiene dueño (no debería pasar: publicar exige panel), sale solo el de
+ * Memola.
  *
  * Transaccional 1:1 disparado por una acción del interesado, igual que el RFQ de
  * frigoríficos y la consulta a proveedores: sin List-Unsubscribe, como esos.
@@ -4025,34 +4030,53 @@ export async function sendPreofertaFirmaOferta(opts: {
   if (!resend) return
   const e = escapeHtml
   const fmt = (n: number) => '$ ' + n.toLocaleString('es-AR')
-  const filas: [string, string | null][] = [
-    ['Interesado', opts.nombre],
-    ['Teléfono', opts.telefono],
-    ['Email', opts.email],
-    ['Ofrece', opts.monto != null ? fmt(opts.monto) : 'Sin monto — quiere que lo contacten'],
-    ['Mensaje', opts.mensaje],
-  ]
-  const tabla = filas
-    .filter(([, v]) => v)
-    .map(([k, v]) => `<tr><td style="color:#71717a;font-size:12px;padding:4px 14px 4px 0;vertical-align:top;white-space:nowrap">${e(k)}</td><td style="color:#fafafa;font-size:13px;padding:4px 0">${e(String(v))}</td></tr>`)
-    .join('')
-  const to = opts.firmaEmail ? [opts.firmaEmail] : LEAD_ALERT_TO
+  const tablaDe = (filas: [string, string | null][]) =>
+    filas
+      .filter(([, v]) => v)
+      .map(([k, v]) => `<tr><td style="color:#71717a;font-size:12px;padding:4px 14px 4px 0;vertical-align:top;white-space:nowrap">${e(k)}</td><td style="color:#fafafa;font-size:13px;padding:4px 0">${e(String(v))}</td></tr>`)
+      .join('')
+  const encabezado = `
+      <p style="color:#38bdf8;font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 6px">Nueva pre-oferta</p>
+      <h2 style="color:#fafafa;font-size:19px;font-weight:700;margin:0 0 4px">${e(opts.lote)}</h2>
+      <p style="color:#a1a1aa;font-size:13px;margin:0 0 16px">${e(opts.remate)} &middot; remate del ${e(opts.fechaRemate)} &middot; ${e(opts.firmaNombre)}</p>`
+  const subject = `Pre-oferta — ${opts.lote} · ${opts.remate}`
+
+  // A la firma: el lote y el monto. Sin datos del interesado y sin replyTo hacia él.
+  if (opts.firmaEmail) {
+    try {
+      await resend.emails.send({
+        from: FROM,
+        to: [opts.firmaEmail],
+        subject,
+        html: darkEmailShell(`${encabezado}
+      <table style="border-collapse:collapse;margin:0 0 18px">${tablaDe([['Ofrece', opts.monto != null ? fmt(opts.monto) : 'Sin monto']])}</table>
+      <p style="color:#a1a1aa;font-size:12px;line-height:1.7;margin:0 0 8px">La oferta no es vinculante. Los datos del interesado los recibe consignatarias.com, que es quien lo contacta: no se publican ni se comparten.</p>
+      <p style="margin:16px 0 0"><a href="${APP_URL}/dashboard" style="color:#38bdf8">Ver todas las ofertas en tu panel &rarr;</a></p>
+      <p style="margin:6px 0 0"><a href="${e(opts.fichaUrl)}" style="color:#38bdf8">Ver la pre-oferta publicada &rarr;</a></p>
+    `),
+      })
+    } catch {
+      /* el envío queda registrado como error en ops_events por conEnvioRegistrado */
+    }
+  }
+
+  // A Memola: la oferta completa, para contactar al interesado.
   try {
     await resend.emails.send({
       from: FROM,
-      to,
-      ...(opts.firmaEmail ? { bcc: LEAD_ALERT_TO } : {}),
+      to: LEAD_ALERT_TO,
       ...(opts.email ? { replyTo: opts.email } : {}),
-      subject: `Pre-oferta — ${opts.lote} · ${opts.remate}`,
-      html: darkEmailShell(`
-      <p style="color:#38bdf8;font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 6px">Nueva pre-oferta</p>
-      <h2 style="color:#fafafa;font-size:19px;font-weight:700;margin:0 0 4px">${e(opts.lote)}</h2>
-      <p style="color:#a1a1aa;font-size:13px;margin:0 0 16px">${e(opts.remate)} &middot; remate del ${e(opts.fechaRemate)} &middot; ${e(opts.firmaNombre)}</p>
-      <table style="border-collapse:collapse;margin:0 0 18px">${tabla}</table>
-      <p style="color:#a1a1aa;font-size:12px;line-height:1.7;margin:0 0 8px">La oferta no es vinculante: es un interesado que quiere hablar antes del remate. Contactalo directo${opts.email ? ' — si respondés este mail, le llega a él' : ''}.</p>
-      <p style="margin:16px 0 0"><a href="${APP_URL}/dashboard" style="color:#38bdf8">Ver todas las ofertas en tu panel &rarr;</a></p>
+      subject,
+      html: darkEmailShell(`${encabezado}
+      <table style="border-collapse:collapse;margin:0 0 18px">${tablaDe([
+        ['Interesado', opts.nombre],
+        ['Teléfono', opts.telefono],
+        ['Email', opts.email],
+        ['Ofrece', opts.monto != null ? fmt(opts.monto) : 'Sin monto — quiere que lo contacten'],
+        ['Mensaje', opts.mensaje],
+      ])}</table>
+      <p style="color:#a1a1aa;font-size:12px;line-height:1.7;margin:0 0 8px">Alerta interna: la firma recibió solo el lote y el monto. Al interesado lo contacta consignatarias.com${opts.email ? ' — si respondés este mail, le llega a él' : ''}.</p>
       <p style="margin:6px 0 0"><a href="${e(opts.fichaUrl)}" style="color:#38bdf8">Ver la pre-oferta publicada &rarr;</a></p>
-      <p style="color:#52525b;font-size:11px;margin:22px 0 0;border-top:1px solid #27272a;padding-top:12px">consignatarias.com — el contacto del interesado no se publica: solo lo ves vos.</p>
     `),
     })
   } catch {

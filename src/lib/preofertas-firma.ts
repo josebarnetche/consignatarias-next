@@ -42,17 +42,17 @@ export interface PreofertaFirma {
   lotes: LoteFirma[]
 }
 
-/** Lo que la firma ve de cada oferta. Solo sale hacia el dueño: nunca a una página pública. */
+/**
+ * Lo que la firma ve de cada oferta: el lote, el monto y la fecha. Desde el 25-12-2026
+ * NO lleva nombre, teléfono, email ni mensaje del interesado (decisión legal «opción
+ * A»): esos datos quedan en consignatarias.com, que es quien contacta al interesado.
+ */
 export interface OfertaRecibida {
   id: string
   preoferta_id: string
   lote_id: string | null
   lote_titulo: string | null
-  nombre: string | null
-  telefono: string | null
-  email: string | null
   monto: number | null
-  mensaje: string | null
   fecha: string
 }
 
@@ -125,7 +125,8 @@ export async function getPreofertaDeFirma(db: ServiceClient, slug: string, id: s
 
 /**
  * Las ofertas que recibió la firma, en todas sus pre-ofertas, la más nueva primero.
- * Trae el contacto del interesado: SOLO para el panel del dueño.
+ * Sin datos del interesado: ni siquiera se leen de la base, así no pueden viajar al
+ * panel ni a la API del dueño por descuido.
  */
 export async function getOfertasDeFirma(db: ServiceClient, slug: string): Promise<OfertaRecibida[]> {
   const preofertas = await getPreofertasDeFirma(db, slug)
@@ -135,7 +136,7 @@ export async function getOfertasDeFirma(db: ServiceClient, slug: string): Promis
 
   const { data } = await db
     .from('preoferta_bids')
-    .select('id, preoferta_firma_id, lote_firma_id, bidder_name, bidder_phone, bidder_email, amount, mensaje, created_at')
+    .select('id, preoferta_firma_id, lote_firma_id, amount, created_at')
     .in('preoferta_firma_id', preofertas.map((p) => p.id))
     .order('created_at', { ascending: false })
     .limit(1000)
@@ -144,11 +145,7 @@ export async function getOfertasDeFirma(db: ServiceClient, slug: string): Promis
     preoferta_id: b.preoferta_firma_id ?? '',
     lote_id: b.lote_firma_id,
     lote_titulo: b.lote_firma_id ? tituloLote.get(b.lote_firma_id) ?? null : null,
-    nombre: b.bidder_name,
-    telefono: b.bidder_phone,
-    email: b.bidder_email,
     monto: b.amount == null ? null : Number(b.amount),
-    mensaje: b.mensaje,
     fecha: b.created_at,
   }))
 }

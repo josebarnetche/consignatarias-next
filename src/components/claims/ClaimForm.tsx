@@ -215,7 +215,7 @@ export default function ClaimForm({ slug, displayName }: ClaimFormProps) {
             </li>
             <li className="flex items-center gap-2">
               <span className="text-positive">✓</span>
-              Recibís consultas de compradores
+              Ves cuántas consultas y visitas genera tu ficha
             </li>
             <li className="flex items-center gap-2">
               <span className="text-positive">✓</span>

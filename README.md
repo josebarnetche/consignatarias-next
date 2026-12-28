@@ -233,7 +233,7 @@ Lo que desbloqueás reclamando el perfil:
 ### El panel de la firma (`/dashboard`)
 
 Pensado para una firma que no quiere llenar formularios (v1.231 → v1.233). Siete secciones por
-utilidad: **Inicio** (qué hacer hoy, tu alcance, próximos remates, últimas consultas), **Remates**,
+utilidad: **Inicio** (qué hacer hoy, tu alcance, próximos remates, total de consultas), **Remates**,
 **Consultas**, **Resultados**, **Estadísticas**, **Mi ficha** y **Mi plan**.
 
 - **Cargar un remate se completa solo**: los remates que el sitio ya encontró en tu web se eligen con
@@ -241,11 +241,29 @@ utilidad: **Inicio** (qué hacer hoy, tu alcance, próximos remates, últimas co
   guardar ves cuántos días faltan y en qué mail semanal sale, y a cuántos productores le llega.
 - **Compartir**: tarjeta 1080×1350 y QR generados en el navegador, listos para WhatsApp, estados o
   imprimir, con UTM para medir lo que trae cada uno.
-- **Pre-ofertas por remate**: se abren desde el remate y cada lote se carga en una línea.
-- **Consultas** como lista, con WhatsApp y llamada a un toque. El productor también consulta desde
-  la ficha de cada remate.
+- **Pre-ofertas por remate**: se abren desde el remate y cada lote se carga en una línea. La firma
+  ve el lote, el monto y la fecha de cada oferta, no los datos de quien ofertó.
+- **Consultas** en totales: cuántas consultas y cuántos contactos por WhatsApp generó la ficha en
+  30 días. Los datos del productor no le llegan a la firma (ver abajo).
 - **Resultados** en tres pasos (remate, una línea por categoría, listo), con los totales calculados.
 - Solo dato real: una cuenta nueva arranca en cero.
+
+### Los datos del productor no le llegan a la firma (desde el 25-12-2026)
+
+Decisión legal del 22-12-2026 («opción A»). Lo que un productor deja en el sitio lo recibe y lo
+trabaja consignatarias.com; la firma ve totales.
+
+- **Botón de WhatsApp** (`/api/track/whatsapp`): solo cuenta el clic, anónimo, en `whatsapp_clicks`.
+  Ya no guarda el nombre ni el email de la cuenta del visitante ni le avisa a la firma.
+- **Consulta a una firma** (`/api/leads`, desde el perfil, su página o la ficha de un remate): entra
+  a la cola de Memola (`producer_leads`, `intent='consignar'`,
+  `source='consulta_firma:<origen>:<slug>'`) con el mismo triage que `/api/producer-leads`, aviso
+  interno y acuse de recibo al productor si dejó email. En `consignataria_leads` queda una fila sin
+  datos personales que solo suma al total de la firma. A la firma no le sale ningún correo.
+- **Pre-ofertas de la firma** (`/api/preoferta/firma`): la firma recibe el lote y el monto; el
+  contacto del interesado le llega solo a Memola.
+- **Panel** (`/dashboard`): no lee ni una fila de consultas, solo el total. Las filas viejas siguen
+  en la base y solo cuentan.
 
 ### PRO Consignataria: El Corredor con tu marca
 

@@ -69,7 +69,7 @@ export default function PerformanceMes({ perf }: { perf: Performance }) {
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <Metrica titulo="visitas a tu perfil" cambio={cambios.vistas} />
         <Metrica titulo="contactos recibidos" cambio={cambios.contactos} />
-        <Metrica titulo="leads con datos" cambio={cambios.leads} />
+        <Metrica titulo="consultas por formulario" cambio={cambios.leads} />
       </div>
 
       {/* Desglose por canal — sólo si hubo contactos. */}

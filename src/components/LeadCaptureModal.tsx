@@ -202,7 +202,7 @@ export default function LeadCaptureModal({
               </div>
 
               <p className="mt-4 text-xs text-zinc-600 text-center">
-                Tus datos se envían solo a {consignatariaName}
+                Tus datos los recibe consignatarias.com, no {consignatariaName}: te respondemos nosotros.
               </p>
             </>
           )}

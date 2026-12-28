@@ -216,7 +216,7 @@ export default function RematesPanel({
         </div>
         <div className="flex shrink-0 flex-wrap gap-2">
           <BotonPrimario onClick={() => setHoja({ tipo: 'compartir', item: i })}>Compartir</BotonPrimario>
-          {/* Las pre-ofertas traen el contacto de terceros: solo con suscripción vigente. */}
+          {/* Pre-ofertas: solo con suscripción vigente. Las ofertas llegan sin datos del interesado (25-12-2026). */}
           {esPro && <BotonSecundario onClick={() => setHoja({ tipo: 'preofertas', item: i })}>Pre-ofertas</BotonSecundario>}
           {!soloLectura && <BotonSecundario onClick={() => setHoja({ tipo: 'editar', item: i })}>{i.propio ? 'Editar' : 'Completar'}</BotonSecundario>}
         </div>
@@ -743,12 +743,8 @@ function PreofertasRemate({
                   <ul className="mt-3 space-y-2 border-t border-terminal-border pt-3">
                     {deLote.map((o) => (
                       <li key={o.id} className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
-                        <span className="text-ink">{o.nombre ?? 'Sin nombre'}</span>
+                        <span className="text-zinc-500">{new Date(o.fecha).toLocaleDateString('es-AR', { day: 'numeric', month: 'short', timeZone: 'America/Argentina/Buenos_Aires' })}</span>
                         <span className="tabular-nums text-ink">{o.monto != null ? `$ ${fmt(o.monto)}` : 'Sin monto'}</span>
-                        <span className="w-full text-xs text-zinc-500">
-                          {o.telefono && <a href={`tel:${o.telefono.replace(/[^\d+]/g, '')}`} className="mr-3 text-accent">{o.telefono}</a>}
-                          {o.email && <a href={`mailto:${o.email}`} className="text-accent">{o.email}</a>}
-                        </span>
                       </li>
                     ))}
                   </ul>
