@@ -465,6 +465,10 @@ Guarda fecha, método, resultado, IP, país y navegador; del correo, solo el dom
 HMAC con `LOGIN_INTENTOS_SECRETO` (variable de entorno). La contraseña no pasa por el servidor.
 Retención 90 días con `purgar_login_attempts()`. Lógica en `src/lib/login-intentos.ts`.
 
+Dependencias con aviso de seguridad: se fijan con `pnpm.overrides` en `package.json` (por ejemplo,
+`postcss-selector-parser` 7.1.8 desde la v1.278.1). `domutils` sigue en 3.x a propósito: la versión
+corregida (4.1.0) es solo ESM y `cheerio`, que usan los scrapers, todavía no la acepta.
+
 API contract: [**/api-docs**](https://www.consignatarias.com.ar/api-docs).
 
 Menú móvil (`src/components/nav/MobileMenu.tsx`): el panel está siempre en el HTML para que Google vea
