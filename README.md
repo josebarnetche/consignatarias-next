@@ -366,7 +366,7 @@ Planes:
 | Growth | 100.000 req | ARS 451.000/mes |
 | Scale | 100K–5M req | A medida |
 
-Facturación mensual en ARS vía Rebill (anual –15%; exterior: transferencia o USDT al equivalente).
+Facturación mensual en ARS vía Rebill (anual –15%; exterior: transferencia o USDT al equivalente). El aviso de pago de Rebill (`/api/webhooks/rebill`) entiende el formato v3 (`payment.created`, `subscription.updated`) y el viejo; la traducción vive en `src/lib/rebill-webhook-evento.ts` (desde v1.277.1).
 
 También como **servidor MCP** para agentes IA: endpoint `https://www.consignatarias.com.ar/api/mcp`
 (**30 tools** con nombres en inglés y descripciones bilingües, los nombres viejos siguen como alias;

@@ -7,6 +7,12 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.277.1] — 2026-12-28 — Webhook de Rebill v3
+
+### Corregido
+- **Webhook de Rebill: ahora entiende los eventos que Rebill manda de verdad.** El handler esperaba `{ event, data }` con `payment.success`, `payment.failure` y `subscription.cancelled`. Según la doc oficial de Rebill v3 ([guía de webhooks](https://docs.rebill.com/guides/webhooks), [referencia](https://docs.rebill.com/api/reference/webhooks)), el sobre es `{ data, webhook }`, el tipo viaja en `webhook.event` y el pago llega como `payment.created` (aprobado o rechazado, según `data.payment.status`). Con un payload real el `switch` no entraba en ningún caso y el handler contestaba 200 sin otorgar nada. Nueva función pura `normalizarEventoRebill()` (`src/lib/rebill-webhook-evento.ts`): `payment.created` aprobado otorga, rechazado va al camino de pago fallido, cualquier otro status (`pending`, `refunded`, `chargeback`…) no otorga; `subscription.updated` a `cancelled` cancela y a `paused` pasa a past_due; `subscription.created` y el resto se registran como ignorados. La clave de dedup en v3 es el id del pago (o `webhook.logId`). El formato viejo pasa igual que antes, salvo que un `payment.success` con un `status` explícito no aprobado ya no otorga. Sin cambios en la verificación de firma ni en el fail-closed. Tests en `src/lib/rebill-webhook-evento.test.ts`.
+- Pendiente fuera del código: `REBILL_WEBHOOK_SECRET` debe tener el signing secret `whsec_…` (no el id `we_…`) y el webhook tiene que estar suscripto a `payment.created` y `subscription.updated`.
+
 ## [1.277.0] — 2026-12-27 — Guías de servicios por provincia
 
 ### Agregado
