@@ -16,6 +16,7 @@ import crypto from 'crypto'
 import { logEvent } from '@/lib/ops'
 import { asegurarReclamoPorPago } from '@/lib/claims/reclamo-por-pago'
 import { formaDelSecret } from '@/lib/rebill-firma'
+import { normalizarEventoRebill } from '@/lib/rebill-webhook-evento'
 
 // Verify Rebill webhook signature (HMAC-SHA256)
 /**
@@ -185,26 +186,44 @@ export async function POST(request: NextRequest) {
     })
     
     const payload = JSON.parse(rawBody)
-    const { event, data } = payload
+    // Rebill v3 manda `{ data, webhook: { event, logId } }` con `payment.created`;
+    // el handler se escribió para `{ event, data }` con `payment.success`. La
+    // normalización acepta las dos formas y exige pago aprobado antes de otorgar
+    // (ver src/lib/rebill-webhook-evento.ts).
+    const normalizado = normalizarEventoRebill(payload)
+    if (!normalizado.procesar) {
+      logEvent({
+        eventType: 'webhook_received',
+        status: 'ok',
+        route: '/api/webhooks/rebill',
+        statusCode: 200,
+        metadata: {
+          motivo: 'evento_ignorado',
+          evento: normalizado.eventoOriginal,
+          formato: normalizado.formato,
+          detalle: normalizado.motivo,
+        },
+      })
+      return NextResponse.json({ received: true, ignored: normalizado.motivo })
+    }
+    const event = normalizado.evento
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- el switch de abajo lee el contrato viejo sin tipar
+    const data: any = normalizado.datos
 
     const service = requireServiceClient()
 
     // Idempotency: dedup events. Rebill may retry on transient failures,
-    // and we never want to double-process. Prefer a stable id from the
-    // payload; fall back to a tuple hash if none is present.
-    const eventId: string =
-      payload?.id
-      || payload?.event_id
-      || payload?.event?.id
-      || data?.id
-      || `${event}|${data?.subscription_id ?? ''}|${payload?.timestamp ?? ''}`
+    // and we never want to double-process. La clave la arma la normalización:
+    // en v3, el id del pago (payment.created) o `webhook.logId`; en el formato
+    // viejo, la misma cadena de antes.
+    const eventId: string = normalizado.eventId
 
     const { error: dedupError } = await service
       .from('processed_webhook_events')
       .insert({
         event_id: eventId,
         source: 'rebill',
-        event_type: event ?? 'unknown',
+        event_type: normalizado.eventoOriginal,
       })
 
     if (dedupError) {
