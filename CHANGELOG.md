@@ -7,6 +7,12 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.278.1] — 2026-12-28 — postcss-selector-parser 7.1.8
+
+### Seguridad
+- `postcss-selector-parser` sube de 7.1.7 a 7.1.8 o más nueva (override en `package.json`) por el aviso de seguridad de severidad media que marcó Dependabot. Es una dependencia de la compilación de estilos, no del sitio en vivo.
+- Queda abierto `domutils` (2 avisos altos y 4 medios): la versión corregida, 4.1.0, es solo ESM y `cheerio` 1.2.0 (la última, que usan los scrapers) todavía pide `domutils` 3. Forzarla con un override puede romper los scrapers; se espera a que `cheerio` la adopte.
+
 ## [1.278.0] — 2026-12-28 — Los datos del productor ya no le llegan a la firma
 
 **Decisión legal «opción A» (22-12-2026).** Lo que un productor deja en el sitio (nombre, email, teléfono, mensaje) lo recibe y lo trabaja consignatarias.com. Las firmas ven solo totales. Motivo: el botón de WhatsApp le pasaba a la firma el email de la cuenta del productor sin avisarle, y la Ley 25.326 pide consentimiento previo para ceder datos a un tercero.
