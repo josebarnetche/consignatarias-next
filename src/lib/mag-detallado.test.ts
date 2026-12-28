@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import {
   SUBCAT_MAP,
   fechaObjetivoArg,
+  guardaDolarEnVivo,
   hayRuedaReciente,
   parseDetallado,
   ruedasAPedir,
@@ -115,5 +116,19 @@ describe('hayRuedaReciente', () => {
 
   it('cinco días seguidos sin rueda sí lo es', () => {
     expect(hayRuedaReciente(['2026-12-11'], '2026-12-17')).toBe(false)
+  })
+})
+
+describe('guardaDolarEnVivo', () => {
+  const ahora = new Date('2026-12-28T06:16:45Z') // 03:16 ART: el cron leería el 27-12
+  it('guarda en la corrida programada, sin fecha pedida', () => {
+    expect(guardaDolarEnVivo(null, ahora)).toBe(true)
+  })
+  it('guarda si la fecha pedida es la que el cron leería hoy', () => {
+    expect(guardaDolarEnVivo('2026-12-27', ahora)).toBe(true)
+  })
+  it('no guarda en una recarga de un día viejo (caso real del 28-12-2026)', () => {
+    expect(guardaDolarEnVivo('2026-11-11', ahora)).toBe(false)
+    expect(guardaDolarEnVivo('2026-09-01', ahora)).toBe(false)
   })
 })

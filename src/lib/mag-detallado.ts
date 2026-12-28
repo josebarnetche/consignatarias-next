@@ -132,6 +132,16 @@ export function fechaObjetivoArg(ahora: Date): string {
   return Number(v('hour')) < 12 ? isoMenosDias(hoy, 1) : hoy
 }
 
+/**
+ * ¿Se guarda el dólar en esta corrida? El dólar se pide EN VIVO, así que solo vale
+ * para la fecha que el cron leería hoy. Una recarga manual de un día viejo no lo
+ * toca: el 28-12-2026 tres recargas pisaron el dólar de 01-09, 11-11 y 27-11 con el
+ * del 28-12.
+ */
+export function guardaDolarEnVivo(fechaPedida: string | null, ahora: Date): boolean {
+  return !fechaPedida || fechaPedida === fechaObjetivoArg(ahora)
+}
+
 export function isoMenosDias(iso: string, dias: number): string {
   const d = new Date(`${iso}T12:00:00Z`)
   d.setUTCDate(d.getUTCDate() - dias)
