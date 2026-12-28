@@ -3,6 +3,7 @@ import { requireServiceClient } from '@/lib/supabase'
 import { authorizeCron } from '@/lib/cron-auth'
 import {
   fechaObjetivoArg,
+  guardaDolarEnVivo,
   hayRuedaReciente,
   isoMenosDias,
   parseDetallado,
@@ -137,6 +138,7 @@ export async function POST(req: NextRequest) {
     inmag_upserted: 0,
     novillito_upserted: 0,
     usd_upserted: 0,
+    usd_omitido: false,
     errors: [] as string[],
   }
 
@@ -292,54 +294,62 @@ export async function POST(req: NextRequest) {
     )
   }
 
-  // 3. USD blue today (dolarapi live endpoint) → usd_blue_history.
-  //    Today's date only; the historical backfill runs separately.
-  try {
-    const res = await fetch(URL_DOLAR_BLUE, { headers: { 'User-Agent': USER_AGENT } })
-    if (!res.ok) throw new Error(`HTTP ${res.status}`)
-    const json = (await res.json()) as { compra?: number; venta?: number }
-    if (typeof json.venta === 'number' || typeof json.compra === 'number') {
-      const { error } = await supabase.from('usd_blue_history').upsert(
-        [
-          {
-            date: targetDateIso,
-            compra: typeof json.compra === 'number' ? json.compra : null,
-            venta: typeof json.venta === 'number' ? json.venta : null,
-          },
-        ],
-        { onConflict: 'date' },
-      )
-      if (error) result.errors.push(`usd upsert: ${error.message}`)
-      else result.usd_upserted = 1
+  // El dólar se pide EN VIVO a dolarapi, así que solo se guarda cuando la fecha
+  // pedida es la de hoy. El 28-12-2026 tres recargas manuales (?date=2026-09-01,
+  // 2026-11-11 y 2026-11-27) pisaron el dólar de esos días con la cotización del
+  // 28-12. Para fechas viejas, el dólar se recarga con scripts/backfill-usd-oficial.mjs.
+  const guardaDolar = guardaDolarEnVivo(dateParam, new Date())
+  if (!guardaDolar) result.usd_omitido = true
+  if (guardaDolar) {
+    // 3. USD blue today (dolarapi live endpoint) → usd_blue_history.
+    //    Today's date only; the historical backfill runs separately.
+    try {
+      const res = await fetch(URL_DOLAR_BLUE, { headers: { 'User-Agent': USER_AGENT } })
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      const json = (await res.json()) as { compra?: number; venta?: number }
+      if (typeof json.venta === 'number' || typeof json.compra === 'number') {
+        const { error } = await supabase.from('usd_blue_history').upsert(
+          [
+            {
+              date: targetDateIso,
+              compra: typeof json.compra === 'number' ? json.compra : null,
+              venta: typeof json.venta === 'number' ? json.venta : null,
+            },
+          ],
+          { onConflict: 'date' },
+        )
+        if (error) result.errors.push(`usd upsert: ${error.message}`)
+        else result.usd_upserted = 1
+      }
+    } catch (err) {
+      result.errors.push(`usd fetch: ${err instanceof Error ? err.message : 'unknown'}`)
     }
-  } catch (err) {
-    result.errors.push(`usd fetch: ${err instanceof Error ? err.message : 'unknown'}`)
-  }
 
-  // 3b. USD OFICIAL today → usd_oficial_history (para las series largas en USD;
-  //     backfill 2006→hoy: scripts/backfill-usd-oficial.mjs).
-  try {
-    const res = await fetch(URL_DOLAR_OFICIAL, { headers: { 'User-Agent': USER_AGENT } })
-    if (!res.ok) throw new Error(`HTTP ${res.status}`)
-    const json = (await res.json()) as { compra?: number; venta?: number }
-    if (typeof json.venta === 'number' && json.venta > 0) {
-      const { error } = await supabase.from('usd_oficial_history').upsert(
-        [
-          {
-            date: targetDateIso,
-            venta: json.venta,
-            compra: typeof json.compra === 'number' ? json.compra : null,
-            source: 'dolarapi',
-          },
-        ],
-        { onConflict: 'date' },
+    // 3b. USD OFICIAL today → usd_oficial_history (para las series largas en USD;
+    //     backfill 2006→hoy: scripts/backfill-usd-oficial.mjs).
+    try {
+      const res = await fetch(URL_DOLAR_OFICIAL, { headers: { 'User-Agent': USER_AGENT } })
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      const json = (await res.json()) as { compra?: number; venta?: number }
+      if (typeof json.venta === 'number' && json.venta > 0) {
+        const { error } = await supabase.from('usd_oficial_history').upsert(
+          [
+            {
+              date: targetDateIso,
+              venta: json.venta,
+              compra: typeof json.compra === 'number' ? json.compra : null,
+              source: 'dolarapi',
+            },
+          ],
+          { onConflict: 'date' },
+        )
+        if (error) result.errors.push(`usd oficial upsert: ${error.message}`)
+      }
+    } catch (err) {
+      result.errors.push(
+        `usd fetch: ${err instanceof Error ? err.message : 'unknown'}`,
       )
-      if (error) result.errors.push(`usd oficial upsert: ${error.message}`)
     }
-  } catch (err) {
-    result.errors.push(
-      `usd fetch: ${err instanceof Error ? err.message : 'unknown'}`,
-    )
   }
 
   const allEmpty =

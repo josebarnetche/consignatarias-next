@@ -7,6 +7,12 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.278.5] — 2026-12-28 — La recarga de un día viejo ya no pisa el dólar
+
+### Corregido
+- `POST /api/cron/scrape-mag-detailed?date=` guardaba el dólar blue y el oficial **del momento** (dolarapi en vivo) con la fecha pedida. El 28-12-2026 tres recargas manuales (01-09, 11-11 y 27-11) dejaron esos días con la cotización del 28-12. Ahora el dólar solo se guarda cuando la fecha pedida es la que el cron leería hoy (`guardaDolarEnVivo()` en `src/lib/mag-detallado.ts`, con prueba); en una recarga vieja la respuesta trae `usd_omitido: true`.
+- Los valores ya pisados en `usd_blue_history` y `usd_oficial_history` se corrigen aparte en la base; este cambio solo evita que vuelva a pasar.
+
 ## [1.278.4] — 2026-12-28 — Aftosa 2027: fechas anunciadas por SENASA
 
 - `/calendario-sanitario-bovino` y el MCP informan las fechas que anunció el jefe de aftosa de SENASA para 2027 (primera campaña desde el 15 de febrero; segunda prevista para el 7 de junio, sin confirmar) y aclaran que falta el calendario oficial por provincia. La fuente va enlazada en los dos lugares.
