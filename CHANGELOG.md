@@ -7,6 +7,13 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.278.2] — 2026-12-28 — El resumen de mercado solo toma ruedas de verdad
+
+### Corregido
+- **Variación por categoría**: un día con pocas cabezas ya no pisa el precio ni la variación. El 23-12 una venta de 69 novillitos mostró −16,4 %, y el 28-12, con 7 cabezas, +29,3 %. Ahora el tablero por categoría y el de subcategorías se publican solo si suman 1.000 cabezas o más (`esRueda`, el mismo mínimo que ya usaba el ingreso por provincia); si no, queda la última rueda con su fecha.
+- `market-prices.json`: se repusieron los valores de la última rueda completa, la del 22-12, con la variación medida contra la del 18-12.
+- Aprobado por José el 28-12-2026 (decisión 54 del tablero).
+
 ## [1.278.1] — 2026-12-28 — postcss-selector-parser 7.1.8
 
 ### Seguridad

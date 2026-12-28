@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { fechasRueda, entradaObservada, nivelDiario, esRueda } from "./rueda-categoria.mjs";
+import { fechasRueda, entradaObservada, nivelDiario, esRueda, totalCabezas } from "./rueda-categoria.mjs";
 
 const MAG = "mercadoagroganadero.com.ar (observed)";
 // Caso real: novillo, ruedas del 01/12 y 02/12/2026.
@@ -59,4 +59,11 @@ describe("nivelDiario", () => {
 
 it("esRueda distingue una rueda de un ingreso suelto", () => {
   expect([2004, 3821, 30, 0].map(esRueda)).toEqual([true, true, false, false]);
+});
+
+it("un día de pocas cabezas no cuenta como rueda, y Totales no se suma dos veces", () => {
+  const dia = (...n) => [...n.map((cabezas) => ({ cabezas })), { category: "Totales", cabezas: 9999 }];
+  expect(totalCabezas(dia(22, 69, 278, 168, 15))).toBe(552); // 23/12/2026
+  expect(esRueda(totalCabezas(dia(22, 69, 278, 168, 15)))).toBe(false);
+  expect(esRueda(totalCabezas(dia(714, 2446, 2763, 1527, 192)))).toBe(true); // 22/12/2026
 });

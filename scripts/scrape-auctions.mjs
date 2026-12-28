@@ -22,7 +22,7 @@ import { scrapeNEA } from "./scrapers/nea.mjs";
 import { scrapeLotesDcac } from "./scrapers/dcac-lotes.mjs";
 import { parseOFarrellHtml } from "./ofarrell-parse.mjs";
 import { scrapeTerneroMagyp, entradaTernero } from "./ternero-magyp.mjs";
-import { fechasRueda, entradaObservada, nivelDiario, esRueda } from "./rueda-categoria.mjs";
+import { fechasRueda, entradaObservada, nivelDiario, esRueda, totalCabezas } from "./rueda-categoria.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = resolve(__dirname, "../src/lib/data");
@@ -1122,7 +1122,10 @@ async function scrapeCategoryPrices() {
   // La última rueda con datos: hoy si ya cerró, y si no hacia atrás.
   for (const fecha of fechasRueda()) {
     const r = await scrapeCategoryPricesDe(fecha);
-    if (r && Object.keys(r.categories).length >= 3) return r;
+    if (!r || Object.keys(r.categories).length < 3) continue;
+    const cabezas = totalCabezas(Object.values(r.categories));
+    if (esRueda(cabezas)) return r;
+    console.log(`  ${fecha}: ${cabezas} cabezas, no es una rueda; se mira la anterior`);
   }
   return null;
 }
@@ -2239,7 +2242,9 @@ async function main() {
   }
 
   // Update detailed subcategory prices (haciinfo000502)
-  if (detailedCategories) {
+  if (detailedCategories && !esRueda(totalCabezas(detailedCategories.categories))) {
+    console.log("Detailed categories: muy pocas cabezas, se conserva el tablero de la última rueda");
+  } else if (detailedCategories) {
     market.detailedCategories = {
       date: detailedCategories.date,
       categories: detailedCategories.categories,

@@ -51,6 +51,14 @@ export function entradaObservada(previa, { current, cabezas, date }, source) {
 export const esRueda = (cabezas) => cabezas >= 1000;
 
 /**
+ * Cabezas vendidas en un tablero por categoría, sin contar la fila «Totales». Con esRueda
+ * decide si sus precios se publican: el 23/12/2026 se vendieron 69 novillitos (553 cabezas
+ * en total) y el sitio mostró −16,4 %; el 28/12, con 7, +29,3 %.
+ */
+export const totalCabezas = (filas) =>
+  filas.reduce((s, f) => s + (/^totales$/i.test(f.category || "") ? 0 : f.cabezas || 0), 0);
+
+/**
  * Nivel diario (maíz, soja, dólar) con su variación contra el día anterior. El scraper
  * corre varias veces por día: `prev` se mueve solo cuando cambia el día argentino.
  */
