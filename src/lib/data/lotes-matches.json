@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-27T22:49:33.885Z",
+  "generado": "2026-12-28T00:51:09.088Z",
   "leads_de_compra": 14,
   "matches": [
     {
@@ -247,26 +247,26 @@
           "url": "https://www.decampoacampo.com/__dcac/140-Vacas-CUT-Prenadas-470kg-invernada-35087"
         },
         {
-          "sku": "35366",
-          "titulo": "40 Vacas de invernada Brangus Negro y Colorado de 340kg",
+          "sku": "35319",
+          "titulo": "80 Vacas con cría Braford de 430kg",
           "score": 55,
           "motivos": [
             "misma categoría",
-            "otra provincia (Corrientes)",
-            "el lote es chico (40 contra 200 pedidas)"
+            "otra provincia (Córdoba)",
+            "el lote es chico (80 contra 200 pedidas)"
           ],
-          "url": "https://www.decampoacampo.com/__dcac/40-Vacas-de-invernada-340kg-invernada-35366"
+          "url": "https://www.decampoacampo.com/__dcac/80-Vacas-con-cria-430kg-invernada-35319"
         },
         {
-          "sku": "35342",
-          "titulo": "40 Vacas con cría Aberdeen Angus Negro y Colorado de 450kg",
+          "sku": "35113",
+          "titulo": "25 Vacas CUT con cría Aberdeen Angus Negro y Colorado de 420kg",
           "score": 55,
           "motivos": [
             "misma categoría",
-            "otra provincia (Entre Ríos)",
-            "el lote es chico (40 contra 200 pedidas)"
+            "otra provincia (San Luis)",
+            "el lote es chico (25 contra 200 pedidas)"
           ],
-          "url": "https://www.decampoacampo.com/__dcac/40-Vacas-con-cria-450kg-invernada-35342"
+          "url": "https://www.decampoacampo.com/__dcac/25-Vacas-CUT-con-cria-420kg-invernada-35113"
         }
       ]
     },
@@ -577,6 +577,17 @@
           "url": "https://www.decampoacampo.com/__dcac/60-MEJ-230kg-invernada-35138"
         },
         {
+          "sku": "34970",
+          "titulo": "150 Vacas preñadas Aberdeen Angus Negro y Colorado de 460kg",
+          "score": 35,
+          "motivos": [
+            "el lead no declaró categoría",
+            "otra provincia (La Pampa)",
+            "cantidad compatible"
+          ],
+          "url": "https://www.decampoacampo.com/__dcac/150-Vacas-prenadas-460kg-invernada-34970"
+        },
+        {
           "sku": "35357",
           "titulo": "195 Vaquillonas Preñadas Aberdeen Angus Negro y Colorado 420kg",
           "score": 35,
@@ -586,17 +597,6 @@
             "cantidad compatible"
           ],
           "url": "https://www.decampoacampo.com/__dcac/195-Vaquillonas-Prenadas-420kg-invernada-35357"
-        },
-        {
-          "sku": "35145",
-          "titulo": "150 Vacas preñadas Brangus Colorado de 350kg",
-          "score": 35,
-          "motivos": [
-            "el lead no declaró categoría",
-            "otra provincia (Salta)",
-            "cantidad compatible"
-          ],
-          "url": "https://www.decampoacampo.com/__dcac/150-Vacas-prenadas-350kg-invernada-35145"
         }
       ]
     },
@@ -611,6 +611,46 @@
       },
       "lotes": [
         {
+          "sku": "35241",
+          "titulo": "90 Vaquillonas Preñadas Aberdeen Angus Negro y Colorado de 380kg",
+          "score": 50,
+          "motivos": [
+            "el lead no declaró categoría",
+            "misma provincia"
+          ],
+          "url": "https://www.decampoacampo.com/__dcac/90-Vaquillonas-Prenadas-380kg-invernada-35241"
+        },
+        {
+          "sku": "35057",
+          "titulo": "55 Vaquillonas Preñadas Aberdeen Angus Negro y Colorado de 430kg",
+          "score": 50,
+          "motivos": [
+            "el lead no declaró categoría",
+            "misma provincia"
+          ],
+          "url": "https://www.decampoacampo.com/__dcac/55-Vaquillonas-Prenadas-430kg-invernada-35057"
+        },
+        {
+          "sku": "34949",
+          "titulo": "100 Vaquillonas Preñadas Aberdeen Angus Negro de 410kg",
+          "score": 50,
+          "motivos": [
+            "el lead no declaró categoría",
+            "misma provincia"
+          ],
+          "url": "https://www.decampoacampo.com/__dcac/100-Vaquillonas-Prenadas-410kg-invernada-34949"
+        },
+        {
+          "sku": "34116",
+          "titulo": "100 Vaquillonas Preñadas Aberdeen Angus Negro de 380kg",
+          "score": 50,
+          "motivos": [
+            "el lead no declaró categoría",
+            "misma provincia"
+          ],
+          "url": "https://www.decampoacampo.com/__dcac/100-Vaquillonas-Prenadas-380kg-invernada-34116"
+        },
+        {
           "sku": "35421",
           "titulo": "50 Vaquillonas Aberdeen Angus Colorado de 290kg",
           "score": 50,
@@ -619,46 +659,6 @@
             "misma provincia"
           ],
           "url": "https://www.decampoacampo.com/__dcac/50-Vaquillonas-290kg-invernada-35421"
-        },
-        {
-          "sku": "35418",
-          "titulo": "70 Vaquillonas Aberdeen Angus Negro y Colorado de 300kg",
-          "score": 50,
-          "motivos": [
-            "el lead no declaró categoría",
-            "misma provincia"
-          ],
-          "url": "https://www.decampoacampo.com/__dcac/70-Vaquillonas-300kg-invernada-35418"
-        },
-        {
-          "sku": "35415",
-          "titulo": "80 Vacas preñadas Aberdeen Angus Colorado de 500kg",
-          "score": 50,
-          "motivos": [
-            "el lead no declaró categoría",
-            "misma provincia"
-          ],
-          "url": "https://www.decampoacampo.com/__dcac/80-Vacas-prenadas-500kg-invernada-35415"
-        },
-        {
-          "sku": "35402",
-          "titulo": "55 Vaquillonas Aberdeen Angus Colorado de 280kg",
-          "score": 50,
-          "motivos": [
-            "el lead no declaró categoría",
-            "misma provincia"
-          ],
-          "url": "https://www.decampoacampo.com/__dcac/55-Vaquillonas-280kg-invernada-35402"
-        },
-        {
-          "sku": "35357",
-          "titulo": "195 Vaquillonas Preñadas Aberdeen Angus Negro y Colorado 420kg",
-          "score": 50,
-          "motivos": [
-            "el lead no declaró categoría",
-            "misma provincia"
-          ],
-          "url": "https://www.decampoacampo.com/__dcac/195-Vaquillonas-Prenadas-420kg-invernada-35357"
         }
       ]
     },
@@ -729,26 +729,26 @@
           "url": "https://www.decampoacampo.com/__dcac/60-MEJ-230kg-invernada-35138"
         },
         {
-          "sku": "35421",
-          "titulo": "50 Vaquillonas Aberdeen Angus Colorado de 290kg",
+          "sku": "35420",
+          "titulo": "80 Vaquillonas Preñadas Braford de 340kg",
           "score": 35,
           "motivos": [
             "el lead no declaró categoría",
-            "otra provincia (Buenos Aires)",
+            "otra provincia (Entre Ríos)",
             "cantidad compatible"
           ],
-          "url": "https://www.decampoacampo.com/__dcac/50-Vaquillonas-290kg-invernada-35421"
+          "url": "https://www.decampoacampo.com/__dcac/80-Vaquillonas-Prenadas-340kg-invernada-35420"
         },
         {
-          "sku": "35418",
-          "titulo": "70 Vaquillonas Aberdeen Angus Negro y Colorado de 300kg",
+          "sku": "35393",
+          "titulo": "90 Novillitos Careta de 270kg",
           "score": 35,
           "motivos": [
             "el lead no declaró categoría",
-            "otra provincia (Buenos Aires)",
+            "otra provincia (La Pampa)",
             "cantidad compatible"
           ],
-          "url": "https://www.decampoacampo.com/__dcac/70-Vaquillonas-300kg-invernada-35418"
+          "url": "https://www.decampoacampo.com/__dcac/90-Novillitos-270kg-invernada-35393"
         }
       ]
     },
@@ -807,15 +807,15 @@
           "url": "https://www.decampoacampo.com/__dcac/85-Novillitos-275kg-invernada-35139"
         },
         {
-          "sku": "35406",
-          "titulo": "60 Novillitos Aberdeen Angus Negro y Colorado de 280kg",
+          "sku": "35393",
+          "titulo": "90 Novillitos Careta de 270kg",
           "score": 70,
           "motivos": [
             "misma categoría",
-            "otra provincia (Córdoba)",
+            "otra provincia (La Pampa)",
             "cantidad compatible"
           ],
-          "url": "https://www.decampoacampo.com/__dcac/60-Novillitos-280kg-invernada-35406"
+          "url": "https://www.decampoacampo.com/__dcac/90-Novillitos-270kg-invernada-35393"
         }
       ]
     }
