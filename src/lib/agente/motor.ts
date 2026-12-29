@@ -50,6 +50,7 @@ import {
   DIAS_OFERTA_VIVA,
   tocaRecordatorioOferta,
   respondeContactoDirecto,
+  destinatariosPresentacion,
   traePreguntaDeHacienda,
   SEGUIMIENTO_DIAS,
   brutoDeCierre,
@@ -616,7 +617,7 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
           const id = await mandar({
             leadId: lead.id,
             ofertaId: of.id,
-            para: [lead.email!, of.email],
+            para: destinatariosPresentacion(lead.email, of.email, m.de),
             correo: M.presentacion({
               leadId: lead.id,
               ofertaId: of.id,

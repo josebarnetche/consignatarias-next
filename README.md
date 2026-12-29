@@ -488,6 +488,9 @@ Las páginas `/campos/valor-hectarea/<provincia>` muestran los campos publicados
 (`CamposDeLaProvincia`, comparación sin acentos con `deLaProvincia()` en `src/lib/campos-provincia.ts`, desde la v1.279.5).
 Consultas repetidas: una consulta se descarta como repetida solo si es la misma persona, la misma intención
 y el mismo pedido (categoría, cabezas y zona) dentro de las 24 h (`mismoPedido()` en `src/lib/leads/triage.ts`, desde la v1.279.7).
+y el mismo pedido (categoría, cabezas y zona) dentro de las 24 h (`mismoPedido()` en `src/lib/leads/triage.ts`, desde la v1.279.6).
+Agente, presentación: si la contraparte acepta desde un correo distinto al de la oferta, la presentación
+le llega también a esa dirección (`destinatariosPresentacion()` en `src/lib/agente/reglas.ts`, desde la v1.279.8).
 
 Pruebas en Windows: git convierte los finales de línea a CRLF (`core.autocrlf`). Una prueba que lea
 código fuente como texto y busque patrones con `\n` tiene que normalizarlo antes

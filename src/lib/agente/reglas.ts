@@ -374,3 +374,22 @@ export function leerReferencia(asunto: string): { leadId: number; ofertaId: numb
   if (!m) return null
   return { leadId: Number(m[1]), ofertaId: m[2] ? Number(m[2]) : null }
 }
+
+/**
+ * A quién va la presentación cuando una contraparte acepta: el lead, la casilla de la
+ * oferta y, si el ACEPTO llegó desde otra dirección (una persona de la firma desde su
+ * correo propio), también esa persona. Antes iba solo a la casilla general y quien
+ * había aceptado no recibía el contacto (oferta 90, 18 al 20-11-2026). Sin repetidos.
+ */
+export function destinatariosPresentacion(leadEmail: string | null | undefined, ofertaEmail: string, remitente: string): string[] {
+  const vistos = new Set<string>()
+  const lista: string[] = []
+  for (const e of [leadEmail, ofertaEmail, remitente]) {
+    const k = String(e ?? '').trim().toLowerCase()
+    if (k && !vistos.has(k)) {
+      vistos.add(k)
+      lista.push(k)
+    }
+  }
+  return lista
+}

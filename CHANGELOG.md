@@ -7,6 +7,14 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.279.8] — 2026-12-29 — La presentación le llega a quien aceptó, aunque escriba desde su correo propio
+
+### Corregido
+- `src/lib/agente/motor.ts` (caso `acepta` de hacienda) con `destinatariosPresentacion()` en `src/lib/agente/reglas.ts`: cuando una persona de la firma acepta desde un correo distinto al de la oferta (por ejemplo, su Gmail), la presentación con el contacto ahora le llega también a ella, no solo a la casilla general. Así se cortó el contacto en la oferta 90 (18 al 20-11-2026). La respuesta al pedido de teléfono y la pausa del recordatorio ya estaban resueltas desde la v1.262.2. Pruebas en `src/lib/agente/presentacion-destinatarios.test.ts`.
+
+---
+
+## [1.279.6] — 2026-12-29 — Dos pedidos distintos de la misma persona ya no se pierden como repetidos
 ## [1.279.7] — 2026-12-29 — Dos pedidos distintos de la misma persona ya no se pierden como repetidos
 
 ### Corregido
