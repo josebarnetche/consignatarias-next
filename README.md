@@ -461,7 +461,7 @@ fechas viejas se recarga con `scripts/backfill-usd-oficial.mjs`.
 
 Pruebas en Windows: git convierte los finales de línea a CRLF (`core.autocrlf`). Una prueba que lea
 código fuente como texto y busque patrones con `\n` tiene que normalizarlo antes
-(`.replace(/\r\n/g, '\n')`), como hace `src/app/api/mcp/mcp-doctrina.test.ts`.
+(`.replace(/\r\n/g, '\n')`), como hace `src/app/api/mcp/mcp-doctrina.test.ts`. Los scripts `.mjs` de `scripts/` se bajan siempre en LF (`.gitattributes`): con CRLF, la línea `#!/usr/bin/env node` rompe las pruebas de vitest que los importan.
 
 Registro de intentos de ingreso: cada intento en `/login` (contraseña o pedido de enlace) y cada
 ingreso confirmado en `/auth/callback` (enlace o Google) queda en la tabla `login_attempts`
