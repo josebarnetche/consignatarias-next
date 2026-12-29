@@ -7,20 +7,6 @@
     "desde": "2026-12-29"
   },
   {
-    "id": 81,
-    "categoria": "novillitos",
-    "cabezas": 10,
-    "provincia": "Córdoba",
-    "desde": "2026-12-03"
-  },
-  {
-    "id": 80,
-    "categoria": "vacas",
-    "cabezas": 10,
-    "provincia": "Chaco",
-    "desde": "2026-12-03"
-  },
-  {
     "id": 65,
     "categoria": "vaquillonas",
     "cabezas": 50,
@@ -40,13 +26,6 @@
     "cabezas": 10,
     "provincia": "Salta",
     "desde": "2026-10-14"
-  },
-  {
-    "id": 34,
-    "categoria": "vacas",
-    "cabezas": 20,
-    "provincia": "Misiones",
-    "desde": "2026-10-04"
   },
   {
     "id": 29,
