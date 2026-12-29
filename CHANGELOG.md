@@ -7,6 +7,15 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.279.0] — 2026-12-29 — Consulta de hacienda: razón social opcional y hacienda propia o de terceros
+
+### Cambiado
+- El formulario de hacienda que pide datos fiscales (`LeadCapture` con `askFiscal`: `/mercado/demanda` del lado vendedor y el tasador de `/valuar-hacienda`) ya no exige la razón social; el CUIT sigue siendo obligatorio. El servidor ya la aceptaba vacía, y ahora un texto en blanco se guarda como nulo.
+
+### Agregado
+- Un selector «La hacienda es: Propia / De terceros» (arranca en Propia). El dato va en la columna nueva `producer_leads.titularidad` (migración `20261229_producer_leads_titularidad.sql`, con regla de valores) y se muestra en el aviso interno del lead nuevo y en el detalle y la lista de `/admin/leads`. El servidor rechaza cualquier otro valor.
+- Prueba: `src/app/api/producer-leads/titularidad.test.ts` (6 casos: sin razón social con hacienda propia y de terceros, razón social en blanco, sin el dato, valor inventado y panel).
+
 ## [1.278.6] — 2026-12-28 — Las pruebas de los scrapers vuelven a correr en Windows
 
 ### Corregido

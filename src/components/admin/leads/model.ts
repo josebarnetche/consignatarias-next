@@ -10,6 +10,7 @@ import type { BadgeTone } from '@/components/ui/Badge'
 import { provinciaNombre } from '@/lib/ui/tokens'
 import type { OrigenLead } from '@/lib/leads/origen-admin'
 import { pendienteVerificacion } from '@/lib/agente/verificacion'
+import { titularidadTexto } from '@/lib/leads/titularidad'
 
 export interface Lead {
   id: number
@@ -21,6 +22,8 @@ export interface Lead {
   desired_price_ars: number | null
   province: string | null
   zona: string | null
+  /** 'propia' | 'terceros'; null si el formulario no lo preguntó. */
+  titularidad?: string | null
   name: string
   phone: string | null
   email: string | null
@@ -163,6 +166,7 @@ export function queBits(l: Lead): string[] {
     l.head_count ? `${nf(l.head_count)} cab` : null,
     l.hectareas ? `${nf(l.hectareas)} ha` : null,
     l.category,
+    titularidadTexto(l.titularidad),
     l.desired_price_ars ? `pide ${ars(l.desired_price_ars)}` : null,
   ].filter((x): x is string => Boolean(x))
 }

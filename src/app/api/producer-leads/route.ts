@@ -12,6 +12,7 @@ import { z } from 'zod'
 import { cuitValido, formatearCuit } from '@/lib/cuit'
 import { CATEGORIAS_FORM, esFormularioCorto, PROVINCIAS_FORM } from '@/lib/leads/contexto-pagina'
 import { AUTORIZACION_FLETE, hoyArgentina } from '@/lib/flete'
+import { TITULARIDADES } from '@/lib/leads/titularidad'
 import crypto from 'crypto'
 
 export const runtime = 'nodejs'
@@ -42,7 +43,9 @@ const schema = z.object({
   desiredPriceArs: z.number().positive().max(1e12).optional(),
   province: z.string().max(60).optional(),
   zona: z.string().max(120).optional(),
+  // Opcional desde el 29-12-2026: exigirla frenaba al que ofrece hacienda ajena.
   razonSocial: z.string().max(160).optional(),
+  titularidad: z.enum(TITULARIDADES).optional(),
   cuit: z.string().max(20).optional(),
   name: z.string().min(2, 'Nombre muy corto').max(120),
   phone: z.string().max(40).optional(),
@@ -195,7 +198,8 @@ export async function POST(req: NextRequest) {
         desired_price_ars: d.desiredPriceArs ?? null,
         province: d.province ?? null,
         zona: d.zona ?? null,
-        razon_social: d.razonSocial ?? null,
+        razon_social: d.razonSocial?.trim() || null,
+        titularidad: d.titularidad ?? null,
         cuit: d.cuit ? formatearCuit(d.cuit) : null,
         name: d.name,
         phone: d.phone ?? null,
@@ -291,6 +295,7 @@ export async function POST(req: NextRequest) {
           desiredPriceArs: d.desiredPriceArs,
           province: d.province,
           zona: d.zona,
+          titularidad: d.titularidad ?? null,
           source: d.source,
           lead: { name: d.name, phone: d.phone, email: d.email, message: d.message },
           estimatedValueArs,

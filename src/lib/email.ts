@@ -3,6 +3,7 @@ import type { Resend } from 'resend'
 import { logEvent, enviarEnSegundoPlano } from './ops'
 import { SEGMENT_SOURCES, PRODUCT_UPDATE_ONLY } from './newsletter-segments'
 import { computeSpread, spreadReading } from './leads/spread'
+import { titularidadTexto } from './leads/titularidad'
 import { urlBaja, urlBajaOneClick } from '@/lib/newsletter/baja'
 import { elegirDestacado } from '@/lib/newsletter/remates-semana'
 import { PRO_CONSIGNATARIA, CONDICION_PRO_CONSIGNATARIA, PRECIO_PRO_CONSIGNATARIA, enlaceMuestraPro } from '@/lib/pro-consignataria'
@@ -3340,6 +3341,8 @@ export async function sendProducerLeadOps(opts: {
   desiredPriceArs?: number | null
   province?: string | null
   zona?: string | null
+  /** 'propia' | 'terceros': lo marca quien llena el formulario de hacienda. */
+  titularidad?: string | null
   source?: string | null
   lead: { name: string; phone?: string | null; email?: string | null; message?: string | null }
   estimatedValueArs?: number | null
@@ -3358,7 +3361,7 @@ export async function sendProducerLeadOps(opts: {
 }): Promise<{ success: boolean; error?: string }> {
   const resend = await getResend()
   if (!resend) return { success: false, error: 'no-resend' }
-  const { leadId, intent, category, headCount, hectareas, desiredPriceArs, province, zona, source, lead, estimatedValueArs, feeArs, feePct, matches } = opts
+  const { leadId, intent, category, headCount, hectareas, desiredPriceArs, province, zona, titularidad, source, lead, estimatedValueArs, feeArs, feePct, matches } = opts
 
   const ars = (n: number) => '$' + Math.round(n).toLocaleString('es-AR')
   const intentLabel: Record<string, string> = {
@@ -3372,6 +3375,7 @@ export async function sendProducerLeadOps(opts: {
     headCount ? `${headCount.toLocaleString('es-AR')} cab` : null,
     hectareas ? `${hectareas.toLocaleString('es-AR')} ha` : null,
     category,
+    titularidadTexto(titularidad),
     desiredPriceArs ? `pide ${ars(desiredPriceArs)}${isArrendamiento ? '' : '/kg'}` : null,
   ].filter(Boolean).join(' · ')
 

@@ -6,6 +6,12 @@ import { trackValueEvent } from '@/lib/analytics'
 import { PROVINCIAS_FORM } from '@/lib/leads/contexto-pagina'
 import { emailConForma, errorDeRespuesta, type CampoError } from '@/lib/leads/errores-formulario'
 import { useMedirAbandono } from '@/lib/leads/abandono'
+import type { Titularidad } from '@/lib/leads/titularidad'
+
+const OPCIONES_TITULARIDAD: Array<{ value: Titularidad; label: string }> = [
+  { value: 'propia', label: 'Propia' },
+  { value: 'terceros', label: 'De terceros' },
+]
 
 /**
  * LeadCapture — captura de intención de productor para el negocio comisionista.
@@ -65,7 +71,8 @@ export interface LeadCaptureProps {
   quantityPlaceholder?: string
   /** Si true, pide el precio deseado (el spread es negocio). */
   /**
-   * Pide razón social y CUIT, y los exige. Va en todo formulario donde alguien
+   * Pide CUIT (obligatorio), razón social (opcional desde el 29-12-2026) y si la
+   * hacienda es propia o de terceros. Va en todo formulario donde alguien
    * OFRECE hacienda: con esos dos datos se hace el chequeo crediticio en el BCRA
    * y en la Cámara de Consignatarios antes de mover la operación (criterio de
    * Pablo Usandizaga, 05-10-2026). Sin eso, se consigna hacienda de alguien a
@@ -140,6 +147,7 @@ export default function LeadCapture({
   const [phone, setPhone] = useState('')
   const [email, setEmail] = useState('')
   const [razonSocial, setRazonSocial] = useState('')
+  const [titularidad, setTitularidad] = useState<Titularidad>('propia')
   const [cuit, setCuit] = useState('')
   const [message, setMessage] = useState(presetMessage || '')
   const [state, setState] = useState<'idle' | 'loading' | 'ok' | 'error'>('idle')
@@ -181,9 +189,8 @@ export default function LeadCapture({
       return fallar('Revisá el email: parece incompleto (ej: nombre@gmail.com).', 'email')
     }
     if (askFiscal) {
-      if (razonSocial.trim().length < 2) {
-        return fallar('Necesitamos la razón social a nombre de quien se vende.', 'razon_social')
-      }
+      // La razón social es opcional desde el 29-12-2026: el comisionista que ofrece
+      // hacienda ajena no siempre la tiene a mano, y exigirla frenaba el envío.
       if (!cuitValido(cuit)) {
         return fallar(
           soloDigitos(cuit).length === 11
@@ -208,7 +215,8 @@ export default function LeadCapture({
           headCount: quantityField === 'headCount' ? qty : undefined,
           hectareas: quantityField === 'hectareas' ? qty : undefined,
           desiredPriceArs: desiredPrice ? Number(desiredPrice.replace(/\D/g, '')) : undefined,
-          razonSocial: askFiscal ? razonSocial.trim() : undefined,
+          razonSocial: (askFiscal && razonSocial.trim()) || undefined,
+          titularidad: askFiscal ? titularidad : undefined,
           cuit: askFiscal ? formatearCuit(cuit) : undefined,
           name: name.trim(),
           phone: phone.trim() || undefined,
@@ -312,8 +320,27 @@ export default function LeadCapture({
 
       {askFiscal && (
         <div className="grid grid-cols-2 gap-3">
+          <div className="col-span-2">
+            <span id={`${uid}-titularidad`} className={labelCls}>La hacienda es</span>
+            <div role="radiogroup" aria-labelledby={`${uid}-titularidad`} className="inline-flex overflow-hidden rounded border border-terminal-border">
+              {OPCIONES_TITULARIDAD.map((o) => (
+                <button
+                  key={o.value}
+                  type="button"
+                  role="radio"
+                  aria-checked={titularidad === o.value}
+                  onClick={() => setTitularidad(o.value)}
+                  className={`px-3 py-1.5 text-xs transition-colors ${
+                    titularidad === o.value ? 'bg-accent text-white' : 'text-zinc-400 hover:text-ink'
+                  }`}
+                >
+                  {o.label}
+                </button>
+              ))}
+            </div>
+          </div>
           <label className="col-span-2 sm:col-span-1">
-            <span className={labelCls}>Razón social</span>
+            <span className={labelCls}>Razón social <span className="text-zinc-600">(opcional)</span></span>
             <input
               id={idCampo('razon_social')}
               value={razonSocial}
@@ -336,8 +363,8 @@ export default function LeadCapture({
             />
           </label>
           <p className="col-span-2 text-xs text-zinc-500">
-            Van porque la operación se trabaja a nombre de alguien: con la razón social y el CUIT
-            verificamos antecedentes antes de mover la hacienda. Tus datos no se publican.
+            El CUIT va porque la operación se trabaja a nombre de alguien: con él verificamos
+            antecedentes antes de mover la hacienda. Tus datos no se publican.
           </p>
         </div>
       )}

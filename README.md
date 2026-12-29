@@ -454,6 +454,12 @@ Cambio de razón social de una firma: el nombre que se muestra sale de `displayN
 `src/lib/data/remates.json`. El slug no se toca, así no se rompen los enlaces. Ejemplo: Haciendas
 Villaguay SRL → Urioste Canessa SRL (22-12-2026).
 
+Formulario de hacienda con datos fiscales (`LeadCapture` con `askFiscal`): el CUIT es obligatorio, la
+razón social es opcional (desde la v1.279.0) y un selector pide si la hacienda es **propia o de terceros**.
+Se guarda en `producer_leads.titularidad` (`'propia'`, `'terceros'` o nulo si el formulario no lo pregunta;
+migración `20261229_producer_leads_titularidad.sql`) y se ve en el aviso interno por mail y en `/admin/leads`.
+Rótulos en `src/lib/leads/titularidad.ts`.
+
 Recargar un día viejo de precios por categoría (`gh workflow run mag-detailed-prices.yml -f date=AAAA-MM-DD`)
 no toca el dólar: la ruta lo pide en vivo, así que solo lo guarda cuando la fecha pedida es la que el
 cron leería hoy (`guardaDolarEnVivo()` en `src/lib/mag-detallado.ts`, desde la v1.278.5). El dólar de
