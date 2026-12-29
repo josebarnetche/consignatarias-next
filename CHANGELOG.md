@@ -15,56 +15,41 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 ### Agregado
 - `elegirContrapartes()` acepta `preferida`. La planta de cuya ficha vino la consulta (`producer_leads.source` = `frigorifico:<CUIT>`, leído con `refDeOrigen()`) va primero si es apta. El caso 65 nació en la ficha de una planta habilitada y con correo, y nunca se le ofreció. Pruebas en `src/lib/agente/tanda-sin-envios.test.ts`.
 
----
-
-## [1.279.7] — 2026-12-29 — La presentación le llega a quien aceptó, aunque escriba desde su correo propio
 ## [1.279.8] — 2026-12-29 — La presentación le llega a quien aceptó, aunque escriba desde su correo propio
 
 ### Corregido
 - `src/lib/agente/motor.ts` (caso `acepta` de hacienda) con `destinatariosPresentacion()` en `src/lib/agente/reglas.ts`: cuando una persona de la firma acepta desde un correo distinto al de la oferta (por ejemplo, su Gmail), la presentación con el contacto ahora le llega también a ella, no solo a la casilla general. Así se cortó el contacto en la oferta 90 (18 al 20-11-2026). La respuesta al pedido de teléfono y la pausa del recordatorio ya estaban resueltas desde la v1.262.2. Pruebas en `src/lib/agente/presentacion-destinatarios.test.ts`.
 
----
-
-## [1.279.6] — 2026-12-29 — Dos pedidos distintos de la misma persona ya no se pierden como repetidos
 ## [1.279.7] — 2026-12-29 — Dos pedidos distintos de la misma persona ya no se pierden como repetidos
 
 ### Corregido
 - `src/lib/leads/triage.ts` (`mismoPedido`), usado en `src/app/api/producer-leads/route.ts` y en `src/lib/leads/insertar-lead.ts`: una consulta se descartaba como repetida si tenía el mismo correo (o teléfono) y la misma intención en 24 h, aunque pidiera otra cosa. Ahora además tiene que coincidir el pedido: categoría, cabezas y zona (sin acentos ni mayúsculas; un dato que falta en una de las dos no las distingue). El 28-12-2026 un comprador mandó dos pedidos distintos con dos minutos de diferencia y el segundo se perdió. El descarte queda en el registro del servidor con el id de la consulta original, sin datos personales. Pruebas en `src/lib/leads/mismo-pedido.test.ts`.
 
----
-
-## [1.279.5] — 2026-12-29 — Las páginas del valor de la hectárea muestran los campos publicados de la provincia
 ## [1.279.6] — 2026-12-29 — Las páginas del valor de la hectárea muestran los campos publicados de la provincia
 
 ### Agregado
 - `src/components/campos/CamposDeLaProvincia.tsx`, en `/campos/valor-hectarea/<provincia>`, antes de «Tasá tu campo»: hasta 6 campos publicados en esa provincia, con enlace a la ficha, a todos los campos y a publicar. Si no hay ninguno, no muestra nada. La provincia de la tabla `campos` viene escrita a mano («SANTA FE», «entre rios»), así que se compara sin acentos ni mayúsculas (`deLaProvincia()` en `src/lib/campos-provincia.ts`). Desde el 1-10, 419 personas pasaron por esas páginas sin ver ningún campo. Hoy suma 8 campos en 6 provincias con página. Pruebas en `src/lib/campos-provincia.test.ts`.
 
----
-
-## [1.278.10] — 2026-12-29 — Los campos publicados no muestran el teléfono ni el correo del dueño
-## [1.279.4] — 2026-12-29 — Los campos publicados no muestran el teléfono ni el correo del dueño
 ## [1.279.5] — 2026-12-29 — Los campos publicados no muestran el teléfono ni el correo del dueño
 
 ### Corregido
 - `src/lib/campos-contacto.ts` (`ocultarContacto`, `sinContacto`): tapa teléfonos (8 dígitos o más), correos y enlaces de WhatsApp escritos en la descripción y las mejoras de un campo. Se aplica al guardar (`src/app/api/campos/route.ts`, que además avisa en el correo interno que se tapó algo) y al mostrar en `/campos` y en la ficha, así también queda cubierto lo que ya estaba publicado. Un campo publicado mostraba el WhatsApp del dueño; las consultas tienen que pasar por nosotros. Hectáreas, precios y años no se tocan. Pruebas en `src/lib/campos-contacto.test.ts`.
 
-## [1.279.3] — 2026-12-29 — La página de lotes deja de mostrar lotes ya vendidos
 ## [1.279.4] — 2026-12-29 — La página de lotes deja de mostrar lotes ya vendidos
 
 ### Corregido
 - `scripts/scrapers/dcac-lotes.mjs`: un lote que dejaba de aparecer en la vidriera de deCampoaCampo seguía «disponible» 21 días. Ahora, en cada corrida, se vuelven a abrir hasta 60 lotes activos que no aparecieron ese día, empezando por los más viejos. Si la ficha declara `SoldOut` en su JSON-LD (`disponibilidad()`), el lote sale de `/lotes` en el acto (`vendido_visto`). Si declara `InStock`, se mantiene activo aunque pasen los 21 días (`en_venta_al`). El 29-12-2026, 18 de 21 lotes activos abiertos a mano ya estaban vendidos. Pruebas en `scripts/scrapers/dcac-lotes.test.mjs`.
 
-## [1.279.2] — 2026-12-29 — El agente no ofrece a las firmas un lead cuyo correo no existe
 ## [1.279.3] — 2026-12-29 — El agente no ofrece a las firmas un lead cuyo correo no existe
 
 ### Corregido
 - `src/lib/agente/motor.ts`: antes de ofrecerles un comprador o un vendedor a las firmas, el agente controla que el dominio de su correo reciba (el mismo chequeo de MX que ya usaba para no escribirle). Si no recibe, el caso queda descartado con el motivo `CORREO_DEL_LEAD_NO_RECIBE` (`src/lib/agente/dominios.ts`). Caso real: una consulta con un correo inexistente se les ofreció a 7 consignatarias en 28 correos entre el 11-11 y el 04-12-2026. Pruebas en `src/lib/agente/correo-muerto.test.ts`.
 
-## [1.279.1] — 2026-12-29 — Los pedidos de compra con varias provincias vuelven a recibir avisos
 ## [1.279.2] — 2026-12-29 — Los pedidos de compra con varias provincias vuelven a recibir avisos
 
 ### Corregido
 - `src/lib/demanda.ts` (`matchRemates`): la provincia del pedido se comparaba como texto entero. Un comprador que pedía «Buenos Aires Entre Ríos» o «Buenos Aires Santa Fe Sur» no coincidía con ningún remate y no recibía avisos. Ahora `zonasPedidas` separa las provincias que nombra el pedido y `coincideZona` compara sin acentos ni mayúsculas. Si el pedido no nombra ninguna provincia conocida, el texto queda como zona libre (una ciudad, por ejemplo). Pruebas en `src/lib/demanda-zonas.test.ts`.
+
 ## [1.279.1] — 2026-12-29 — El agente deja de mandarles preguntas a los leads
 
 ### Cambiado

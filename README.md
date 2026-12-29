@@ -472,26 +472,21 @@ fechas viejas se recarga con `scripts/backfill-usd-oficial.mjs`.
 Pedidos de compra y remates: `matchRemates()` (`src/lib/demanda.ts`) separa las provincias que nombra el
 pedido (`zonasPedidas()`: «Buenos Aires Entre Ríos» son dos) y compara sin acentos ni mayúsculas. Si no
 nombra ninguna provincia conocida, busca el texto en la provincia o el lugar del remate (desde la v1.279.2).
-nombra ninguna provincia conocida, busca el texto en la provincia o el lugar del remate (desde la v1.279.1).
 
 Agente de consultas: un lead cuyo correo no recibe (dominio inexistente o sin MX, `crearChequeoMx()` en
 `src/lib/agente/dominios.ts`) no se les ofrece a las firmas; el caso queda descartado (desde la v1.279.3).
 
 Lotes de deCampoaCampo (`/lotes`, `scripts/scrapers/dcac-lotes.mjs`): cada corrida vuelve a abrir hasta 60 lotes
 activos que no aparecieron ese día; si la ficha dice `SoldOut`, el lote deja de mostrarse (desde la v1.279.4).
-activos que no aparecieron ese día; si la ficha dice `SoldOut`, el lote deja de mostrarse (desde la v1.279.3).
 Campos publicados: el contacto del dueño nunca se muestra; `sinContacto()` (`src/lib/campos-contacto.ts`) tapa
 teléfonos, correos y enlaces de WhatsApp escritos en la descripción o las mejoras, al guardar y al mostrar (desde la v1.279.5).
 
 Las páginas `/campos/valor-hectarea/<provincia>` muestran los campos publicados en esa provincia
 (`CamposDeLaProvincia`, comparación sin acentos con `deLaProvincia()` en `src/lib/campos-provincia.ts`, desde la v1.279.6).
-(`CamposDeLaProvincia`, comparación sin acentos con `deLaProvincia()` en `src/lib/campos-provincia.ts`, desde la v1.279.5).
 Consultas repetidas: una consulta se descarta como repetida solo si es la misma persona, la misma intención
 y el mismo pedido (categoría, cabezas y zona) dentro de las 24 h (`mismoPedido()` en `src/lib/leads/triage.ts`, desde la v1.279.7).
-y el mismo pedido (categoría, cabezas y zona) dentro de las 24 h (`mismoPedido()` en `src/lib/leads/triage.ts`, desde la v1.279.6).
 Agente, presentación: si la contraparte acepta desde un correo distinto al de la oferta, la presentación
 le llega también a esa dirección (`destinatariosPresentacion()` en `src/lib/agente/reglas.ts`, desde la v1.279.8).
-le llega también a esa dirección (`destinatariosPresentacion()` en `src/lib/agente/reglas.ts`, desde la v1.279.7).
 Agente, tandas de ofertas: si una oferta no sale, se prueba con otra contraparte en la misma tanda; una tanda
 sin envíos no cuenta, y la planta de cuya ficha vino la consulta va primero (`refDeOrigen()`, desde la v1.279.9).
 
