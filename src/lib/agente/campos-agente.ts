@@ -24,6 +24,7 @@ import { tipoDeIntent, type TipoOperacion } from './tipos'
 import { faltantesCampo, pedirDatosCampo, calificarTasacion, type DatosCampo } from './mensajes-tipos'
 import type { Correo } from './mensajes'
 import { tomable } from './verificacion'
+import { DIAS_PREGUNTA_FRENADA, PREGUNTAS_ACTIVAS, notaPreguntaFrenada, preguntaFrenada } from './preguntas'
 import { ofertaCampo, resumenCampo } from './mensajes-tipos'
 import { distanciaProvincia } from './contrapartes'
 import {
@@ -196,6 +197,8 @@ export interface Ctx {
   /** Aviso a José (el `escalar` del motor). Un caso que pasa a él sin aviso queda olvidado. */
   avisar?: (titulo: string, cuerpo: string, responderA?: string) => Promise<unknown>
   nota: (s: string) => void
+  /** Preguntas al lead (preguntas.ts). Si no viene, manda `AGENTE_PREGUNTAS`. */
+  preguntas?: boolean
 }
 
 /** Una pasada sobre los leads de campo. No hace nada si `AGENTE_TIPOS` no está en 'on'. */
@@ -203,6 +206,7 @@ export async function trabajarCampos(ctx: Ctx, activo = TIPOS_CAMPO_ACTIVOS): Pr
   if (!activo) return
   if (!horarioRespuesta(ctx.ahora)) return
   const { db, ahora } = ctx
+  const preguntas = ctx.preguntas ?? PREGUNTAS_ACTIVAS
   const cols = 'id,intent,name,email,phone,province,zona,hectareas,category,status,source'
 
   const { data: tomados } = await db.from('agente_casos').select('lead_id')
@@ -224,6 +228,9 @@ export async function trabajarCampos(ctx: Ctx, activo = TIPOS_CAMPO_ACTIVOS): Pr
       ctx.nota(`#${l.id}: campo_${a.datos.tipo} espera hasta ${espera.toISOString()} (tope diario)`)
       continue
     }
+    // Preguntas apagadas: el caso se toma igual, sin el correo, y se vuelve a mirar en 7 días.
+    const frenada = !!a.correo && preguntaFrenada(`campo_${a.datos.tipo}`, preguntas)
+    const proximo = frenada ? enDias(ahora, DIAS_PREGUNTA_FRENADA) : a.proximo
     if (!ctx.dryRun) {
       await db.from('agente_casos').insert({
         lead_id: l.id,
@@ -231,8 +238,12 @@ export async function trabajarCampos(ctx: Ctx, activo = TIPOS_CAMPO_ACTIVOS): Pr
         estado: a.estado,
         datos: a.datos,
         motivo: a.motivo,
-        proximo_at: a.proximo.toISOString(),
+        proximo_at: proximo.toISOString(),
       })
+    }
+    if (frenada) {
+      await ctx.bitacora(l.id, notaPreguntaFrenada(`campo_${a.datos.tipo}`, proximo))
+      continue
     }
     if (a.correo) {
       const id = await ctx.mandar({ leadId: l.id, para: [l.email!], correo: a.correo, plantilla: `campo_${a.datos.tipo}` })
@@ -268,6 +279,12 @@ export async function trabajarCampos(ctx: Ctx, activo = TIPOS_CAMPO_ACTIVOS): Pr
       if (espera) {
         if (!ctx.dryRun) await db.from('agente_casos').update({ proximo_at: espera.toISOString(), actualizado_at: ahora.toISOString() }).eq('lead_id', caso.lead_id)
         ctx.nota(`#${caso.lead_id}: campo_recordatorio espera hasta ${espera.toISOString()} (tope diario)`)
+        continue
+      }
+      if (preguntaFrenada('campo_recordatorio', preguntas)) {
+        const hasta = enDias(ahora, DIAS_PREGUNTA_FRENADA)
+        if (!ctx.dryRun) await db.from('agente_casos').update({ proximo_at: hasta.toISOString(), actualizado_at: ahora.toISOString() }).eq('lead_id', caso.lead_id)
+        await ctx.bitacora(caso.lead_id, notaPreguntaFrenada('campo_recordatorio', hasta))
         continue
       }
       const id = await ctx.mandar({ leadId: caso.lead_id, para: [(lr as LeadCampo).email!], correo: a.correo, plantilla: `campo_recordatorio` })

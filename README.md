@@ -460,6 +460,10 @@ Se guarda en `producer_leads.titularidad` (`'propia'`, `'terceros'` o nulo si el
 migración `20261229_producer_leads_titularidad.sql`) y se ve en el aviso interno por mail y en `/admin/leads`.
 Rótulos en `src/lib/leads/titularidad.ts`.
 
+Agente y preguntas al lead: `AGENTE_PREGUNTAS` (`src/lib/agente/preguntas.ts`) está apagado salvo que valga `on`.
+Apagado, no salen pedir_datos, campo_*, campo_recordatorio, seguimiento ni confirmacion: el caso conserva su
+estado y se vuelve a mirar a los 7 días, con una nota en la bitácora. Las ofertas a las firmas siguen saliendo (desde la v1.279.1).
+
 Recargar un día viejo de precios por categoría (`gh workflow run mag-detailed-prices.yml -f date=AAAA-MM-DD`)
 no toca el dólar: la ruta lo pide en vivo, así que solo lo guarda cuando la fecha pedida es la que el
 cron leería hoy (`guardaDolarEnVivo()` en `src/lib/mag-detallado.ts`, desde la v1.278.5). El dólar de

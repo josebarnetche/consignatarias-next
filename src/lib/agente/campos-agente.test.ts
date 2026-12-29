@@ -117,6 +117,7 @@ describe('trabajarCampos (prendido)', () => {
         bitacora: async () => null,
         avisar: async (t) => { avisos.push(t) },
         nota: () => {},
+        preguntas: true,
       },
       true,
     )
@@ -146,6 +147,7 @@ describe('trabajarCampos (prendido)', () => {
         tope: (para) => (para.includes('m@x.com') ? new Date(ahora.getTime() + 3_600_000) : null),
         bitacora: async () => null,
         nota: () => {},
+        preguntas: true,
       },
       true,
     )
@@ -163,6 +165,7 @@ describe('trabajarCampos: el correo no sale', () => {
     bitacora: async () => null,
     avisar: async (t: string, c: string) => { avisos.push(t); cuerpos.push(c) },
     nota: () => {},
+    preguntas: true,
   })
   it('primer correo sin salir: el caso pasa a José con el teléfono', async () => {
     const { db, insertados } = dbFalsa({ producer_leads: [lead({ id: 82, intent: 'arrendar_ofrezco', phone: '3794000000' })], agente_casos: [] })

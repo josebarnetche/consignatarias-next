@@ -20,6 +20,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Correo } from './mensajes'
 import { pendienteVerificacion } from './verificacion'
+import { PREGUNTAS_ACTIVAS, preguntaFrenada } from './preguntas'
 import { CATEGORIAS_FORM, provinciaParaFormulario } from '@/lib/leads/contexto-pagina'
 import { DIA_MS, horarioHabil, referencia } from './reglas'
 
@@ -140,11 +141,19 @@ interface Ctx {
   mandar: (o: { leadId: number; para: string[]; correo: Correo; plantilla: string; conBaja?: boolean }) => Promise<string | null>
   bitacora: (leadId: number, body: string) => Promise<unknown>
   nota: (s: string) => void
+  /** Preguntas al lead (preguntas.ts). Si no viene, manda `AGENTE_PREGUNTAS`. */
+  preguntas?: boolean
 }
 
 /** Una pasada: pide confirmación a los pedidos de terceros que nunca la recibieron. */
 export async function pedirConfirmaciones(ctx: Ctx, activo = DOBLE_OPTIN_ACTIVO): Promise<void> {
   if (!activo) return
+  // Preguntas al lead apagadas (preguntas.ts): el pedido de confirmación no sale. No hay caso
+  // que correr: el lead sigue en needs_review y se vuelve a mirar cuando se prendan.
+  if (preguntaFrenada(PLANTILLA_CONFIRMACION, ctx.preguntas ?? PREGUNTAS_ACTIVAS)) {
+    ctx.nota('confirmacion: las preguntas al lead están apagadas (AGENTE_PREGUNTAS); no sale nada')
+    return
+  }
   if (!secreto()) {
     ctx.nota('doble opt-in prendido pero sin AGENTE_CONFIRM_SECRET/API_KEY_PEPPER: no sale nada')
     return

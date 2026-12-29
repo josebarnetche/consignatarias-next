@@ -7,6 +7,13 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.279.1] — 2026-12-29 — El agente deja de mandarles preguntas a los leads
+
+### Cambiado
+- Interruptor nuevo `AGENTE_PREGUNTAS` (`src/lib/agente/preguntas.ts`), **apagado salvo que esté en `on`**. Apagado, no salen los correos con preguntas al lead: `pedir_datos` y `seguimiento` (`motor.ts`), `campo_tasacion`, `campo_arrendamiento`, `campo_campo` y `campo_recordatorio` (`campos-agente.ts`) y `confirmacion` (`confirmacion.ts`). El chequeo va antes de `mandar()`: el caso (o la oferta, en el seguimiento) conserva su estado, su `proximo_at` pasa a 7 días, no suma recordatorio, no se duerme, no pasa a José ni se escala, y queda una sola nota en la bitácora. Un lead de campo nuevo se toma igual, sin el primer correo. El pedido de confirmación no tiene caso: no sale y queda una nota en el informe de la corrida.
+- No cambian: `oferta`, `recordatorio_oferta`, `oferta_campo`, `aviso_ofreciendo`, `sin_contraparte`, `lote_chico`, `presentacion`, `presentacion_campo`, `traslado_*`, `respuesta_contacto`, `baja`, `aviso_comision` ni el acuse. El agente sigue con los que ofrecen hacienda.
+- Pruebas: `src/lib/agente/preguntas.test.ts` (una por plantilla frenada y por plantilla que sigue saliendo, más el comportamiento en campos, confirmación y motor). Las pruebas de campos que esperan el envío ahora prenden el interruptor (`preguntas: true`).
+
 ## [1.279.0] — 2026-12-29 — Consulta de hacienda: razón social opcional y hacienda propia o de terceros
 
 ### Cambiado

@@ -38,6 +38,7 @@ import { pedirConfirmaciones } from './confirmacion'
 import { comisionEstimada } from './tablero'
 import { crearChequeoMx } from './dominios'
 import { topeParaTodos, type MensajeLog } from './tope'
+import { DIAS_PREGUNTA_FRENADA, notaPreguntaFrenada, preguntaFrenada } from './preguntas'
 import {
   aceptacionConCondiciones,
   DIA_MS,
@@ -906,6 +907,13 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
         continue
       }
       const recordatorio = caso.estado === 'pidiendo_datos'
+      // Preguntas al lead apagadas (preguntas.ts): no sale, el caso conserva su estado y se mira en 7 días.
+      if (preguntaFrenada('pedir_datos')) {
+        const hasta = enDias(ahora, DIAS_PREGUNTA_FRENADA)
+        await guardarCaso(lead.id, { proximo_at: hasta.toISOString() })
+        await bitacora(lead.id, notaPreguntaFrenada('pedir_datos', hasta))
+        continue
+      }
       const id = await mandar({ leadId: lead.id, para: [lead.email], correo: M.pedirDatos({ leadId: lead.id, nombre: lead.name, lado: caso.lado, datos: caso.datos, faltan: falta, recordatorio }), plantilla: 'pedir_datos' })
       if (id) {
         await guardarCaso(lead.id, { estado: 'pidiendo_datos', recordatorios: recordatorio ? caso.recordatorios + 1 : 0, proximo_at: enDias(ahora, recordatorio ? 5 : 3).toISOString() })
@@ -1057,6 +1065,12 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
       if (esperaSeg) {
         await guardarOferta(o.id, { proximo_at: esperaSeg.toISOString() })
         nota(`oferta #${o.id}: seguimiento espera hasta ${esperaSeg.toISOString()} (tope diario)`)
+        continue
+      }
+      if (preguntaFrenada('seguimiento')) {
+        const hasta = enDias(ahora, DIAS_PREGUNTA_FRENADA)
+        await guardarOferta(o.id, { proximo_at: hasta.toISOString() })
+        await bitacora(lead.id, notaPreguntaFrenada('seguimiento', hasta))
         continue
       }
       const id = await mandar({ leadId: lead.id, ofertaId: o.id, para: [lead.email, o.email], correo: M.seguimiento({ leadId: lead.id, ofertaId: o.id, datos: caso.datos, contraparte: o.nombre, vez: o.seguimientos }), plantilla: 'seguimiento' })
