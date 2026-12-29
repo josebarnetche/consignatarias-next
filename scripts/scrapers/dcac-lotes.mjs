@@ -28,6 +28,9 @@ const PAGINAS = [
 const UA = 'ConsignatariasBot/1.0 (+https://www.consignatarias.com.ar/mcp; agro@memola.com.ar)'
 const PAUSA_MS = 1200
 const DIAS_ACTIVO = 21
+// Lotes activos que no aparecieron hoy y se vuelven a abrir por corrida (los más viejos primero).
+// 29-12-2026: 18 de 21 lotes «activos» abiertos a mano ya estaban vendidos.
+const MAX_RECHEQUEO = 60
 
 const dormir = (ms) => new Promise((r) => setTimeout(r, ms))
 
@@ -74,6 +77,20 @@ const CATEGORIAS = [
   ['novillitos', 'novillitos'], ['novillos', 'novillos'], ['vaquillonas', 'vaquillonas'],
   ['terneras', 'terneras'], ['terneros', 'terneros'], ['vacas', 'vacas'], ['toros', 'toros'],
 ]
+
+/**
+ * Disponibilidad que declara la ficha en su JSON-LD (offers.availability):
+ * 'vendido' (SoldOut, OutOfStock, Discontinued), 'en_venta' (InStock y similares) o null.
+ */
+export function disponibilidad(producto) {
+  const ofertas = producto?.offers
+  const lista = Array.isArray(ofertas) ? ofertas : ofertas ? [ofertas] : []
+  const valores = lista.map((o) => String(o?.availability || '')).filter(Boolean)
+  if (valores.length === 0) return null
+  if (valores.every((v) => /SoldOut|OutOfStock|Discontinued/i.test(v))) return 'vendido'
+  if (valores.some((v) => /InStock|LimitedAvailability|PreOrder|InStoreOnly|OnlineOnly/i.test(v))) return 'en_venta'
+  return null
+}
 
 /** Categoría canónica a partir del título del lote. */
 function categoriaDe(titulo) {
@@ -126,7 +143,7 @@ function lote(url, p) {
  * Nunca borra: un lote que dejó de publicarse queda con `activo:false` y su
  * `ultima_vez`, que es justamente el dato de cuánto duró en vidriera.
  */
-export async function scrapeLotesDcac(previo = []) {
+export async function scrapeLotesDcac(previo = [], { pausaMs = PAUSA_MS } = {}) {
   const hoy = new Date().toISOString().slice(0, 10)
   const porSku = new Map(previo.map((l) => [String(l.sku), l]))
   const fichas = new Set()
@@ -140,14 +157,14 @@ export async function scrapeLotesDcac(previo = []) {
     const enlaces = enlacesDeLotes(html)
     if (enlaces.length === 0) console.warn(`  ⚠ dCaC: 0 fichas en ${pagina} (¿cambió el maquetado?)`)
     enlaces.forEach((e) => fichas.add(e))
-    await dormir(PAUSA_MS)
+    await dormir(pausaMs)
   }
 
   let nuevos = 0
   let sinJsonLd = 0
   for (const ficha of fichas) {
     const html = await bajar(BASE + ficha)
-    await dormir(PAUSA_MS)
+    await dormir(pausaMs)
     if (!html) continue
     const producto = productoJsonLd(html)
     if (!producto) {
@@ -157,24 +174,50 @@ export async function scrapeLotesDcac(previo = []) {
     const l = lote(ficha, producto)
     if (!l) continue
     const anterior = porSku.get(l.sku)
+    const vendido = disponibilidad(producto) === 'vendido'
     porSku.set(l.sku, {
       ...l,
       primera_vez: anterior?.primera_vez || hoy,
       ultima_vez: hoy,
-      activo: true,
+      activo: !vendido,
+      ...(vendido ? { vendido_visto: anterior?.vendido_visto || hoy } : {}),
     })
     if (!anterior) nuevos++
   }
 
-  // Lo que no apareció hoy: se marca inactivo pasados DIAS_ACTIVO sin verlo.
+  // Los activos que no aparecieron hoy se vuelven a abrir: si la ficha dice que el lote
+  // ya se vendió, deja de mostrarse en el acto (antes seguía «disponible» 21 días).
+  const aRevisar = [...porSku.values()]
+    .filter((l) => l.activo && l.ultima_vez !== hoy && l.url)
+    .sort((a, b) => (a.revisado || a.ultima_vez || '').localeCompare(b.revisado || b.ultima_vez || ''))
+    .slice(0, MAX_RECHEQUEO)
+  let vendidos = 0
+  for (const l of aRevisar) {
+    const html = await bajar(l.url)
+    await dormir(pausaMs)
+    if (!html) continue
+    const estado = disponibilidad(productoJsonLd(html))
+    l.revisado = hoy
+    if (estado === 'vendido') {
+      l.activo = false
+      l.vendido_visto = hoy
+      vendidos++
+    } else if (estado === 'en_venta') {
+      l.en_venta_al = hoy
+    }
+  }
+
+  // Lo que no apareció hoy: se marca inactivo pasados DIAS_ACTIVO sin verlo ni confirmarlo en venta.
   const limite = new Date(Date.now() - DIAS_ACTIVO * 86_400_000).toISOString().slice(0, 10)
   for (const l of porSku.values()) {
-    if (l.ultima_vez !== hoy) l.activo = l.ultima_vez >= limite
+    if (l.ultima_vez === hoy || l.vendido_visto) continue
+    const ultimo = [l.ultima_vez, l.en_venta_al].filter(Boolean).sort().pop() || ''
+    l.activo = ultimo >= limite
   }
 
   if (sinJsonLd > 0) console.warn(`  ⚠ dCaC: ${sinJsonLd} fichas sin JSON-LD Product`)
   const todos = [...porSku.values()].sort((a, b) => (b.ultima_vez || '').localeCompare(a.ultima_vez || '') || Number(b.sku) - Number(a.sku))
   const activos = todos.filter((l) => l.activo).length
-  console.log(`  dCaC lotes: ${fichas.size} fichas vistas · ${nuevos} nuevos · ${activos} activos · ${todos.length} en total`)
+  console.log(`  dCaC lotes: ${fichas.size} fichas vistas · ${nuevos} nuevos · ${aRevisar.length} revisados · ${vendidos} vendidos · ${activos} activos · ${todos.length} en total`)
   return todos
 }

@@ -473,8 +473,12 @@ Pedidos de compra y remates: `matchRemates()` (`src/lib/demanda.ts`) separa las 
 pedido (`zonasPedidas()`: «Buenos Aires Entre Ríos» son dos) y compara sin acentos ni mayúsculas. Si no
 nombra ninguna provincia conocida, busca el texto en la provincia o el lugar del remate (desde la v1.279.2).
 nombra ninguna provincia conocida, busca el texto en la provincia o el lugar del remate (desde la v1.279.1).
+
 Agente de consultas: un lead cuyo correo no recibe (dominio inexistente o sin MX, `crearChequeoMx()` en
 `src/lib/agente/dominios.ts`) no se les ofrece a las firmas; el caso queda descartado (desde la v1.279.3).
+
+Lotes de deCampoaCampo (`/lotes`, `scripts/scrapers/dcac-lotes.mjs`): cada corrida vuelve a abrir hasta 60 lotes
+activos que no aparecieron ese día; si la ficha dice `SoldOut`, el lote deja de mostrarse (desde la v1.279.4).
 
 Pruebas en Windows: git convierte los finales de línea a CRLF (`core.autocrlf`). Una prueba que lea
 código fuente como texto y busque patrones con `\n` tiene que normalizarlo antes

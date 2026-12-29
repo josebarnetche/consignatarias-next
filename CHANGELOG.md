@@ -7,6 +7,12 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.279.4] — 2026-12-29 — La página de lotes deja de mostrar lotes ya vendidos
+
+### Corregido
+- `scripts/scrapers/dcac-lotes.mjs`: un lote que dejaba de aparecer en la vidriera de deCampoaCampo seguía «disponible» 21 días. Ahora, en cada corrida, se vuelven a abrir hasta 60 lotes activos que no aparecieron ese día, empezando por los más viejos. Si la ficha declara `SoldOut` en su JSON-LD (`disponibilidad()`), el lote sale de `/lotes` en el acto (`vendido_visto`). Si declara `InStock`, se mantiene activo aunque pasen los 21 días (`en_venta_al`). El 29-12-2026, 18 de 21 lotes activos abiertos a mano ya estaban vendidos. Pruebas en `scripts/scrapers/dcac-lotes.test.mjs`.
+
+## [1.279.2] — 2026-12-29 — El agente no ofrece a las firmas un lead cuyo correo no existe
 ## [1.279.3] — 2026-12-29 — El agente no ofrece a las firmas un lead cuyo correo no existe
 
 ### Corregido
