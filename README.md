@@ -469,6 +469,10 @@ no toca el dólar: la ruta lo pide en vivo, así que solo lo guarda cuando la fe
 cron leería hoy (`guardaDolarEnVivo()` en `src/lib/mag-detallado.ts`, desde la v1.278.5). El dólar de
 fechas viejas se recarga con `scripts/backfill-usd-oficial.mjs`.
 
+Pedidos de compra y remates: `matchRemates()` (`src/lib/demanda.ts`) separa las provincias que nombra el
+pedido (`zonasPedidas()`: «Buenos Aires Entre Ríos» son dos) y compara sin acentos ni mayúsculas. Si no
+nombra ninguna provincia conocida, busca el texto en la provincia o el lugar del remate (desde la v1.279.2).
+
 Pruebas en Windows: git convierte los finales de línea a CRLF (`core.autocrlf`). Una prueba que lea
 código fuente como texto y busque patrones con `\n` tiene que normalizarlo antes
 (`.replace(/\r\n/g, '\n')`), como hace `src/app/api/mcp/mcp-doctrina.test.ts`. Los scripts `.mjs` de `scripts/` se bajan siempre en LF (`.gitattributes`): con CRLF, la línea `#!/usr/bin/env node` rompe las pruebas de vitest que los importan.

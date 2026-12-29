@@ -7,6 +7,10 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.279.2] — 2026-12-29 — Los pedidos de compra con varias provincias vuelven a recibir avisos
+
+### Corregido
+- `src/lib/demanda.ts` (`matchRemates`): la provincia del pedido se comparaba como texto entero. Un comprador que pedía «Buenos Aires Entre Ríos» o «Buenos Aires Santa Fe Sur» no coincidía con ningún remate y no recibía avisos. Ahora `zonasPedidas` separa las provincias que nombra el pedido y `coincideZona` compara sin acentos ni mayúsculas. Si el pedido no nombra ninguna provincia conocida, el texto queda como zona libre (una ciudad, por ejemplo). Pruebas en `src/lib/demanda-zonas.test.ts`.
 ## [1.279.1] — 2026-12-29 — El agente deja de mandarles preguntas a los leads
 
 ### Cambiado

@@ -57,18 +57,58 @@ export interface RemateMatch {
   url: string
 }
 
+/** Minúsculas, sin acentos y con un solo espacio: «Entre Ríos» = «entre rios». */
+export function normalizarTexto(s: string | null | undefined): string {
+  return String(s ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+}
+
+const PROVINCIAS = [
+  'buenos aires', 'catamarca', 'chaco', 'chubut', 'cordoba', 'corrientes', 'entre rios', 'formosa',
+  'jujuy', 'la pampa', 'la rioja', 'mendoza', 'misiones', 'neuquen', 'rio negro', 'salta', 'san juan',
+  'san luis', 'santa cruz', 'santa fe', 'santiago del estero', 'tierra del fuego', 'tucuman',
+]
+const ALIAS_PROVINCIA: Record<string, string> = { 'bs as': 'buenos aires', bsas: 'buenos aires', pba: 'buenos aires' }
+
+/**
+ * Zonas que pide el comprador. Un pedido puede nombrar varias provincias
+ * («Buenos Aires Entre Ríos», «Buenos Aires Santa Fe Sur»): antes se comparaba el
+ * texto entero y no coincidía con ningún remate (29-12-2026). Si no nombra
+ * ninguna provincia conocida, queda el texto como zona libre (una ciudad, p. ej.).
+ */
+export function zonasPedidas(provincia?: string | null): string[] {
+  const t = normalizarTexto(provincia)
+  if (!t) return []
+  const conBorde = ` ${t} `
+  const halladas = new Set<string>()
+  for (const p of PROVINCIAS) if (conBorde.includes(` ${p} `)) halladas.add(p)
+  for (const [alias, p] of Object.entries(ALIAS_PROVINCIA)) if (conBorde.includes(` ${alias} `)) halladas.add(p)
+  return halladas.size ? [...halladas] : [t]
+}
+
+export function coincideZona(zonas: string[], provinciaRemate: string, lugarRemate: string): boolean {
+  if (!zonas.length) return true
+  const prov = normalizarTexto(provinciaRemate)
+  const lugar = normalizarTexto(lugarRemate)
+  return zonas.some((z) => prov.includes(z) || lugar.includes(z))
+}
+
 /**
  * Remates programados que matchean la demanda. Un remate 'mixto' matchea
  * cualquier categoría (los remates-feria llevan de todo); si se pide 'mixto',
- * matchea todos. Provincia por subcadena, insensible a mayúsculas.
+ * matchea todos. Provincia por zonasPedidas: varias provincias, sin acentos ni mayúsculas.
  */
 export function matchRemates(categoria: CategoriaDemanda, provincia?: string | null, limite = 5): RemateMatch[] {
   const hoy = new Date().toISOString().slice(0, 10)
-  const prov = provincia?.trim().toLowerCase() || null
+  const zonas = zonasPedidas(provincia)
   return auctions
     .filter((r) => r.status === 'scheduled' && r.date >= hoy)
     .filter((r) => categoria === 'mixto' || r.mainCategory === 'mixto' || r.mainCategory === categoria)
-    .filter((r) => !prov || r.province.toLowerCase().includes(prov) || r.location.toLowerCase().includes(prov))
+    .filter((r) => coincideZona(zonas, r.province, r.location))
     .sort((a, b) => a.date.localeCompare(b.date))
     .slice(0, limite)
     .map((r) => ({
