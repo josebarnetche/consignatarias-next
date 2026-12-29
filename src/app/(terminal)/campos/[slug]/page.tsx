@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { createServiceClient } from '@/lib/supabase'
 import { APTITUD_LABEL, capacidadEstimada, fmtArs, fmtHa, fmtUsd, precioVenta, tituloCampo, type Aptitud, type Campo } from '@/lib/campos'
 import { canonEnPlata, valuarCampo } from '@/lib/valuacion-campos'
+import { sinContacto } from '@/lib/campos-contacto'
 import ConsultarCampoForm from '@/components/campos/ConsultarCampoForm'
 import LoginGate from '@/components/LoginGate'
 import { consignatariaProfilePath, getAllProfiles } from '@/lib/data/consignataria-slugs'
@@ -158,14 +159,14 @@ export default async function CampoPage({ params }: { params: Promise<{ slug: st
       {c.descripcion && (
         <section className="mb-6">
           <h2 className="text-zinc-200 text-lg font-medium mb-2">El campo</h2>
-          <p className="text-zinc-400 whitespace-pre-line">{c.descripcion}</p>
+          <p className="text-zinc-400 whitespace-pre-line">{sinContacto(c.descripcion)}</p>
         </section>
       )}
 
       {c.mejoras && (
         <section className="mb-6">
           <h2 className="text-zinc-200 text-lg font-medium mb-2">Mejoras</h2>
-          <p className="text-zinc-400 whitespace-pre-line">{c.mejoras}</p>
+          <p className="text-zinc-400 whitespace-pre-line">{sinContacto(c.mejoras)}</p>
         </section>
       )}
 

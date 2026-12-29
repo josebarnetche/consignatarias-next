@@ -4,6 +4,7 @@ import { requireServiceClient } from '@/lib/supabase'
 import { enforceRateLimit, clientIp, rateLimitedResponse } from '@/lib/rate-limit-db'
 import { sendCampoPublicadoOps } from '@/lib/email'
 import { APTITUDES, OPERACIONES, slugCampo } from '@/lib/campos'
+import { ocultarContacto } from '@/lib/campos-contacto'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -44,6 +45,9 @@ export async function POST(req: NextRequest) {
     )
   }
   const d = parsed.data
+  // Teléfonos y correos escritos en el texto libre no salen publicados (29-12-2026).
+  const descripcion = ocultarContacto(d.descripcion?.trim() || null)
+  const mejoras = ocultarContacto(d.mejoras?.trim() || null)
 
   if (!d.contacto_email && !d.contacto_telefono) {
     return NextResponse.json({ error: 'Dejanos un email o un teléfono para poder contactarte.' }, { status: 400 })
@@ -68,8 +72,8 @@ export async function POST(req: NextRequest) {
         provincia: d.provincia.trim(),
         partido: d.partido?.trim() || null,
         aptitud: d.aptitud || null,
-        descripcion: d.descripcion?.trim() || null,
-        mejoras: d.mejoras?.trim() || null,
+        descripcion: descripcion.texto || null,
+        mejoras: mejoras.texto || null,
         precio_kg_ha_mes: d.precio_kg_ha_mes ?? null,
         precio_usd_ha: d.precio_usd_ha ?? null,
         capacidad_cabezas: d.capacidad_cabezas ?? null,
@@ -95,7 +99,7 @@ export async function POST(req: NextRequest) {
 
     sendCampoPublicadoOps({
       id: data.id,
-      resumen: `${d.operacion} · ${d.hectareas} ha en ${d.partido || d.provincia}`,
+      resumen: `${d.operacion} · ${d.hectareas} ha en ${d.partido || d.provincia}${descripcion.oculto || mejoras.oculto ? ' · se tapó un contacto escrito en el texto' : ''}`,
       precio:
         d.operacion === 'venta'
           ? `US$${d.precio_usd_ha}/ha`

@@ -7,6 +7,12 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.279.5] — 2026-12-29 — Los campos publicados no muestran el teléfono ni el correo del dueño
+
+### Corregido
+- `src/lib/campos-contacto.ts` (`ocultarContacto`, `sinContacto`): tapa teléfonos (8 dígitos o más), correos y enlaces de WhatsApp escritos en la descripción y las mejoras de un campo. Se aplica al guardar (`src/app/api/campos/route.ts`, que además avisa en el correo interno que se tapó algo) y al mostrar en `/campos` y en la ficha, así también queda cubierto lo que ya estaba publicado. Un campo publicado mostraba el WhatsApp del dueño; las consultas tienen que pasar por nosotros. Hectáreas, precios y años no se tocan. Pruebas en `src/lib/campos-contacto.test.ts`.
+
+## [1.279.3] — 2026-12-29 — La página de lotes deja de mostrar lotes ya vendidos
 ## [1.279.4] — 2026-12-29 — La página de lotes deja de mostrar lotes ya vendidos
 
 ### Corregido

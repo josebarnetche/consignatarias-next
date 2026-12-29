@@ -479,6 +479,9 @@ Agente de consultas: un lead cuyo correo no recibe (dominio inexistente o sin MX
 
 Lotes de deCampoaCampo (`/lotes`, `scripts/scrapers/dcac-lotes.mjs`): cada corrida vuelve a abrir hasta 60 lotes
 activos que no aparecieron ese día; si la ficha dice `SoldOut`, el lote deja de mostrarse (desde la v1.279.4).
+activos que no aparecieron ese día; si la ficha dice `SoldOut`, el lote deja de mostrarse (desde la v1.279.3).
+Campos publicados: el contacto del dueño nunca se muestra; `sinContacto()` (`src/lib/campos-contacto.ts`) tapa
+teléfonos, correos y enlaces de WhatsApp escritos en la descripción o las mejoras, al guardar y al mostrar (desde la v1.279.5).
 
 Pruebas en Windows: git convierte los finales de línea a CRLF (`core.autocrlf`). Una prueba que lea
 código fuente como texto y busque patrones con `\n` tiene que normalizarlo antes

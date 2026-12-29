@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { createServiceClient } from '@/lib/supabase'
 import { APTITUD_LABEL, fmtArs, fmtHa, fmtUsd, precioVenta, tituloCampo, type Aptitud, type Campo } from '@/lib/campos'
 import { canonEnPlata, promedioMesAnterior } from '@/lib/valuacion-campos'
+import { sinContacto } from '@/lib/campos-contacto'
 import { SectionBreadcrumbSchema } from '@/components/seo/JsonLd'
 import CapturaCampoForm from '@/components/campos/CapturaCampoForm'
 import { consignatariaProfilePath, getAllProfiles } from '@/lib/data/consignataria-slugs'
@@ -110,7 +111,7 @@ function CampoCard({ c }: { c: Campo }) {
         </div>
       )}
 
-      {c.descripcion && <p className="text-zinc-400 text-sm mt-3 line-clamp-2">{c.descripcion}</p>}
+      {c.descripcion && <p className="text-zinc-400 text-sm mt-3 line-clamp-2">{sinContacto(c.descripcion)}</p>}
 
       <Link href={`/campos/${c.slug}`} className="inline-block mt-3 text-xs text-accent hover:text-accent-bright">
         Ver el campo →
