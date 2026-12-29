@@ -26742,6 +26742,25 @@
     "status": "live"
   },
   {
+    "title": "Feria María Dolores",
+    "consignatariaName": "Etchevehere Rural S.R.L.",
+    "consignatariaSlug": "etchevehere-rural-s-r-l",
+    "date": "2026-12-29",
+    "time": "09:37",
+    "location": "General Ramírez, ENTRE RIOS",
+    "province": "ENTRE RIOS",
+    "type": "general",
+    "mainCategory": "mixto",
+    "estimatedHeads": 950,
+    "description": "Feria — Feria María Dolores",
+    "youtubeUrl": "https://www.youtube.com/watch?v=bFdG2BKDtlo",
+    "catalogUrl": null,
+    "source": "tv",
+    "sourceUrl": "https://www.rosgan.app/",
+    "status": "live",
+    "id": 1409
+  },
+  {
     "title": "Especial Fín de Año por Internet - 10.30hs.",
     "consignatariaName": "Wallace Sa",
     "consignatariaSlug": "wallace-sa",
@@ -26757,7 +26776,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1409,
+    "id": 1410,
     "status": "live"
   },
   {
@@ -26777,7 +26796,7 @@
     "source": "tv",
     "sourceUrl": "https://www.rosgan.app/",
     "status": "live",
-    "id": 1410
+    "id": 1411
   },
   {
     "title": "INVERNADA, CRÍA y GORDO",
@@ -26797,7 +26816,7 @@
     "sourceUrl": "www.saenz-valiente.com.ar",
     "venue": null,
     "firmWebsite": "https://www.saenz-valiente.com.ar/",
-    "id": 1411,
+    "id": 1412,
     "status": "live"
   },
   {
@@ -26818,7 +26837,7 @@
     "sourceUrl": "facebook.com/siveroycia/?loc",
     "venue": null,
     "firmWebsite": "https://facebook.com/siveroycia/?loc",
-    "id": 1412,
+    "id": 1413,
     "status": "live"
   },
   {
@@ -26826,7 +26845,7 @@
     "consignatariaName": "Reggi & Cía",
     "consignatariaSlug": "reggi-y-cia",
     "date": "2026-12-29",
-    "time": "14:00",
+    "time": "16:30",
     "location": "Curuzú Cuatiá, CORRIENTES",
     "province": "CORRIENTES",
     "type": "especial",
@@ -26838,7 +26857,7 @@
     "source": "tv",
     "sourceUrl": "https://reggiycia.com/remate/32215",
     "status": "live",
-    "id": 1413
+    "id": 1414
   },
   {
     "title": "INVERNADA, CRÍA y GORDO",
@@ -26858,7 +26877,7 @@
     "sourceUrl": "www.saenz-valiente.com.ar",
     "venue": "Sociedad Rural",
     "firmWebsite": "https://www.saenz-valiente.com.ar/",
-    "id": 1414,
+    "id": 1415,
     "status": "scheduled"
   },
   {
@@ -26877,7 +26896,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1415,
+    "id": 1416,
     "status": "scheduled"
   },
   {
@@ -26890,13 +26909,13 @@
     "province": "SANTA FE",
     "type": "invernada",
     "mainCategory": "mixto",
-    "estimatedHeads": null,
+    "estimatedHeads": 700,
     "description": "Venado Tuerto Faena, Invernada y Cria",
     "youtubeUrl": null,
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1416,
+    "id": 1417,
     "status": "scheduled"
   },
   {
@@ -26916,7 +26935,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "scheduled",
-    "id": 1417
+    "id": 1418
   },
   {
     "title": "GORDOS y CONSERVA",
@@ -26936,7 +26955,7 @@
     "sourceUrl": "www.afascl.com",
     "venue": null,
     "firmWebsite": "https://www.afascl.com/",
-    "id": 1418,
+    "id": 1419,
     "status": "scheduled"
   },
   {
@@ -26955,7 +26974,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1419,
+    "id": 1420,
     "status": "scheduled"
   },
   {
@@ -26974,7 +26993,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1420,
+    "id": 1421,
     "status": "scheduled"
   },
   {
@@ -26993,7 +27012,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1421,
+    "id": 1422,
     "status": "scheduled"
   },
   {
@@ -27013,7 +27032,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "scheduled",
-    "id": 1422
+    "id": 1423
   },
   {
     "title": "Consumo y Conserva - 14.00hs.",
@@ -27031,7 +27050,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1423,
+    "id": 1424,
     "status": "scheduled"
   },
   {
@@ -27052,7 +27071,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL SRSL",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1424,
+    "id": 1425,
     "status": "scheduled"
   },
   {
@@ -27073,7 +27092,7 @@
     "sourceUrl": "www.chsrl.com.ar",
     "venue": "Sociedad Rural",
     "firmWebsite": "https://www.chsrl.com.ar/",
-    "id": 1425,
+    "id": 1426,
     "status": "scheduled"
   },
   {
@@ -27094,7 +27113,7 @@
     "sourceUrl": "www.saenz-valiente.com.ar",
     "venue": "Sociedad Rural",
     "firmWebsite": "https://www.saenz-valiente.com.ar/",
-    "id": 1426,
+    "id": 1427,
     "status": "scheduled"
   },
   {
@@ -27113,7 +27132,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1427,
+    "id": 1428,
     "status": "scheduled"
   },
   {
@@ -27134,7 +27153,26 @@
     "sourceUrl": "www.edgardovittori.com.ar",
     "venue": "Sociedad Rural de Bahìa Blanca",
     "firmWebsite": "https://www.edgardovittori.com.ar/",
-    "id": 1428,
+    "id": 1429,
+    "status": "scheduled"
+  },
+  {
+    "title": "323° Remate Virtual - 9.30hs.",
+    "consignatariaName": "Monasterio",
+    "consignatariaSlug": "monasterio",
+    "date": "2027-01-07",
+    "time": "09:30",
+    "location": "Daireaux, Buenos Aires",
+    "province": "BUENOS AIRES",
+    "type": "general",
+    "mainCategory": "mixto",
+    "estimatedHeads": null,
+    "description": "Daireaux 323° Remate Virtual - 9.30hs.",
+    "youtubeUrl": null,
+    "catalogUrl": null,
+    "source": "web",
+    "sourceUrl": "https://www.entresurcosycorrales.com",
+    "id": 1430,
     "status": "scheduled"
   },
   {
@@ -27154,7 +27192,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "scheduled",
-    "id": 1429
+    "id": 1431
   },
   {
     "title": "GORDOS y CONSERVA",
@@ -27174,7 +27212,7 @@
     "sourceUrl": "www.afascl.com",
     "venue": null,
     "firmWebsite": "https://www.afascl.com/",
-    "id": 1430,
+    "id": 1432,
     "status": "scheduled"
   },
   {
@@ -27194,7 +27232,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "scheduled",
-    "id": 1431
+    "id": 1433
   },
   {
     "title": "GORDOS, CONSERVA e INVERNADA",
@@ -27214,7 +27252,7 @@
     "sourceUrl": "www.afascl.com",
     "venue": null,
     "firmWebsite": "https://www.afascl.com/",
-    "id": 1432,
+    "id": 1434,
     "status": "scheduled"
   },
   {
@@ -27233,7 +27271,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1433,
+    "id": 1435,
     "status": "scheduled"
   },
   {
@@ -27252,7 +27290,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1434,
+    "id": 1436,
     "status": "scheduled"
   },
   {
@@ -27271,7 +27309,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1435,
+    "id": 1437,
     "status": "scheduled"
   },
   {
@@ -27290,7 +27328,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1436,
+    "id": 1438,
     "status": "scheduled"
   },
   {
@@ -27311,7 +27349,7 @@
     "sourceUrl": "www.chsrl.com.ar",
     "venue": "En Feria",
     "firmWebsite": "https://www.chsrl.com.ar/",
-    "id": 1437,
+    "id": 1439,
     "status": "scheduled"
   },
   {
@@ -27332,7 +27370,7 @@
     "sourceUrl": "www.saenz-valiente.com.ar",
     "venue": "Sociedad Rural",
     "firmWebsite": "https://www.saenz-valiente.com.ar/",
-    "id": 1438,
+    "id": 1440,
     "status": "scheduled"
   },
   {
@@ -27351,7 +27389,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1439,
+    "id": 1441,
     "status": "scheduled"
   },
   {
@@ -27372,7 +27410,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1440,
+    "id": 1442,
     "status": "scheduled"
   },
   {
@@ -27393,7 +27431,7 @@
     "sourceUrl": "consignatariaserrano.com",
     "venue": "En sus propias instalaciones",
     "firmWebsite": "https://consignatariaserrano.com/",
-    "id": 1441,
+    "id": 1443,
     "status": "scheduled"
   },
   {
@@ -27412,7 +27450,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1442,
+    "id": 1444,
     "status": "scheduled"
   },
   {
@@ -27431,7 +27469,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1443,
+    "id": 1445,
     "status": "scheduled"
   },
   {
@@ -27450,7 +27488,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1444,
+    "id": 1446,
     "status": "scheduled"
   },
   {
@@ -27469,7 +27507,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1445,
+    "id": 1447,
     "status": "scheduled"
   },
   {
@@ -27488,7 +27526,26 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1446,
+    "id": 1448,
+    "status": "scheduled"
+  },
+  {
+    "title": "324° Remate Virtual - 9.30hs.",
+    "consignatariaName": "Monasterio",
+    "consignatariaSlug": "monasterio",
+    "date": "2027-01-14",
+    "time": "09:30",
+    "location": "Daireaux, Buenos Aires",
+    "province": "BUENOS AIRES",
+    "type": "general",
+    "mainCategory": "mixto",
+    "estimatedHeads": null,
+    "description": "Daireaux 324° Remate Virtual - 9.30hs.",
+    "youtubeUrl": null,
+    "catalogUrl": null,
+    "source": "web",
+    "sourceUrl": "https://www.entresurcosycorrales.com",
+    "id": 1449,
     "status": "scheduled"
   },
   {
@@ -27508,7 +27565,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "scheduled",
-    "id": 1447
+    "id": 1450
   },
   {
     "title": "GORDOS, CONSERVA e INVERNADA",
@@ -27528,7 +27585,7 @@
     "sourceUrl": "www.afascl.com",
     "venue": null,
     "firmWebsite": "https://www.afascl.com/",
-    "id": 1448,
+    "id": 1451,
     "status": "scheduled"
   },
   {
@@ -27547,7 +27604,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1449,
+    "id": 1452,
     "status": "scheduled"
   },
   {
@@ -27566,7 +27623,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1450,
+    "id": 1453,
     "status": "scheduled"
   },
   {
@@ -27585,7 +27642,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1451,
+    "id": 1454,
     "status": "scheduled"
   },
   {
@@ -27604,7 +27661,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1452,
+    "id": 1455,
     "status": "scheduled"
   },
   {
@@ -27623,7 +27680,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1453,
+    "id": 1456,
     "status": "scheduled"
   },
   {
@@ -27644,7 +27701,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1454,
+    "id": 1457,
     "status": "scheduled"
   },
   {
@@ -27663,7 +27720,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1455,
+    "id": 1458,
     "status": "scheduled"
   },
   {
@@ -27682,7 +27739,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1456,
+    "id": 1459,
     "status": "scheduled"
   },
   {
@@ -27701,7 +27758,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1457,
+    "id": 1460,
     "status": "scheduled"
   },
   {
@@ -27722,7 +27779,7 @@
     "sourceUrl": "www.saenz-valiente.com.ar",
     "venue": "Sociedad Rural",
     "firmWebsite": "https://www.saenz-valiente.com.ar/",
-    "id": 1458,
+    "id": 1461,
     "status": "scheduled"
   },
   {
@@ -27741,7 +27798,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1459,
+    "id": 1462,
     "status": "scheduled"
   },
   {
@@ -27760,7 +27817,26 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1460,
+    "id": 1463,
+    "status": "scheduled"
+  },
+  {
+    "title": "Faena, Invernada y Cria",
+    "consignatariaName": "Monasterio",
+    "consignatariaSlug": "monasterio",
+    "date": "2027-01-20",
+    "time": null,
+    "location": "Laprida, Buenos Aires",
+    "province": "BUENOS AIRES",
+    "type": "invernada",
+    "mainCategory": "mixto",
+    "estimatedHeads": null,
+    "description": "Laprida Faena, Invernada y Cria",
+    "youtubeUrl": null,
+    "catalogUrl": null,
+    "source": "web",
+    "sourceUrl": "https://www.entresurcosycorrales.com",
+    "id": 1464,
     "status": "scheduled"
   },
   {
@@ -27779,7 +27855,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1461,
+    "id": 1465,
     "status": "scheduled"
   },
   {
@@ -27798,7 +27874,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1462,
+    "id": 1466,
     "status": "scheduled"
   },
   {
@@ -27818,7 +27894,7 @@
     "source": "tv",
     "sourceUrl": "https://www.rosgan.app/",
     "status": "scheduled",
-    "id": 1463
+    "id": 1467
   },
   {
     "title": "Consumo y Conserva - 14.00hs.",
@@ -27836,7 +27912,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1464,
+    "id": 1468,
     "status": "scheduled"
   },
   {
@@ -27857,7 +27933,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL SRSL",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1465,
+    "id": 1469,
     "status": "scheduled"
   },
   {
@@ -27878,7 +27954,7 @@
     "sourceUrl": "https://cacg.org.ar/remates",
     "venue": "Predio Asoc. Rural",
     "firmWebsite": null,
-    "id": 1466,
+    "id": 1470,
     "status": "scheduled"
   },
   {
@@ -27897,7 +27973,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1467,
+    "id": 1471,
     "status": "scheduled"
   },
   {
@@ -27918,7 +27994,7 @@
     "sourceUrl": "www.saenz-valiente.com.ar",
     "venue": "Sociedad Rural",
     "firmWebsite": "https://www.saenz-valiente.com.ar/",
-    "id": 1468,
+    "id": 1472,
     "status": "scheduled"
   },
   {
@@ -27937,7 +28013,26 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1469,
+    "id": 1473,
+    "status": "scheduled"
+  },
+  {
+    "title": "325° Remate Virtual - 9.30hs.",
+    "consignatariaName": "Monasterio",
+    "consignatariaSlug": "monasterio",
+    "date": "2027-01-21",
+    "time": "09:30",
+    "location": "Daireaux, Buenos Aires",
+    "province": "BUENOS AIRES",
+    "type": "general",
+    "mainCategory": "mixto",
+    "estimatedHeads": null,
+    "description": "Daireaux 325° Remate Virtual - 9.30hs.",
+    "youtubeUrl": null,
+    "catalogUrl": null,
+    "source": "web",
+    "sourceUrl": "https://www.entresurcosycorrales.com",
+    "id": 1474,
     "status": "scheduled"
   },
   {
@@ -27956,7 +28051,26 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1470,
+    "id": 1475,
+    "status": "scheduled"
+  },
+  {
+    "title": "Faena, Invernada y Cria - 14.00hs.",
+    "consignatariaName": "Colombo y Magliano SA",
+    "consignatariaSlug": "colombo-y-magliano",
+    "date": "2027-01-21",
+    "time": "14:00",
+    "location": "Ayacucho, Buenos Aires",
+    "province": "BUENOS AIRES",
+    "type": "invernada",
+    "mainCategory": "mixto",
+    "estimatedHeads": 1000,
+    "description": "Ayacucho Faena, Invernada y Cria - 14.00hs.",
+    "youtubeUrl": null,
+    "catalogUrl": "https://remates.elrural.com/remate/6857-colombo-y-magliano-ayacucho",
+    "source": "web",
+    "sourceUrl": "https://www.entresurcosycorrales.com",
+    "id": 1476,
     "status": "scheduled"
   },
   {
@@ -27976,26 +28090,7 @@
     "source": "tv",
     "sourceUrl": "https://reggiycia.com/remate/32525",
     "status": "scheduled",
-    "id": 1471
-  },
-  {
-    "title": "Faena, Invernada y Cria - 14.00hs.",
-    "consignatariaName": "Colombo y Magliano SA",
-    "consignatariaSlug": "colombo-y-magliano",
-    "date": "2027-01-21",
-    "time": "14:00",
-    "location": "Ayacucho, Buenos Aires",
-    "province": "BUENOS AIRES",
-    "type": "invernada",
-    "mainCategory": "mixto",
-    "estimatedHeads": 1000,
-    "description": "Ayacucho Faena, Invernada y Cria - 14.00hs.",
-    "youtubeUrl": null,
-    "catalogUrl": null,
-    "source": "web",
-    "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1472,
-    "status": "scheduled"
+    "id": 1477
   },
   {
     "title": "Faena, Invernada y Cria",
@@ -28013,7 +28108,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1473,
+    "id": 1478,
     "status": "scheduled"
   },
   {
@@ -28032,7 +28127,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1474,
+    "id": 1479,
     "status": "scheduled"
   },
   {
@@ -28051,7 +28146,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1475,
+    "id": 1480,
     "status": "scheduled"
   },
   {
@@ -28070,7 +28165,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1476,
+    "id": 1481,
     "status": "scheduled"
   },
   {
@@ -28089,7 +28184,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1477,
+    "id": 1482,
     "status": "scheduled"
   },
   {
@@ -28108,7 +28203,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1478,
+    "id": 1483,
     "status": "scheduled"
   },
   {
@@ -28127,7 +28222,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1479,
+    "id": 1484,
     "status": "scheduled"
   },
   {
@@ -28146,7 +28241,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1480,
+    "id": 1485,
     "status": "scheduled"
   },
   {
@@ -28165,7 +28260,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1481,
+    "id": 1486,
     "status": "scheduled"
   },
   {
@@ -28186,7 +28281,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1482,
+    "id": 1487,
     "status": "scheduled"
   },
   {
@@ -28207,7 +28302,7 @@
     "sourceUrl": "www.afascl.com",
     "venue": null,
     "firmWebsite": "https://www.afascl.com/",
-    "id": 1483,
+    "id": 1488,
     "status": "scheduled"
   },
   {
@@ -28226,7 +28321,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1484,
+    "id": 1489,
     "status": "scheduled"
   },
   {
@@ -28245,7 +28340,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1485,
+    "id": 1490,
     "status": "scheduled"
   },
   {
@@ -28264,7 +28359,26 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1486,
+    "id": 1491,
+    "status": "scheduled"
+  },
+  {
+    "title": "Faena, Invernada y Cria",
+    "consignatariaName": "Monasterio",
+    "consignatariaSlug": "monasterio",
+    "date": "2027-01-28",
+    "time": null,
+    "location": "Daireaux, Buenos Aires",
+    "province": "BUENOS AIRES",
+    "type": "invernada",
+    "mainCategory": "mixto",
+    "estimatedHeads": null,
+    "description": "Daireaux Faena, Invernada y Cria",
+    "youtubeUrl": null,
+    "catalogUrl": null,
+    "source": "web",
+    "sourceUrl": "https://www.entresurcosycorrales.com",
+    "id": 1492,
     "status": "scheduled"
   },
   {
@@ -28283,7 +28397,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1487,
+    "id": 1493,
     "status": "scheduled"
   },
   {
@@ -28302,7 +28416,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1488,
+    "id": 1494,
     "status": "scheduled"
   },
   {
@@ -28321,7 +28435,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1489,
+    "id": 1495,
     "status": "scheduled"
   },
   {
@@ -28340,7 +28454,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1490,
+    "id": 1496,
     "status": "scheduled"
   },
   {
@@ -28359,7 +28473,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1491,
+    "id": 1497,
     "status": "scheduled"
   },
   {
@@ -28378,7 +28492,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1492,
+    "id": 1498,
     "status": "scheduled"
   },
   {
@@ -28399,7 +28513,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO SRSL",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1493,
+    "id": 1499,
     "status": "scheduled"
   },
   {
@@ -28418,7 +28532,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1494,
+    "id": 1500,
     "status": "scheduled"
   },
   {
@@ -28437,7 +28551,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1495,
+    "id": 1501,
     "status": "scheduled"
   },
   {
@@ -28456,7 +28570,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1496,
+    "id": 1502,
     "status": "scheduled"
   },
   {
@@ -28475,7 +28589,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1497,
+    "id": 1503,
     "status": "scheduled"
   },
   {
@@ -28496,7 +28610,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1498,
+    "id": 1504,
     "status": "scheduled"
   },
   {
@@ -28515,7 +28629,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1499,
+    "id": 1505,
     "status": "scheduled"
   },
   {
@@ -28534,7 +28648,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1500,
+    "id": 1506,
     "status": "scheduled"
   },
   {
@@ -28553,7 +28667,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1501,
+    "id": 1507,
     "status": "scheduled"
   },
   {
@@ -28572,7 +28686,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1502,
+    "id": 1508,
     "status": "scheduled"
   },
   {
@@ -28591,7 +28705,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1503,
+    "id": 1509,
     "status": "scheduled"
   },
   {
@@ -28612,7 +28726,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1504,
+    "id": 1510,
     "status": "scheduled"
   },
   {
@@ -28631,7 +28745,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1505,
+    "id": 1511,
     "status": "scheduled"
   },
   {
@@ -28650,7 +28764,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1506,
+    "id": 1512,
     "status": "scheduled"
   },
   {
@@ -28669,7 +28783,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1507,
+    "id": 1513,
     "status": "scheduled"
   },
   {
@@ -28688,7 +28802,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1508,
+    "id": 1514,
     "status": "scheduled"
   },
   {
@@ -28707,7 +28821,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1509,
+    "id": 1515,
     "status": "scheduled"
   },
   {
@@ -28728,7 +28842,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO SRSL",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1510,
+    "id": 1516,
     "status": "scheduled"
   },
   {
@@ -28749,7 +28863,7 @@
     "sourceUrl": "https://cacg.org.ar/remates",
     "venue": "Asociación Rural de Chivilcoy",
     "firmWebsite": null,
-    "id": 1511,
+    "id": 1517,
     "status": "scheduled"
   },
   {
@@ -28768,7 +28882,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1512,
+    "id": 1518,
     "status": "scheduled"
   },
   {
@@ -28787,7 +28901,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1513,
+    "id": 1519,
     "status": "scheduled"
   },
   {
@@ -28806,7 +28920,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1514,
+    "id": 1520,
     "status": "scheduled"
   },
   {
@@ -28825,7 +28939,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1515,
+    "id": 1521,
     "status": "scheduled"
   },
   {
@@ -28844,7 +28958,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1516,
+    "id": 1522,
     "status": "scheduled"
   },
   {
@@ -28863,7 +28977,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1517,
+    "id": 1523,
     "status": "scheduled"
   },
   {
@@ -28882,7 +28996,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1518,
+    "id": 1524,
     "status": "scheduled"
   },
   {
@@ -28901,7 +29015,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1519,
+    "id": 1525,
     "status": "scheduled"
   },
   {
@@ -28922,7 +29036,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL SRCHAJARI",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1520,
+    "id": 1526,
     "status": "scheduled"
   },
   {
@@ -28943,7 +29057,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO SRSL",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1521,
+    "id": 1527,
     "status": "scheduled"
   },
   {
@@ -28964,7 +29078,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1522,
+    "id": 1528,
     "status": "scheduled"
   },
   {
@@ -28985,7 +29099,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1523,
+    "id": 1529,
     "status": "scheduled"
   },
   {
@@ -29004,7 +29118,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1524,
+    "id": 1530,
     "status": "scheduled"
   },
   {
@@ -29025,7 +29139,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO SRSL",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1525,
+    "id": 1531,
     "status": "scheduled"
   },
   {
@@ -29046,7 +29160,7 @@
     "sourceUrl": "https://cacg.org.ar/remates",
     "venue": "Asociación Rural de Chivilcoy",
     "firmWebsite": null,
-    "id": 1526,
+    "id": 1532,
     "status": "scheduled"
   },
   {
@@ -29065,7 +29179,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1527,
+    "id": 1533,
     "status": "scheduled"
   },
   {
@@ -29084,7 +29198,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1528,
+    "id": 1534,
     "status": "scheduled"
   },
   {
@@ -29105,7 +29219,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO SRSL",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1529,
+    "id": 1535,
     "status": "scheduled"
   },
   {
@@ -29124,7 +29238,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1530,
+    "id": 1536,
     "status": "scheduled"
   },
   {
@@ -29145,7 +29259,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1531,
+    "id": 1537,
     "status": "scheduled"
   },
   {
@@ -29164,7 +29278,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1532,
+    "id": 1538,
     "status": "scheduled"
   },
   {
@@ -29185,7 +29299,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1533,
+    "id": 1539,
     "status": "scheduled"
   },
   {
@@ -29204,7 +29318,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1534,
+    "id": 1540,
     "status": "scheduled"
   },
   {
@@ -29225,7 +29339,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO SRSL",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1535,
+    "id": 1541,
     "status": "scheduled"
   },
   {
@@ -29246,7 +29360,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1536,
+    "id": 1542,
     "status": "scheduled"
   },
   {
@@ -29265,7 +29379,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1537,
+    "id": 1543,
     "status": "scheduled"
   },
   {
@@ -29286,7 +29400,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO SRSL",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1538,
+    "id": 1544,
     "status": "scheduled"
   },
   {
@@ -29305,7 +29419,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1539,
+    "id": 1545,
     "status": "scheduled"
   },
   {
@@ -29326,7 +29440,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1540,
+    "id": 1546,
     "status": "scheduled"
   },
   {
@@ -29345,7 +29459,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1541,
+    "id": 1547,
     "status": "scheduled"
   },
   {
@@ -29366,7 +29480,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1542,
+    "id": 1548,
     "status": "scheduled"
   },
   {
@@ -29385,7 +29499,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1543,
+    "id": 1549,
     "status": "scheduled"
   },
   {
@@ -29406,7 +29520,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO SRSL",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1544,
+    "id": 1550,
     "status": "scheduled"
   },
   {
@@ -29427,7 +29541,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1545,
+    "id": 1551,
     "status": "scheduled"
   },
   {
@@ -29446,7 +29560,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1546,
+    "id": 1552,
     "status": "scheduled"
   },
   {
@@ -29467,7 +29581,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO SRSL",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1547,
+    "id": 1553,
     "status": "scheduled"
   },
   {
@@ -29488,7 +29602,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1548,
+    "id": 1554,
     "status": "scheduled"
   },
   {
@@ -29507,7 +29621,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1549,
+    "id": 1555,
     "status": "scheduled"
   },
   {
@@ -29528,7 +29642,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1550,
+    "id": 1556,
     "status": "scheduled"
   },
   {
@@ -29547,7 +29661,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1551,
+    "id": 1557,
     "status": "scheduled"
   },
   {
@@ -29568,7 +29682,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO SRSL",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1552,
+    "id": 1558,
     "status": "scheduled"
   },
   {
@@ -29589,7 +29703,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1553,
+    "id": 1559,
     "status": "scheduled"
   },
   {
@@ -29610,7 +29724,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1554,
+    "id": 1560,
     "status": "scheduled"
   },
   {
@@ -29629,7 +29743,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1555,
+    "id": 1561,
     "status": "scheduled"
   },
   {
@@ -29650,7 +29764,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1556,
+    "id": 1562,
     "status": "scheduled"
   },
   {
@@ -29671,7 +29785,7 @@
     "sourceUrl": "www.ferialvarez.com.ar",
     "venue": "Predio Feriálvarez",
     "firmWebsite": "https://www.ferialvarez.com.ar/",
-    "id": 1557,
+    "id": 1563,
     "status": "scheduled"
   },
   {
@@ -29692,7 +29806,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO SRSL",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1558,
+    "id": 1564,
     "status": "scheduled"
   },
   {
@@ -29713,7 +29827,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1559,
+    "id": 1565,
     "status": "scheduled"
   },
   {
@@ -29732,7 +29846,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1560,
+    "id": 1566,
     "status": "scheduled"
   },
   {
@@ -29751,7 +29865,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1561,
+    "id": 1567,
     "status": "scheduled"
   },
   {
@@ -29772,7 +29886,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1562,
+    "id": 1568,
     "status": "scheduled"
   },
   {
@@ -29791,7 +29905,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1563,
+    "id": 1569,
     "status": "scheduled"
   },
   {
@@ -29812,7 +29926,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO SRSL",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1564,
+    "id": 1570,
     "status": "scheduled"
   },
   {
@@ -29833,7 +29947,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1565,
+    "id": 1571,
     "status": "scheduled"
   },
   {
@@ -29852,7 +29966,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1566,
+    "id": 1572,
     "status": "scheduled"
   },
   {
@@ -29873,7 +29987,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1567,
+    "id": 1573,
     "status": "scheduled"
   },
   {
@@ -29894,7 +30008,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO SRSL",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1568,
+    "id": 1574,
     "status": "scheduled"
   },
   {
@@ -29915,7 +30029,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1569,
+    "id": 1575,
     "status": "scheduled"
   },
   {
@@ -29934,7 +30048,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1570,
+    "id": 1576,
     "status": "scheduled"
   },
   {
@@ -29953,7 +30067,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1571,
+    "id": 1577,
     "status": "scheduled"
   },
   {
@@ -29974,7 +30088,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO SRSL",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1572,
+    "id": 1578,
     "status": "scheduled"
   },
   {
@@ -29995,7 +30109,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1573,
+    "id": 1579,
     "status": "scheduled"
   },
   {
@@ -30016,7 +30130,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1574,
+    "id": 1580,
     "status": "scheduled"
   },
   {
@@ -30035,7 +30149,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1575,
+    "id": 1581,
     "status": "scheduled"
   },
   {
@@ -30056,7 +30170,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO SRSL",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1576,
+    "id": 1582,
     "status": "scheduled"
   },
   {
@@ -30075,7 +30189,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1577,
+    "id": 1583,
     "status": "scheduled"
   },
   {
@@ -30096,7 +30210,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1578,
+    "id": 1584,
     "status": "scheduled"
   },
   {
@@ -30117,7 +30231,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO SRSL",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1579,
+    "id": 1585,
     "status": "scheduled"
   },
   {
@@ -30138,7 +30252,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1580,
+    "id": 1586,
     "status": "scheduled"
   },
   {
@@ -30157,7 +30271,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1581,
+    "id": 1587,
     "status": "scheduled"
   },
   {
@@ -30178,7 +30292,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO SRSL",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1582,
+    "id": 1588,
     "status": "scheduled"
   },
   {
@@ -30199,7 +30313,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO SRSL",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1583,
+    "id": 1589,
     "status": "scheduled"
   },
   {
@@ -30220,7 +30334,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1584,
+    "id": 1590,
     "status": "scheduled"
   },
   {
@@ -30239,7 +30353,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1585,
+    "id": 1591,
     "status": "scheduled"
   },
   {
@@ -30260,7 +30374,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1586,
+    "id": 1592,
     "status": "scheduled"
   },
   {
@@ -30281,7 +30395,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO SRSL",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1587,
+    "id": 1593,
     "status": "scheduled"
   },
   {
@@ -30300,7 +30414,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1588,
+    "id": 1594,
     "status": "scheduled"
   },
   {
@@ -30321,7 +30435,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1589,
+    "id": 1595,
     "status": "scheduled"
   },
   {
@@ -30340,7 +30454,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1590,
+    "id": 1596,
     "status": "scheduled"
   },
   {
@@ -30361,7 +30475,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO SRSL",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1591,
+    "id": 1597,
     "status": "scheduled"
   },
   {
@@ -30382,7 +30496,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1592,
+    "id": 1598,
     "status": "scheduled"
   },
   {
@@ -30401,7 +30515,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1593,
+    "id": 1599,
     "status": "scheduled"
   },
   {
@@ -30420,7 +30534,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1594,
+    "id": 1600,
     "status": "scheduled"
   },
   {
@@ -30441,7 +30555,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO SRSL",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1595,
+    "id": 1601,
     "status": "scheduled"
   },
   {
@@ -30460,7 +30574,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1596,
+    "id": 1602,
     "status": "scheduled"
   },
   {
@@ -30481,7 +30595,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1597,
+    "id": 1603,
     "status": "scheduled"
   },
   {
@@ -30500,7 +30614,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1598,
+    "id": 1604,
     "status": "scheduled"
   },
   {
@@ -30521,7 +30635,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO SRSL",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1599,
+    "id": 1605,
     "status": "scheduled"
   },
   {
@@ -30541,7 +30655,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "scheduled",
-    "id": 1600
+    "id": 1606
   },
   {
     "title": "ABASTO Y CONSUMO",
@@ -30561,7 +30675,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1601,
+    "id": 1607,
     "status": "scheduled"
   },
   {
@@ -30580,7 +30694,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1602,
+    "id": 1608,
     "status": "scheduled"
   },
   {
@@ -30600,7 +30714,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "scheduled",
-    "id": 1603
+    "id": 1609
   },
   {
     "title": "Alfredo S. Mondino | Invernada y cría",
@@ -30619,7 +30733,7 @@
     "source": "tv",
     "sourceUrl": "https://remates.elrural.com/",
     "status": "scheduled",
-    "id": 1604
+    "id": 1610
   },
   {
     "title": ". Faena, invernada y cría.",
@@ -30637,7 +30751,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1605,
+    "id": 1611,
     "status": "scheduled"
   },
   {
@@ -30658,7 +30772,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO SRSL",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1606,
+    "id": 1612,
     "status": "scheduled"
   },
   {
@@ -30677,7 +30791,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1607,
+    "id": 1613,
     "status": "scheduled"
   },
   {
@@ -30696,7 +30810,7 @@
     "catalogUrl": null,
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
-    "id": 1608,
+    "id": 1614,
     "status": "scheduled"
   },
   {
@@ -30717,7 +30831,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1609,
+    "id": 1615,
     "status": "scheduled"
   },
   {
@@ -30738,7 +30852,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO SRSL",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1610,
+    "id": 1616,
     "status": "scheduled"
   },
   {
@@ -30759,7 +30873,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1611,
+    "id": 1617,
     "status": "scheduled"
   },
   {
@@ -30780,7 +30894,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1612,
+    "id": 1618,
     "status": "scheduled"
   },
   {
@@ -30801,7 +30915,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO SRSL",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1613,
+    "id": 1619,
     "status": "scheduled"
   },
   {
@@ -30822,7 +30936,7 @@
     "sourceUrl": "www.bressanycompania.com.ar",
     "venue": "PREDIO FERIAL BYC",
     "firmWebsite": "https://www.bressanycompania.com.ar/",
-    "id": 1614,
+    "id": 1620,
     "status": "scheduled"
   },
   {

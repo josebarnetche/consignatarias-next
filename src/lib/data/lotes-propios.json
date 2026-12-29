@@ -1,5 +1,12 @@
 [
   {
+    "id": 86,
+    "categoria": "novillos",
+    "cabezas": 110,
+    "provincia": "Entre Ríos",
+    "desde": "2026-12-29"
+  },
+  {
     "id": 81,
     "categoria": "novillitos",
     "cabezas": 10,
