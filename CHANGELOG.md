@@ -7,6 +7,15 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.279.6] — 2026-12-29 — Las páginas del valor de la hectárea muestran los campos publicados de la provincia
+
+### Agregado
+- `src/components/campos/CamposDeLaProvincia.tsx`, en `/campos/valor-hectarea/<provincia>`, antes de «Tasá tu campo»: hasta 6 campos publicados en esa provincia, con enlace a la ficha, a todos los campos y a publicar. Si no hay ninguno, no muestra nada. La provincia de la tabla `campos` viene escrita a mano («SANTA FE», «entre rios»), así que se compara sin acentos ni mayúsculas (`deLaProvincia()` en `src/lib/campos-provincia.ts`). Desde el 1-10, 419 personas pasaron por esas páginas sin ver ningún campo. Hoy suma 8 campos en 6 provincias con página. Pruebas en `src/lib/campos-provincia.test.ts`.
+
+---
+
+## [1.278.10] — 2026-12-29 — Los campos publicados no muestran el teléfono ni el correo del dueño
+## [1.279.4] — 2026-12-29 — Los campos publicados no muestran el teléfono ni el correo del dueño
 ## [1.279.5] — 2026-12-29 — Los campos publicados no muestran el teléfono ni el correo del dueño
 
 ### Corregido

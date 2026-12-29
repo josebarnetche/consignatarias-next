@@ -483,6 +483,9 @@ activos que no aparecieron ese día; si la ficha dice `SoldOut`, el lote deja de
 Campos publicados: el contacto del dueño nunca se muestra; `sinContacto()` (`src/lib/campos-contacto.ts`) tapa
 teléfonos, correos y enlaces de WhatsApp escritos en la descripción o las mejoras, al guardar y al mostrar (desde la v1.279.5).
 
+Las páginas `/campos/valor-hectarea/<provincia>` muestran los campos publicados en esa provincia
+(`CamposDeLaProvincia`, comparación sin acentos con `deLaProvincia()` en `src/lib/campos-provincia.ts`, desde la v1.279.6).
+
 Pruebas en Windows: git convierte los finales de línea a CRLF (`core.autocrlf`). Una prueba que lea
 código fuente como texto y busque patrones con `\n` tiene que normalizarlo antes
 (`.replace(/\r\n/g, '\n')`), como hace `src/app/api/mcp/mcp-doctrina.test.ts`. Los scripts `.mjs` de `scripts/` se bajan siempre en LF (`.gitattributes`): con CRLF, la línea `#!/usr/bin/env node` rompe las pruebas de vitest que los importan.

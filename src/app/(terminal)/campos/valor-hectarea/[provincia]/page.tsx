@@ -14,6 +14,7 @@ import {
 import { anosDeArrendamiento, promedioMesAnterior } from '@/lib/valuacion-campos'
 import ValuacionCampo from '@/components/campos/ValuacionCampo'
 import CapturaCampoForm from '@/components/campos/CapturaCampoForm'
+import CamposDeLaProvincia from '@/components/campos/CamposDeLaProvincia'
 import { FAQPageSchema, DatasetSchema, SpeakableSchema, BreadcrumbSchema } from '@/components/seo/JsonLd'
 import { DESCARGA_VALOR_TIERRA, LICENCIA_CC_BY } from '@/lib/seo/schemas'
 import { OfrecerInforme } from '@/components/productos/OfrecerInforme'
@@ -317,6 +318,8 @@ export default async function ValorHectareaProvincia({
             </div>
           </section>
         )}
+
+        <CamposDeLaProvincia provincia={t.provincia} />
 
         <section className="mb-8">
           <h2 className="text-zinc-200 text-lg font-medium mb-3">Tasá tu campo en {t.provincia}</h2>
