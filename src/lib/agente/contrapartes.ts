@@ -104,6 +104,8 @@ export function elegirContrapartes(opts: {
   yaConsultados: Set<string>
   bajas: Set<string>
   cuantos: number
+  /** Contraparte de cuya ficha vino la consulta (p. ej. el CUIT de la planta): va primero si es apta. */
+  preferida?: string | null
 }): Candidato[] {
   const { lado, datos, cuantos } = opts
   const provincia = datos.provincia ?? datos.zona ?? null
@@ -127,7 +129,8 @@ export function elegirContrapartes(opts: {
 
   const peso = (c: Candidato) => {
     const tipo = c.tipo === 'lead' ? 0 : c.tipo === 'frigorifico' ? 1 : 2
-    return (distanciaProvincia(provincia, c.provincia) ?? 2) * 10 + tipo
+    const base = (distanciaProvincia(provincia, c.provincia) ?? 2) * 10 + tipo
+    return opts.preferida && c.ref === opts.preferida ? base - 100 : base
   }
   return aptos.sort((a, b) => peso(a) - peso(b)).slice(0, cuantos)
 }

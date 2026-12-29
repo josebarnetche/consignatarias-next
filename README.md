@@ -491,6 +491,9 @@ y el mismo pedido (categoría, cabezas y zona) dentro de las 24 h (`mismoPedido(
 y el mismo pedido (categoría, cabezas y zona) dentro de las 24 h (`mismoPedido()` en `src/lib/leads/triage.ts`, desde la v1.279.6).
 Agente, presentación: si la contraparte acepta desde un correo distinto al de la oferta, la presentación
 le llega también a esa dirección (`destinatariosPresentacion()` en `src/lib/agente/reglas.ts`, desde la v1.279.8).
+le llega también a esa dirección (`destinatariosPresentacion()` en `src/lib/agente/reglas.ts`, desde la v1.279.7).
+Agente, tandas de ofertas: si una oferta no sale, se prueba con otra contraparte en la misma tanda; una tanda
+sin envíos no cuenta, y la planta de cuya ficha vino la consulta va primero (`refDeOrigen()`, desde la v1.279.9).
 
 Pruebas en Windows: git convierte los finales de línea a CRLF (`core.autocrlf`). Una prueba que lea
 código fuente como texto y busque patrones con `\n` tiene que normalizarlo antes

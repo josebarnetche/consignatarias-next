@@ -47,6 +47,8 @@ import {
   MAX_RECORDATORIOS,
   MAX_TANDAS,
   OFERTAS_POR_TANDA,
+  MAX_REEMPLAZOS_TANDA,
+  refDeOrigen,
   DIAS_OFERTA_VIVA,
   tocaRecordatorioOferta,
   respondeContactoDirecto,
@@ -1000,7 +1002,7 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
       ? cruces
       : caso.tandas >= MAX_TANDAS
         ? cruces
-        : elegirContrapartes({ lado: caso.lado, datos: caso.datos, candidatos: todos, yaConsultados, bajas: bloqueados, cuantos: Math.min(OFERTAS_POR_TANDA, cupo) })
+        : elegirContrapartes({ lado: caso.lado, datos: caso.datos, candidatos: todos, yaConsultados, bajas: bloqueados, cuantos: Math.min(OFERTAS_POR_TANDA, cupo), preferida: refDeOrigen(lead.source) })
 
     if (elegidos.length === 0 && ofertas.length === 0) {
       // Nadie a quién ofrecerle todavía: al cliente no se le dice nada (antes le
@@ -1031,7 +1033,23 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
       continue
     }
 
-    for (const c of elegidos) {
+    // Si una oferta no sale (dominio sin MX, tope, filtro de contacto), esa contraparte no
+    // se vuelve a elegir y se prueba con la siguiente en la misma tanda. Una tanda sin
+    // ningún envío no cuenta: los casos 56 y 65 (vaquillonas, Córdoba) quedaron con 3
+    // tandas y una sola oferta, y se cerraron como «sin contraparte».
+    const cola = [...elegidos]
+    let enviadas = 0
+    let reemplazos = 0
+    const fallo = (c: (typeof elegidos)[number]) => {
+      yaConsultados.add(`${c.tipo}:${c.ref}`)
+      bloqueados.add(c.email.trim().toLowerCase())
+      if (reemplazos >= MAX_REEMPLAZOS_TANDA) return
+      reemplazos++
+      const otro = elegirContrapartes({ lado: caso.lado, datos: caso.datos, candidatos: todos, yaConsultados, bajas: new Set([...bloqueados, ...cola.map((x) => x.email.trim().toLowerCase())]), cuantos: 1, preferida: refDeOrigen(lead.source) })[0]
+      if (otro) cola.push(otro)
+    }
+    for (let i = 0; i < cola.length; i++) {
+      const c = cola[i]
       if (dryRun) {
         await mandar({ leadId: lead.id, para: [c.email], correo: ofertaHacienda({ leadId: lead.id, ofertaId: 0, lado: caso.lado, datos: caso.datos, contraparte: c.tipo === 'lead' ? 'ustedes' : c.nombre }), plantilla: 'oferta' })
         continue
@@ -1046,14 +1064,24 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
         continue
       }
       const id = await mandar({ leadId: lead.id, ofertaId: nueva.id, para: [c.email], correo, plantilla: 'oferta', conBaja: true })
-      if (!id) await db.from('agente_ofertas').delete().eq('id', nueva.id)
-      else await bitacora(lead.id, `Ofrecido a ${c.nombre} (${c.tipo})`, 'pendiente', { oferta_id: nueva.id })
+      if (!id) {
+        await db.from('agente_ofertas').delete().eq('id', nueva.id)
+        nota(`#${lead.id}: la oferta a ${c.nombre} no salió; pruebo con otra contraparte`)
+        fallo(c)
+        continue
+      }
+      enviadas++
+      await bitacora(lead.id, `Ofrecido a ${c.nombre} (${c.tipo})`, 'pendiente', { oferta_id: nueva.id })
     }
     if (caso.estado === 'sin_contraparte') {
       await guardarCaso(lead.id, { estado: 'ofreciendo', motivo: 'apareció un cruce con otro lead', proximo_at: enDias(ahora, DIAS_ESPERA_CONTRAPARTE).toISOString() })
       await bitacora(lead.id, 'Apareció una contraparte nueva: vuelvo a ofrecer', 'pendiente')
-    } else if (tocaTanda) {
+    } else if (tocaTanda && (enviadas > 0 || dryRun)) {
       await guardarCaso(lead.id, { tandas: caso.tandas + 1, proximo_at: enDias(ahora, DIAS_ESPERA_CONTRAPARTE).toISOString() })
+    } else if (tocaTanda) {
+      // Ninguna oferta salió: la tanda no se cuenta y se vuelve a intentar mañana.
+      await guardarCaso(lead.id, { proximo_at: enDias(ahora, 1).toISOString() })
+      nota(`#${lead.id}: ninguna oferta de la tanda salió; no la cuento y reintento mañana`)
     }
   }
 

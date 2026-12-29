@@ -7,6 +7,17 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.279.9] — 2026-12-29 — Una oferta que no sale ya no gasta la tanda
+
+### Corregido
+- `src/lib/agente/motor.ts`: si la oferta a una contraparte no sale (dominio sin MX, tope diario o filtro de contacto), esa contraparte no se vuelve a elegir y se prueba con la siguiente en la misma tanda (hasta `MAX_REEMPLAZOS_TANDA`, en `src/lib/agente/reglas.ts`). Una tanda sin ningún envío no se cuenta y se reintenta al día siguiente. Los casos 56 y 65 (vaquillonas, Córdoba) quedaron con 3 tandas y una sola oferta cada uno, y se cerraron como «sin contraparte».
+
+### Agregado
+- `elegirContrapartes()` acepta `preferida`. La planta de cuya ficha vino la consulta (`producer_leads.source` = `frigorifico:<CUIT>`, leído con `refDeOrigen()`) va primero si es apta. El caso 65 nació en la ficha de una planta habilitada y con correo, y nunca se le ofreció. Pruebas en `src/lib/agente/tanda-sin-envios.test.ts`.
+
+---
+
+## [1.279.7] — 2026-12-29 — La presentación le llega a quien aceptó, aunque escriba desde su correo propio
 ## [1.279.8] — 2026-12-29 — La presentación le llega a quien aceptó, aunque escriba desde su correo propio
 
 ### Corregido

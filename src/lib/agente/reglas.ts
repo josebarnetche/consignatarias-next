@@ -28,6 +28,8 @@ export const DATOS_MINIMOS = ['cabezas', 'categoria', 'zona'] as const
 
 /** Contrapartes nuevas por tanda. Pocas: es goteo, no un envío masivo. */
 export const OFERTAS_POR_TANDA = 3
+/** Cuántas contrapartes de reemplazo se prueban en una tanda cuando una oferta no sale. */
+export const MAX_REEMPLAZOS_TANDA = 5
 /** Tandas antes de decirle al productor que no apareció comprador. */
 export const MAX_TANDAS = 3
 /** Días que se espera a una contraparte antes de pasar a la siguiente tanda. */
@@ -392,4 +394,14 @@ export function destinatariosPresentacion(leadEmail: string | null | undefined, 
     }
   }
   return lista
+}
+
+/**
+ * Contraparte de cuya ficha vino la consulta, según `producer_leads.source`
+ * («frigorifico:30708327162» → el CUIT de la planta). El caso 65 nació en la ficha de
+ * una planta habilitada y con correo, y nunca se le ofreció (29-12-2026).
+ */
+export function refDeOrigen(source: string | null | undefined): string | null {
+  const m = String(source ?? '').match(/^frigorifico:(\d{11})$/)
+  return m ? m[1] : null
 }
