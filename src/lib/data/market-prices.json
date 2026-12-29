@@ -1897,19 +1897,19 @@
   },
   "corn": {
     "current": 215.5,
-    "prev": 220.75,
-    "change": -2.4,
+    "prev": 215.5,
+    "change": 0,
     "unit": "USD/tn",
     "source": "MAGYP FOB API",
-    "dia": "2026-12-28"
+    "dia": "2026-12-29"
   },
   "usdBlue": {
     "current": 1720,
-    "prev": 1705,
-    "change": 0.9,
+    "prev": 1720,
+    "change": 0,
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/blue",
-    "dia": "2026-12-28"
+    "dia": "2026-12-29"
   },
   "usdOficial": {
     "current": 1655,
@@ -1917,48 +1917,54 @@
     "change": 0,
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/oficial",
-    "dia": "2026-12-28"
+    "dia": "2026-12-29"
   },
   "lastUpdate": "2026-12-29",
   "provinceEntry": {
-    "date": "2026-12-23",
-    "totalCabezas": 7731,
+    "date": "2026-12-29",
+    "totalCabezas": 7196,
     "provinces": [
       {
         "province": "BUENOS AIRES",
-        "enPie": 6271,
-        "total": 6288,
-        "percentage": 81.33
-      },
-      {
-        "province": "CORDOBA",
-        "enPie": 715,
-        "total": 716,
-        "percentage": 9.26
+        "enPie": 6073,
+        "total": 6086,
+        "percentage": 84.57
       },
       {
         "province": "SANTA FE",
-        "enPie": 299,
-        "total": 305,
-        "percentage": 3.95
+        "enPie": 358,
+        "total": 358,
+        "percentage": 4.97
       },
       {
-        "province": "ENTRE RIOS",
-        "enPie": 251,
-        "total": 251,
-        "percentage": 3.25
+        "province": "CORDOBA",
+        "enPie": 344,
+        "total": 344,
+        "percentage": 4.78
       },
       {
         "province": "LA PAMPA",
-        "enPie": 99,
-        "total": 101,
-        "percentage": 1.31
+        "enPie": 199,
+        "total": 199,
+        "percentage": 2.77
+      },
+      {
+        "province": "ENTRE RIOS",
+        "enPie": 114,
+        "total": 114,
+        "percentage": 1.58
       },
       {
         "province": "CORRIENTES",
-        "enPie": 70,
-        "total": 70,
-        "percentage": 0.91
+        "enPie": 65,
+        "total": 65,
+        "percentage": 0.9
+      },
+      {
+        "province": "SAN LUIS",
+        "enPie": 30,
+        "total": 30,
+        "percentage": 0.42
       }
     ]
   },
@@ -2263,11 +2269,11 @@
   },
   "soy": {
     "current": 469,
-    "prev": 477.5,
-    "change": -1.8,
+    "prev": 469,
+    "change": 0,
     "unit": "USD/tn",
     "source": "MAGYP FOB API",
     "date": "2026-12-28",
-    "dia": "2026-12-28"
+    "dia": "2026-12-29"
   }
 }
