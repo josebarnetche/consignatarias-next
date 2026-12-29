@@ -485,6 +485,9 @@ teléfonos, correos y enlaces de WhatsApp escritos en la descripción o las mejo
 
 Las páginas `/campos/valor-hectarea/<provincia>` muestran los campos publicados en esa provincia
 (`CamposDeLaProvincia`, comparación sin acentos con `deLaProvincia()` en `src/lib/campos-provincia.ts`, desde la v1.279.6).
+(`CamposDeLaProvincia`, comparación sin acentos con `deLaProvincia()` en `src/lib/campos-provincia.ts`, desde la v1.279.5).
+Consultas repetidas: una consulta se descarta como repetida solo si es la misma persona, la misma intención
+y el mismo pedido (categoría, cabezas y zona) dentro de las 24 h (`mismoPedido()` en `src/lib/leads/triage.ts`, desde la v1.279.7).
 
 Pruebas en Windows: git convierte los finales de línea a CRLF (`core.autocrlf`). Una prueba que lea
 código fuente como texto y busque patrones con `\n` tiene que normalizarlo antes

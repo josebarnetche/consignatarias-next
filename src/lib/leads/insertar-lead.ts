@@ -8,7 +8,7 @@
  */
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { TablesInsert } from '@/lib/database.types'
-import { dedupeKey, DEDUPE_WINDOW_HOURS } from '@/lib/leads/triage'
+import { dedupeKey, mismoPedido, DEDUPE_WINDOW_HOURS } from '@/lib/leads/triage'
 
 export type ProducerLeadInsert = TablesInsert<'producer_leads'>
 
@@ -24,13 +24,14 @@ export async function insertarLeadConDedupe(supabase: SupabaseClient, row: Produ
       const desde = new Date(Date.now() - DEDUPE_WINDOW_HOURS * 3600 * 1000).toISOString()
       const { data: previos } = await supabase
         .from('producer_leads')
-        .select('id, email, phone, intent')
+        .select('id, email, phone, intent, category, head_count, province, zona')
         .eq('intent', row.intent)
         .gte('created_at', desde)
         .order('created_at', { ascending: false })
         .limit(500)
-      const yaEsta = ((previos ?? []) as { id: number; email: string | null; phone: string | null; intent: string }[]).find(
-        (p) => dedupeKey({ email: p.email, phone: p.phone, intent: p.intent }) === dkey,
+      type Previo = { id: number; email: string | null; phone: string | null; intent: string; category: string | null; head_count: number | null; province: string | null; zona: string | null }
+      const yaEsta = ((previos ?? []) as Previo[]).find(
+        (p) => dedupeKey({ email: p.email, phone: p.phone, intent: p.intent }) === dkey && mismoPedido(p, row),
       )
       if (yaEsta) return { ok: true, leadId: yaEsta.id, duplicate: true }
     }

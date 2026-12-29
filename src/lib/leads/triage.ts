@@ -163,5 +163,31 @@ export function dedupeKey(input: {
   return null
 }
 
+/**
+ * Dos consultas de la misma persona y la misma intención son repetidas solo si piden
+ * lo mismo: misma categoría, mismas cabezas y misma zona. El 28-12-2026 un comprador
+ * mandó dos pedidos distintos con dos minutos de diferencia desde dos fichas, y el
+ * segundo se descartó como repetido sin guardarse. Un dato que falta en uno de los dos
+ * no los distingue: así un doble clic con el formulario a medio cargar sigue siendo uno.
+ */
+export interface PedidoLead {
+  category?: string | null
+  head_count?: number | null
+  province?: string | null
+  zona?: string | null
+}
+
+const normPedido = (s: string | null | undefined) =>
+  String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+
+export function mismoPedido(a: PedidoLead, b: PedidoLead): boolean {
+  const distinto = (x: string, y: string) => x !== '' && y !== '' && x !== y
+  if (distinto(normPedido(a.category), normPedido(b.category))) return false
+  if (a.head_count != null && b.head_count != null && Number(a.head_count) !== Number(b.head_count)) return false
+  if (distinto(normPedido(a.province), normPedido(b.province))) return false
+  if (distinto(normPedido(a.zona), normPedido(b.zona))) return false
+  return true
+}
+
 /** Ventana de deduplicación: dos cargas del mismo pedido dentro del día son una. */
 export const DEDUPE_WINDOW_HOURS = 24

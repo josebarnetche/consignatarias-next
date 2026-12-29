@@ -3,7 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { requireServiceClient } from '@/lib/supabase'
 import { enforceRateLimit, clientIp, rateLimitedResponse } from '@/lib/rate-limit-db'
 import { estimateOperation, matchConsignatarias, whatsappLink, DEFAULT_FEE_PCT } from '@/lib/leads/routing'
-import { triageLead, dedupeKey, DEDUPE_WINDOW_HOURS } from '@/lib/leads/triage'
+import { triageLead, dedupeKey, mismoPedido, DEDUPE_WINDOW_HOURS } from '@/lib/leads/triage'
 import { sendProducerLeadOps, sendProducerLeadConfirmation, sendFrigorificoLeadAlert, sendFleteAlert, sendPedidoServicioAlert } from '@/lib/email'
 import { pedidoServicio } from '@/lib/pedido-servicio'
 import { puedeFaenarBovinos } from '@/lib/frigorificos/faena'
@@ -156,17 +156,21 @@ export async function POST(req: NextRequest) {
       const desde = new Date(Date.now() - DEDUPE_WINDOW_HOURS * 3600 * 1000).toISOString()
       const { data: previos } = await supabase
         .from('producer_leads')
-        .select('id, email, phone, intent')
+        .select('id, email, phone, intent, category, head_count, province, zona')
         .eq('intent', d.intent)
         .gte('created_at', desde)
         .limit(50)
 
+      // Misma persona y misma intención no alcanza: tiene que ser el mismo pedido.
+      const pedido = { category: d.category ?? null, head_count: d.headCount ?? null, province: d.province ?? null, zona: d.zona ?? null }
       const yaEsta = (previos || []).find(
-        (p: { email: string | null; phone: string | null; intent: string }) =>
-          dedupeKey({ email: p.email, phone: p.phone, intent: p.intent }) === dkey,
+        (p: { email: string | null; phone: string | null; intent: string; category: string | null; head_count: number | null; province: string | null; zona: string | null }) =>
+          dedupeKey({ email: p.email, phone: p.phone, intent: p.intent }) === dkey && mismoPedido(p, pedido),
       ) as { id: number } | undefined
 
       if (yaEsta) {
+        // Queda registro del descarte (sin datos personales) para poder auditarlo.
+        console.info(`[producer-leads] repetido: igual a la consulta ${yaEsta.id} (${d.intent})`)
         // La MISMA respuesta que un alta nueva: distinguirlas le decía a cualquiera si
         // un email ajeno había dejado un pedido en las últimas 24 h (y su id).
         return NextResponse.json({ success: true, message: 'Listo. Te contactamos a la brevedad.' })

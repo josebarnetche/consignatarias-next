@@ -7,6 +7,14 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.279.7] — 2026-12-29 — Dos pedidos distintos de la misma persona ya no se pierden como repetidos
+
+### Corregido
+- `src/lib/leads/triage.ts` (`mismoPedido`), usado en `src/app/api/producer-leads/route.ts` y en `src/lib/leads/insertar-lead.ts`: una consulta se descartaba como repetida si tenía el mismo correo (o teléfono) y la misma intención en 24 h, aunque pidiera otra cosa. Ahora además tiene que coincidir el pedido: categoría, cabezas y zona (sin acentos ni mayúsculas; un dato que falta en una de las dos no las distingue). El 28-12-2026 un comprador mandó dos pedidos distintos con dos minutos de diferencia y el segundo se perdió. El descarte queda en el registro del servidor con el id de la consulta original, sin datos personales. Pruebas en `src/lib/leads/mismo-pedido.test.ts`.
+
+---
+
+## [1.279.5] — 2026-12-29 — Las páginas del valor de la hectárea muestran los campos publicados de la provincia
 ## [1.279.6] — 2026-12-29 — Las páginas del valor de la hectárea muestran los campos publicados de la provincia
 
 ### Agregado
