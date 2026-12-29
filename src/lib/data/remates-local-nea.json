@@ -81,7 +81,7 @@
     "province": "SANTA FE",
     "type": "invernada",
     "mainCategory": "mixto",
-    "estimatedHeads": null,
+    "estimatedHeads": 700,
     "description": "Venado Tuerto Faena, Invernada y Cria",
     "youtubeUrl": null,
     "catalogUrl": null,
@@ -2086,6 +2086,24 @@
     "source": "web",
     "sourceUrl": "https://www.entresurcosycorrales.com",
     "liveLink": null
+  },
+  {
+    "title": "Feria María Dolores",
+    "consignatariaName": "Etchevehere Rural S.R.L.",
+    "consignatariaSlug": "etchevehere-rural-s-r-l",
+    "date": "2026-12-29",
+    "time": "09:37",
+    "location": "General Ramírez, ENTRE RIOS",
+    "province": "ENTRE RIOS",
+    "type": "general",
+    "mainCategory": "mixto",
+    "estimatedHeads": 950,
+    "description": "Feria — Feria María Dolores",
+    "youtubeUrl": "https://www.youtube.com/watch?v=bFdG2BKDtlo",
+    "catalogUrl": null,
+    "source": "tv",
+    "sourceUrl": "https://www.rosgan.app/",
+    "status": "live"
   },
   {
     "title": "Feria Quimilí",
