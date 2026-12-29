@@ -7,6 +7,12 @@ Versioning policy: [`docs/VERSIONING.md`](docs/VERSIONING.md). Releases are git-
 
 ---
 
+## [1.279.3] — 2026-12-29 — El agente no ofrece a las firmas un lead cuyo correo no existe
+
+### Corregido
+- `src/lib/agente/motor.ts`: antes de ofrecerles un comprador o un vendedor a las firmas, el agente controla que el dominio de su correo reciba (el mismo chequeo de MX que ya usaba para no escribirle). Si no recibe, el caso queda descartado con el motivo `CORREO_DEL_LEAD_NO_RECIBE` (`src/lib/agente/dominios.ts`). Caso real: una consulta con un correo inexistente se les ofreció a 7 consignatarias en 28 correos entre el 11-11 y el 04-12-2026. Pruebas en `src/lib/agente/correo-muerto.test.ts`.
+
+## [1.279.1] — 2026-12-29 — Los pedidos de compra con varias provincias vuelven a recibir avisos
 ## [1.279.2] — 2026-12-29 — Los pedidos de compra con varias provincias vuelven a recibir avisos
 
 ### Corregido

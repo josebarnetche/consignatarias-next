@@ -472,6 +472,9 @@ fechas viejas se recarga con `scripts/backfill-usd-oficial.mjs`.
 Pedidos de compra y remates: `matchRemates()` (`src/lib/demanda.ts`) separa las provincias que nombra el
 pedido (`zonasPedidas()`: «Buenos Aires Entre Ríos» son dos) y compara sin acentos ni mayúsculas. Si no
 nombra ninguna provincia conocida, busca el texto en la provincia o el lugar del remate (desde la v1.279.2).
+nombra ninguna provincia conocida, busca el texto en la provincia o el lugar del remate (desde la v1.279.1).
+Agente de consultas: un lead cuyo correo no recibe (dominio inexistente o sin MX, `crearChequeoMx()` en
+`src/lib/agente/dominios.ts`) no se les ofrece a las firmas; el caso queda descartado (desde la v1.279.3).
 
 Pruebas en Windows: git convierte los finales de línea a CRLF (`core.autocrlf`). Una prueba que lea
 código fuente como texto y busque patrones con `\n` tiene que normalizarlo antes

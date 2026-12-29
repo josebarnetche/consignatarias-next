@@ -12,6 +12,9 @@
  */
 import { resolveMx } from 'node:dns/promises'
 
+/** Motivo del caso descartado porque el correo del propio lead no recibe (v1.278.8). */
+export const CORREO_DEL_LEAD_NO_RECIBE = 'el correo del lead no recibe (dominio sin MX)'
+
 type Resolver = (dominio: string) => Promise<Array<{ exchange: string }>>
 
 const SIN_MX = new Set(['ENOTFOUND', 'ENODATA', 'NXDOMAIN'])

@@ -36,7 +36,7 @@ import { TIPOS_CAMPO_ACTIVOS, esCasoDeHacienda, ofrecerCampos, trabajarCampos } 
 import { presentacionCampo, type DatosCampo } from './mensajes-tipos'
 import { pedirConfirmaciones } from './confirmacion'
 import { comisionEstimada } from './tablero'
-import { crearChequeoMx } from './dominios'
+import { CORREO_DEL_LEAD_NO_RECIBE, crearChequeoMx } from './dominios'
 import { topeParaTodos, type MensajeLog } from './tope'
 import { DIAS_PREGUNTA_FRENADA, notaPreguntaFrenada, preguntaFrenada } from './preguntas'
 import {
@@ -867,6 +867,14 @@ async function correrAgenteSinCandado(db: SupabaseClient, opts: { dryRun?: boole
   for (const caso of ordenarCola(aMirar as Caso[], (c) => comisionEstimada(c.datos))) {
     const lead = await leerLead(caso.lead_id)
     if (!lead?.email) continue
+    // A un comprador o vendedor cuyo correo no recibe (dominio inexistente o sin MX) no se lo
+    // ofrece a nadie: no hay a quién pasarle la contraparte. La consulta 57 (aaa@aaa.aaa) se les
+    // ofreció a 7 firmas en 28 correos entre el 11-11 y el 04-12-2026.
+    if (!(await tieneMx(lead.email))) {
+      await guardarCaso(lead.id, { estado: 'descartado', motivo: CORREO_DEL_LEAD_NO_RECIBE })
+      nota(`${dryRun ? '[seco] ' : ''}#${lead.id}: descartado, ${CORREO_DEL_LEAD_NO_RECIBE}`)
+      continue
+    }
     // Un email dado de baja (también como contraparte de otro caso) no recibe nada: mandar()
     // no sale, el caso quedaba vencido y se reevaluaba cada 10 min ocupando el cupo de 30.
     if (bajas.has(lead.email.trim().toLowerCase())) {
