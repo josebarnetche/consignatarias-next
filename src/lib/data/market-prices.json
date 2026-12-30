@@ -1867,11 +1867,11 @@
       "observado": true
     },
     "vacas": {
-      "current": 2711.61,
+      "current": 2711.19,
       "prev": 2517.65,
       "change": 7.7,
       "source": "mercadoagroganadero.com.ar (observed)",
-      "latestVolume": 1465,
+      "latestVolume": 1466,
       "observedDate": "29/12/2026",
       "observado": true
     },
@@ -1897,19 +1897,19 @@
   },
   "corn": {
     "current": 219.5,
-    "prev": 215.5,
-    "change": 1.9,
+    "prev": 219.5,
+    "change": 0,
     "unit": "USD/tn",
     "source": "MAGYP FOB API",
-    "dia": "2026-12-29"
+    "dia": "2026-12-30"
   },
   "usdBlue": {
-    "current": 1720,
+    "current": 1715,
     "prev": 1720,
-    "change": 0,
+    "change": -0.3,
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/blue",
-    "dia": "2026-12-29"
+    "dia": "2026-12-30"
   },
   "usdOficial": {
     "current": 1655,
@@ -1917,7 +1917,7 @@
     "change": 0,
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/oficial",
-    "dia": "2026-12-29"
+    "dia": "2026-12-30"
   },
   "lastUpdate": "2026-12-30",
   "provinceEntry": {
@@ -2274,6 +2274,6 @@
     "unit": "USD/tn",
     "source": "MAGYP FOB API",
     "date": "2026-12-29",
-    "dia": "2026-12-29"
+    "dia": "2026-12-30"
   }
 }
