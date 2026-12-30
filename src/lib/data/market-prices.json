@@ -1833,7 +1833,7 @@
       }
     ],
     "latestVolume": 8371,
-    "periodVolume": 157131
+    "periodVolume": 153340
   },
   "categories": {
     "novillos": {
@@ -1919,9 +1919,9 @@
     "source": "dolarapi.com/v1/dolares/oficial",
     "dia": "2026-12-29"
   },
-  "lastUpdate": "2026-12-29",
+  "lastUpdate": "2026-12-30",
   "provinceEntry": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "totalCabezas": 8371,
     "provinces": [
       {
@@ -1969,7 +1969,7 @@
     ]
   },
   "detailedCategories": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "categories": [
       {
         "category": "NOVILLOS Esp.Joven + 430",
