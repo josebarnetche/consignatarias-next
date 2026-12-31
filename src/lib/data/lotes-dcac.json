@@ -7,28 +7,12 @@
     "kg_promedio": 285,
     "raza": "Vaquillonas Aberdeen Angus Colorado - Aberdeen Angus Negro - Careta",
     "provincia": "Buenos Aires",
-    "descripcion": "Lote de invernada de 35 Vaquillonas de 285kg, raza Aberdeen Angus Colorado de la zona de Buenos Aires muy buena calidad y estado corporal muy bueno.",
+    "descripcion": "Tropa de invernada de 35 Vaquillonas de 285kg, raza Aberdeen Angus Colorado de la zona de Buenos Aires muy buena calidad y estado corporal muy bueno.",
     "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/d6eca451d40cfe8691d4743be915c82ed15f347e.0000001.jpg",
     "url": "https://www.decampoacampo.com/__dcac/35-Vaquillonas-285kg-invernada-35465",
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-30",
-    "ultima_vez": "2026-12-30",
-    "activo": true
-  },
-  {
-    "sku": "35464",
-    "titulo": "70 Novillitos Aberdeen Angus Negro de 330kg",
-    "categoria": "novillitos",
-    "cabezas": 70,
-    "kg_promedio": 330,
-    "raza": "Novillitos Aberdeen Angus Negro - Careta",
-    "provincia": "Buenos Aires",
-    "descripcion": "Tropa de invernada de 70 Novillitos de 330kg, raza Aberdeen Angus Negro de la zona de Buenos Aires muy buena calidad y estado corporal muy bueno.",
-    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/87cab7706f7e58f21a74ecbdb71270333a79c968.0000001.jpg",
-    "url": "https://www.decampoacampo.com/__dcac/70-Novillitos-330kg-invernada-35464",
-    "fuente": "deCampoaCampo",
-    "primera_vez": "2026-12-30",
-    "ultima_vez": "2026-12-30",
+    "ultima_vez": "2026-12-31",
     "activo": true
   },
   {
@@ -42,6 +26,182 @@
     "descripcion": "Tropa de invernada de 85 Terneras de 195kg, raza Brangus Negro y Colorado de la zona de Corrientes muy buena calidad y estado corporal muy bueno.",
     "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/990d7a024a3809c84d493bbfc63b2d337172c4e6.0000001.jpg",
     "url": "https://www.decampoacampo.com/__dcac/85-Terneras-195kg-invernada-35462",
+    "fuente": "deCampoaCampo",
+    "primera_vez": "2026-12-30",
+    "ultima_vez": "2026-12-31",
+    "activo": true
+  },
+  {
+    "sku": "35461",
+    "titulo": "85 Novillitos y Vaquillonas Braford de 270kg",
+    "categoria": "novillitos",
+    "cabezas": 85,
+    "kg_promedio": 270,
+    "raza": "Novillitos y Vaquillonas Braford - Brangus Negro y Colorado - Media Sangre",
+    "provincia": "Corrientes",
+    "descripcion": "Lote de invernada de 85 Novillitos y Vaquillonas de 270kg, raza Braford de la zona de Corrientes muy buena calidad y estado corporal muy bueno.",
+    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/4b3e9c1a31b0f82d2d6141094bf605d94738986a.0000001.jpg",
+    "url": "https://www.decampoacampo.com/__dcac/85-Novillitos-y-Vaquillonas-270kg-invernada-35461",
+    "fuente": "deCampoaCampo",
+    "primera_vez": "2026-12-31",
+    "ultima_vez": "2026-12-31",
+    "activo": true
+  },
+  {
+    "sku": "35439",
+    "titulo": "75 Vaquillonas Preñadas Aberdeen Angus Negro y Colorado de 400kg",
+    "categoria": "vaquillonas_prenadas",
+    "cabezas": 75,
+    "kg_promedio": 400,
+    "raza": "Vaquillonas Preñadas Aberdeen Angus Negro y Colorado",
+    "provincia": "Buenos Aires",
+    "descripcion": "Lote de invernada de 75 Vaquillonas Preñadas de 400kg, raza Aberdeen Angus Negro y Colorado de la zona de Buenos Aires muy buena calidad y estado corporal muy bueno.",
+    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/a618e404b62e334a1ecd226a0acbe52520a885d0.0000001.jpg",
+    "url": "https://www.decampoacampo.com/__dcac/75-Vaquillonas-Prenadas-400kg-invernada-35439",
+    "fuente": "deCampoaCampo",
+    "primera_vez": "2026-12-31",
+    "ultima_vez": "2026-12-31",
+    "activo": true
+  },
+  {
+    "sku": "35420",
+    "titulo": "80 Vaquillonas Preñadas Braford de 340kg",
+    "categoria": "vaquillonas_prenadas",
+    "cabezas": 80,
+    "kg_promedio": 340,
+    "raza": "Vaquillonas Preñadas Braford - Hereford - Careta",
+    "provincia": "Entre Ríos",
+    "descripcion": "Lote de invernada de 80 Vaquillonas Preñadas de 340kg, raza Braford de la zona de Entre Rios muy buena calidad y estado corporal regular.",
+    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/0f003d32a17407198de8902aa0d51904e70dbcb7.0000002.jpg",
+    "url": "https://www.decampoacampo.com/__dcac/80-Vaquillonas-Prenadas-340kg-invernada-35420",
+    "fuente": "deCampoaCampo",
+    "primera_vez": "2026-12-24",
+    "ultima_vez": "2026-12-31",
+    "activo": true
+  },
+  {
+    "sku": "35334",
+    "titulo": "65 Vacas CUT Preñadas Braford de 430kg",
+    "categoria": "vacas",
+    "cabezas": 65,
+    "kg_promedio": 430,
+    "raza": "Vacas CUT Preñadas Braford",
+    "provincia": "Corrientes",
+    "descripcion": "Lote de invernada de 65 Vacas CUT Preñadas de 430kg, raza Braford de la zona de Corrientes muy buena calidad y estado corporal muy bueno.",
+    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/c2fbea5627e40339142fb7949d66f73f03e06046.0000001.jpg",
+    "url": "https://www.decampoacampo.com/__dcac/65-Vacas-CUT-Prenadas-430kg-invernada-35334",
+    "fuente": "deCampoaCampo",
+    "primera_vez": "2026-12-23",
+    "ultima_vez": "2026-12-31",
+    "activo": true
+  },
+  {
+    "sku": "35319",
+    "titulo": "80 Vacas con cría Braford de 430kg",
+    "categoria": "vacas",
+    "cabezas": 80,
+    "kg_promedio": 430,
+    "raza": "Vacas con cría Braford - Hereford",
+    "provincia": "Córdoba",
+    "descripcion": "Lote de invernada de 80 Vacas con cría de 430kg, raza Braford de la zona de Cordoba muy buena calidad y estado corporal muy bueno.",
+    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/8b977c27e125965ef6c8a64603dc5560da5cb921.0000001.jpg",
+    "url": "https://www.decampoacampo.com/__dcac/80-Vacas-con-cria-430kg-invernada-35319",
+    "fuente": "deCampoaCampo",
+    "primera_vez": "2026-12-18",
+    "ultima_vez": "2026-12-31",
+    "activo": true
+  },
+  {
+    "sku": "35055",
+    "titulo": "75 Vaquillonas para madre Holando Argentino de 400kg",
+    "categoria": "vaquillonas_madre",
+    "cabezas": 75,
+    "kg_promedio": 400,
+    "raza": "Vaquillonas para madre Holando Argentino",
+    "provincia": "Córdoba",
+    "descripcion": "Tropa de invernada de 75 Vaquillonas para madre de 400kg, raza Holando Argentino de la zona de Cordoba muy buena calidad y estado corporal muy bueno.",
+    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/94535bd516998308b299d864da03d775597cb48a.0000001.jpg",
+    "url": "https://www.decampoacampo.com/__dcac/75-Vaquillonas-para-madre-400kg-invernada-35055",
+    "fuente": "deCampoaCampo",
+    "primera_vez": "2026-12-06",
+    "ultima_vez": "2026-12-31",
+    "activo": true
+  },
+  {
+    "sku": "35053",
+    "titulo": "80 Vaquillonas para madre Holando Argentino de 420kg",
+    "categoria": "vaquillonas_madre",
+    "cabezas": 80,
+    "kg_promedio": 420,
+    "raza": "Vaquillonas para madre Holando Argentino",
+    "provincia": "Córdoba",
+    "descripcion": "Tropa de invernada de 80 Vaquillonas para madre de 420kg, raza Holando Argentino de la zona de Cordoba muy buena calidad y estado corporal muy bueno.",
+    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/695f19c9bc0d5378b9d09f9c3bfe01e98dce0c4e.0000003.jpg",
+    "url": "https://www.decampoacampo.com/__dcac/80-Vaquillonas-para-madre-420kg-invernada-35053",
+    "fuente": "deCampoaCampo",
+    "primera_vez": "2026-12-06",
+    "ultima_vez": "2026-12-31",
+    "activo": true
+  },
+  {
+    "sku": "35013",
+    "titulo": "85 Vaquillonas Preñadas Aberdeen Angus Negro y Colorado de 400kg",
+    "categoria": "vaquillonas_prenadas",
+    "cabezas": 85,
+    "kg_promedio": 400,
+    "raza": "Vaquillonas Preñadas Aberdeen Angus Negro y Colorado",
+    "provincia": "Buenos Aires",
+    "descripcion": "Lote de invernada de 85 Vaquillonas Preñadas de 400kg, raza Aberdeen Angus Negro y Colorado de la zona de Buenos Aires muy buena calidad y estado corporal muy bueno.",
+    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/e61f78684100610b3d4668a8ee68dd92.0000001.jpg",
+    "url": "https://www.decampoacampo.com/__dcac/85-Vaquillonas-Prenadas-400kg-invernada-35013",
+    "fuente": "deCampoaCampo",
+    "primera_vez": "2026-12-03",
+    "ultima_vez": "2026-12-31",
+    "activo": true
+  },
+  {
+    "sku": "34970",
+    "titulo": "150 Vacas preñadas Aberdeen Angus Negro y Colorado de 460kg",
+    "categoria": "vacas_prenadas",
+    "cabezas": 150,
+    "kg_promedio": 460,
+    "raza": "Vacas preñadas Aberdeen Angus Negro y Colorado - Careta",
+    "provincia": "La Pampa",
+    "descripcion": "Lote de invernada de 150 Vacas preñadas de 460kg, raza Aberdeen Angus Negro y Colorado de la zona de La Pampa muy buena calidad y estado corporal muy bueno.",
+    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/850f3cc56d248c829c929d659de1a2869bc76e3d.0000001.jpg",
+    "url": "https://www.decampoacampo.com/__dcac/150-Vacas-prenadas-460kg-invernada-34970",
+    "fuente": "deCampoaCampo",
+    "primera_vez": "2026-12-15",
+    "ultima_vez": "2026-12-31",
+    "activo": true
+  },
+  {
+    "sku": "34803",
+    "titulo": "45 Vaquillonas Preñadas Aberdeen Angus Negro y Colorado de 380kg",
+    "categoria": "vaquillonas_prenadas",
+    "cabezas": 45,
+    "kg_promedio": 380,
+    "raza": "Vaquillonas Preñadas Aberdeen Angus Negro y Colorado",
+    "provincia": "Buenos Aires",
+    "descripcion": "Tropa de invernada de 45 Vaquillonas Preñadas de 380kg, raza Aberdeen Angus Negro y Colorado de la zona de Buenos Aires muy buena calidad y estado corporal muy bueno.",
+    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/3477705983e07fd5103c073d5f97e6ac.0000001.jpg",
+    "url": "https://www.decampoacampo.com/__dcac/45-Vaquillonas-Prenadas-380kg-invernada-34803",
+    "fuente": "deCampoaCampo",
+    "primera_vez": "2026-11-20",
+    "ultima_vez": "2026-12-31",
+    "activo": true
+  },
+  {
+    "sku": "35464",
+    "titulo": "70 Novillitos Aberdeen Angus Negro de 330kg",
+    "categoria": "novillitos",
+    "cabezas": 70,
+    "kg_promedio": 330,
+    "raza": "Novillitos Aberdeen Angus Negro - Careta",
+    "provincia": "Buenos Aires",
+    "descripcion": "Tropa de invernada de 70 Novillitos de 330kg, raza Aberdeen Angus Negro de la zona de Buenos Aires muy buena calidad y estado corporal muy bueno.",
+    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/87cab7706f7e58f21a74ecbdb71270333a79c968.0000001.jpg",
+    "url": "https://www.decampoacampo.com/__dcac/70-Novillitos-330kg-invernada-35464",
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-30",
     "ultima_vez": "2026-12-30",
@@ -140,22 +300,6 @@
     "url": "https://www.decampoacampo.com/__dcac/30-Novillos-380kg-invernada-35422",
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-29",
-    "ultima_vez": "2026-12-30",
-    "activo": true
-  },
-  {
-    "sku": "35420",
-    "titulo": "80 Vaquillonas Preñadas Braford de 340kg",
-    "categoria": "vaquillonas_prenadas",
-    "cabezas": 80,
-    "kg_promedio": 340,
-    "raza": "Vaquillonas Preñadas Braford - Hereford - Careta",
-    "provincia": "Entre Ríos",
-    "descripcion": "Tropa de invernada de 80 Vaquillonas Preñadas de 340kg, raza Braford de la zona de Entre Rios muy buena calidad y estado corporal regular.",
-    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/0f003d32a17407198de8902aa0d51904e70dbcb7.0000002.jpg",
-    "url": "https://www.decampoacampo.com/__dcac/80-Vaquillonas-Prenadas-340kg-invernada-35420",
-    "fuente": "deCampoaCampo",
-    "primera_vez": "2026-12-24",
     "ultima_vez": "2026-12-30",
     "activo": true
   },
@@ -416,22 +560,6 @@
     "activo": true
   },
   {
-    "sku": "35053",
-    "titulo": "80 Vaquillonas para madre Holando Argentino de 420kg",
-    "categoria": "vaquillonas_madre",
-    "cabezas": 80,
-    "kg_promedio": 420,
-    "raza": "Vaquillonas para madre Holando Argentino",
-    "provincia": "Córdoba",
-    "descripcion": "Tropa de invernada de 80 Vaquillonas para madre de 420kg, raza Holando Argentino de la zona de Cordoba muy buena calidad y estado corporal muy bueno.",
-    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/695f19c9bc0d5378b9d09f9c3bfe01e98dce0c4e.0000003.jpg",
-    "url": "https://www.decampoacampo.com/__dcac/80-Vaquillonas-para-madre-420kg-invernada-35053",
-    "fuente": "deCampoaCampo",
-    "primera_vez": "2026-12-06",
-    "ultima_vez": "2026-12-30",
-    "activo": true
-  },
-  {
     "sku": "35038",
     "titulo": "35 Vacas preñadas Aberdeen Angus Negro y Colorado de 450kg",
     "categoria": "vacas_prenadas",
@@ -448,22 +576,6 @@
     "activo": true
   },
   {
-    "sku": "35013",
-    "titulo": "85 Vaquillonas Preñadas Aberdeen Angus Negro y Colorado de 400kg",
-    "categoria": "vaquillonas_prenadas",
-    "cabezas": 85,
-    "kg_promedio": 400,
-    "raza": "Vaquillonas Preñadas Aberdeen Angus Negro y Colorado",
-    "provincia": "Buenos Aires",
-    "descripcion": "Tropa de invernada de 85 Vaquillonas Preñadas de 400kg, raza Aberdeen Angus Negro y Colorado de la zona de Buenos Aires muy buena calidad y estado corporal muy bueno.",
-    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/e61f78684100610b3d4668a8ee68dd92.0000001.jpg",
-    "url": "https://www.decampoacampo.com/__dcac/85-Vaquillonas-Prenadas-400kg-invernada-35013",
-    "fuente": "deCampoaCampo",
-    "primera_vez": "2026-12-03",
-    "ultima_vez": "2026-12-30",
-    "activo": true
-  },
-  {
     "sku": "34989",
     "titulo": "150 Vaquillonas Preñadas Aberdeen Angus Negro y Colorado 380kg",
     "categoria": "vaquillonas_prenadas",
@@ -476,38 +588,6 @@
     "url": "https://www.decampoacampo.com/__dcac/150-Vaquillonas-Prenadas-380kg-invernada-34989",
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-01",
-    "ultima_vez": "2026-12-30",
-    "activo": true
-  },
-  {
-    "sku": "34970",
-    "titulo": "150 Vacas preñadas Aberdeen Angus Negro y Colorado de 460kg",
-    "categoria": "vacas_prenadas",
-    "cabezas": 150,
-    "kg_promedio": 460,
-    "raza": "Vacas preñadas Aberdeen Angus Negro y Colorado - Careta",
-    "provincia": "La Pampa",
-    "descripcion": "Lote de invernada de 150 Vacas preñadas de 460kg, raza Aberdeen Angus Negro y Colorado de la zona de La Pampa muy buena calidad y estado corporal muy bueno.",
-    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/850f3cc56d248c829c929d659de1a2869bc76e3d.0000001.jpg",
-    "url": "https://www.decampoacampo.com/__dcac/150-Vacas-prenadas-460kg-invernada-34970",
-    "fuente": "deCampoaCampo",
-    "primera_vez": "2026-12-15",
-    "ultima_vez": "2026-12-30",
-    "activo": true
-  },
-  {
-    "sku": "34803",
-    "titulo": "45 Vaquillonas Preñadas Aberdeen Angus Negro y Colorado de 380kg",
-    "categoria": "vaquillonas_prenadas",
-    "cabezas": 45,
-    "kg_promedio": 380,
-    "raza": "Vaquillonas Preñadas Aberdeen Angus Negro y Colorado",
-    "provincia": "Buenos Aires",
-    "descripcion": "Tropa de invernada de 45 Vaquillonas Preñadas de 380kg, raza Aberdeen Angus Negro y Colorado de la zona de Buenos Aires muy buena calidad y estado corporal muy bueno.",
-    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/3477705983e07fd5103c073d5f97e6ac.0000001.jpg",
-    "url": "https://www.decampoacampo.com/__dcac/45-Vaquillonas-Prenadas-380kg-invernada-34803",
-    "fuente": "deCampoaCampo",
-    "primera_vez": "2026-11-20",
     "ultima_vez": "2026-12-30",
     "activo": true
   },
@@ -541,7 +621,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-29",
     "ultima_vez": "2026-12-29",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35426",
@@ -557,7 +639,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-29",
     "ultima_vez": "2026-12-29",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35423",
@@ -573,7 +657,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-29",
     "ultima_vez": "2026-12-29",
-    "activo": true
+    "activo": true,
+    "revisado": "2026-12-31",
+    "en_venta_al": "2026-12-31"
   },
   {
     "sku": "35418",
@@ -589,7 +675,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-23",
     "ultima_vez": "2026-12-29",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35417",
@@ -605,7 +693,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-24",
     "ultima_vez": "2026-12-29",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35406",
@@ -621,7 +711,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-23",
     "ultima_vez": "2026-12-29",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35404",
@@ -637,7 +729,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-23",
     "ultima_vez": "2026-12-29",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35402",
@@ -653,7 +747,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-23",
     "ultima_vez": "2026-12-29",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35393",
@@ -682,38 +778,6 @@
     "descripcion": "Tropa de invernada de 40 Vacas con cría de 450kg, raza Aberdeen Angus Negro y Colorado de la zona de Entre Rios muy buena calidad y estado corporal regular.",
     "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/ad6c29c448279b343741612c0755e52a277eb033.0000003.jpg",
     "url": "https://www.decampoacampo.com/__dcac/40-Vacas-con-cria-450kg-invernada-35342",
-    "fuente": "deCampoaCampo",
-    "primera_vez": "2026-12-18",
-    "ultima_vez": "2026-12-29",
-    "activo": true
-  },
-  {
-    "sku": "35334",
-    "titulo": "65 Vacas CUT Preñadas Braford de 430kg",
-    "categoria": "vacas",
-    "cabezas": 65,
-    "kg_promedio": 430,
-    "raza": "Vacas CUT Preñadas Braford",
-    "provincia": "Corrientes",
-    "descripcion": "Lote de invernada de 65 Vacas CUT Preñadas de 430kg, raza Braford de la zona de Corrientes muy buena calidad y estado corporal muy bueno.",
-    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/c2fbea5627e40339142fb7949d66f73f03e06046.0000001.jpg",
-    "url": "https://www.decampoacampo.com/__dcac/65-Vacas-CUT-Prenadas-430kg-invernada-35334",
-    "fuente": "deCampoaCampo",
-    "primera_vez": "2026-12-23",
-    "ultima_vez": "2026-12-29",
-    "activo": true
-  },
-  {
-    "sku": "35319",
-    "titulo": "80 Vacas con cría Braford de 430kg",
-    "categoria": "vacas",
-    "cabezas": 80,
-    "kg_promedio": 430,
-    "raza": "Vacas con cría Braford - Hereford",
-    "provincia": "Córdoba",
-    "descripcion": "Lote de invernada de 80 Vacas con cría de 430kg, raza Braford de la zona de Cordoba muy buena calidad y estado corporal muy bueno.",
-    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/8b977c27e125965ef6c8a64603dc5560da5cb921.0000001.jpg",
-    "url": "https://www.decampoacampo.com/__dcac/80-Vacas-con-cria-430kg-invernada-35319",
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-18",
     "ultima_vez": "2026-12-29",
@@ -764,22 +828,6 @@
     "url": "https://www.decampoacampo.com/__dcac/110-Vaquillonas-Prenadas-400kg-invernada-35114",
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-24",
-    "ultima_vez": "2026-12-29",
-    "activo": true
-  },
-  {
-    "sku": "35055",
-    "titulo": "75 Vaquillonas para madre Holando Argentino de 400kg",
-    "categoria": "vaquillonas_madre",
-    "cabezas": 75,
-    "kg_promedio": 400,
-    "raza": "Vaquillonas para madre Holando Argentino",
-    "provincia": "Córdoba",
-    "descripcion": "Lote de invernada de 75 Vaquillonas para madre de 400kg, raza Holando Argentino de la zona de Cordoba muy buena calidad y estado corporal muy bueno.",
-    "imagen_url": "https://decampoacampo.s3-sa-east-1.amazonaws.com/storage/produccion/videos/imagenes/94535bd516998308b299d864da03d775597cb48a.0000001.jpg",
-    "url": "https://www.decampoacampo.com/__dcac/75-Vaquillonas-para-madre-400kg-invernada-35055",
-    "fuente": "deCampoaCampo",
-    "primera_vez": "2026-12-06",
     "ultima_vez": "2026-12-29",
     "activo": true
   },
@@ -861,7 +909,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-23",
     "ultima_vez": "2026-12-28",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35241",
@@ -877,7 +927,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-15",
     "ultima_vez": "2026-12-28",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35145",
@@ -893,7 +945,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-09",
     "ultima_vez": "2026-12-28",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "34949",
@@ -909,7 +963,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-05",
     "ultima_vez": "2026-12-28",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35421",
@@ -925,7 +981,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-24",
     "ultima_vez": "2026-12-27",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35401",
@@ -941,7 +999,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-23",
     "ultima_vez": "2026-12-27",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35383",
@@ -957,7 +1017,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-24",
     "ultima_vez": "2026-12-27",
-    "activo": true
+    "activo": true,
+    "revisado": "2026-12-31",
+    "en_venta_al": "2026-12-31"
   },
   {
     "sku": "35375",
@@ -973,7 +1035,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-22",
     "ultima_vez": "2026-12-27",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35366",
@@ -989,7 +1053,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-22",
     "ultima_vez": "2026-12-27",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35338",
@@ -1005,7 +1071,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-23",
     "ultima_vez": "2026-12-27",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35180",
@@ -1021,7 +1089,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-11",
     "ultima_vez": "2026-12-27",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "34969",
@@ -1037,7 +1107,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-01",
     "ultima_vez": "2026-12-27",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35412",
@@ -1053,7 +1125,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-25",
     "ultima_vez": "2026-12-26",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35358",
@@ -1069,7 +1143,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-23",
     "ultima_vez": "2026-12-26",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35400",
@@ -1085,7 +1161,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-24",
     "ultima_vez": "2026-12-25",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35265",
@@ -1101,7 +1179,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-17",
     "ultima_vez": "2026-12-25",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35397",
@@ -1117,7 +1197,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-23",
     "ultima_vez": "2026-12-24",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35410",
@@ -1133,7 +1215,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-23",
     "ultima_vez": "2026-12-23",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35403",
@@ -1149,7 +1233,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-23",
     "ultima_vez": "2026-12-23",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35398",
@@ -1165,7 +1251,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-23",
     "ultima_vez": "2026-12-23",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35369",
@@ -1181,7 +1269,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-23",
     "ultima_vez": "2026-12-23",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35392",
@@ -1197,7 +1287,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-22",
     "ultima_vez": "2026-12-22",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35386",
@@ -1213,7 +1305,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-22",
     "ultima_vez": "2026-12-22",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35384",
@@ -1229,7 +1323,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-22",
     "ultima_vez": "2026-12-22",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35381",
@@ -1245,7 +1341,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-22",
     "ultima_vez": "2026-12-22",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35379",
@@ -1261,7 +1359,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-22",
     "ultima_vez": "2026-12-22",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35377",
@@ -1277,7 +1377,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-22",
     "ultima_vez": "2026-12-22",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35371",
@@ -1293,7 +1395,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-21",
     "ultima_vez": "2026-12-22",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35368",
@@ -1309,7 +1413,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-22",
     "ultima_vez": "2026-12-22",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35367",
@@ -1325,7 +1431,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-22",
     "ultima_vez": "2026-12-22",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35324",
@@ -1341,7 +1449,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-17",
     "ultima_vez": "2026-12-22",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35310",
@@ -1357,7 +1467,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-18",
     "ultima_vez": "2026-12-22",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35297",
@@ -1373,7 +1485,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-17",
     "ultima_vez": "2026-12-22",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35273",
@@ -1389,7 +1503,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-18",
     "ultima_vez": "2026-12-22",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35096",
@@ -1405,7 +1521,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-04",
     "ultima_vez": "2026-12-22",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35380",
@@ -1421,7 +1539,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-21",
     "ultima_vez": "2026-12-21",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35370",
@@ -1437,7 +1557,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-21",
     "ultima_vez": "2026-12-21",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35350",
@@ -1453,7 +1575,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-21",
     "ultima_vez": "2026-12-21",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35327",
@@ -1469,7 +1593,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-18",
     "ultima_vez": "2026-12-21",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35296",
@@ -1485,7 +1611,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-16",
     "ultima_vez": "2026-12-21",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35292",
@@ -1501,7 +1629,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-19",
     "ultima_vez": "2026-12-21",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35353",
@@ -1535,7 +1665,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-19",
     "ultima_vez": "2026-12-20",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35349",
@@ -1551,7 +1683,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-19",
     "ultima_vez": "2026-12-20",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35341",
@@ -1567,7 +1701,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-19",
     "ultima_vez": "2026-12-20",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35337",
@@ -1583,7 +1719,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-17",
     "ultima_vez": "2026-12-20",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35336",
@@ -1599,7 +1737,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-17",
     "ultima_vez": "2026-12-20",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35322",
@@ -1615,7 +1755,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-17",
     "ultima_vez": "2026-12-20",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35295",
@@ -1631,7 +1773,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-19",
     "ultima_vez": "2026-12-20",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35264",
@@ -1647,7 +1791,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-15",
     "ultima_vez": "2026-12-20",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35028",
@@ -1663,7 +1809,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-04",
     "ultima_vez": "2026-12-20",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35022",
@@ -1679,7 +1827,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-12-03",
     "ultima_vez": "2026-12-20",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "34673",
@@ -1695,7 +1845,9 @@
     "fuente": "deCampoaCampo",
     "primera_vez": "2026-11-13",
     "ultima_vez": "2026-12-20",
-    "activo": true
+    "activo": false,
+    "revisado": "2026-12-31",
+    "vendido_visto": "2026-12-31"
   },
   {
     "sku": "35359",
