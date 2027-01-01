@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-31T03:07:36.472Z",
+  "generado": "2027-01-01T03:17:37.124Z",
   "ventana_dias": 30,
   "ventana_origen_dias": 90,
   "rango_peso_kg": 50,
@@ -363,18 +363,18 @@
     "VAQUILLONA": [
       {
         "provincia": "BUE",
-        "factor": 0.9881,
-        "lotes": 1785
+        "factor": 0.981,
+        "lotes": 1749
       },
       {
         "provincia": "SFE",
         "factor": 1.0476,
-        "lotes": 286
+        "lotes": 283
       },
       {
         "provincia": "CBA",
         "factor": 1.0238,
-        "lotes": 156
+        "lotes": 149
       },
       {
         "provincia": "LPA",
@@ -391,22 +391,22 @@
       {
         "provincia": "BUE",
         "factor": 0.9778,
-        "lotes": 1273
+        "lotes": 1255
       },
       {
         "provincia": "SFE",
         "factor": 1.0222,
-        "lotes": 214
+        "lotes": 210
       },
       {
         "provincia": "CBA",
-        "factor": 1.0344,
-        "lotes": 148
+        "factor": 1.0333,
+        "lotes": 146
       },
       {
         "provincia": "ERI",
         "factor": 1.0222,
-        "lotes": 113
+        "lotes": 112
       },
       {
         "provincia": "LPA",
@@ -418,7 +418,7 @@
       {
         "provincia": "BUE",
         "factor": 1,
-        "lotes": 1254
+        "lotes": 1221
       },
       {
         "provincia": "LPA",
@@ -435,7 +435,7 @@
       {
         "provincia": "BUE",
         "factor": 1,
-        "lotes": 4641
+        "lotes": 4502
       },
       {
         "provincia": "SFE",
@@ -461,27 +461,27 @@
     "NOVILLO": [
       {
         "provincia": "BUE",
-        "factor": 1,
-        "lotes": 954
+        "factor": 0.9891,
+        "lotes": 943
       },
       {
         "provincia": "LPA",
-        "factor": 1.0244,
+        "factor": 1.0133,
         "lotes": 88
       },
       {
         "provincia": "SFE",
-        "factor": 1.0488,
+        "factor": 1.0374,
         "lotes": 72
       },
       {
         "provincia": "ERI",
-        "factor": 1.0366,
-        "lotes": 52
+        "factor": 1.0374,
+        "lotes": 47
       },
       {
         "provincia": "CBA",
-        "factor": 1.0732,
+        "factor": 1.0615,
         "lotes": 44
       }
     ],
@@ -489,12 +489,12 @@
       {
         "provincia": "BUE",
         "factor": 1,
-        "lotes": 261
+        "lotes": 250
       },
       {
         "provincia": "SFE",
         "factor": 1.05,
-        "lotes": 50
+        "lotes": 47
       }
     ]
   },
