@@ -1,20 +1,20 @@
 {
   "current": {
-    "ym": "2026-11",
-    "edition_label": "Noviembre · 2026",
-    "edition_short": "11/26",
-    "month_slug": "noviembre-2026",
-    "pdf_path": "/el-corredor/noviembre-2026.pdf",
-    "cover_path": "/el-corredor/cover-noviembre-2026.png",
-    "og_path": "/el-corredor/og-noviembre-2026.png",
-    "published_at": "2026-12-02T14:13:54.414020Z",
+    "ym": "2026-12",
+    "edition_label": "Diciembre · 2026",
+    "edition_short": "12/26",
+    "month_slug": "diciembre-2026",
+    "pdf_path": "/el-corredor/diciembre-2026.pdf",
+    "cover_path": "/el-corredor/cover-diciembre-2026.png",
+    "og_path": "/el-corredor/og-diciembre-2026.png",
+    "published_at": "2027-01-01T22:32:03.892501Z",
     "hechos": [
-      "El Índice Novillo cerró el 27/11/2026 en $4.061 por kilo vivo; el INMAG mensual de noviembre fue $4.103,24 (dato oficial del MAG), 0,5 % menos que octubre.",
-      "En dólares, noviembre promedió USD 2,56 al blue: bajó 4,7% en doce meses.",
-      "La Banda Consignatarias del novillo (amplitud = P90/P10 − 1, cuánto se abre el precio de la misma categoría) midió 32,4%, contra 27,5% cuatro semanas antes.",
+      "El Índice Novillo cerró el 29/12/2026 en $4.233 por kilo vivo; el promedio de diciembre ($3.964) bajó 3,6% contra noviembre y bajó 2,1% en doce meses.",
+      "En dólares, diciembre promedió USD 2,34 al blue: bajó 15,1% en doce meses.",
+      "La Banda Consignatarias del novillo (amplitud = P90/P10 − 1, dispersión dentro de la misma categoría) midió 35,9%, contra 32,4% cuatro semanas antes.",
       "La vaca pasó de 0,56 a 0,65 del precio del novillo desde el 19/6 (mediana de cada categoría).",
-      "Las hembras fueron el 61,3% de las cabezas operadas en Cañuelas; la mediana de los 7 meses medidos es 61,8%.",
-      "El kilo vivo vale USD 4,89 en Estados Unidos y USD 2,38 en Argentina (cierre del 27/11, al dólar blue): 2,06 veces."
+      "Las hembras fueron el 57,0% de las cabezas operadas en Cañuelas; la mediana de los 14 meses medidos es 59,8%.",
+      "El kilo vivo vale USD 4,71 en Estados Unidos y USD 2,46 en Argentina (cierre): 1,92 veces."
     ],
     "faltantes": [
       "SIO Carnes (lo que se pagó por el novillo fuera de Cañuelas, por zona): sin dato del mes",
@@ -24,73 +24,160 @@
     "piezas": [
       {
         "tipo": "ig",
-        "ruta": "/el-corredor/ig-noviembre-2026-1.png",
-        "titulo": "Noviembre promedió USD 2,56 el kilo vivo (dólar blue), 3,1% menos que octubre",
-        "texto": "Índice Novillo, cierre del 27/11/2026: $4.061 por kilo vivo (USD 2,38 al dólar blue). Los cuatro números del mes"
+        "ruta": "/el-corredor/ig-diciembre-2026-1.png",
+        "titulo": "Diciembre promedió USD 2,34 el kilo vivo, 9,0% menos que noviembre",
+        "texto": "Índice Novillo, cierre del 29/12/2026: $4.233 por kilo vivo (USD 2,46). Los cuatro números del mes"
       },
       {
         "tipo": "ig",
-        "ruta": "/el-corredor/ig-noviembre-2026-2.png",
-        "titulo": "Noviembre promedió USD 2,56; el promedio de noviembre en 2016–2019 y 2025 es USD 1,68",
+        "ruta": "/el-corredor/ig-diciembre-2026-2.png",
+        "titulo": "Diciembre promedió USD 2,34; el promedio de diciembre en 2016–2019 y 2025 es USD 1,64",
         "texto": "Índice Novillo en dólares por kilo vivo (al blue, valores nominales), mes a mes"
       },
       {
         "tipo": "ig",
-        "ruta": "/el-corredor/ig-noviembre-2026-3.png",
-        "titulo": "La Banda Consignatarias del novillo se abrió a 32,4%; cuatro semanas antes medía 27,5%",
+        "ruta": "/el-corredor/ig-diciembre-2026-3.png",
+        "titulo": "La Banda Consignatarias del novillo se abrió a 35,9%; cuatro semanas antes medía 32,4%",
         "texto": "Banda Consignatarias: amplitud = P90/P10 − 1. Área: P10 a P90 de cada ventana de 30 días; línea: mediana"
       },
       {
         "tipo": "ig",
-        "ruta": "/el-corredor/ig-noviembre-2026-4.png",
+        "ruta": "/el-corredor/ig-diciembre-2026-4.png",
         "titulo": "La vaca pasó de 0,56 a 0,65 del novillo desde junio",
         "texto": "Mediana de cada categoría sobre la del novillo (1,00), misma escala en los tres paneles"
       },
       {
         "tipo": "ig",
-        "ruta": "/el-corredor/ig-noviembre-2026-5.png",
-        "titulo": "El kilo vivo de novillo: USD 2,38 en Argentina, USD 4,89 en Estados Unidos",
-        "texto": "Novillo en pie, dólares por kilo vivo. Argentina: cierre del mes, al dólar blue"
+        "ruta": "/el-corredor/ig-diciembre-2026-5.png",
+        "titulo": "El kilo vivo de novillo: USD 2,46 en Argentina, USD 4,71 en Estados Unidos",
+        "texto": "Novillo en pie, dólares por kilo vivo. Argentina: cierre del mes"
       },
       {
         "tipo": "ig",
-        "ruta": "/el-corredor/ig-noviembre-2026-6.png",
-        "titulo": "China se llevó el 63,0% de la carne bovina exportada en ene–oct 2026",
-        "texto": "Toneladas en peso producto, ene–oct 2026 (azul) contra ene–oct 2025 (gris). Los destinos con menos de 1.000 t en el año no figuran"
+        "ruta": "/el-corredor/ig-diciembre-2026-6.png",
+        "titulo": "China se llevó el 63,8% de la carne bovina exportada en ene–nov 2026",
+        "texto": "Toneladas en peso producto, ene–nov 2026 (azul) contra ene–nov 2025 (gris). Los destinos con menos de 1.000 t en el año no figuran"
       },
       {
         "tipo": "ig",
-        "ruta": "/el-corredor/ig-noviembre-2026-7.png",
+        "ruta": "/el-corredor/ig-diciembre-2026-7.png",
         "titulo": "Hembras: 43,6% de la faena nacional de octubre de 2026, 4,1 puntos menos que un año antes",
         "texto": "% de hembras (vacas y vaquillonas) sobre las cabezas faenadas en todo el país, mes a mes"
       },
       {
         "tipo": "estado",
-        "ruta": "/el-corredor/estado-noviembre-2026-1.png",
-        "titulo": "Noviembre promedió USD 2,56 el kilo vivo (dólar blue), 3,1% menos que octubre",
-        "texto": "Índice Novillo, cierre del 27/11/2026: $4.061 por kilo vivo (USD 2,38 al dólar blue). Los cuatro números del mes"
+        "ruta": "/el-corredor/estado-diciembre-2026-1.png",
+        "titulo": "Diciembre promedió USD 2,34 el kilo vivo, 9,0% menos que noviembre",
+        "texto": "Índice Novillo, cierre del 29/12/2026: $4.233 por kilo vivo (USD 2,46). Los cuatro números del mes"
       },
       {
         "tipo": "estado",
-        "ruta": "/el-corredor/estado-noviembre-2026-2.png",
-        "titulo": "Cuánto se movió cada precio en noviembre",
-        "texto": "Cierre del 27/11/2026 contra 4 semanas antes, y promedio del mes contra un año atrás"
+        "ruta": "/el-corredor/estado-diciembre-2026-2.png",
+        "titulo": "El Índice Novillo bajó 2,1% en doce meses en pesos y 15,1% en dólares",
+        "texto": "Cierre del 29/12/2026 contra 4 semanas antes, y promedio del mes contra un año atrás"
       },
       {
         "tipo": "estado",
-        "ruta": "/el-corredor/estado-noviembre-2026-3.png",
-        "titulo": "Novillito: $4.700 el kilo a 300–349 kg, $4.400 a 400–449 kg",
+        "ruta": "/el-corredor/estado-diciembre-2026-3.png",
+        "titulo": "Novillito: $4.600 el kilo a 300–349 kg, $4.320 a 400–449 kg",
         "texto": "Banda Consignatarias por rango de 50 kg. Barra: P10 a P90. Punto: mediana"
       },
       {
         "tipo": "estado",
-        "ruta": "/el-corredor/estado-noviembre-2026-4.png",
-        "titulo": "El kilo vivo de novillo: USD 2,38 en Argentina, USD 4,89 en Estados Unidos",
-        "texto": "Novillo en pie, dólares por kilo vivo. Argentina: cierre del mes, al dólar blue"
+        "ruta": "/el-corredor/estado-diciembre-2026-4.png",
+        "titulo": "El kilo vivo de novillo: USD 2,46 en Argentina, USD 4,71 en Estados Unidos",
+        "texto": "Novillo en pie, dólares por kilo vivo. Argentina: cierre del mes"
       }
     ]
   },
   "history": [
+    {
+      "ym": "2026-12",
+      "edition_label": "Diciembre · 2026",
+      "pdf_path": "/el-corredor/diciembre-2026.pdf",
+      "published_at": "2027-01-01T22:32:03.892501Z",
+      "hechos": [
+        "El Índice Novillo cerró el 29/12/2026 en $4.233 por kilo vivo; el promedio de diciembre ($3.964) bajó 3,6% contra noviembre y bajó 2,1% en doce meses.",
+        "En dólares, diciembre promedió USD 2,34 al blue: bajó 15,1% en doce meses.",
+        "La Banda Consignatarias del novillo (amplitud = P90/P10 − 1, dispersión dentro de la misma categoría) midió 35,9%, contra 32,4% cuatro semanas antes.",
+        "La vaca pasó de 0,56 a 0,65 del precio del novillo desde el 19/6 (mediana de cada categoría).",
+        "Las hembras fueron el 57,0% de las cabezas operadas en Cañuelas; la mediana de los 14 meses medidos es 59,8%.",
+        "El kilo vivo vale USD 4,71 en Estados Unidos y USD 2,46 en Argentina (cierre): 1,92 veces."
+      ],
+      "faltantes": [
+        "SIO Carnes (lo que se pagó por el novillo fuera de Cañuelas, por zona): sin dato del mes",
+        "relación maíz/novillo (último dato 07/2026)",
+        "existencias en feedlot (sin serie oficial descargable desde 07/2022)"
+      ],
+      "piezas": [
+        {
+          "tipo": "ig",
+          "ruta": "/el-corredor/ig-diciembre-2026-1.png",
+          "titulo": "Diciembre promedió USD 2,34 el kilo vivo, 9,0% menos que noviembre",
+          "texto": "Índice Novillo, cierre del 29/12/2026: $4.233 por kilo vivo (USD 2,46). Los cuatro números del mes"
+        },
+        {
+          "tipo": "ig",
+          "ruta": "/el-corredor/ig-diciembre-2026-2.png",
+          "titulo": "Diciembre promedió USD 2,34; el promedio de diciembre en 2016–2019 y 2025 es USD 1,64",
+          "texto": "Índice Novillo en dólares por kilo vivo (al blue, valores nominales), mes a mes"
+        },
+        {
+          "tipo": "ig",
+          "ruta": "/el-corredor/ig-diciembre-2026-3.png",
+          "titulo": "La Banda Consignatarias del novillo se abrió a 35,9%; cuatro semanas antes medía 32,4%",
+          "texto": "Banda Consignatarias: amplitud = P90/P10 − 1. Área: P10 a P90 de cada ventana de 30 días; línea: mediana"
+        },
+        {
+          "tipo": "ig",
+          "ruta": "/el-corredor/ig-diciembre-2026-4.png",
+          "titulo": "La vaca pasó de 0,56 a 0,65 del novillo desde junio",
+          "texto": "Mediana de cada categoría sobre la del novillo (1,00), misma escala en los tres paneles"
+        },
+        {
+          "tipo": "ig",
+          "ruta": "/el-corredor/ig-diciembre-2026-5.png",
+          "titulo": "El kilo vivo de novillo: USD 2,46 en Argentina, USD 4,71 en Estados Unidos",
+          "texto": "Novillo en pie, dólares por kilo vivo. Argentina: cierre del mes"
+        },
+        {
+          "tipo": "ig",
+          "ruta": "/el-corredor/ig-diciembre-2026-6.png",
+          "titulo": "China se llevó el 63,8% de la carne bovina exportada en ene–nov 2026",
+          "texto": "Toneladas en peso producto, ene–nov 2026 (azul) contra ene–nov 2025 (gris). Los destinos con menos de 1.000 t en el año no figuran"
+        },
+        {
+          "tipo": "ig",
+          "ruta": "/el-corredor/ig-diciembre-2026-7.png",
+          "titulo": "Hembras: 43,6% de la faena nacional de octubre de 2026, 4,1 puntos menos que un año antes",
+          "texto": "% de hembras (vacas y vaquillonas) sobre las cabezas faenadas en todo el país, mes a mes"
+        },
+        {
+          "tipo": "estado",
+          "ruta": "/el-corredor/estado-diciembre-2026-1.png",
+          "titulo": "Diciembre promedió USD 2,34 el kilo vivo, 9,0% menos que noviembre",
+          "texto": "Índice Novillo, cierre del 29/12/2026: $4.233 por kilo vivo (USD 2,46). Los cuatro números del mes"
+        },
+        {
+          "tipo": "estado",
+          "ruta": "/el-corredor/estado-diciembre-2026-2.png",
+          "titulo": "El Índice Novillo bajó 2,1% en doce meses en pesos y 15,1% en dólares",
+          "texto": "Cierre del 29/12/2026 contra 4 semanas antes, y promedio del mes contra un año atrás"
+        },
+        {
+          "tipo": "estado",
+          "ruta": "/el-corredor/estado-diciembre-2026-3.png",
+          "titulo": "Novillito: $4.600 el kilo a 300–349 kg, $4.320 a 400–449 kg",
+          "texto": "Banda Consignatarias por rango de 50 kg. Barra: P10 a P90. Punto: mediana"
+        },
+        {
+          "tipo": "estado",
+          "ruta": "/el-corredor/estado-diciembre-2026-4.png",
+          "titulo": "El kilo vivo de novillo: USD 2,46 en Argentina, USD 4,71 en Estados Unidos",
+          "texto": "Novillo en pie, dólares por kilo vivo. Argentina: cierre del mes"
+        }
+      ]
+    },
     {
       "ym": "2026-11",
       "edition_label": "Noviembre · 2026",

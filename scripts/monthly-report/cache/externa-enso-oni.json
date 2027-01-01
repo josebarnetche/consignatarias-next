@@ -8263,7 +8263,7 @@
    "oni": 1.39,
    "roni": 0.97,
    "fase": "Niño",
-   "episodio": "pendiente",
+   "episodio": "Niño",
    "indice_fase": "RONI"
   },
   {
@@ -8272,7 +8272,7 @@
    "oni": 1.8,
    "roni": 1.36,
    "fase": "Niño",
-   "episodio": "pendiente",
+   "episodio": "Niño",
    "indice_fase": "RONI"
   },
   {
@@ -8281,7 +8281,7 @@
    "oni": 2.16,
    "roni": 1.69,
    "fase": "Niño",
-   "episodio": "pendiente",
+   "episodio": "Niño",
    "indice_fase": "RONI"
   },
   {
@@ -8290,15 +8290,24 @@
    "oni": 2.51,
    "roni": 2.01,
    "fase": "Niño",
-   "episodio": "pendiente",
+   "episodio": "Niño",
+   "indice_fase": "RONI"
+  },
+  {
+   "periodo": "2026-10",
+   "temporada": "SON",
+   "oni": 2.73,
+   "roni": 2.15,
+   "fase": "Niño",
+   "episodio": "Niño",
    "indice_fase": "RONI"
   }
  ],
  "procedencia": {
   "fuente": "NOAA Climate Prediction Center · ONI y RONI (Niño 3.4, ERSSTv5)",
   "url": "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt",
-  "fecha_observacion": "2026-12-02",
-  "fecha_dato": "2026-09",
+  "fecha_observacion": "2027-01-01",
+  "fecha_dato": "2026-10",
   "rezago": "~1 mes después del cierre del trimestre móvil (actualiza la 1.ª semana de cada mes)",
   "licencia": "Dominio público (gobierno federal de EE.UU., 17 U.S.C. §105) · https://www.weather.gov/disclaimer",
   "nota": "Trimestre móvil fechado en el mes central. `fase` = solo umbral ±0,5 °C del mes; `episodio` = regla oficial CPC de 5 trimestres consecutivos ('pendiente' si la racha toca el borde de la serie y no llega a 5). Clasificación sobre RONI. NOAA revisa los valores recientes en cada actualización. RONI: https://www.cpc.ncep.noaa.gov/data/indices/RONI.ascii.txt (índice oficial del CPC desde el 01-02-2026)."
