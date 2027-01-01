@@ -1909,7 +1909,7 @@
     "change": 0,
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/blue",
-    "dia": "2026-12-31"
+    "dia": "2027-01-01"
   },
   "usdOficial": {
     "current": 1655,
@@ -1917,7 +1917,7 @@
     "change": 0,
     "unit": "ARS",
     "source": "dolarapi.com/v1/dolares/oficial",
-    "dia": "2026-12-31"
+    "dia": "2027-01-01"
   },
   "lastUpdate": "2027-01-01",
   "provinceEntry": {
