@@ -1,17 +1,17 @@
-# Indexación — 2026-12-31
+# Indexación — 2027-01-01
 
-Inspeccionadas 4494 de 2967 URLs del sitemap.
+Inspeccionadas 4497 de 2951 URLs del sitemap.
 
 | Sección | Inspeccionadas | Indexadas | NO indexadas | % |
 |---|---:|---:|---:|---:|
-| /remates | 2322 | 1754 | 568 | 24% |
+| /remates | 2324 | 1756 | 568 | 24% |
 | /productividad | 479 | 168 | 311 | 65% |
 | /consignatarias | 95 | 73 | 22 | 23% |
 | /frigorificos | 1155 | 1143 | 12 | 1% |
 | /calendario | 81 | 74 | 7 | 9% |
 | /precios | 117 | 114 | 3 | 3% |
 | /vr | 7 | 5 | 2 | 29% |
-| /mercado | 41 | 40 | 1 | 2% |
+| /mercado | 42 | 41 | 1 | 2% |
 | /campos | 71 | 70 | 1 | 1% |
 | /informes | 5 | 4 | 1 | 20% |
 | /como-se-tasa-un-campo | 1 | 0 | 1 | 100% |
@@ -114,7 +114,7 @@ Inspeccionadas 4494 de 2967 URLs del sitemap.
 
 | Motivo | URLs |
 |---|---:|
-| Enviada e indexada | 3557 |
+| Enviada e indexada | 3560 |
 | Descubierta: actualmente sin indexar | 521 |
 | Google no reconoce esta URL | 329 |
 | Rastreada: actualmente sin indexar | 45 |
